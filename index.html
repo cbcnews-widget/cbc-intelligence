@@ -170,13 +170,16 @@
     margin:0;
     font-family:Georgia,'Times New Roman','Noto Serif KR','Noto Serif CJK KR',serif;
     font-weight:400;
-    font-size:clamp(32px,6.6vw,94px);
+    font-size:clamp(30px,5.2vw,84px);
     line-height:1.1;
-    letter-spacing:.135em;text-indent:.135em;
+    letter-spacing:.12em;text-indent:.12em;
     color:var(--gold);
     animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .3s both;
   }
   .title .nowrap{white-space:nowrap}
+  @media (min-width:561px){
+    .title{white-space:nowrap}
+  }
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
     .title{
       background:linear-gradient(180deg,#FFF7DE 0%,#F3DE9E 28%,#E6C775 55%,#B8944A 82%,#8C6E30 100%);
@@ -296,7 +299,7 @@
 
   /* ---------- 좁은 화면 (모바일) ---------- */
   @media (max-width:560px){
-    .title{font-size:clamp(30px,9vw,44px);letter-spacing:.11em;text-indent:.11em;line-height:1.24}
+    .title{font-size:clamp(28px,8.2vw,40px);letter-spacing:.11em;text-indent:.11em;line-height:1.24}
     .tagline{letter-spacing:.24em;text-indent:.24em;line-height:1.5}
     html[lang="en"] .tagline{letter-spacing:.1em;text-indent:.1em;line-height:1.55}
     .brand{letter-spacing:.34em;text-indent:.34em}
@@ -348,7 +351,7 @@
     <span class="ey-line" aria-hidden="true"></span>
   </p>
 
-  <h1 class="title"><span class="nowrap">BEYOND</span> <span class="nowrap">THE FUTURE</span></h1>
+  <h1 class="title" id="title"><span class="nowrap">BEYOND</span> <span class="nowrap">THE FUTURE</span></h1>
 
   <p class="tagline" data-ko="세상 모든 지식과 지혜의 서막" data-en="The Overture to All Knowledge and Wisdom">세상 모든 지식과 지혜의 서막</p>
 
@@ -431,6 +434,35 @@
   btns.forEach(function(b){
     b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
   });
+
+  /* 타이틀 1줄 자동 맞춤 — 어떤 모니터·글꼴에서도 좌우 잘림 0 */
+  var titleEl = document.getElementById('title');
+  var heroEl = titleEl ? titleEl.parentNode : null;
+  function fitTitle(){
+    if (!titleEl || !heroEl) return;
+    titleEl.style.fontSize = '';
+    if (window.innerWidth <= 560) return;
+    var cs = window.getComputedStyle(heroEl);
+    var padL = parseFloat(cs.paddingLeft) || 0;
+    var padR = parseFloat(cs.paddingRight) || 0;
+    var avail = heroEl.clientWidth - padL - padR;
+    if (avail <= 0) return;
+    var maxW = avail * 0.9;
+    var r = document.createRange();
+    r.selectNodeContents(titleEl);
+    var w = r.getBoundingClientRect().width;
+    if (w > maxW) {
+      var fs = parseFloat(window.getComputedStyle(titleEl).fontSize) || 32;
+      titleEl.style.fontSize = (fs * maxW / w).toFixed(2) + 'px';
+    }
+  }
+  fitTitle();
+  window.addEventListener('resize', fitTitle);
+  window.addEventListener('load', fitTitle);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(fitTitle);
+  }
+  window.setTimeout(fitTitle, 300);
 })();
 </script>
 </body>
