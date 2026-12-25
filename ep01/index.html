@@ -1,0 +1,2186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CBC INTELLIGENCE — 세계 최강 무기 비교: 하늘·바다·한 방의 법칙</title>
+<meta name="description" content="F-22 · Su-57 · J-20에서 제럴드 R. 포드급 항공모함, 버지니아급·오하이오급 핵잠수함까지. 숫자와 실비율 실루엣으로 읽는 창간 특집 인터랙티브 리포트. CBC INTELLIGENCE.">
+<meta name="theme-color" content="#06090F">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="CBC INTELLIGENCE — 세계 최강 무기 비교: 하늘·바다·한 방의 법칙">
+<meta property="og:description" content="하늘에서는 누가 먼저 보는가. 바다에서는 누가 먼저 숨는가. 그리고 한 번도 쓰이지 않은 무기는 왜 가장 강한가. CBC INTELLIGENCE 창간 특집.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090F'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23E6C775' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='7' fill='none' stroke='%235CC6E8' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='2.4' fill='%23E6C775'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#06090F;
+    --bg-2:#0A1220;
+    --ink:#E8E3D5;
+    --muted:#8D99AD;
+    --gold:#E6C775;
+    --gold-hi:#F4E6BB;
+    --gold-deep:#8C6E30;
+    --c1:#E6C775;
+    --c2:#5CC6E8;
+    --c3:#E87261;
+    --line:rgba(230,199,117,.16);
+    --hdr:58px;
+    --pad:clamp(20px,4vw,56px);
+    --sans:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+    --serif:Georgia,'Times New Roman','Noto Serif KR','Noto Serif CJK KR',serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  html,body{margin:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    word-break:keep-all;line-height:1.6;
+  }
+  button{font-family:inherit}
+  a{color:inherit}
+  [hidden]{display:none !important}
+  ::selection{background:rgba(230,199,117,.28);color:#fff}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ============ HEADER ============ */
+  .hdr{
+    position:fixed;left:0;right:0;top:0;height:var(--hdr);z-index:90;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:0 var(--pad);
+    transition:background .3s ease,border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  .hdr.is-scrolled{background:rgba(6,9,15,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+  .brand{
+    font-size:clamp(10.5px,.9vw,12.5px);font-weight:600;letter-spacing:.42em;text-indent:.42em;
+    color:var(--gold);text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  }
+  .nav{display:flex;align-items:center;gap:clamp(12px,1.8vw,26px);margin:0 auto}
+  .nav a{display:inline-flex;align-items:baseline;gap:6px;color:#93A2B8;text-decoration:none;font-size:11px;letter-spacing:.12em;transition:color .2s ease;white-space:nowrap}
+  .nav a b{font-family:var(--serif);font-weight:400;color:rgba(230,199,117,.6);font-size:12px;letter-spacing:.02em}
+  .nav a:hover{color:#fff}
+  .nav a:hover b,.nav a.is-on b{color:var(--gold)}
+  .nav a.is-on{color:var(--gold)}
+  .lang{display:flex;align-items:center;gap:0;font-size:11px;letter-spacing:.12em}
+  .lang-btn{
+    appearance:none;-webkit-appearance:none;background:none;border:0;padding:8px 5px;margin:0;
+    font-size:11px;letter-spacing:.12em;color:rgba(230,199,117,.42);cursor:pointer;transition:color .25s ease;
+  }
+  .lang-btn.is-on{color:var(--gold)}
+  .lang-btn:hover{color:rgba(230,199,117,.85)}
+  .lang-btn:focus-visible{outline:1px solid rgba(230,199,117,.65);outline-offset:2px}
+  .lang-sep{width:1px;height:10px;background:rgba(230,199,117,.25);margin:0 2px}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,rgba(230,199,117,.35),var(--gold));pointer-events:none}
+
+  /* ============ SHARED ============ */
+  .eyebrow{
+    display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,18px);margin:0;
+    color:rgba(230,199,117,.85);font-size:clamp(10px,.86vw,12px);font-weight:500;letter-spacing:.44em;text-indent:.44em;
+  }
+  .ey-line{display:block;width:clamp(24px,5vw,60px);height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.6))}
+  .ey-line:last-child{transform:scaleX(-1)}
+  .read{max-width:740px;margin:0 auto;padding:0 clamp(20px,4vw,28px)}
+  .wide{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+  .src{font-size:11.5px;line-height:1.75;color:#6C788B;letter-spacing:.01em;margin:16px 0 0}
+  .src b{color:#8C99AC;font-weight:500}
+  .act-head{max-width:820px;margin:0 auto;padding:clamp(84px,14vh,150px) var(--pad) clamp(26px,5vh,46px);text-align:center}
+  .act-head .eyebrow{margin-bottom:16px}
+  .act-kicker{margin:0 0 14px;color:#9FB0C6;font-size:clamp(10.5px,.9vw,12.5px);letter-spacing:.42em;text-indent:.42em}
+  .act-head h2{margin:0;font-size:clamp(30px,3.7vw,56px);line-height:1.2;font-weight:700;letter-spacing:-.01em;color:#F4F0E3}
+  html[lang="en"] .act-head h2,html[lang="es"] .act-head h2,html[lang="fr"] .act-head h2,html[lang="id"] .act-head h2{font-family:var(--serif);font-weight:400}
+  .act-sub{margin:16px 0 0;color:var(--muted);font-size:clamp(12.5px,1vw,15.5px);line-height:1.7}
+  .act-sub b{color:#CBD4E2;font-weight:500}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.is-in{opacity:1;transform:none}
+
+  /* ============ COVER ============ */
+  .cover{
+    position:relative;min-height:100svh;min-height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:calc(var(--hdr) + 16px) var(--pad) 30px;
+  }
+  .cover-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .cb-glow{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(58% 46% at 50% 40%, rgba(230,199,117,.14) 0%, rgba(230,199,117,.05) 34%, transparent 70%),
+      radial-gradient(48% 44% at 78% 78%, rgba(66,140,200,.12) 0%, transparent 70%),
+      radial-gradient(130% 100% at 50% 40%, #0D1524 0%, #08101B 40%, #06090F 78%);
+  }
+  .cb-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(130,170,220,.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(130,170,220,.075) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 74% 64% at 50% 46%, #000 10%, rgba(0,0,0,.35) 58%, transparent 84%);
+    mask-image:radial-gradient(ellipse 74% 64% at 50% 46%, #000 10%, rgba(0,0,0,.35) 58%, transparent 84%);
+  }
+  .cover-scope{position:absolute;right:-9vw;top:50%;width:min(96vh,760px);height:auto;transform:translateY(-50%);opacity:.75}
+  .cs-rings circle{fill:none;stroke:rgba(230,199,117,.2);stroke-width:1}
+  .cs-rings circle:nth-child(2n){stroke:rgba(120,170,220,.22);stroke-dasharray:2 9}
+  .cs-cross line{stroke:rgba(230,199,117,.14);stroke-width:1}
+  .cs-sweep{transform-box:view-box;transform-origin:50% 50%;animation:cspin 22s linear infinite}
+  .cs-sweep path{fill:rgba(230,199,117,.075);stroke:none}
+  @keyframes cspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .cb-scan{
+    position:absolute;left:0;right:0;top:0;height:22vh;
+    background:linear-gradient(180deg, transparent 0%, rgba(140,200,255,.028) 52%, rgba(170,215,255,.075) 90%, transparent 100%);
+    animation:scanY 9s linear infinite;
+  }
+  @keyframes scanY{from{transform:translateY(-26vh)}to{transform:translateY(112vh)}}
+  .cb-vig{position:absolute;inset:0;background:radial-gradient(ellipse 84% 78% at 50% 48%, transparent 40%, rgba(0,0,0,.5) 100%)}
+  .cb-grain{
+    position:absolute;inset:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:1120px}
+  .cover .eyebrow{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .chapter{
+    margin:clamp(16px,2.6vh,24px) 0 clamp(14px,2.4vh,24px);color:#9FB0C6;font-size:clamp(10.5px,.9vw,12.5px);letter-spacing:.42em;text-indent:.42em;
+    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .1s both;display:flex;align-items:center;gap:12px;
+  }
+  .chapter::before,.chapter::after{content:"";width:18px;height:1px;background:rgba(159,176,198,.5)}
+  .h1{
+    margin:0;font-weight:800;color:#F4F1E6;
+    font-size:clamp(34px,5.7vw,96px);line-height:1.12;letter-spacing:-.015em;
+    animation:rise 1.3s cubic-bezier(.2,.7,.2,1) .22s both;
+  }
+  .h1 .ln{display:block}
+  html[lang="en"] .h1,html[lang="es"] .h1,html[lang="fr"] .h1,html[lang="id"] .h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.8vw,80px);letter-spacing:-.01em;line-height:1.1}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .h1 .gold{
+      background:linear-gradient(180deg,#FFF7DE 0%,#F3DE9E 30%,#E6C775 58%,#B8944A 88%,#8C6E30 100%);
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold);
+      padding-bottom:.06em;
+    }
+  }
+  .sub{margin:clamp(20px,3.2vh,32px) 0 0;color:#D7DFEC;font-size:clamp(12.5px,1.15vw,17px);letter-spacing:.14em;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .42s both}
+  .lead{margin:12px 0 0;color:var(--muted);font-size:clamp(12px,1vw,14px);letter-spacing:.04em;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .56s both}
+  .scrollcue{
+    position:absolute;left:50%;bottom:clamp(56px,8vh,86px);transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    color:rgba(230,199,117,.82);font-size:clamp(10px,.86vw,11.5px);letter-spacing:.34em;text-indent:.34em;white-space:nowrap;
+    animation:fade 1.2s ease 1s both;text-decoration:none;
+  }
+  .scrollcue .chev{font-size:16px;letter-spacing:0;text-indent:0;animation:bob 1.7s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(6px);opacity:1}}
+  .cover-credit{
+    position:absolute;left:0;right:0;bottom:14px;z-index:3;padding:0 var(--pad);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font-size:clamp(8.5px,.72vw,10.5px);letter-spacing:.28em;color:rgba(230,199,117,.42);
+    animation:fade 1.2s ease 1.1s both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* ============ ACT 1 · PREFACE ============ */
+  .preface{position:relative;padding:clamp(72px,12vh,140px) 0 clamp(30px,5vh,60px);background:linear-gradient(180deg,#06090F 0%,#070D18 52%,#06090F 100%)}
+  .preface::before{content:"";position:absolute;left:50%;top:0;width:min(640px,80%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(230,199,117,.45),transparent)}
+  .pre-kicker{display:flex;align-items:center;gap:12px;margin:0 0 clamp(22px,3.6vh,36px);color:rgba(230,199,117,.8);font-size:clamp(10px,.86vw,12px);letter-spacing:.4em;text-indent:.4em}
+  .pre-kicker::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .pre-lead{margin:0 0 26px;padding-left:22px;border-left:2px solid rgba(230,199,117,.7);font-size:clamp(18px,1.5vw,22px);line-height:1.85;color:#E3E9F3;font-weight:500;letter-spacing:-.005em}
+  .preface p.body{margin:0 0 22px;font-size:clamp(15.5px,1.14vw,17.5px);line-height:1.95;color:#BFC9D8}
+  .preface p.body b{color:#F1E7CC;font-weight:600}
+  .preface p.body em{font-style:normal;color:var(--gold)}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(34px,5vh,52px) 0 0;padding:0;list-style:none;position:relative}
+  .timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,rgba(230,199,117,.1),rgba(230,199,117,.45) 20%,rgba(230,199,117,.45) 80%,rgba(230,199,117,.1))}
+  .tl-item{position:relative;padding:30px 16px 0 0}
+  .tl-item::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:#06090F;border:1px solid var(--gold);box-shadow:0 0 12px rgba(230,199,117,.45)}
+  .tl-when{display:block;font-family:var(--serif);font-size:clamp(14px,1.3vw,18px);color:var(--gold);letter-spacing:.04em;line-height:1.1}
+  .tl-name{display:block;margin-top:6px;font-size:12px;letter-spacing:.2em;color:#8FA0B8}
+  .tl-text{display:block;margin-top:8px;font-size:clamp(11.5px,.92vw,13px);line-height:1.65;color:#9BA8BC}
+
+  .laws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin:clamp(40px,6vh,64px) 0 0}
+  .law{
+    position:relative;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(160deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.012) 55%,rgba(255,255,255,.02) 100%);
+    overflow:hidden;
+  }
+  .law::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--lc,#E6C775),transparent);opacity:.65}
+  .law[data-law="2"]{--lc:#5CC6E8}
+  .law[data-law="3"]{--lc:#E87261}
+  .law-ico{width:44px;height:44px;color:var(--lc,#E6C775);display:block;margin:0 0 16px}
+  .law-n{font-family:var(--serif);font-size:12px;letter-spacing:.2em;color:var(--lc,#E6C775);display:block}
+  .law h3{margin:8px 0 0;font-size:clamp(19px,1.7vw,25px);font-weight:700;color:#F4F0E3;letter-spacing:-.005em}
+  .law-motto{margin:14px 0 0;font-size:clamp(14px,1.15vw,16.5px);line-height:1.6;color:var(--lc,#E6C775);font-weight:500}
+  .law p{margin:10px 0 0;font-size:clamp(12px,.95vw,13.5px);line-height:1.75;color:#9FACC0}
+  .laws-note{margin:18px 0 0;font-size:11.5px;color:#6C788B;line-height:1.7}
+
+  /* ============ ACT 2 · SKY SCROLLYTELLING ============ */
+  .scrolly{position:relative;background:#06090F}
+  .track{position:relative;height:340vh}
+  .sticky{
+    position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;
+    padding:calc(var(--hdr) + 2px) 0 4px;
+  }
+  .sticky::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(64% 54% at 62% 42%, rgba(58,112,170,.11) 0%, transparent 70%),
+      linear-gradient(180deg,#070D18 0%,#06090F 62%,#070D18 100%);
+  }
+  .sticky::after{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    background-image:
+      linear-gradient(rgba(120,160,210,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,160,210,.055) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 45%, #000 20%, transparent 82%);
+    mask-image:radial-gradient(ellipse 80% 70% at 60% 45%, #000 20%, transparent 82%);
+  }
+  .sc-top{position:relative;z-index:2;display:flex;align-items:baseline;gap:14px;padding:4px var(--pad) 0;flex:0 0 auto}
+  .sc-count{font-family:var(--serif);font-size:clamp(17px,1.5vw,24px);color:var(--gold);line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .sc-count i{font-style:normal;color:rgba(230,199,117,.42);font-size:.62em;margin-left:6px}
+  .sc-tag{font-size:clamp(10px,.86vw,12px);letter-spacing:.3em;color:#93A2B8;text-transform:uppercase}
+  .sc-main{
+    position:relative;z-index:2;flex:1 1 auto;min-height:0;
+    display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);
+    gap:clamp(20px,3vw,52px);align-items:center;padding:0 var(--pad);
+  }
+  .sc-narr{display:grid;min-width:0}
+  .ncard{grid-area:1 / 1;align-self:center;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s ease,transform .45s ease;min-width:0}
+  .ncard.is-on{opacity:1;transform:none;pointer-events:auto}
+  .nk{display:flex;align-items:center;gap:10px;margin:0 0 clamp(10px,1.8vh,16px);font-size:clamp(10px,.86vw,12px);letter-spacing:.3em;color:var(--gold)}
+  .nk::before{content:"";width:22px;height:1px;background:var(--gold)}
+  .ncard h3{margin:0 0 clamp(10px,1.8vh,16px);font-size:clamp(25px,2.5vw,40px);line-height:1.22;font-weight:700;letter-spacing:-.01em;color:#F4F0E3}
+  html[lang="en"] .ncard h3,html[lang="es"] .ncard h3,html[lang="fr"] .ncard h3,html[lang="id"] .ncard h3{font-family:var(--serif);font-weight:400}
+  .ncard p{margin:0;font-size:clamp(13.5px,1.02vw,16px);line-height:1.82;color:#C1CCDB}
+  .nn{margin-top:clamp(10px,1.8vh,16px);padding-top:10px;border-top:1px solid rgba(230,199,117,.18);font-size:clamp(10px,.82vw,11.5px);letter-spacing:.05em;color:var(--muted)}
+
+  .sc-canvas{position:relative;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center}
+  .planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,1.8vw,30px);transition:opacity .45s ease,transform .45s ease}
+  #skySticky[data-step="3"] .planes{opacity:0;transform:scale(.97);pointer-events:none}
+  .plane{--c:var(--c1);--glow:rgba(230,199,117,.38);display:flex;flex-direction:column;align-items:center;color:var(--c);min-width:0}
+  .plane[data-key="su57"]{--c:var(--c2);--glow:rgba(92,198,232,.38)}
+  .plane[data-key="j20"]{--c:var(--c3);--glow:rgba(232,114,97,.38)}
+  .p-name{font-size:clamp(10px,.98vw,14px);letter-spacing:.14em;font-weight:700;white-space:nowrap;line-height:1.1}
+  .p-nat{margin-top:4px;font-size:clamp(8.5px,.7vw,10px);letter-spacing:.22em;color:var(--muted);white-space:nowrap}
+  .p-sil{margin-top:10px;display:flex;justify-content:center;width:100%}
+  .p-sil svg{height:calc(var(--len) * var(--ppm) * 1px);width:auto;display:block;overflow:visible;filter:drop-shadow(0 0 12px var(--glow))}
+  .sil-body{fill:currentColor;fill-opacity:.92}
+  .sil-det{fill:none;stroke:rgba(255,255,255,.42);stroke-width:.45;vector-effect:non-scaling-stroke}
+  .readout{position:relative;margin-top:clamp(4px,1vh,12px);width:100%;min-height:clamp(52px,8vh,70px)}
+  .ro{position:absolute;left:0;right:0;top:0;display:none;flex-direction:column;align-items:center;text-align:center}
+  #skySticky[data-step="1"] .ro-1,#skySticky[data-step="2"] .ro-2{display:flex}
+  .ro-main{display:flex;align-items:baseline;justify-content:center;gap:.12em;white-space:nowrap}
+  .ro-num{font-family:var(--serif);font-size:clamp(25px,2.5vw,40px);line-height:1;color:var(--c);font-variant-numeric:tabular-nums lining-nums;text-shadow:0 0 22px var(--glow)}
+  .ro-unit{font-family:var(--serif);font-size:clamp(13px,1.15vw,18px);color:var(--c);opacity:.86}
+  .ro-pre{font-family:var(--serif);font-size:clamp(13px,1.1vw,17px);color:var(--c);opacity:.86;letter-spacing:.04em}
+  .ro-sub{margin-top:5px;font-size:clamp(9.5px,.78vw,11px);letter-spacing:.05em;color:var(--muted);white-space:nowrap}
+  .meter{position:relative;width:100%;height:3px;margin-top:2px;background:rgba(255,255,255,.08);border-radius:2px}
+  .m-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);border-radius:2px;box-shadow:0 0 10px var(--glow)}
+  .m-head{position:absolute;top:50%;left:0;width:7px;height:7px;border-radius:50%;background:var(--c);transform:translate(-50%,-50%);box-shadow:0 0 12px var(--c);display:none}
+  #skySticky[data-step="2"] .m-head{display:block}
+  .m-tick{position:absolute;top:-4px;width:1px;height:11px;background:rgba(255,255,255,.26)}
+  .m-tick.t-max{left:100%}
+  .m-tick.t-m2{left:80%;display:none}
+  #skySticky[data-step="2"] .m-tick.t-m2{display:block}
+  .m-tick i{position:absolute;left:2px;top:-13px;font-style:normal;font-size:8.5px;letter-spacing:.05em;color:rgba(255,255,255,.36);white-space:nowrap}
+
+  .radar-wrap{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .5s ease;padding:2px 0}
+  #skySticky[data-step="3"] .radar-wrap{opacity:1}
+  .radar{width:100%;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+  .radar svg{display:block;width:100%;height:100%;overflow:visible}
+  .rgrid circle{fill:none;stroke:rgba(140,170,210,.15);stroke-width:.0035}
+  .rgrid line{stroke:rgba(140,170,210,.11);stroke-width:.0035}
+  .rr{fill:none;stroke-width:.011;stroke-linecap:round}
+  .rr1{stroke:var(--c1);filter:drop-shadow(0 0 5px rgba(230,199,117,.55))}
+  .rr2{stroke:var(--c2);filter:drop-shadow(0 0 5px rgba(92,198,232,.55))}
+  .rr3{stroke:var(--c3);filter:drop-shadow(0 0 5px rgba(232,114,97,.55))}
+  .sweep{transform-box:view-box;transform-origin:50% 50%;animation:spin 10s linear infinite}
+  .sweep path{fill:rgba(230,199,117,.07);stroke:none}
+  .sweep line{stroke:rgba(230,199,117,.42);stroke-width:.006;stroke-linecap:round}
+  .origin{fill:var(--gold);filter:drop-shadow(0 0 4px rgba(230,199,117,.9))}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .rl{list-style:none;display:flex;gap:clamp(10px,2vw,30px);margin:0;padding:0;flex-wrap:wrap;justify-content:center;flex:0 0 auto}
+  .rl li{display:inline-flex;align-items:baseline;gap:7px;font-size:clamp(10px,.86vw,13px);color:#C6D1E1;white-space:nowrap}
+  .rl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;align-self:center}
+  .rl li.l1{color:var(--c1)}
+  .rl li.l2{color:var(--c2)}
+  .rl li.l3{color:var(--c3)}
+  .rl b{color:#D9E1EE;font-weight:600;letter-spacing:.1em}
+  .rl em{font-style:normal;font-family:var(--serif);font-size:1.24em;color:currentColor}
+  .rl small{font-size:.82em;color:var(--muted);letter-spacing:.04em}
+
+  .sc-dots{position:relative;z-index:2;flex:0 0 auto;display:flex;justify-content:center;gap:clamp(8px,2vw,22px);padding:2px var(--pad) 0}
+  .sc-dots button{
+    appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid transparent;
+    color:var(--muted);font-size:clamp(10px,.82vw,11.5px);letter-spacing:.18em;padding:6px 2px;cursor:pointer;
+    transition:color .25s ease,border-color .25s ease;white-space:nowrap;
+  }
+  .sc-dots button.is-on{color:var(--gold);border-bottom-color:rgba(230,199,117,.7)}
+  .sc-dots button:hover{color:#fff}
+  .sc-dots button:focus-visible{outline:1px solid rgba(230,199,117,.6);outline-offset:3px}
+
+  /* sky closing passage */
+  .passage{padding:clamp(64px,10vh,120px) 0 clamp(20px,4vh,40px)}
+  .passage .pk{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--gold);font-size:12px;letter-spacing:.3em}
+  .passage .pk::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .passage p{margin:0 0 22px;font-size:clamp(15.5px,1.14vw,17.5px);line-height:1.95;color:#BFC9D8}
+  .pull{margin:clamp(30px,5vh,46px) 0;padding:clamp(20px,3vw,34px) 0;border-top:1px solid rgba(230,199,117,.22);border-bottom:1px solid rgba(230,199,117,.22);font-size:clamp(19px,1.9vw,28px);line-height:1.5;font-weight:600;color:#F4EFE0;letter-spacing:-.01em}
+  .pull span{color:var(--gold)}
+
+  /* ============ ACT 3 · SEA SCROLLYTELLING ============ */
+  .seasc{position:relative;background:#050A12}
+  .sea-track{position:relative;height:460vh}
+  .sea-sticky{
+    position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;padding:calc(var(--hdr) + 2px) 0 4px;
+  }
+  .sea-sticky::before{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(70% 50% at 62% 30%, rgba(30,110,150,.14) 0%, transparent 70%),
+      linear-gradient(180deg,#071421 0%,#050A12 55%,#04080E 100%);
+  }
+  .sea-sticky::after{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(110,170,215,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110,170,215,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 45%, #000 20%, transparent 82%);
+    mask-image:radial-gradient(ellipse 80% 70% at 60% 45%, #000 20%, transparent 82%);
+  }
+  .sea-canvas{position:relative;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center}
+  .sea-stage{position:relative;width:100%;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+  .sea-stage svg{display:block;width:100%;height:100%;overflow:visible}
+  .sea-legend{margin-top:6px;flex:0 0 auto}
+
+  .ss-grid line{stroke:rgba(120,170,220,.1);stroke-width:1;stroke-dasharray:2 9}
+  .ss-grid text{font-family:var(--sans);font-size:22px;fill:#6C8098;letter-spacing:.05em}
+  .ss-surface{stroke:rgba(150,205,240,.6);stroke-width:1.6}
+  .ss-glow{fill:rgba(120,200,255,.05)}
+  .ss-axis line{stroke:rgba(140,190,230,.35);stroke-width:1}
+  .ss-axis text{font-family:var(--serif);font-size:22px;fill:#7E93AB;letter-spacing:.04em}
+  .ss-ford,.ss-subs{transition:opacity .55s ease}
+  .ss-ford{color:var(--c1)}
+  .ss-va{color:var(--c2)}
+  .ss-ohio{color:var(--c3)}
+  .ss-ford .sh-body,.ss-va .sh-body,.ss-ohio .sh-body{fill:currentColor;fill-opacity:.93}
+  .ss-ford .sh-deck,.ss-va .sh-deck,.ss-ohio .sh-deck{fill:rgba(255,255,255,.14)}
+  .ss-ford .sh-line,.ss-va .sh-line,.ss-ohio .sh-line{fill:none;stroke:rgba(255,255,255,.38);stroke-width:.42;vector-effect:non-scaling-stroke}
+  .ss-subs{opacity:.9}
+  #seaSticky[data-step="1"] .ss-subs{opacity:.2}
+  #seaSticky[data-step="1"] .ss-ford{opacity:1}
+  #seaSticky[data-step="2"] .ss-ford{opacity:.26}
+  #seaSticky[data-step="3"] .ss-ford{opacity:.5}
+  #seaSticky[data-step="4"] .ss-ford{opacity:.2}
+  #seaSticky[data-step="4"] .ss-subs{opacity:.85}
+  .ss-scale{opacity:0;transition:opacity .5s ease}
+  #seaSticky[data-step="1"] .ss-scale{opacity:1}
+  .ss-scale line{stroke:rgba(230,199,117,.75);stroke-width:1.4}
+  .ss-scale text{font-family:var(--sans);font-size:23px;fill:#E6C775;letter-spacing:.05em}
+  .ss-band{opacity:0;transition:opacity .5s ease}
+  #seaSticky[data-step="2"] .ss-band{opacity:1}
+  .ss-band .band-bg{fill:rgba(92,198,232,.08);stroke:rgba(92,198,232,.45);stroke-width:1;stroke-dasharray:4 6}
+  .ss-band text{font-family:var(--sans);font-size:23px;fill:#8FDDF2;letter-spacing:.06em}
+  .ss-tag{font-family:var(--sans);font-size:23px;letter-spacing:.08em}
+  .ss-tag.t-ford{fill:#E6C775}
+  .ss-tag.t-va{fill:#5CC6E8}
+  .ss-tag.t-ohio{fill:#E87261}
+  .ss-tag.t-mute{fill:#7E93AB}
+  .ss-radar{opacity:0;transition:opacity .55s ease}
+  #seaSticky[data-step="3"] .ss-radar{opacity:1}
+  .ss-radar .ring{fill:none;stroke:rgba(230,199,117,.3);stroke-width:1.1}
+  .ss-radar .ring.dash{stroke-dasharray:3 8;stroke:rgba(120,180,225,.35)}
+  .ss-radar .cross{stroke:rgba(230,199,117,.16);stroke-width:1}
+  .ss-sweep{transform-box:view-box;transform-origin:500px 340px;animation:ssSpin 9s linear infinite}
+  .ss-sweep path{fill:rgba(230,199,117,.09);stroke:none}
+  .ss-sweep line{stroke:rgba(230,199,117,.55);stroke-width:1.4}
+  @keyframes ssSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .ss-radar .blip{fill:#E6C775;filter:drop-shadow(0 0 6px rgba(230,199,117,.9))}
+  .ss-radar .ghost{fill:none;stroke:#E87261;stroke-width:1.4;stroke-dasharray:4 5}
+  .ss-radar .ghost-t{font-family:var(--sans);font-size:30px;fill:#FFFFFF;font-weight:700}
+  .ss-trident{opacity:0;transition:opacity .6s ease}
+  #seaSticky[data-step="4"] .ss-trident{opacity:1}
+  .ss-arc{fill:none;stroke:#E87261;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)}
+  #seaSticky[data-step="4"] .ss-arc{stroke-dashoffset:0}
+  .ss-trident .tr-head{font-family:var(--serif);font-size:34px;fill:#F4E6BB;letter-spacing:.03em}
+  .ss-trident .tr-sub{font-family:var(--sans);font-size:22px;fill:#B58F86;letter-spacing:.06em}
+  .ss-trident .tr-horizon{stroke:rgba(232,114,97,.5);stroke-width:1.2;stroke-dasharray:3 7}
+
+  /* ============ ACT 3 · COMPARATOR ============ */
+  .cmp{position:relative;padding:clamp(30px,6vh,70px) 0 clamp(60px,9vh,110px);background:linear-gradient(180deg,#050A12 0%,#06090F 14%,#06090F 100%)}
+  .cmp::before{content:"";position:absolute;left:50%;top:0;width:min(700px,84%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(230,199,117,.4),transparent)}
+  .cmp-head{text-align:center;max-width:780px;margin:0 auto}
+  .cmp-head h3{margin:14px 0 0;font-size:clamp(24px,2.7vw,42px);font-weight:700;color:#F4F0E3;letter-spacing:-.01em;line-height:1.25}
+  html[lang="en"] .cmp-head h3,html[lang="es"] .cmp-head h3,html[lang="fr"] .cmp-head h3,html[lang="id"] .cmp-head h3{font-family:var(--serif);font-weight:400}
+  .cmp-sub{margin:12px 0 0;color:var(--muted);font-size:clamp(12.5px,1vw,15px);line-height:1.7}
+  .cmp-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:clamp(24px,4vh,38px) 0 16px}
+  .ctab{--tc:var(--c1);appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.025);color:#98A5B8;border-radius:999px;padding:10px 18px;font-size:clamp(11.5px,1vw,13px);letter-spacing:.08em;cursor:pointer;transition:color .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+  .ctab[data-ship="virginia"]{--tc:var(--c2)}
+  .ctab[data-ship="ohio"]{--tc:var(--c3)}
+  .ctab i{width:8px;height:8px;border-radius:50%;background:var(--tc);box-shadow:0 0 8px var(--tc);flex:0 0 auto}
+  .ctab small{font-size:.8em;color:var(--muted);letter-spacing:.14em}
+  .ctab.is-on{color:#fff;border-color:var(--tc);background:rgba(255,255,255,.055);box-shadow:0 0 26px -12px var(--tc)}
+  .ctab.is-on small{color:var(--tc)}
+  .ctab:hover{color:#E9EEF7}
+  .ctab:focus-visible{outline:1px solid var(--tc);outline-offset:3px}
+  .cmp-panel{
+    max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);
+    gap:clamp(18px,3.6vw,54px);align-items:center;border:1px solid var(--line);border-radius:18px;
+    padding:clamp(18px,3vw,38px);background:linear-gradient(160deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,.012) 55%,rgba(255,255,255,.02) 100%);
+    transition:border-color .35s ease;
+  }
+  .cmp-panel[data-ship="ford"]{--pc:var(--c1);--pg:rgba(230,199,117,.4)}
+  .cmp-panel[data-ship="virginia"]{--pc:var(--c2);--pg:rgba(92,198,232,.4)}
+  .cmp-panel[data-ship="ohio"]{--pc:var(--c3);--pg:rgba(232,114,97,.4)}
+  .cmp-vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:0;color:var(--pc)}
+  .cmp-vis svg{display:block;width:100%;height:auto;max-height:clamp(100px,16vh,160px);filter:drop-shadow(0 0 16px var(--pg))}
+  .cmp-vis .sh-body{fill:currentColor;fill-opacity:.93}
+  .cmp-vis .sh-deck{fill:rgba(255,255,255,.14)}
+  .cmp-vis .sh-line{fill:none;stroke:rgba(255,255,255,.38);stroke-width:.42;vector-effect:non-scaling-stroke}
+  .cmp-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .cmp-badges span{font-size:10.5px;letter-spacing:.1em;color:var(--muted);border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .cmp-info{min-width:0}
+  .cmp-name{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0}
+  .cmp-name h4{margin:0;font-size:clamp(24px,2.6vw,38px);letter-spacing:.02em;color:var(--pc);font-weight:700;line-height:1.2}
+  .cmp-name .cmp-nat{font-size:11px;letter-spacing:.22em;color:var(--muted)}
+  .cmp-role{margin:10px 0 18px;color:#C8D2E1;font-size:clamp(12.5px,1vw,14.5px);line-height:1.6}
+  .cmp-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2.4vw,34px);margin:0}
+  .srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.075);font-size:clamp(12px,.95vw,13.5px)}
+  .srow .k{color:var(--muted);white-space:nowrap}
+  .srow .v{color:#EDF1F8;text-align:right;font-variant-numeric:tabular-nums}
+  .srow.hot .v{color:var(--pc);font-weight:600}
+  .cmp-bars,.cmp-budget{max-width:1120px;margin:18px auto 0;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.8vw,32px);background:rgba(255,255,255,.02)}
+  .cb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .cb-title,.bg-title{font-size:12.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+  .metric-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .mchip{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:#9DAABC;border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.05em;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+  .mchip.is-on{color:#fff;border-color:rgba(230,199,117,.7);background:rgba(230,199,117,.08)}
+  .mchip:hover{color:#E9EEF7}
+  .mchip:focus-visible{outline:1px solid rgba(230,199,117,.6);outline-offset:2px}
+  .cb-list{display:grid;gap:14px;margin-top:18px}
+  .cb-row,.rb-row{display:grid;grid-template-columns:minmax(118px,190px) minmax(0,1fr) auto;gap:14px;align-items:center}
+  .cb-name,.rb-name{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#D6DEEB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .cb-name i,.rb-name i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:0 0 auto}
+  .cb-track,.rb-track{position:relative;height:9px;border-radius:5px;background:rgba(255,255,255,.07);overflow:hidden}
+  .cb-track i,.rb-track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:linear-gradient(90deg,var(--c),rgba(255,255,255,.78));box-shadow:0 0 12px var(--c);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+  .cb-val,.rb-val{font-family:var(--serif);font-size:clamp(13.5px,1.15vw,16.5px);color:#EDF1F8;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cb-val small,.rb-val small{font-size:.72em;color:var(--muted);margin-left:4px}
+  .bg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .bg-out{font-family:var(--serif);font-size:clamp(24px,2.4vw,36px);color:#F4E6BB;font-variant-numeric:tabular-nums lining-nums}
+  .budget{display:block;width:100%;margin:16px 0 4px;accent-color:#E6C775;height:30px;cursor:pointer}
+  .bg-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+  .bg-item{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.02);--c:var(--c1)}
+  .bg-item[data-ship="virginia"]{--c:var(--c2)}
+  .bg-item[data-ship="ohio"]{--c:var(--c3)}
+  .bg-item .n{display:flex;align-items:center;gap:8px;font-size:12px;color:#AEBACB;white-space:nowrap}
+  .bg-item .n i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);flex:0 0 auto}
+  .bg-item .c{font-family:var(--serif);font-size:clamp(22px,2.1vw,32px);color:var(--c);margin-top:6px;font-variant-numeric:tabular-nums;line-height:1}
+  .bg-item .c small{font-size:.48em;color:var(--muted);margin-left:4px}
+  .bg-note{font-size:11px;color:#6C788B;margin:12px 0 0;line-height:1.6}
+
+  /* ============ ACT 4 · SPEC LAB ============ */
+  .lab{position:relative;padding:clamp(20px,4vh,44px) 0 clamp(70px,10vh,120px);background:linear-gradient(180deg,#06090F 0%,#070C16 45%,#06090F 100%)}
+  .lab::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(120,160,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,210,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 38%,#000 10%,transparent 80%);mask-image:radial-gradient(ellipse 72% 62% at 50% 38%,#000 10%,transparent 80%)}
+  .lab .wide{position:relative;z-index:1}
+  .lab-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(18px,3vh,30px)}
+  .seg{display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px;background:rgba(255,255,255,.02)}
+  .seg-btn{appearance:none;-webkit-appearance:none;border:0;background:none;color:#9DAABC;padding:8px 16px;border-radius:999px;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:color .2s,background .2s;white-space:nowrap}
+  .seg-btn.is-on{background:rgba(230,199,117,.14);color:#F4E6BB}
+  .seg-btn:hover{color:#fff}
+  .seg-btn:focus-visible{outline:1px solid rgba(230,199,117,.6);outline-offset:2px}
+  .unit{display:inline-flex;border:1px solid rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+  .unit-btn{appearance:none;-webkit-appearance:none;border:0;background:none;color:#8493A8;padding:7px 12px;font-size:11.5px;letter-spacing:.04em;cursor:pointer}
+  .unit-btn.is-on{background:rgba(255,255,255,.09);color:#E8E3D5}
+  .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+  .pchip{position:relative;appearance:none;-webkit-appearance:none;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.022);padding:12px;cursor:pointer;color:#C3CEDE;transition:border-color .25s,background .25s,box-shadow .25s,opacity .25s;min-width:0}
+  .pchip[data-key="f22"],.pchip[data-key="ford"]{--tc:var(--c1)}
+  .pchip[data-key="su57"],.pchip[data-key="virginia"]{--tc:var(--c2)}
+  .pchip[data-key="j20"],.pchip[data-key="ohio"]{--tc:var(--c3)}
+  .pchip .ico{height:42px;display:flex;align-items:center;justify-content:center;color:var(--tc);opacity:.8}
+  .pchip .ico.air svg{height:42px;width:auto;display:block}
+  .pchip .ico.sea svg{width:100%;height:auto;max-height:42px;display:block}
+  .pchip .nm{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.03em;color:#EADFC6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pchip .tag{display:block;margin-top:2px;font-size:10px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+  .pchip .chk{position:absolute;right:9px;top:9px;width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;color:#06090F}
+  .pchip.is-on{border-color:var(--tc);background:rgba(255,255,255,.05);box-shadow:0 0 26px -14px var(--tc)}
+  .pchip.is-on .chk{background:var(--tc);border-color:var(--tc)}
+  .pchip.is-on .chk::after{content:"✓";font-weight:700}
+  .pchip.is-off{opacity:.42}
+  .pchip.is-off:hover{opacity:.75}
+  .pchip:focus-visible{outline:1px solid var(--tc);outline-offset:2px}
+  .lab-hint{margin:10px 2px 0;font-size:11.5px;color:#6C788B;letter-spacing:.02em}
+
+  .race{margin-top:clamp(16px,2.6vh,24px);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.8vw,30px);background:rgba(255,255,255,.02)}
+  .race-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .race-title{font-size:12.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+  .race-metric{margin:14px 0 0;font-size:clamp(13px,1.05vw,15px);color:#A9B6C8}
+  .race-bars{display:grid;gap:14px;margin-top:16px}
+
+  .matrix-wrap{margin-top:clamp(16px,2.6vh,24px);overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02)}
+  .matrix{width:100%;min-width:640px;border-collapse:collapse}
+  .matrix th,.matrix td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:middle;font-size:12.5px}
+  .matrix thead th{font-weight:600;color:#EADFC6;font-size:12.5px;letter-spacing:.04em;border-bottom-color:rgba(230,199,117,.32);white-space:nowrap}
+  .matrix thead th .th-sub{display:block;margin-top:3px;font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--muted)}
+  .matrix th[scope="row"]{color:var(--muted);font-weight:400;white-space:nowrap;width:150px}
+  .matrix td{color:#E4E9F2;font-variant-numeric:tabular-nums}
+  .matrix .grp td{background:rgba(230,199,117,.055);color:var(--gold);font-size:11px;letter-spacing:.2em;padding:9px 14px}
+  .matrix td .mbar{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+  .matrix td .mbar i{display:block;height:100%;border-radius:2px;background:var(--tc);box-shadow:0 0 8px var(--tc);width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+  .matrix td.best{color:#FFF3CF}
+  .matrix td.best .mv::after{content:" ★";color:var(--gold);font-size:.82em}
+  .matrix td.dim{color:#5E6B7E}
+  .matrix tr:last-child td,.matrix tr:last-child th{border-bottom:0}
+
+  /* ============ ACT 5 · EPILOGUE ============ */
+  .epilogue{position:relative;padding:clamp(10px,2vh,20px) 0 0;background:linear-gradient(180deg,#06090F 0%,#080E1A 55%,#06090F 100%)}
+  .epilogue .read p{margin:0 0 22px;font-size:clamp(15.5px,1.14vw,17.5px);line-height:1.95;color:#BFC9D8}
+  .epilogue .read p.bridge{color:#EADFC6;border-left:2px solid rgba(230,199,117,.7);padding-left:22px;font-size:clamp(16.5px,1.28vw,19.5px);line-height:1.85}
+  .epilogue .read p.bridge b{color:#FFF3CF;font-weight:600}
+  .ch-wrap{margin-top:clamp(28px,5vh,46px)}
+  .ch-title{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:var(--gold);font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+  .ch-title::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+  .ch-card{position:relative;display:flex;flex-direction:column;gap:4px;text-decoration:none;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,30px);background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .ch-card:hover{border-color:rgba(230,199,117,.6);transform:translateY(-3px);box-shadow:0 24px 44px -32px rgba(230,199,117,.75)}
+  .ch-kicker{font-size:10.5px;letter-spacing:.3em;color:rgba(230,199,117,.72)}
+  .ch-name{font-size:clamp(22px,2.2vw,32px);font-weight:700;color:#F4F0E3;letter-spacing:-.005em;line-height:1.25}
+  .ch-en{font-size:11px;letter-spacing:.2em;color:var(--muted)}
+  .ch-desc{margin-top:8px;font-size:clamp(12.5px,1vw,14px);line-height:1.7;color:#A9B6C8}
+  .ch-go{margin-top:16px;font-size:12px;letter-spacing:.14em;color:var(--gold)}
+  .next-slab{margin-top:clamp(28px,5vh,48px)}
+  .next-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:14px}
+  .next-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:clamp(20px,2.4vw,30px);background:rgba(255,255,255,.02);--nc:#E6C775}
+  .next-card[data-n="2"]{--nc:#5CC6E8}
+  .next-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--nc)}
+  .next-n{font-size:11px;letter-spacing:.28em;color:var(--nc)}
+  .next-card h4{margin:10px 0 0;font-size:clamp(20px,1.9vw,28px);color:#F4F0E3;font-weight:700;line-height:1.3}
+  .next-card p{margin:10px 0 0;font-size:clamp(12.5px,1vw,14px);color:#9FACC0;line-height:1.7}
+  .next-when{margin-top:14px;font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:#8D99AD}
+  .epilogue-close{padding:clamp(46px,8vh,88px) 0 clamp(22px,4vh,40px);text-align:center}
+  .epilogue-close .pull{max-width:860px;margin:0 auto;border-top:1px solid rgba(230,199,117,.22);border-bottom:1px solid rgba(230,199,117,.22)}
+  .epilogue-close .credit-line{margin:22px 0 0;font-size:11px;letter-spacing:.3em;color:rgba(230,199,117,.45);text-transform:uppercase}
+  .epilogue-close .back-top{display:inline-block;margin-top:18px;color:rgba(230,199,117,.65);font-size:11.5px;letter-spacing:.18em;text-decoration:none;border-bottom:1px solid rgba(230,199,117,.3);padding-bottom:3px}
+  .foot{border-top:1px solid rgba(255,255,255,.07);padding:24px var(--pad) 32px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;color:rgba(230,199,117,.42);text-transform:uppercase}
+  .foot a{color:rgba(230,199,117,.6);text-decoration:none}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1080px){
+    .nav{display:none}
+  }
+  @media (max-width:900px){
+    :root{--ppm:7.2;--hdr:50px}
+    .cover-scope{right:50%;top:44%;width:min(120vw,620px);transform:translate(50%,-50%);opacity:.45}
+    .cover-credit{flex-direction:column;gap:2px;letter-spacing:.2em}
+    .sc-main,.sea-main{grid-template-columns:1fr;grid-template-rows:auto auto;align-items:stretch;gap:4px}
+    .sc-canvas,.sea-canvas{order:1;min-height:38vh;height:auto}
+    .sea-canvas{min-height:42vh}
+    .sc-narr{order:2;align-self:stretch}
+    .ncard{align-self:start}
+    .sc-top{justify-content:center}
+    .cmp-panel{grid-template-columns:1fr;gap:20px}
+    .cmp-vis svg{max-height:clamp(90px,20vw,150px)}
+    .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .laws{grid-template-columns:1fr}
+    .timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+    .timeline::before{display:none}
+    .channels{grid-template-columns:1fr}
+    .next-cards{grid-template-columns:1fr}
+    .bg-list{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    :root{--ppm:6.02;--pad:16px}
+    .h1{font-size:clamp(29px,8.8vw,46px);line-height:1.2}
+    html[lang="en"] .h1,html[lang="es"] .h1,html[lang="fr"] .h1,html[lang="id"] .h1{font-size:clamp(25px,7.4vw,38px)}
+    .sub{letter-spacing:.06em;font-size:12px}
+    .eyebrow{letter-spacing:.22em;text-indent:.22em;font-size:9.5px;gap:8px}
+    .ey-line{width:16px}
+    .chapter{letter-spacing:.3em;text-indent:.3em}
+    .brand{letter-spacing:.3em;text-indent:.3em;font-size:10px}
+    .hdr{padding:0 12px;gap:6px}
+    .lang-btn{padding:8px 3px;font-size:10px;letter-spacing:.06em}
+    .lang-sep{margin:0 0}
+    .tab{padding:8px 12px;gap:6px;font-size:11px}
+    .tabs{gap:7px}
+    .p-name{letter-spacing:.06em;font-size:10px}
+    .p-nat{letter-spacing:.1em;font-size:8px}
+    .ro-sub{font-size:9px}
+    .ncard h3{font-size:22px}
+    .ncard p{font-size:12.5px;line-height:1.7}
+    .nn{font-size:9.5px;margin-top:8px;padding-top:8px}
+    .spec-grid,.cmp-rows{grid-template-columns:1fr}
+    .rl{gap:6px 12px}
+    .rl b{display:none}
+    .rl.sea-legend b{display:inline;color:#D9E1EE}
+    .rl.sea-legend li{font-size:11px}
+    .sc-dots{gap:8px}
+    .sc-dots button{letter-spacing:.06em;font-size:10px}
+    .next-en{letter-spacing:.14em;text-indent:.14em;line-height:1.7}
+    .act-head{padding-top:clamp(64px,10vh,100px)}
+    .pre-lead{padding-left:16px;font-size:17px}
+    .timeline{grid-template-columns:1fr}
+    .tl-item{padding:26px 0 0 24px}
+    .tl-item::before{left:0;top:5px}
+    .timeline::before{display:block;left:5px;top:8px;right:auto;width:1px;height:calc(100% - 30px);background:linear-gradient(180deg,rgba(230,199,117,.45),rgba(230,199,117,.1))}
+    .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .pchip{padding:10px}
+    .cb-row,.rb-row{grid-template-columns:minmax(84px,120px) minmax(0,1fr) auto;gap:9px}
+    .cb-name,.rb-name{font-size:11px}
+    .cb-val,.rb-val{font-size:12.5px}
+    .cmp-tabs{gap:7px}
+    .ctab{padding:8px 12px;font-size:11px;gap:6px}
+    .seg-btn{padding:8px 11px;font-size:11px}
+    .unit-btn{padding:6px 8px;font-size:10.5px}
+    .lab-bar{gap:8px}
+    .ch-name{font-size:22px}
+    .foot{flex-direction:column;align-items:flex-start;letter-spacing:.1em}
+    .sea-legend{gap:6px 12px}
+    .sea-legend li{font-size:10px}
+    .epilogue-close .pull{font-size:19px}
+  }
+  @media (max-width:380px){
+    :root{--ppm:5.5}
+    .p-name{letter-spacing:.02em}
+    .brand{letter-spacing:.22em;text-indent:.22em}
+  }
+  @media (max-height:720px) and (min-width:901px){
+    :root{--ppm:11.2}
+  }
+  @media (max-height:700px) and (max-width:900px){
+    .sc-canvas,.sea-canvas{min-height:33vh}
+    .ncard p{line-height:1.62}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cb-scan,.cs-sweep,.sweep,.ss-sweep,.scrollcue .chev{animation:none !important}
+    .eyebrow,.chapter,.h1,.sub,.lead,.scrollcue,.cover-credit{animation-duration:.01s !important;animation-delay:0s !important}
+    .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<!-- ============ SVG SPRITE · 모든 실루엣은 자체 제작 (실척 비율) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gf1" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBF0CD"/><stop offset=".5" stop-color="#E6C775"/><stop offset="1" stop-color="#8E7034"/>
+    </linearGradient>
+    <linearGradient id="gf2" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D9F4FD"/><stop offset=".5" stop-color="#5CC6E8"/><stop offset="1" stop-color="#2B6E88"/>
+    </linearGradient>
+    <linearGradient id="gf3" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD9D2"/><stop offset=".5" stop-color="#E87261"/><stop offset="1" stop-color="#8A3A30"/>
+    </linearGradient>
+
+    <!-- F-22 RAPTOR · top view · x:-40..40, y:0..100 (length units) -->
+    <g id="sil-f22">
+      <g fill="url(#gf1)" fill-opacity=".92">
+        <path d="M0 0 C0.7 2.4 1.5 6 2.7 11.4 L4.5 18.4 C5.4 21.8 6.3 25.6 7.4 29.4 L8.8 35.8 L35.8 55.4 L35.8 58.8 L33 60.4 L12.2 69.8 L12.5 77 L11.6 86 L10.3 92 L8.8 95.2 L8.8 100 L0 100 Z"/>
+        <path d="M0 0 C-0.7 2.4 -1.5 6 -2.7 11.4 L-4.5 18.4 C-5.4 21.8 -6.3 25.6 -7.4 29.4 L-8.8 35.8 L-35.8 55.4 L-35.8 58.8 L-33 60.4 L-12.2 69.8 L-12.5 77 L-11.6 86 L-10.3 92 L-8.8 95.2 L-8.8 100 L0 100 Z"/>
+        <path d="M11.9 74.6 L24.8 84.4 L24.8 87.4 L12.3 94.4 Z"/>
+        <path d="M-11.9 74.6 L-24.8 84.4 L-24.8 87.4 L-12.3 94.4 Z"/>
+        <path d="M6.6 66.4 L7.5 66.4 L13.5 87.6 L12.6 87.6 Z"/>
+        <path d="M-6.6 66.4 L-7.5 66.4 L-13.5 87.6 L-12.6 87.6 Z"/>
+      </g>
+      <g fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".45" vector-effect="non-scaling-stroke">
+        <path d="M0 8 L0 64"/>
+        <path d="M8.8 35.8 L8.8 44 L12.5 44"/>
+        <path d="M-8.8 35.8 L-8.8 44 L-12.5 44"/>
+        <path d="M8.8 95.2 L8.8 100 M2.3 95.2 L2.3 100 M-8.8 95.2 L-8.8 100 M-2.3 95.2 L-2.3 100"/>
+      </g>
+      <ellipse cx="0" cy="21.5" rx="2.1" ry="6.5" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.42)" stroke-width=".45" vector-effect="non-scaling-stroke"/>
+    </g>
+
+    <!-- Su-57 · top view · x:-39..39, y:0..100 -->
+    <g id="sil-su57">
+      <g fill="url(#gf2)" fill-opacity=".92">
+        <path d="M0 0 C0.8 3.6 1.8 8.6 3.2 14.2 L5 21.5 L7.2 28.8 L11.4 35.8 L15.2 40.4 L35.1 56 L35.1 59.5 L32.4 60.9 L16.6 68.4 L15.2 70.2 L15.5 78 L14.5 88 L13.9 95 L13.9 100 L1.6 100 L1.6 96 L0 96 Z"/>
+        <path d="M0 0 C-0.8 3.6 -1.8 8.6 -3.2 14.2 L-5 21.5 L-7.2 28.8 L-11.4 35.8 L-15.2 40.4 L-35.1 56 L-35.1 59.5 L-32.4 60.9 L-16.6 68.4 L-15.2 70.2 L-15.5 78 L-14.5 88 L-13.9 95 L-13.9 100 L-1.6 100 L-1.6 96 L0 96 Z"/>
+        <path d="M14.6 79 L26.8 89.4 L26.8 92.4 L14.8 97.4 Z"/>
+        <path d="M-14.6 79 L-26.8 89.4 L-26.8 92.4 L-14.8 97.4 Z"/>
+        <path d="M10.2 71.4 L11.1 71.4 L17.3 90.2 L16.3 90.2 Z"/>
+        <path d="M-10.2 71.4 L-11.1 71.4 L-17.3 90.2 L-16.3 90.2 Z"/>
+      </g>
+      <g fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".45" vector-effect="non-scaling-stroke">
+        <path d="M0 8 L0 70"/>
+        <path d="M7.2 28.8 L10.4 33.4 M-7.2 28.8 L-10.4 33.4"/>
+        <path d="M1.6 96 L1.6 100 M-1.6 96 L-1.6 100"/>
+      </g>
+      <ellipse cx="0" cy="24.5" rx="2.2" ry="6.6" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.42)" stroke-width=".45" vector-effect="non-scaling-stroke"/>
+    </g>
+
+    <!-- J-20 · top view · x:-35..35, y:0..100 -->
+    <g id="sil-j20">
+      <g fill="url(#gf3)" fill-opacity=".92">
+        <path d="M0 0 C0.7 3.6 1.5 8.6 2.5 14.6 L3.9 23.6 L5.1 31.8 L5.9 38 L6.4 46 L30.7 70.2 L30.7 74.2 L28.4 75.2 L7.6 85.4 L7.8 92 L7.4 100 L1.4 100 L1.4 95.5 L0 95.5 Z"/>
+        <path d="M0 0 C-0.7 3.6 -1.5 8.6 -2.5 14.6 L-3.9 23.6 L-5.1 31.8 L-5.9 38 L-6.4 46 L-30.7 70.2 L-30.7 74.2 L-28.4 75.2 L-7.6 85.4 L-7.8 92 L-7.4 100 L-1.4 100 L-1.4 95.5 L0 95.5 Z"/>
+        <path d="M6.1 35.2 L17.2 46.2 L16.8 48.2 L6.5 51.2 Z"/>
+        <path d="M-6.1 35.2 L-17.2 46.2 L-16.8 48.2 L-6.5 51.2 Z"/>
+        <path d="M7.9 83.2 L17.4 92.4 L17.2 94.8 L7.9 99.2 Z"/>
+        <path d="M-7.9 83.2 L-17.4 92.4 L-17.2 94.8 L-7.9 99.2 Z"/>
+        <path d="M5.2 73.5 L6.1 73.5 L11.6 92.4 L10.7 92.4 Z"/>
+        <path d="M-5.2 73.5 L-6.1 73.5 L-11.6 92.4 L-10.7 92.4 Z"/>
+      </g>
+      <g fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".45" vector-effect="non-scaling-stroke">
+        <path d="M0 8 L0 68"/>
+        <path d="M1.4 95.5 L1.4 100 M-1.4 95.5 L-1.4 100"/>
+      </g>
+      <ellipse cx="0" cy="26" rx="2" ry="6.6" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.42)" stroke-width=".45" vector-effect="non-scaling-stroke"/>
+    </g>
+
+    <!-- GERALD R. FORD-class · side view · meters (x 0..337, waterline y=0, up is negative) -->
+    <g id="sil-ford">
+      <path fill="currentColor" fill-opacity=".93" d="M0 -28 L12 -25.4 L338 -25.4 L338 -21.4 L12 -21.4 L4 -24.2 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M16 -21.4 L312 -21.4 L322 -14.6 L329 -4 Q330 5.4 318 11 L54 12 Q39 12 32 4 L19 -10 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M231 -25.4 L233 -40 L245 -42 L247 -52 L262 -54 L265 -46 L287 -44 L289 -25.4 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M251 -54 L252 -66 L254.6 -66 L255.6 -54 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M266 -44 L266 -50 L269 -50 L269 -44 Z"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M240 -42 L240 -48 M277 -45 L277 -51 M244 -52 L244 -58"/>
+      <path fill="currentColor" fill-opacity=".93" d="M36 -21.4 L60 -21.4 L60 -17.6 L36 -17.6 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M296 -21.4 L318 -21.4 L318 -17.6 L296 -17.6 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M74 -25.4 l11 -3.2 l1.6 1.8 l-9.5 3 z M102 -25.4 l11 -3.2 l1.6 1.8 l-9.5 3 z M138 -25.4 l11 -3.2 l1.6 1.8 l-9.5 3 z M170 -25.4 l11 -3.2 l1.6 1.8 l-9.5 3 z M198 -25.4 l11 -3.2 l1.6 1.8 l-9.5 3 z M310 -25.4 l9 -2.8 l1.6 1.6 l-8 2.6 z"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M24 -23.4 L120 -23.4 M150 -23.4 L230 -23.4 M60 -28.6 L74 -28.6 M312 -28.4 L332 -28.4"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M44 1.2 L44 11 M78 1.2 L78 11 M110 1.2 L110 11 M140 1.2 L140 11 M170 1.2 L170 11 M200 1.2 L200 11 M230 1.2 L230 11 M260 1.2 L260 11 M290 1.2 L290 11"/>
+    </g>
+
+    <!-- VIRGINIA-class · side view · meters (x 0..115, centerline y=0) -->
+    <g id="sil-va">
+      <path fill="currentColor" fill-opacity=".93" d="M0 0 C1.2 -3.1 5.4 -5 12 -5 L80 -5 L96 -3.6 L104 -1.4 L104 1.4 L96 3.6 L80 5 L12 5 C5.4 5 1.2 3.1 0 0 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M27 -5 L29 -10.4 L34.2 -11.6 L40 -11.6 L42.4 -10.4 L44 -5 Z"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M23 -10.4 L29 -10.4 M42.4 -10.4 L48 -10.4 M35 -11.6 L35.6 -14.6 M39.4 -11.6 L39.8 -13.6"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M50 -5 L50 -6.2 L56 -6.2 L56 -5 M60 -5 L60 -6.2 L66 -6.2 L66 -5"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M72 -5 L72 -6 L78 -6 L78 -5"/>
+      <path fill="currentColor" fill-opacity=".93" d="M96 -3.6 L104 -6.4 L107 -6.4 L101.4 -3.6 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M96 3.6 L104 6.4 L107 6.4 L101.4 3.6 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M103 -3.4 L109 -3.4 L110.4 -2.2 L110.4 2.2 L109 3.4 L103 3.4 Z"/>
+      <ellipse cx="108" cy="0" rx="1.8" ry="2.4" fill="#ffffff" fill-opacity=".14"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M14 -3.8 L14 -1.2 M20 -3.8 L20 -1.2 M26 -3.8 L26 -1.2"/>
+    </g>
+
+    <!-- OHIO-class SSBN · side view · meters (x 0..170, centerline y=0) -->
+    <g id="sil-ohio">
+      <path fill="currentColor" fill-opacity=".93" d="M0 0 C1.4 -3.5 6.4 -5.5 14 -5.6 L120 -5.6 L146 -4.4 L160 -1.8 L164 -1.2 L164 1.2 L160 1.8 L146 4.4 L120 5.6 L14 5.6 C6.4 5.5 1.4 3.5 0 0 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M60 -5.6 L64 -7.6 L118 -7.6 L122 -5.6 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M36 -5.6 L38.2 -12.2 L44 -13.6 L50 -13.6 L53 -12.2 L55 -5.6 Z"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M31 -12.2 L38.2 -12.2 M53 -12.2 L59 -12.2 M43 -13.6 L43.6 -17 M48.6 -13.6 L49 -15.8"/>
+      <path fill="currentColor" fill-opacity=".93" d="M146 -4.4 L158 -8.2 L161.4 -8.2 L151.6 -4.4 Z"/>
+      <path fill="currentColor" fill-opacity=".93" d="M146 4.4 L158 8.2 L161.4 8.2 L151.6 4.4 Z"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M154 -1.8 L164 -5.6 L165.6 -5.6 L161 -1.6 M154 1.8 L164 5.6 L165.6 5.6 L161 1.6"/>
+      <path fill="currentColor" fill-opacity=".93" d="M163.4 -2.2 L168.6 -1.4 L170 0 L168.6 1.4 L163.4 2.2 Z"/>
+      <ellipse cx="166.4" cy="0" rx="1.4" ry="4.2" fill="#ffffff" fill-opacity=".14"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M66 -7.6 L66 -8.4 L70 -8.4 L70 -7.6 M76 -7.6 L76 -8.4 L80 -8.4 L80 -7.6 M86 -7.6 L86 -8.4 L90 -8.4 L90 -7.6 M96 -7.6 L96 -8.4 L100 -8.4 L100 -7.6 M106 -7.6 L106 -8.4 L110 -8.4 L110 -7.6"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".42" vector-effect="non-scaling-stroke" d="M14 -4.2 L14 -1.6 M20 -4.2 L20 -1.6 M26 -4.2 L26 -1.6"/>
+    </g>
+  </defs>
+</svg>
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="CBC INTELLIGENCE">CBC INTELLIGENCE</a>
+  <nav class="nav" aria-label="Chapters">
+    <a href="#act1" data-nav="act1"><b>01</b><span data-ko="서막" data-en="Overture" data-es="Obertura" data-fr="Ouverture" data-id="Pembukaan">서막</span></a>
+    <a href="#sky" data-nav="sky"><b>02</b><span data-ko="하늘" data-en="Sky" data-es="Cielo" data-fr="Ciel" data-id="Langit">하늘</span></a>
+    <a href="#sea" data-nav="sea"><b>03</b><span data-ko="바다" data-en="Sea" data-es="Mar" data-fr="Mer" data-id="Laut">바다</span></a>
+    <a href="#lab" data-nav="lab"><b>04</b><span data-ko="스펙 랩" data-en="Spec Lab" data-es="Lab" data-fr="Labo" data-id="Lab">스펙 랩</span></a>
+    <a href="#epilogue" data-nav="epilogue"><b>05</b><span data-ko="에필로그" data-en="Epilogue" data-es="Epílogo" data-fr="Épilogue" data-id="Epilog">에필로그</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-on" data-lang="ko" aria-pressed="true">KO</button>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<!-- ============ ACT 1 · COVER ============ -->
+<section class="cover" id="top">
+  <div class="cover-bg" aria-hidden="true">
+    <span class="cb-glow"></span>
+    <span class="cb-grid"></span>
+    <svg class="cover-scope" viewBox="0 0 800 800">
+      <g class="cs-rings">
+        <circle cx="400" cy="400" r="120"/>
+        <circle cx="400" cy="400" r="215"/>
+        <circle cx="400" cy="400" r="310"/>
+        <circle cx="400" cy="400" r="395"/>
+      </g>
+      <g class="cs-cross">
+        <line x1="5" y1="400" x2="795" y2="400"/>
+        <line x1="400" y1="5" x2="400" y2="795"/>
+        <line x1="118" y1="118" x2="682" y2="682"/>
+        <line x1="682" y1="118" x2="118" y2="682"/>
+      </g>
+      <g class="cs-sweep"><path d="M400 400 L400 5 A395 395 0 0 1 548 52 Z"/></g>
+    </svg>
+    <span class="cb-scan"></span>
+    <span class="cb-vig"></span>
+    <span class="cb-grain"></span>
+  </div>
+
+  <div class="cover-in">
+    <p class="eyebrow">
+      <span class="ey-line" aria-hidden="true"></span>
+      <span>CBC INTELLIGENCE · INAUGURAL EDITION · 2026.12.26 00:00 KST</span>
+      <span class="ey-line" aria-hidden="true"></span>
+    </p>
+    <p class="chapter" data-ko="제1막 — 서막" data-en="ACT I — OVERTURE" data-es="ACTO I — OVERTURA" data-fr="ACTE I — OUVERTURE" data-id="BABAK I — PEMBUKAAN">제1막 — 서막</p>
+    <h1 class="h1">
+      <span class="ln" data-ko="세계 최강 무기 비교" data-en="The World's Most Powerful Weapons" data-es="Las armas más poderosas del mundo" data-fr="Les armes les plus puissantes du monde" data-id="Senjata Paling Kuat di Dunia">세계 최강 무기 비교</span>
+      <span class="ln gold" data-ko="하늘 · 바다 · 한 방의 법칙" data-en="The Laws of Sky, Sea, and the Single Strike" data-es="Las leyes del cielo, el mar y el golpe único" data-fr="Les lois du ciel, de la mer et du coup unique" data-id="Hukum Langit, Laut, dan Satu Pukulan">하늘 · 바다 · 한 방의 법칙</span>
+    </h1>
+    <p class="sub" data-ko="B.C.부터 A.D.까지 — 인류는 무엇으로 ‘최강’을 만들어 왔는가" data-en="From B.C. to A.D. — what has made a weapon ‘the strongest’?" data-es="Del a.C. al d.C. — ¿qué ha hecho ‘la más fuerte’ a un arma?" data-fr="De l’ère av. J.-C. à l’ère chrétienne — qu’est-ce qui rend une arme « la plus puissante » ?" data-id="Dari SM hingga M — apa yang membuat sebuah senjata ‘paling kuat’?">B.C.부터 A.D.까지 — 인류는 무엇으로 ‘최강’을 만들어 왔는가</p>
+    <p class="lead" data-ko="세 개의 무대, 세 가지 법칙. 그리고 2026년, 진짜 최강의 자리." data-en="Three arenas, three laws. And in 2026, the seat of the truly strongest." data-es="Tres escenarios, tres leyes. Y en 2026, el lugar del más fuerte." data-fr="Trois scènes, trois lois. Et en 2026, la place du véritable plus fort." data-id="Tiga arena, tiga hukum. Dan pada 2026, kursi yang benar-benar terkuat.">세 개의 무대, 세 가지 법칙. 그리고 2026년, 진짜 최강의 자리.</p>
+  </div>
+
+  <a class="scrollcue" href="#act1" aria-label="Scroll">
+    <span data-ko="아래로 스크롤하세요" data-en="SCROLL TO EXPLORE" data-es="DESLIZA PARA EXPLORAR" data-fr="DÉFILEZ POUR EXPLORER" data-id="GULIR UNTUK MENJELAJAHI">아래로 스크롤하세요</span>
+    <span class="chev">↓</span>
+  </a>
+
+  <footer class="cover-credit">
+    <span>By CBC INTELLIGENCE · Inaugural Special Report · 2026</span>
+    <span>SEOUL · 2026. 12. 26. 00:00 KST</span>
+  </footer>
+</section>
+
+<!-- ============ ACT 1 · PREFACE + THREE LAWS ============ -->
+<section class="preface" id="act1">
+  <div class="read">
+    <p class="pre-kicker">PROLOGUE — B.C. TO A.D.</p>
+    <p class="pre-lead reveal" data-ko="기원전 1274년, 카데시 평원에서 수천 대의 전차가 부딪혔다. 기원전 480년 살라미스 해협에서는 작은 함선들이 좁은 물길을 무기 삼아 거대한 함대를 막아섰다." data-en="In 1274 B.C., thousands of chariots collided on the plain of Kadesh. In 480 B.C., small ships at Salamis turned a narrow strait into a weapon and held off a vast fleet.">기원전 1274년, 카데시 평원에서 수천 대의 전차가 부딪혔다. 기원전 480년 살라미스 해협에서는 작은 함선들이 좁은 물길을 무기 삼아 거대한 함대를 막아섰다.</p>
+    <p class="body reveal" data-ko="1906년, 영국의 드레드노트는 하룻밤 사이에 세계의 모든 전함을 낡은 물건으로 만들었다. 1942년 미드웨이에서 항공모함은 전함의 시대에 마침표를 찍었다. 그리고 1981년, 오하이오급 잠수함이 처음 바다로 내려갔다." data-en="In 1906, Britain’s Dreadnought made every battleship in the world obsolete overnight. At Midway in 1942, the aircraft carrier wrote the last line of the battleship’s era. And in 1981, the first Ohio-class submarine slipped beneath the sea.">1906년, 영국의 드레드노트는 하룻밤 사이에 세계의 모든 전함을 낡은 물건으로 만들었다. 1942년 미드웨이에서 항공모함은 전함의 시대에 마침표를 찍었다. 그리고 1981년, 오하이오급 잠수함이 처음 바다로 내려갔다.</p>
+    <p class="body reveal" data-ko="달력은 B.C.와 A.D.를 가른다. 그러나 전쟁의 역사를 가르는 것은 언제나 ‘한 번의 기술’이었다. 더 빨리, 더 멀리, 더 보이지 않게. 세 방향의 질문이 오늘의 세 가지 무기를 만들었다." data-en="Calendars divide B.C. from A.D. But what divides the history of war has always been a single technology. Faster, farther, harder to see. Three questions, three directions, produced the three weapons of today.">달력은 B.C.와 A.D.를 가른다. 그러나 전쟁의 역사를 가르는 것은 언제나 ‘한 번의 기술’이었다. 더 빨리, 더 멀리, 더 보이지 않게. 세 방향의 질문이 오늘의 세 가지 무기를 만들었다.</p>
+    <p class="body reveal" data-ko="그래서 이 창간 특집은 세 겹으로 읽힌다. 하늘에서는 누가 먼저 보는가. 바다에서는 누가 먼저 숨는가. 그리고 마지막 질문 — 한 번도 쓰이지 않은 무기는 왜 가장 강한가." data-en="So this inaugural edition reads in three layers. In the sky: who sees first? At sea: who hides first? And the last question — why is a weapon never used the strongest of all?">그래서 이 창간 특집은 세 겹으로 읽힌다. 하늘에서는 누가 먼저 보는가. 바다에서는 누가 먼저 숨는가. 그리고 마지막 질문 — 한 번도 쓰이지 않은 무기는 왜 가장 강한가.</p>
+
+    <ol class="timeline reveal">
+      <li class="tl-item">
+        <span class="tl-when">B.C. 1274</span>
+        <span class="tl-name" data-ko="카데시" data-en="KADESH">카데시</span>
+        <span class="tl-text" data-ko="수천 대의 전차가 평원에서 처음으로 대규모로 부딪혔다." data-en="Thousands of chariots met in the first great open-field battle of the ancient world.">수천 대의 전차가 평원에서 처음으로 대규모로 부딪혔다.</span>
+      </li>
+      <li class="tl-item">
+        <span class="tl-when">B.C. 480</span>
+        <span class="tl-name" data-ko="살라미스" data-en="SALAMIS">살라미스</span>
+        <span class="tl-text" data-ko="작은 함선들이 좁은 물길을 무기로 대함대를 막았다." data-en="Small ships turned a narrow strait into a weapon and stopped a vast fleet.">작은 함선들이 좁은 물길을 무기로 대함대를 막았다.</span>
+      </li>
+      <li class="tl-item">
+        <span class="tl-when">A.D. 1906</span>
+        <span class="tl-name" data-ko="드레드노트" data-en="DREADNOUGHT">드레드노트</span>
+        <span class="tl-text" data-ko="새 전함 한 척이 세계의 모든 전함을 하룻밤에 낡게 만들었다." data-en="One new battleship made every other battleship obsolete overnight.">새 전함 한 척이 세계의 모든 전함을 하룻밤에 낡게 만들었다.</span>
+      </li>
+      <li class="tl-item">
+        <span class="tl-when">A.D. 1981</span>
+        <span class="tl-name" data-ko="오하이오" data-en="OHIO">오하이오</span>
+        <span class="tl-text" data-ko="탄도미사일 20발을 실은 잠수함이 처음 바다 아래로 내려갔다." data-en="The first submarine carrying 20 ballistic missiles slipped beneath the sea.">탄도미사일 20발을 실은 잠수함이 처음 바다 아래로 내려갔다.</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="wide">
+    <div class="laws">
+      <article class="law reveal" data-law="1">
+        <svg class="law-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 5 L35 41 L24 34 L13 41 Z"/><path d="M24 12 L24 34"/>
+        </svg>
+        <span class="law-n">LAW 01 — SKY</span>
+        <h3 data-ko="하늘의 법칙" data-en="The Law of the Sky" data-es="La ley del cielo" data-fr="La loi du ciel" data-id="Hukum Langit">하늘의 법칙</h3>
+        <p class="law-motto" data-ko="먼저 보고, 먼저 쏜다." data-en="See first, shoot first." data-es="Ver primero, disparar primero." data-fr="Voir d’abord, tirer d’abord." data-id="Lihat dulu, tembak dulu.">먼저 보고, 먼저 쏜다.</p>
+        <p data-ko="5세대 전투기의 경쟁은 속도가 아니라 발견의 순서다. 레이더에 먼저 잡히지 않는 쪽이 먼저 쏜다." data-en="The race among fifth-generation fighters is not about speed. It is about the order of discovery. The one the radar sees last fires first.">5세대 전투기의 경쟁은 속도가 아니라 발견의 순서다. 레이더에 먼저 잡히지 않는 쪽이 먼저 쏜다.</p>
+      </article>
+      <article class="law reveal" data-law="2">
+        <svg class="law-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20 Q9 15 14 20 T24 20 T34 20 T44 20"/><path d="M10 30 h22 a6 6 0 0 1 0 12 h-22 z"/><path d="M32 36 h6"/>
+        </svg>
+        <span class="law-n">LAW 02 — SEA</span>
+        <h3 data-ko="바다의 법칙" data-en="The Law of the Sea" data-es="La ley del mar" data-fr="La loi de la mer" data-id="Hukum Laut">바다의 법칙</h3>
+        <p class="law-motto" data-ko="보이지 않는 것이 이긴다." data-en="What cannot be seen wins." data-es="Lo que no se ve, gana." data-fr="Ce qui ne se voit pas gagne." data-id="Yang tak terlihat menang.">보이지 않는 것이 이긴다.</p>
+        <p data-ko="항공모함은 바다를 보여 주고, 잠수함은 바다를 숨긴다. 보이지 않는 쪽이 지배의 한가운데로 들어온다." data-en="A carrier shows the sea. A submarine hides it. The unseen slips into the middle of the other’s dominion.">항공모함은 바다를 보여 주고, 잠수함은 바다를 숨긴다. 보이지 않는 쪽이 지배의 한가운데로 들어온다.</p>
+      </article>
+      <article class="law reveal" data-law="3">
+        <svg class="law-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="18"/><path d="M24 10 V27"/><circle cx="24" cy="34" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="law-n">LAW 03 — ONE STRIKE</span>
+        <h3 data-ko="한 방의 법칙" data-en="The Law of the Single Strike" data-es="La ley del golpe único" data-fr="La loi du coup unique" data-id="Hukum Satu Pukulan">한 방의 법칙</h3>
+        <p class="law-motto" data-ko="쓰지 않아야 이긴다." data-en="The weapon that wins is the one never fired." data-es="Gana el arma que nunca se dispara." data-fr="Gagne l’arme qu’on ne tire jamais." data-id="Menang yang tak pernah ditembakkan.">쓰지 않아야 이긴다.</p>
+        <p data-ko="핵억지력은 발사된 미사일에 있지 않다. 발사되지 않은 채 존재하는 미사일에 있다." data-en="Nuclear deterrence does not live in the missile that is launched. It lives in the missile that stays in its tube.">핵억지력은 발사된 미사일에 있지 않다. 발사되지 않은 채 존재하는 미사일에 있다.</p>
+      </article>
+    </div>
+    <p class="laws-note reveal" data-ko="이 리포트의 모든 수치는 각국 정부·제조사·공개 자료의 대표값(2026. 12.)입니다. 추정치는 approx.로 표시했으며, 운용 성능은 실제와 다를 수 있습니다. 실루엣은 모두 자체 제작이며 실제 전장 비율을 따릅니다." data-en="Every figure in this report is a representative public value from governments, manufacturers and open sources (Dec 2026). Estimates are marked approx.; operational performance may differ. All silhouettes are original and drawn to true length scale.">이 리포트의 모든 수치는 각국 정부·제조사·공개 자료의 대표값(2026. 12.)입니다. 추정치는 approx.로 표시했으며, 운용 성능은 실제와 다를 수 있습니다. 실루엣은 모두 자체 제작이며 실제 전장 비율을 따릅니다.</p>
+  </div>
+</section>
+
+<!-- ============ ACT 2 · SKY ============ -->
+<section class="sky" id="sky">
+  <header class="act-head">
+    <p class="eyebrow">
+      <span class="ey-line" aria-hidden="true"></span>
+      <span>CBC INTELLIGENCE</span>
+      <span class="ey-line" aria-hidden="true"></span>
+    </p>
+    <p class="act-kicker" data-ko="제2막 — 하늘" data-en="ACT II — SKY" data-es="ACTO II — CIELO" data-fr="ACTE II — CIEL" data-id="BABAK II — LANGIT">제2막 — 하늘</p>
+    <h2 data-ko="하늘의 3파전" data-en="Three-way contest in the sky" data-es="Duelo a tres en el cielo" data-fr="Duel à trois dans le ciel" data-id="Duel tiga arah di langit">하늘의 3파전</h2>
+    <p class="act-sub" data-ko="5세대 전투기 — F-22 RAPTOR · Su-57 · J-20 · 01 크기 → 02 속도 → 03 작전 반경" data-en="Fifth-generation fighters — F-22 RAPTOR · Su-57 · J-20 · 01 Size → 02 Speed → 03 Combat radius" data-es="Cazas de quinta generación — F-22 RAPTOR · Su-57 · J-20 · 01 Tamaño → 02 Velocidad → 03 Radio de combate" data-fr="Chasseurs de cinquième génération — F-22 RAPTOR · Su-57 · J-20 · 01 Taille → 02 Vitesse → 03 Rayon d’action" data-id="Jet tempur generasi kelima — F-22 RAPTOR · Su-57 · J-20 · 01 Ukuran → 02 Kecepatan → 03 Radius tempur">5세대 전투기 — F-22 RAPTOR · Su-57 · J-20 · 01 크기 → 02 속도 → 03 작전 반경</p>
+  </header>
+
+  <div class="scrolly" aria-label="Interactive fighter comparison">
+    <div class="track" id="skyTrack">
+      <div class="sticky" id="skySticky" data-step="1">
+
+        <div class="sc-top">
+          <span class="sc-count"><b id="skyIdx">01</b><i>/ 03</i></span>
+          <span class="sc-tag" id="skyTag">크기 · 전장</span>
+        </div>
+
+        <div class="sc-main">
+          <div class="sc-narr">
+
+            <article class="ncard is-on" data-card="0">
+              <p class="nk" data-ko="01 — 크기 · 전장" data-en="01 — SIZE · LENGTH">01 — 크기 · 전장</p>
+              <h3 data-ko="먼저, 몸집부터." data-en="First, the body." data-es="Primero, el cuerpo." data-fr="D’abord, le corps." data-id="Pertama, tubuhnya.">먼저, 몸집부터.</h3>
+              <p data-ko="세 기체를 같은 자에 세웠습니다. F‑22 랩터 18.9 m, Su‑57 20.1 m, J‑20 21.2 m. 가장 긴 J‑20은 F‑22보다 2.3 m 더 깁니다. 이 길이는 연료와 무장을 담는 그릇 — 클수록 더 멀리 납니다." data-en="Three fighters on one ruler. F‑22 Raptor 18.9 m, Su‑57 20.1 m, J‑20 21.2 m. The J‑20 is 2.3 m longer than the F‑22. Length is the vessel for fuel and weapons — the bigger it is, the farther it flies.">세 기체를 같은 자에 세웠습니다. F‑22 랩터 18.9 m, Su‑57 20.1 m, J‑20 21.2 m. 가장 긴 J‑20은 F‑22보다 2.3 m 더 깁니다. 이 길이는 연료와 무장을 담는 그릇 — 클수록 더 멀리 납니다.</p>
+              <p class="nn" data-ko="세 기체 모두 실제 전장 비율 그대로." data-en="All three drawn at exact length scale.">세 기체 모두 실제 전장 비율 그대로.</p>
+            </article>
+
+            <article class="ncard" data-card="1">
+              <p class="nk" data-ko="02 — 속도 · 마하" data-en="02 — SPEED · MACH">02 — 속도 · 마하</p>
+              <h3 data-ko="하늘을 가르는 속도." data-en="Speed through the sky." data-es="Velocidad que corta el cielo." data-fr="La vitesse qui fend le ciel." data-id="Kecepatan membelah langit.">하늘을 가르는 속도.</h3>
+              <p data-ko="최고 속도는 F‑22가 마하 2.25(약 2,414 km/h)로 가장 빠릅니다. Su‑57과 J‑20은 나란히 마하 2.0. 진짜 승부는 애프터버너 없이 음속을 넘는 초음속 순항 — F‑22는 마하 1.76, Su‑57은 마하 1.3입니다." data-en="Top speed goes to the F‑22 at Mach 2.25 (about 2,414 km/h). Su‑57 and J‑20 tie at Mach 2.0. The real contest is supercruise — supersonic without afterburners. F‑22: Mach 1.76. Su‑57: Mach 1.3.">최고 속도는 F‑22가 마하 2.25(약 2,414 km/h)로 가장 빠릅니다. Su‑57과 J‑20은 나란히 마하 2.0. 진짜 승부는 애프터버너 없이 음속을 넘는 초음속 순항 — F‑22는 마하 1.76, Su‑57은 마하 1.3입니다.</p>
+              <p class="nn" data-ko="고도 기준 · 공개 제원. J‑20의 초음속 순항 수치는 비공개." data-en="At altitude · published figures. J‑20 supercruise figure not published.">고도 기준 · 공개 제원. J‑20의 초음속 순항 수치는 비공개.</p>
+            </article>
+
+            <article class="ncard" data-card="2">
+              <p class="nk" data-ko="03 — 작전 반경" data-en="03 — COMBAT RADIUS">03 — 작전 반경</p>
+              <h3 data-ko="멀리, 더 멀리." data-en="Farther, and farther still." data-es="Lejos, y más lejos." data-fr="Loin, toujours plus loin." data-id="Jauh, makin jauh.">멀리, 더 멀리.</h3>
+              <p data-ko="작전 반경은 J‑20이 약 2,000 km로 가장 큽니다. Su‑57 1,250 km, F‑22 850 km. 다만 각국이 공개하는 기준이 달라 J‑20 수치는 추정치입니다. F‑22의 850 km는 외부 연료탱크 없이 내부 무장만 단 기준입니다." data-en="Combat radius favors the J‑20 at about 2,000 km, against 1,250 km for the Su‑57 and 850 km for the F‑22. Nations publish to different standards, and the J‑20 figure is an estimate. The F‑22's 850 km is for an aircraft with internal weapons only.">작전 반경은 J‑20이 약 2,000 km로 가장 큽니다. Su‑57 1,250 km, F‑22 850 km. 다만 각국이 공개하는 기준이 달라 J‑20 수치는 추정치입니다. F‑22의 850 km는 외부 연료탱크 없이 내부 무장만 단 기준입니다.</p>
+              <p class="nn" data-ko="공개 제원 대표값 · approx." data-en="Representative published values · approx.">공개 제원 대표값 · approx.</p>
+            </article>
+
+          </div>
+
+          <div class="sc-canvas">
+            <div class="planes">
+
+              <div class="plane" data-key="f22" style="--len:18.92">
+                <span class="p-name">F‑22 RAPTOR</span>
+                <span class="p-nat" data-ko="미국 · USAF" data-en="USA · USAF">미국 · USAF</span>
+                <div class="p-sil"><svg viewBox="-40 0 80 100" role="img" aria-label="F‑22 Raptor top view silhouette"><use href="#sil-f22"/></svg></div>
+                <div class="readout">
+                  <div class="ro ro-1">
+                    <div class="ro-main"><span class="ro-num" data-len>0.0</span><span class="ro-unit">m</span></div>
+                    <span class="ro-sub" data-ko="날개폭 13.56 m" data-en="Wingspan 13.56 m">날개폭 13.56 m</span>
+                  </div>
+                  <div class="ro ro-2">
+                    <div class="ro-main"><span class="ro-pre">Mach</span><span class="ro-num" data-mach>0.00</span></div>
+                    <span class="ro-sub">2,414 km/h</span>
+                  </div>
+                </div>
+                <div class="meter"><i class="m-fill"></i><i class="m-head"></i><i class="m-tick t-max"></i><i class="m-tick t-m2"><i></i></i></div>
+              </div>
+
+              <div class="plane" data-key="su57" style="--len:20.1">
+                <span class="p-name">Su‑57</span>
+                <span class="p-nat" data-ko="러시아" data-en="RUSSIA">러시아</span>
+                <div class="p-sil"><svg viewBox="-39 0 78 100" role="img" aria-label="Su‑57 top view silhouette"><use href="#sil-su57"/></svg></div>
+                <div class="readout">
+                  <div class="ro ro-1">
+                    <div class="ro-main"><span class="ro-num" data-len>0.0</span><span class="ro-unit">m</span></div>
+                    <span class="ro-sub" data-ko="날개폭 14.1 m" data-en="Wingspan 14.1 m">날개폭 14.1 m</span>
+                  </div>
+                  <div class="ro ro-2">
+                    <div class="ro-main"><span class="ro-pre">Mach</span><span class="ro-num" data-mach>0.00</span></div>
+                    <span class="ro-sub">2,135 km/h</span>
+                  </div>
+                </div>
+                <div class="meter"><i class="m-fill"></i><i class="m-head"></i><i class="m-tick t-max"></i><i class="m-tick t-m2"><i></i></i></div>
+              </div>
+
+              <div class="plane" data-key="j20" style="--len:21.2">
+                <span class="p-name">J‑20</span>
+                <span class="p-nat" data-ko="중국" data-en="CHINA">중국</span>
+                <div class="p-sil"><svg viewBox="-35 0 70 100" role="img" aria-label="J‑20 top view silhouette"><use href="#sil-j20"/></svg></div>
+                <div class="readout">
+                  <div class="ro ro-1">
+                    <div class="ro-main"><span class="ro-num" data-len>0.0</span><span class="ro-unit">m</span></div>
+                    <span class="ro-sub" data-ko="날개폭 13.01 m" data-en="Wingspan 13.01 m">날개폭 13.01 m</span>
+                  </div>
+                  <div class="ro ro-2">
+                    <div class="ro-main"><span class="ro-pre">Mach</span><span class="ro-num" data-mach>0.00</span></div>
+                    <span class="ro-sub">2,130 km/h</span>
+                  </div>
+                </div>
+                <div class="meter"><i class="m-fill"></i><i class="m-head"></i><i class="m-tick t-max"></i><i class="m-tick t-m2"><i></i></i></div>
+              </div>
+
+            </div><!-- /planes -->
+
+            <div class="radar-wrap" aria-hidden="true">
+              <div class="radar">
+                <svg viewBox="-1 -1 2 2" preserveAspectRatio="xMidYMid meet">
+                  <g class="rgrid">
+                    <circle r="1"/><circle r=".75"/><circle r=".5"/><circle r=".25"/>
+                    <line x1="-1" y1="0" x2="1" y2="0"/>
+                    <line x1="0" y1="-1" x2="0" y2="1"/>
+                  </g>
+                  <circle class="rr rr3" id="rr3" r="0.92"/>
+                  <circle class="rr rr2" id="rr2" r="0.575"/>
+                  <circle class="rr rr1" id="rr1" r="0.391"/>
+                  <g class="sweep"><path d="M0 0 L0 -0.98 A0.98 0.98 0 0 1 0.256 -0.946 Z"/><line x1="0" y1="0" x2="0" y2="-0.98"/></g>
+                  <circle class="origin" r="0.015"/>
+                </svg>
+              </div>
+              <ul class="rl">
+                <li class="l1"><i></i><b>F-22</b><span><em data-rv="f22">0</em> <small>km</small></span></li>
+                <li class="l2"><i></i><b>Su-57</b><span><em data-rv="su57">0</em> <small>km</small></span></li>
+                <li class="l3"><i></i><b>J-20</b><span><em data-rv="j20">0</em> <small>km</small></span></li>
+              </ul>
+            </div>
+          </div><!-- /sc-canvas -->
+        </div><!-- /sc-main -->
+
+        <nav class="sc-dots" aria-label="Steps">
+          <button type="button" class="is-on" data-go="0"><span data-ko="01 크기" data-en="01 SIZE" data-es="01 TAMAÑO" data-fr="01 DIMENSIONS" data-id="01 UKURAN">01 크기</span></button>
+          <button type="button" data-go="1"><span data-ko="02 속도" data-en="02 SPEED" data-es="02 VELOCIDAD" data-fr="02 VITESSE" data-id="02 KECEPATAN">02 속도</span></button>
+          <button type="button" data-go="2"><span data-ko="03 반경" data-en="03 RADIUS" data-es="03 RADIO" data-fr="03 RAYON" data-id="03 RADIUS">03 반경</span></button>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="passage read">
+    <p class="pk">THE LAW OF THE SKY</p>
+    <p class="reveal" data-ko="하늘의 법칙은 숫자가 아니라 순서에 있다. F-22 랩터는 1997년 첫 비행을 했고, 2005년 실전 배치되었다. Su-57은 2010년, J-20은 2011년에 처음 하늘로 올랐다. 세 기체는 서로 다른 지표에서 이기고 진다 — 가장 빠른 것은 F-22, 가장 긴 것은 J-20, 가장 가벼운 날개를 가진 것은 Su-57이다." data-en="The law of the sky is not in the numbers but in the order. The F-22 Raptor first flew in 1997 and entered service in 2005. The Su-57 rose in 2010, the J-20 in 2011. Each aircraft wins on one figure and loses on another — the fastest is the F-22, the longest is the J-20, and the lightest wing belongs to the Su-57.">하늘의 법칙은 숫자가 아니라 순서에 있다. F-22 랩터는 1997년 첫 비행을 했고, 2005년 실전 배치되었다. Su-57은 2010년, J-20은 2011년에 처음 하늘로 올랐다. 세 기체는 서로 다른 지표에서 이기고 진다 — 가장 빠른 것은 F-22, 가장 긴 것은 J-20, 가장 가벼운 날개를 가진 것은 Su-57이다.</p>
+    <p class="reveal" data-ko="그러나 어느 나라도 레이더 단면적의 실제 수치를 공개하지 않는다. 스텔스 전투기의 성적표는 언제나 기밀 속에 있고, 공개된 숫자는 빙산의 일각일 뿐이다. 그래서 이 비교는 ‘누가 더 강한가’가 아니라 ‘누가 어떤 방식으로 싸우는가’를 읽는 일이다." data-en="Yet no nation publishes its true radar cross-section. A stealth fighter’s report card is always classified, and the published numbers are only the tip of the iceberg. So this comparison is not about who is stronger. It is about reading how each one fights.">그러나 어느 나라도 레이더 단면적의 실제 수치를 공개하지 않는다. 스텔스 전투기의 성적표는 언제나 기밀 속에 있고, 공개된 숫자는 빙산의 일각일 뿐이다. 그래서 이 비교는 ‘누가 더 강한가’가 아니라 ‘누가 어떤 방식으로 싸우는가’를 읽는 일이다.</p>
+    <blockquote class="pull reveal" data-ko="가장 비싼 숫자는 늘 — <span>누가 먼저 보았는가.</span>" data-en="The most expensive number is always the same — <span>who saw first.</span>">가장 비싼 숫자는 늘 — <span>누가 먼저 보았는가.</span></blockquote>
+    <p class="reveal" data-ko="F-22는 거의 예외 없는 공중 우세를 위해 만들어졌고, Su-57은 넓은 영토와 긴 항속 거리를, J-20은 먼 거리에서 침투하는 대형 델타익을 택했다. 세 나라가 같은 세대의 전투기를 만들면서도 서로 다른 답을 낸 이유다." data-en="The F-22 was built for air dominance without exception; the Su-57 chose a vast territory and long legs; the J-20 chose a large delta wing for long-range penetration. Three nations built the same generation of fighter and came up with three different answers.">F-22는 거의 예외 없는 공중 우세를 위해 만들어졌고, Su-57은 넓은 영토와 긴 항속 거리를, J-20은 먼 거리에서 침투하는 대형 델타익을 택했다. 세 나라가 같은 세대의 전투기를 만들면서도 서로 다른 답을 낸 이유다.</p>
+  </div>
+</section>
+<!-- ============ ACT 3 · SEA ============ -->
+<section class="sea" id="sea">
+  <header class="act-head">
+    <p class="eyebrow">
+      <span class="ey-line" aria-hidden="true"></span>
+      <span>CBC INTELLIGENCE</span>
+      <span class="ey-line" aria-hidden="true"></span>
+    </p>
+    <p class="act-kicker" data-ko="제3막 — 바다" data-en="ACT III — SEA" data-es="ACTO III — MAR" data-fr="ACTE III — MER" data-id="BABAK III — LAUT">제3막 — 바다</p>
+    <h2 data-ko="보이는 힘, 보이지 않는 한 방" data-en="Visible power, invisible single strike" data-es="Poder visible, golpe invisible" data-fr="Puissance visible, coup invisible" data-id="Kekuatan terlihat, pukulan tak terlihat">보이는 힘, 보이지 않는 한 방</h2>
+    <p class="act-sub" data-ko="항공모함 전단 vs 핵잠수함 — 수면 위의 도시, 수면 아래의 침묵" data-en="Carrier strike group vs nuclear submarine — a city on the surface, silence beneath it" data-es="Grupo de portaaviones frente a submarino nuclear — una ciudad en la superficie, silencio debajo" data-fr="Groupe aéronaval contre sous-marin nucléaire — une ville en surface, le silence dessous" data-id="Gugus tugas kapal induk vs kapal selam nuklir — kota di permukaan, keheningan di bawahnya">항공모함 전단 vs 핵잠수함 — 수면 위의 도시, 수면 아래의 침묵</p>
+  </header>
+
+  <div class="seasc" aria-label="Interactive sea comparison">
+    <div class="sea-track" id="seaTrack">
+      <div class="sea-sticky" id="seaSticky" data-step="1">
+
+        <div class="sc-top">
+          <span class="sc-count"><b id="seaIdx">01</b><i>/ 04</i></span>
+          <span class="sc-tag" id="seaTag">수면 위의 도시</span>
+        </div>
+
+        <div class="sc-main">
+          <div class="sc-narr">
+
+            <article class="ncard is-on" data-card="0">
+              <p class="nk" data-ko="01 — 수면 위의 도시" data-en="01 — CITY ON THE SURFACE">01 — 수면 위의 도시</p>
+              <h3 data-ko="바다 위에 세워진 도시." data-en="A city built on the sea." data-es="Una ciudad sobre el mar." data-fr="Une ville bâtie sur la mer." data-id="Kota yang dibangun di atas laut.">바다 위에 세워진 도시.</h3>
+              <p data-ko="제럴드 R. 포드급 항공모함. 길이 337 m, 만재 배수량 약 10만 톤. 원자로 2기(A1B)로 50년 수명을 설계했고, 승조원은 약 4,300명. 갑판 위에는 항공기 75기 이상이 오르고, 설계 목표는 하루 160소티다. 이 배 한 척이 띄우는 레이더 반경은 수백 킬로미터다." data-en="Gerald R. Ford-class aircraft carrier. 337 m long, about 100,000 tonnes at full load. Two A1B reactors are built for a 50-year service life, and about 4,300 crew live aboard. Seventy-five or more aircraft ride the deck, and the design target is 160 sorties a day. This single ship pushes its radar eye out for hundreds of kilometres.">제럴드 R. 포드급 항공모함. 길이 337 m, 만재 배수량 약 10만 톤. 원자로 2기(A1B)로 50년 수명을 설계했고, 승조원은 약 4,300명. 갑판 위에는 항공기 75기 이상이 오르고, 설계 목표는 하루 160소티다. 이 배 한 척이 띄우는 레이더 반경은 수백 킬로미터다.</p>
+              <p class="nn" data-ko="길이 비교 — 포드급 337 m · 오하이오급 170 m · 버지니아급 115 m (실비율)." data-en="Length — Ford 337 m · Ohio 170 m · Virginia 115 m (same scale).">길이 비교 — 포드급 337 m · 오하이오급 170 m · 버지니아급 115 m (실비율).</p>
+            </article>
+
+            <article class="ncard" data-card="1">
+              <p class="nk" data-ko="02 — 수면 아래의 침묵" data-en="02 — SILENCE BENEATH THE SURFACE">02 — 수면 아래의 침묵</p>
+              <h3 data-ko="수면 아래로, 더 깊이." data-en="Deeper, beneath the surface." data-es="Más profundo, bajo la superficie." data-fr="Plus profond, sous la surface." data-id="Lebih dalam, di bawah permukaan.">수면 아래로, 더 깊이.</h3>
+              <p data-ko="버지니아급 공격 핵잠수함은 수중 배수량 7,900톤(Block V 10,200톤), 길이 115 m, 승조원 135명. 원자로 1기(S9G)와 펌프젯 추진을 쓴다. 오하이오급 전략 핵잠수함은 수중 18,750톤, 길이 170 m. 두 함급 모두 공개된 시험 심도는 240 m 이상이다. 진짜 소음 수치는 어느 나라도 공개하지 않는다." data-en="The Virginia-class attack submarine: 7,900 tonnes submerged (Block V 10,200 t), 115 m long, 135 crew. One S9G reactor turns a pump-jet propulsor. The Ohio-class ballistic-missile submarine: 18,750 tonnes submerged, 170 m long. Both classes have a published test depth of over 240 m. No nation publishes their true noise levels.">버지니아급 공격 핵잠수함은 수중 배수량 7,900톤(Block V 10,200톤), 길이 115 m, 승조원 135명. 원자로 1기(S9G)와 펌프젯 추진을 쓴다. 오하이오급 전략 핵잠수함은 수중 18,750톤, 길이 170 m. 두 함급 모두 공개된 시험 심도는 240 m 이상이다. 진짜 소음 수치는 어느 나라도 공개하지 않는다.</p>
+              <p class="nn" data-ko="수심 0–300 m 단면 · 공개 시험 심도 240 m+." data-en="Cross-section 0–300 m · published test depth 240 m+.">수심 0–300 m 단면 · 공개 시험 심도 240 m+.</p>
+            </article>
+
+            <article class="ncard" data-card="2">
+              <p class="nk" data-ko="03 — 보이지 않는 한 방" data-en="03 — THE UNSEEN STRIKE">03 — 보이지 않는 한 방</p>
+              <h3 data-ko="레이더에 보이는 힘, 보이지 않는 힘." data-en="Power the radar sees. Power it never will." data-es="Poder que el radar ve. Poder que nunca verá." data-fr="La puissance que le radar voit. Celle qu’il ne verra jamais." data-id="Kekuatan yang dilihat radar. Kekuatan yang tak akan pernah dilihatnya.">레이더에 보이는 힘, 보이지 않는 힘.</h3>
+              <p data-ko="항공모함 전단은 바다를 지배한다. 그러나 잠수함은 그 지배의 한가운데로 소리 없이 들어온다. 버지니아급은 21인치 어뢰관 4개와 수직 발사관을 갖췄다. Block V는 토마호크 40발을 수직으로 쏘고, 어뢰관 25발분을 더해 최대 65발분의 무장을 싣는다." data-en="A carrier strike group rules the sea. A submarine slips into the middle of that rule without a sound. The Virginia class carries four 21-inch torpedo tubes and vertical launch tubes. Block V fires 40 Tomahawks vertically and up to 25 more from its torpedo room — up to 65 missiles in all.">항공모함 전단은 바다를 지배한다. 그러나 잠수함은 그 지배의 한가운데로 소리 없이 들어온다. 버지니아급은 21인치 어뢰관 4개와 수직 발사관을 갖췄다. Block V는 토마호크 40발을 수직으로 쏘고, 어뢰관 25발분을 더해 최대 65발분의 무장을 싣는다.</p>
+              <p class="nn" data-ko="전단 레이더 개념도 — 수면 위 접촉만 보인다." data-en="Fleet radar concept — surface contacts only.">전단 레이더 개념도 — 수면 위 접촉만 보인다.</p>
+            </article>
+
+            <article class="ncard" data-card="3">
+              <p class="nk" data-ko="04 — 대륙을 넘는 사거리" data-en="04 — RANGE ACROSS A CONTINENT">04 — 대륙을 넘는 사거리</p>
+              <h3 data-ko="바다 한가운데에서, 대륙을 겨눈다." data-en="From the middle of the ocean, aimed at a continent." data-es="Desde el centro del océano, apuntado a un continente." data-fr="Au milieu de l’océan, pointé vers un continent." data-id="Dari tengah samudra, membidik sebuah benua.">바다 한가운데에서, 대륙을 겨눈다.</h3>
+              <p data-ko="오하이오급은 트라이던트 II D5 탄도미사일 20발을 싣는다. 공개 사거리는 7,400 km 이상(4,000 해리), 한 발에 최대 8기(W88) 또는 12기(W76)의 탄두가 실린다. 미 해군의 SSBN 14척은 미국 현역 전략 핵탄두의 절반가량을 나른다. 이 힘은 보내지 않은 채 존재할 때 가장 강하다." data-en="An Ohio-class boat carries 20 Trident II D5 ballistic missiles. The published range is over 7,400 km (4,000 nautical miles), with up to 8 W88 warheads — or 12 W76 — on each missile. The U.S. Navy’s 14 SSBNs carry about half of America’s active strategic warheads. This power is strongest when it is never sent.">오하이오급은 트라이던트 II D5 탄도미사일 20발을 싣는다. 공개 사거리는 7,400 km 이상(4,000 해리), 한 발에 최대 8기(W88) 또는 12기(W76)의 탄두가 실린다. 미 해군의 SSBN 14척은 미국 현역 전략 핵탄두의 절반가량을 나른다. 이 힘은 보내지 않은 채 존재할 때 가장 강하다.</p>
+              <p class="nn" data-ko="트라이던트 II D5 · 20발 · 공개 사거리 7,400 km+ · 최대 8–12 탄두." data-en="Trident II D5 · 20 missiles · published range 7,400 km+ · up to 8–12 warheads.">트라이던트 II D5 · 20발 · 공개 사거리 7,400 km+ · 최대 8–12 탄두.</p>
+            </article>
+
+          </div>
+
+          <div class="sea-canvas">
+            <div class="sea-stage">
+              <svg class="sea-svg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ocean cross-section: Ford-class carrier on the surface, Virginia-class and Ohio-class submarines at 240 m">
+                <defs>
+                  <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A2C"/><stop offset="1" stop-color="#071120"/></linearGradient>
+                  <linearGradient id="seaWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2E45"/><stop offset=".3" stop-color="#0A1F33"/><stop offset="1" stop-color="#03070D"/></linearGradient>
+                </defs>
+                <rect x="0" y="0" width="1000" height="140" fill="url(#seaSky)"/>
+                <rect x="0" y="140" width="1000" height="580" fill="url(#seaWater)"/>
+                <g opacity=".75" aria-hidden="true">
+                  <path d="M300 140 L370 700 L440 700 L340 140 Z" fill="rgba(120,190,240,.03)"/>
+                  <path d="M520 140 L600 700 L660 700 L560 140 Z" fill="rgba(120,190,240,.024)"/>
+                  <path d="M120 140 L170 700 L210 700 L150 140 Z" fill="rgba(120,190,240,.02)"/>
+                </g>
+
+                <g class="ss-grid" aria-hidden="true">
+                  <line x1="0" y1="325" x2="1000" y2="325"/>
+                  <line x1="0" y1="510" x2="1000" y2="510"/>
+                  <line x1="0" y1="695" x2="1000" y2="695"/>
+                  <text x="16" y="316">100 m</text>
+                  <text x="16" y="501">200 m</text>
+                  <text x="16" y="686">300 m</text>
+                </g>
+                <line class="ss-surface" x1="0" y1="140" x2="1000" y2="140"/>
+                <text class="ss-tag t-mute" x="16" y="126" data-ko="수면 0 m" data-en="SURFACE · 0 m">수면 0 m</text>
+
+                <g class="ss-axis" aria-hidden="true">
+                  <line x1="976" y1="140" x2="976" y2="700"/>
+                  <line x1="964" y1="140" x2="988" y2="140"/>
+                  <line x1="964" y1="325" x2="988" y2="325"/>
+                  <line x1="964" y1="510" x2="988" y2="510"/>
+                  <line x1="964" y1="584" x2="988" y2="584"/>
+                  <line x1="964" y1="695" x2="988" y2="695"/>
+                  <text x="956" y="148" text-anchor="end">0</text>
+                  <text x="956" y="332" text-anchor="end">100</text>
+                  <text x="956" y="517" text-anchor="end">200</text>
+                  <text x="956" y="591" text-anchor="end">240</text>
+                  <text x="956" y="702" text-anchor="end">300</text>
+                </g>
+
+                <g class="ss-band">
+                  <rect class="band-bg" x="0" y="562" width="958" height="44" rx="4"/>
+                  <text x="268" y="590" data-ko="시험 심도 240 m+" data-en="TEST DEPTH 240 m+">시험 심도 240 m+</text>
+                </g>
+
+                <g class="ss-scale">
+                  <line x1="188" y1="178" x2="811" y2="178"/>
+                  <line x1="188" y1="170" x2="188" y2="186"/>
+                  <line x1="811" y1="170" x2="811" y2="186"/>
+                  <text x="500" y="208" text-anchor="middle">337 m</text>
+                </g>
+
+                <g class="ss-ford">
+                  <use href="#sil-ford" transform="translate(188 140) scale(1.85)"/>
+                  <text class="ss-tag t-ford" x="826" y="66" text-anchor="start">FORD<tspan x="826" dy="28">337 m</tspan></text>
+                </g>
+                <g class="ss-subs ss-va">
+                  <use href="#sil-va" transform="translate(40 584) scale(1.85)"/>
+                  <text class="ss-tag t-va" x="40" y="626">VIRGINIA · 115 m</text>
+                </g>
+                <g class="ss-subs ss-ohio">
+                  <use href="#sil-ohio" transform="translate(560 584) scale(1.85)"/>
+                  <text class="ss-tag t-ohio" x="874" y="626" text-anchor="end">OHIO · 170 m</text>
+                </g>
+
+                <g class="ss-radar" aria-hidden="true">
+                  <circle class="ring" cx="500" cy="340" r="150"/>
+                  <circle class="ring dash" cx="500" cy="340" r="300"/>
+                  <line class="cross" x1="200" y1="340" x2="800" y2="340"/>
+                  <line class="cross" x1="500" y1="40" x2="500" y2="640"/>
+                  <g class="ss-sweep"><path d="M500 340 L500 40 A300 300 0 0 1 626.8 68.1 Z"/><line x1="500" y1="340" x2="500" y2="40"/></g>
+                  <circle class="blip" cx="500" cy="140" r="6"/>
+                  <circle class="blip" cx="431" cy="133" r="4.5"/>
+                  <circle class="blip" cx="466" cy="150" r="4.5"/>
+                  <circle class="blip" cx="548" cy="148" r="4.5"/>
+                  <circle class="blip" cx="589" cy="132" r="4.5"/>
+                  <circle class="blip" cx="372" cy="137" r="4"/>
+                  <circle class="blip" cx="636" cy="137" r="4"/>
+                  <circle class="ghost" cx="717" cy="584" r="38"/>
+                  <text class="ghost-t" x="717" y="594" text-anchor="middle">?</text>
+                  <text class="ss-tag t-ohio" x="717" y="676" text-anchor="middle" data-ko="미탐지 — 수면 아래" data-en="NO CONTACT — BELOW THE SURFACE">미탐지 — 수면 아래</text>
+                  <text class="ss-tag t-ford" x="500" y="82" text-anchor="middle" data-ko="수면 접촉" data-en="SURFACE CONTACTS">수면 접촉</text>
+                </g>
+
+                <g class="ss-trident" aria-hidden="true">
+                  <line class="tr-horizon" x1="660" y1="36" x2="1000" y2="36"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q675 300 690 -24" style="transition-delay:0ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q688 300 712 -24" style="transition-delay:45ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q700 300 734 -24" style="transition-delay:90ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q713 300 756 -24" style="transition-delay:135ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q725 300 778 -24" style="transition-delay:180ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q738 300 801 -24" style="transition-delay:225ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q750 300 823 -24" style="transition-delay:270ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q763 300 845 -24" style="transition-delay:315ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q775 300 867 -24" style="transition-delay:360ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q788 300 889 -24" style="transition-delay:405ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q801 300 911 -24" style="transition-delay:450ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q813 300 933 -24" style="transition-delay:495ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q826 300 955 -24" style="transition-delay:540ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q838 300 977 -24" style="transition-delay:585ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q851 300 999 -24" style="transition-delay:630ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q863 300 1022 -24" style="transition-delay:675ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q876 300 1044 -24" style="transition-delay:720ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q888 300 1066 -24" style="transition-delay:765ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q901 300 1088 -24" style="transition-delay:810ms"/>
+                  <path class="ss-arc" pathLength="1" d="M640 556 Q914 300 1110 -24" style="transition-delay:855ms"/>
+                  <text class="tr-head" x="24" y="60">20 × Trident II D5</text>
+                  <text class="tr-sub" x="24" y="94" data-ko="공개 사거리 7,400 km 이상" data-en="PUBLISHED RANGE 7,400 km+">공개 사거리 7,400 km 이상</text>
+                </g>
+              </svg>
+            </div>
+            <ul class="rl sea-legend">
+              <li class="l1"><i></i><b>FORD</b><span>337 m</span></li>
+              <li class="l2"><i></i><b>VIRGINIA</b><span>115 m</span></li>
+              <li class="l3"><i></i><b>OHIO</b><span>170 m</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <nav class="sc-dots" aria-label="Steps">
+          <button type="button" class="is-on" data-go="0"><span data-ko="01 수면" data-en="01 SURFACE" data-es="01 SUPERFICIE" data-fr="01 SURFACE" data-id="01 PERMUKAAN">01 수면</span></button>
+          <button type="button" data-go="1"><span data-ko="02 수심" data-en="02 DEPTH" data-es="02 PROFUNDIDAD" data-fr="02 PROFONDEUR" data-id="02 KEDALAMAN">02 수심</span></button>
+          <button type="button" data-go="2"><span data-ko="03 레이더" data-en="03 RADAR" data-es="03 RADAR" data-fr="03 RADAR" data-id="03 RADAR">03 레이더</span></button>
+          <button type="button" data-go="3"><span data-ko="04 사거리" data-en="04 RANGE" data-es="04 ALCANCE" data-fr="04 PORTÉE" data-id="04 JANGKAUAN">04 사거리</span></button>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="passage read">
+    <p class="pk">THE LAW OF THE SEA</p>
+    <p class="reveal" data-ko="항공모함 전단은 바다 위에 국경을 그린다. 337 m의 갑판은 하루 160소티의 항공기를 띄우고, 전단 전체가 하나의 이동 기지가 된다. 그러나 그 기지가 지배하는 바다에도 구멍은 있다. 수면 아래다." data-en="A carrier strike group draws a border on the sea. A 337 m deck launches 160 sorties a day, and the whole group becomes one moving base. Yet even the sea it rules has a hole. It is below the surface.">항공모함 전단은 바다 위에 국경을 그린다. 337 m의 갑판은 하루 160소티의 항공기를 띄우고, 전단 전체가 하나의 이동 기지가 된다. 그러나 그 기지가 지배하는 바다에도 구멍은 있다. 수면 아래다.</p>
+    <p class="reveal" data-ko="잠수함은 그 구멍으로 들어온다. 버지니아급은 135명이 115 m의 배에 타고, 오하이오급은 155명이 170 m의 배에 탄다. 항공모함의 약 4,300명과 비교하면, 보이지 않는 쪽은 훨씬 적은 사람으로 훨씬 큰 억지를 만든다." data-en="A submarine enters through that hole. The Virginia class carries 135 people in a 115 m boat; the Ohio class carries 155 in 170 m. Against the carrier’s 4,300, the unseen side builds far greater deterrence with far fewer people.">잠수함은 그 구멍으로 들어온다. 버지니아급은 135명이 115 m의 배에 타고, 오하이오급은 155명이 170 m의 배에 탄다. 항공모함의 약 4,300명과 비교하면, 보이지 않는 쪽은 훨씬 적은 사람으로 훨씬 큰 억지를 만든다.</p>
+    <blockquote class="pull reveal" data-ko="보이는 힘은 적을 막는다. <span>보이지 않는 힘은 적이 함부로 움직이지 못하게 한다.</span>" data-en="Visible power stops an enemy. <span>Invisible power leaves the enemy unable to move.</span>">보이는 힘은 적을 막는다. <span>보이지 않는 힘은 적이 함부로 움직이지 못하게 한다.</span></blockquote>
+    <p class="reveal" data-ko="그래서 바다의 법칙은 이렇게 끝난다. 항공모함이 ‘보여 주는’ 억지라면, 핵잠수함은 ‘보이지 않는’ 억지다. 그리고 두 번째가 첫 번째보다 오래 살아남는다." data-en="So the law of the sea ends like this. A carrier is deterrence you can see. A nuclear submarine is deterrence you cannot. And the second outlives the first.">그래서 바다의 법칙은 이렇게 끝난다. 항공모함이 ‘보여 주는’ 억지라면, 핵잠수함은 ‘보이지 않는’ 억지다. 그리고 두 번째가 첫 번째보다 오래 살아남는다.</p>
+  </div>
+
+  <!-- ===== NAVAL COMPARATOR ===== -->
+  <section class="cmp" id="cmp">
+    <div class="wide">
+      <header class="cmp-head">
+        <p class="eyebrow"><span class="ey-line" aria-hidden="true"></span><span>NAVAL COMPARATOR</span><span class="ey-line" aria-hidden="true"></span></p>
+        <h3 data-ko="세 척의 바다 — 탭을 눌러 비교하세요" data-en="Three ships, one sea — tap to compare" data-es="Tres barcos, un mar — toca para comparar" data-fr="Trois navires, une mer — touchez pour comparer" data-id="Tiga kapal, satu laut — ketuk untuk membandingkan">세 척의 바다 — 탭을 눌러 비교하세요</h3>
+        <p class="cmp-sub" data-ko="함급 탭을 고르고, 지표를 눌러 세 함급을 나란히 세워 보세요. 맨 아래 슬라이더로는 같은 예산에 무엇이 들어오는지 계산할 수 있습니다." data-en="Pick a class tab, then tap a metric to line all three up side by side. The slider below shows what the same budget buys." data-es="Elige una pestaña de clase y toca una métrica para alinear las tres. El deslizador de abajo muestra qué compra el mismo presupuesto." data-fr="Choisissez un onglet de classe, puis touchez une métrique pour aligner les trois. Le curseur ci-dessous montre ce qu’achète le même budget." data-id="Pilih tab kelas, lalu ketuk metrik untuk menjajarkan ketiganya. Penggeser di bawah menunjukkan apa yang dibeli anggaran yang sama.">함급 탭을 고르고, 지표를 눌러 세 함급을 나란히 세워 보세요. 맨 아래 슬라이더로는 같은 예산에 무엇이 들어오는지 계산할 수 있습니다.</p>
+      </header>
+
+      <div class="cmp-tabs" role="tablist" aria-label="Ship selector">
+        <button type="button" class="ctab is-on" role="tab" data-ship="ford" aria-selected="true"><i></i><span data-ko="제럴드 R. 포드급" data-en="Gerald R. Ford">제럴드 R. 포드급</span><small>CVN-78</small></button>
+        <button type="button" class="ctab" role="tab" data-ship="virginia" aria-selected="false"><i></i><span data-ko="버지니아급" data-en="Virginia">버지니아급</span><small>SSN-774</small></button>
+        <button type="button" class="ctab" role="tab" data-ship="ohio" aria-selected="false"><i></i><span data-ko="오하이오급" data-en="Ohio">오하이오급</span><small>SSBN-726</small></button>
+      </div>
+
+      <div class="cmp-panel" id="cmpPanel" data-ship="ford" role="tabpanel">
+        <div class="cmp-vis" id="cmpVis"></div>
+        <div class="cmp-info">
+          <div class="cmp-name"><h4 id="cmpName"></h4><span class="cmp-nat" id="cmpNat"></span></div>
+          <p class="cmp-role" id="cmpRole"></p>
+          <div class="cmp-rows" id="cmpRows"></div>
+        </div>
+      </div>
+
+      <div class="cmp-bars">
+        <div class="cb-head">
+          <span class="cb-title" data-ko="숫자로 보는 세 함급" data-en="Three ships by the numbers" data-es="Tres barcos en cifras" data-fr="Trois navires en chiffres" data-id="Tiga kapal dalam angka">숫자로 보는 세 함급</span>
+          <div class="metric-chips" id="cmpChips"></div>
+        </div>
+        <div class="cb-list" id="cmpList"></div>
+      </div>
+
+      <div class="cmp-budget">
+        <div class="bg-head">
+          <span class="bg-title" data-ko="같은 돈으로 — 예산 슬라이더" data-en="For the same budget — slider" data-es="Por el mismo presupuesto — deslizador" data-fr="Pour le même budget — curseur" data-id="Untuk anggaran yang sama — penggeser">같은 돈으로 — 예산 슬라이더</span>
+          <output class="bg-out" id="bgOut">$13.0B</output>
+        </div>
+        <input class="budget" id="budget" type="range" min="2" max="40" step="0.1" value="13" aria-label="Budget in billions of dollars">
+        <div class="bg-list" id="bgList"></div>
+        <p class="bg-note" data-ko="공개 추정 단가(연도 기준 상이)로 단순 계산한 참고용 수치입니다. 실제 계약·운용 비용과 다릅니다." data-en="For illustration only, computed from public estimated unit costs (different budget years). Actual contract and operating costs differ.">공개 추정 단가(연도 기준 상이)로 단순 계산한 참고용 수치입니다. 실제 계약·운용 비용과 다릅니다.</p>
+      </div>
+
+      <p class="src" data-ko="출처: 미 해군·제너럴 다이내믹스·뉴포트 뉴스 조선소·록히드마틴 공개 자료 및 공개 위키 대표값(2026. 12). 단가는 연도와 기준이 달라 approx.로 표기하며, 실제 계약가와 다를 수 있습니다." data-en="Sources: published data from the U.S. Navy, General Dynamics, Newport News Shipbuilding and Lockheed Martin, plus public wiki reference values (Dec 2026). Costs are approx. and mix budget years; actual contract prices differ.">출처: 미 해군·제너럴 다이내믹스·뉴포트 뉴스 조선소·록히드마틴 공개 자료 및 공개 위키 대표값(2026. 12). 단가는 연도와 기준이 달라 approx.로 표기하며, 실제 계약가와 다를 수 있습니다.</p>
+    </div>
+  </section>
+</section>
+<!-- ============ ACT 4 · SPEC LAB ============ -->
+<section class="lab" id="lab">
+  <header class="act-head">
+    <p class="eyebrow">
+      <span class="ey-line" aria-hidden="true"></span>
+      <span>CBC INTELLIGENCE</span>
+      <span class="ey-line" aria-hidden="true"></span>
+    </p>
+    <p class="act-kicker" data-ko="제4막 — 스펙 랩" data-en="ACT IV — SPEC LAB" data-es="ACTO IV — LAB DE FICHAS" data-fr="ACTE IV — LABO DES FICHES" data-id="BABAK IV — LAB SPESIFIKASI">제4막 — 스펙 랩</p>
+    <h2 data-ko="직접 만져 보는, 여섯 무기." data-en="Six weapons, in your hands." data-es="Seis armas, en tus manos." data-fr="Six armes, entre vos mains." data-id="Enam senjata, di tangan Anda.">직접 만져 보는, 여섯 무기.</h2>
+    <p class="act-sub" data-ko="하늘의 세 기체와 바다의 세 함급 — 필터를 고르고, 최대 셋까지 나란히 세워 보세요." data-en="Three fighters in the sky, three ships at sea — filter, then line up to three side by side." data-es="Tres cazas en el cielo, tres barcos en el mar — filtra y alinea hasta tres." data-fr="Trois chasseurs dans le ciel, trois navires en mer — filtrez et alignez-en jusqu’à trois." data-id="Tiga jet di langit, tiga kapal di laut — saring, lalu sejajarkan hingga tiga.">하늘의 세 기체와 바다의 세 함급 — 필터를 고르고, 최대 셋까지 나란히 세워 보세요.</p>
+  </header>
+
+  <div class="wide">
+    <div class="lab-bar">
+      <div class="seg" role="group" aria-label="Domain filter">
+        <button type="button" class="seg-btn is-on" data-filter="all"><span data-ko="전체 6" data-en="All 6" data-es="Todos 6" data-fr="Tous 6" data-id="Semua 6">전체 6</span></button>
+        <button type="button" class="seg-btn" data-filter="air"><span data-ko="하늘 · 전투기 3" data-en="Sky · Fighters 3" data-es="Cielo · Cazas 3" data-fr="Ciel · Chasseurs 3" data-id="Langit · Jet 3">하늘 · 전투기 3</span></button>
+        <button type="button" class="seg-btn" data-filter="sea"><span data-ko="바다 · 해군 3" data-en="Sea · Navy 3" data-es="Mar · Armada 3" data-fr="Mer · Marine 3" data-id="Laut · AL 3">바다 · 해군 3</span></button>
+      </div>
+      <div class="unit" role="group" aria-label="Units">
+        <button type="button" class="unit-btn is-on" data-unit="metric">m · km · t</button>
+        <button type="button" class="unit-btn" data-unit="imperial">ft · mi · ton</button>
+      </div>
+    </div>
+
+    <div class="chips" id="platChips"></div>
+    <p class="lab-hint" data-ko="카드를 눌러 최대 3개까지 선택하세요. 선택이 바뀌면 아래 비교가 바로 갱신됩니다." data-en="Tap cards to select up to three. The comparison below updates instantly.">카드를 눌러 최대 3개까지 선택하세요. 선택이 바뀌면 아래 비교가 바로 갱신됩니다.</p>
+
+    <div class="race">
+      <div class="race-head">
+        <span class="race-title" data-ko="지표 레이스" data-en="Metric race" data-es="Carrera de métricas" data-fr="Course aux métriques" data-id="Adu metrik">지표 레이스</span>
+        <div class="metric-chips" id="labChips"></div>
+      </div>
+      <p class="race-metric" id="raceMetric"></p>
+      <div class="race-bars" id="raceBars"></div>
+    </div>
+
+    <div class="matrix-wrap">
+      <table class="matrix" id="matrix"></table>
+    </div>
+
+    <p class="src" data-ko="출처: 미 공군·록히드마틴·로소보로넥스포트·중국항공공업그룹·미 해군·제너럴 다이내믹스 공개 자료 및 공개 위키 대표값(2026. 12). 자료마다 수치가 달라 일부는 추정치(approx.)로 표기합니다." data-en="Sources: published data from the U.S. Air Force, Lockheed Martin, Rosoboronexport, AVIC, the U.S. Navy and General Dynamics, plus public wiki reference values (Dec 2026). Figures vary between sources; some are estimates (approx.).">출처: 미 공군·록히드마틴·로소보로넥스포트·중국항공공업그룹·미 해군·제너럴 다이내믹스 공개 자료 및 공개 위키 대표값(2026. 12). 자료마다 수치가 달라 일부는 추정치(approx.)로 표기합니다.</p>
+  </div>
+</section>
+
+<!-- ============ ACT 5 · EPILOGUE ============ -->
+<section class="epilogue" id="epilogue">
+  <header class="act-head">
+    <p class="eyebrow">
+      <span class="ey-line" aria-hidden="true"></span>
+      <span>CBC INTELLIGENCE</span>
+      <span class="ey-line" aria-hidden="true"></span>
+    </p>
+    <p class="act-kicker" data-ko="제5막 — 에필로그" data-en="ACT V — EPILOGUE" data-es="ACTO V — EPÍLOGO" data-fr="ACTE V — ÉPILOGUE" data-id="BABAK V — EPILOG">제5막 — 에필로그</p>
+    <h2 data-ko="쓰이지 않은 무기가 가장 강하다" data-en="The strongest weapon is never fired" data-es="El arma más fuerte nunca se dispara" data-fr="L’arme la plus puissante ne tire jamais" data-id="Senjata terkuat tak pernah ditembakkan">쓰이지 않은 무기가 가장 강하다</h2>
+    <p class="act-sub" data-ko="세 개의 법칙을 지나, 우리는 다음 무대를 예약한다." data-en="Past the three laws, we book the next arena." data-es="Tras las tres leyes, reservamos el siguiente escenario." data-fr="Après les trois lois, nous réservons la scène suivante." data-id="Melewati tiga hukum, kami memesan arena berikutnya.">세 개의 법칙을 지나, 우리는 다음 무대를 예약한다.</p>
+  </header>
+
+  <div class="read">
+    <p class="reveal" data-ko="세 개의 법칙을 다시 읽는다. 하늘은 먼저 보는 쪽이 이긴다. 바다는 보이지 않는 쪽이 이긴다. 그리고 한 방의 법칙은 — 쓰지 않는 쪽이 이긴다. 인류가 만든 가장 강한 무기는 결국, 한 번도 발사되지 않은 무기다. 이 문장을 확인하는 데 3,300년이 걸렸다." data-en="Read the three laws again. In the sky, the side that sees first wins. At sea, the side that cannot be seen wins. And the law of the single strike — the side that never fires wins. In the end, the most powerful weapon humanity ever built is the one that was never launched. It took 3,300 years to confirm that sentence.">세 개의 법칙을 다시 읽는다. 하늘은 먼저 보는 쪽이 이긴다. 바다는 보이지 않는 쪽이 이긴다. 그리고 한 방의 법칙은 — 쓰지 않는 쪽이 이긴다. 인류가 만든 가장 강한 무기는 결국, 한 번도 발사되지 않은 무기다. 이 문장을 확인하는 데 3,300년이 걸렸다.</p>
+    <p class="bridge reveal" data-ko="그러나 총과 함정의 시대를 넘어, 오늘날 사람을 살리고 밥줄을 쥐는 가장 거대한 무기는 <b>경제</b>이자 <b>기업</b>입니다. 그 모든 전쟁이 담긴 공간이 <b>우주</b>라면, 이제 우리는 그 법칙이 작동하는 현실로 건너갑니다." data-en="But beyond the age of guns and warships, the greatest weapon of our time — the one that keeps people alive and holds their livelihoods — is the <b>economy</b>, and the <b>company</b>. If <b>space</b> is the arena that holds every war, we now cross into the reality where that law actually works.">그러나 총과 함정의 시대를 넘어, 오늘날 사람을 살리고 밥줄을 쥐는 가장 거대한 무기는 <b>경제</b>이자 <b>기업</b>입니다. 그 모든 전쟁이 담긴 공간이 <b>우주</b>라면, 이제 우리는 그 법칙이 작동하는 현실로 건너갑니다.</p>
+  </div>
+
+  <div class="wide">
+    <div class="ch-wrap">
+      <p class="ch-title" data-ko="CBC INTELLIGENCE · 세 개의 채널" data-en="CBC INTELLIGENCE · THREE CHANNELS" data-es="CBC INTELLIGENCE · TRES CANALES" data-fr="CBC INTELLIGENCE · TROIS CHAÎNES" data-id="CBC INTELLIGENCE · TIGA SALURAN">CBC INTELLIGENCE · 세 개의 채널</p>
+      <div class="channels">
+        <a class="ch-card reveal" href="https://www.youtube.com/@CBCNEWSCOREA" target="_blank" rel="noopener">
+          <span class="ch-kicker">CHANNEL 01</span>
+          <span class="ch-name">단박 CBC</span>
+          <span class="ch-en">DANBAK CBC</span>
+          <span class="ch-desc" data-ko="매일의 뉴스, 가장 빠른 현장." data-en="Daily news, the fastest on the ground." data-es="Noticias diarias, lo más rápido en el terreno." data-fr="L’actualité quotidienne, au plus près du terrain." data-id="Berita harian, tercepat di lapangan.">매일의 뉴스, 가장 빠른 현장.</span>
+          <span class="ch-go" data-ko="YouTube에서 보기 →" data-en="Watch on YouTube →" data-es="Ver en YouTube →" data-fr="Voir sur YouTube →" data-id="Tonton di YouTube →">YouTube에서 보기 →</span>
+        </a>
+        <a class="ch-card reveal" href="https://www.youtube.com/@CBCNEWS_World" target="_blank" rel="noopener">
+          <span class="ch-kicker">CHANNEL 02</span>
+          <span class="ch-name">월드 CBC</span>
+          <span class="ch-en">CBC WORLD 4K</span>
+          <span class="ch-desc" data-ko="4K로 기록하는 세계 — 다큐멘터리와 글로벌 스토리." data-en="The world, recorded in 4K — documentaries and global stories." data-es="El mundo grabado en 4K — documentales e historias globales." data-fr="Le monde enregistré en 4K — documentaires et récits mondiaux." data-id="Dunia yang direkam dalam 4K — dokumenter dan kisah global.">4K로 기록하는 세계 — 다큐멘터리와 글로벌 스토리.</span>
+          <span class="ch-go" data-ko="YouTube에서 보기 →" data-en="Watch on YouTube →" data-es="Ver en YouTube →" data-fr="Voir sur YouTube →" data-id="Tonton di YouTube →">YouTube에서 보기 →</span>
+        </a>
+        <a class="ch-card reveal" href="https://www.youtube.com/@CBC_DeepWorld4K" target="_blank" rel="noopener">
+          <span class="ch-kicker">CHANNEL 03</span>
+          <span class="ch-name">CGN</span>
+          <span class="ch-en">CBC GLOBAL NEWS</span>
+          <span class="ch-desc" data-ko="영어로 전하는 24시간 글로벌 뉴스." data-en="Global news in English, around the clock." data-es="Noticias globales en inglés, las 24 horas." data-fr="L’actualité mondiale en anglais, 24 h/24." data-id="Berita global dalam bahasa Inggris, sepanjang hari.">영어로 전하는 24시간 글로벌 뉴스.</span>
+          <span class="ch-go" data-ko="YouTube에서 보기 →" data-en="Watch on YouTube →" data-es="Ver en YouTube →" data-fr="Voir sur YouTube →" data-id="Tonton di YouTube →">YouTube에서 보기 →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="next-slab">
+      <p class="ch-title" data-ko="다음 특집" data-en="NEXT — SPECIAL REPORTS" data-es="PRÓXIMOS ESPECIALES" data-fr="À VENIR" data-id="LAPORAN BERIKUTNYA">다음 특집</p>
+      <div class="next-cards">
+        <article class="next-card reveal" data-n="1">
+          <span class="next-n">EP.02 · 2026. 12. 27.</span>
+          <h4 data-ko="보이저 1호 — 모든 것을 담는 공간" data-en="Voyager 1 — the space that holds everything" data-es="Voyager 1 — el espacio que lo contiene todo" data-fr="Voyager 1 — l’espace qui contient tout" data-id="Voyager 1 — ruang yang memuat segalanya">보이저 1호 — 모든 것을 담는 공간</h4>
+          <p data-ko="240억 킬로미터 밖에서, 인류는 아직 ‘안녕’이라고 말하고 있다. 태양계의 끝을 넘어선 첫 번째 물체." data-en="Twenty-four billion kilometres away, humanity is still saying hello. The first object beyond the edge of the solar system." data-es="A veinticuatro mil millones de kilómetros, la humanidad sigue diciendo «hola». El primer objeto más allá del borde del sistema solar." data-fr="À vingt-quatre milliards de kilomètres, l’humanité dit encore bonjour. Le premier objet au-delà du bord du système solaire." data-id="Dua puluh empat miliar kilometer jauhnya, umat manusia masih menyapa. Objek pertama di luar tepi tata surya.">240억 킬로미터 밖에서, 인류는 아직 ‘안녕’이라고 말하고 있다. 태양계의 끝을 넘어선 첫 번째 물체.</p>
+          <span class="next-when">2026. 12. 27. · SPACE</span>
+        </article>
+        <article class="next-card reveal" data-n="2">
+          <span class="next-n">EP.03 · FLAGSHIP SERIES</span>
+          <h4 data-ko="한국 50대 기업 해부 1호 — 삼성에게 미래를 묻는다" data-en="Anatomy of Korea’s 50 Largest Companies, No. 1 — Asking Samsung About the Future" data-es="Anatomía de las 50 mayores empresas de Corea, n.º 1 — Preguntamos a Samsung por el futuro" data-fr="Anatomie des 50 plus grandes entreprises coréennes, n° 1 — Demander l’avenir à Samsung" data-id="Bedah 50 Perusahaan Terbesar Korea, No. 1 — Bertanya kepada Samsung tentang Masa Depan">한국 50대 기업 해부 1호 — 삼성에게 미래를 묻는다</h4>
+          <p data-ko="경제와 기업 — 가장 강력한 무기가 작동하는 현실. 대한민국 경제의 심장부터 해부한다." data-en="The economy and the company — the reality where the greatest weapon operates. We begin with the heart of the Korean economy." data-es="La economía y la empresa — la realidad donde opera el arma más poderosa. Empezamos por el corazón de la economía coreana." data-fr="L’économie et l’entreprise — la réalité où opère l’arme la plus puissante. Nous commençons par le cœur de l’économie coréenne." data-id="Ekonomi dan perusahaan — realitas tempat senjata terkuat beroperasi. Kami mulai dari jantung ekonomi Korea.">경제와 기업 — 가장 강력한 무기가 작동하는 현실. 대한민국 경제의 심장부터 해부한다.</p>
+          <span class="next-when">COMING NEXT · ECONOMY</span>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div class="epilogue-close">
+    <blockquote class="pull" data-ko="인류가 만든 가장 강한 무기는 결국, <span>한 번도 발사되지 않은 무기</span>다." data-en="The most powerful weapon humanity ever built is, in the end, <span>the one that was never launched.</span>">인류가 만든 가장 강한 무기는 결국, <span>한 번도 발사되지 않은 무기</span>다.</blockquote>
+    <p class="credit-line">By CBC INTELLIGENCE · Inaugural Special Report · 2026</p>
+    <a class="back-top" href="#top" data-ko="↑ 맨 위로" data-en="↑ BACK TO TOP" data-es="↑ VOLVER ARRIBA" data-fr="↑ RETOUR EN HAUT" data-id="↑ KEMBALI KE ATAS">↑ 맨 위로</a>
+  </div>
+
+  <footer class="foot">
+    <span>© 2026 CBC INTELLIGENCE</span>
+    <span>INAUGURAL EDITION · 2026. 12. 26. 00:00 KST</span>
+    <a href="../">← CBC INTELLIGENCE</a>
+  </footer>
+</section>
+<script>
+(function(){
+  'use strict';
+
+  /* ================= i18n core ================= */
+  var LANGS = ['ko','en','es','fr','id'];
+  var lang = 'ko';
+
+  function S(o){
+    if (o === null || o === undefined) return '';
+    if (typeof o === 'string' || typeof o === 'number') return String(o);
+    var v = o[lang];
+    if (v === undefined) v = o.en;
+    if (v === undefined) v = o.ko;
+    return v === undefined ? '' : v;
+  }
+  function T(key){
+    var o = UI[key];
+    if (!o) return key;
+    var v = o[lang];
+    if (v === undefined) v = o.en;
+    if (v === undefined) v = o.ko;
+    return v === undefined ? key : v;
+  }
+  function L(o){ return S(o); }
+
+  var UI = {
+    metricCol:{ko:'지표',en:'METRIC',es:'MÉTRICA',fr:'MÉTRIQUE',id:'METRIK'},
+    grpCommon:{ko:'공통 지표',en:'COMMON',es:'COMÚN',fr:'COMMUN',id:'UMUM'},
+    grpAir:{ko:'하늘 지표 — 전투기',en:'SKY — FIGHTERS',es:'CIELO — CAZAS',fr:'CIEL — CHASSEURS',id:'LANGIT — JET'},
+    grpSea:{ko:'바다 지표 — 해군',en:'SEA — NAVY',es:'MAR — ARMADA',fr:'MER — MARINE',id:'LAUT — ANGKATAN LAUT'},
+    notPub:{ko:'비공개',en:'Not published',es:'No publicado',fr:'Non publié',id:'Tidak dipublikasikan'},
+    shipsUnit:{ko:'척',en:'ships',es:'barcos',fr:'navires',id:'kapal'},
+    raceMetric:{ko:'선택한 지표를 고르면 세 막대가 그 지표로 다시 그려집니다.',en:'Pick a metric and the bars are redrawn for it.',es:'Elige una métrica y las barras se redibujan para ella.',fr:'Choisissez une métrique et les barres sont redessinées.',id:'Pilih metrik dan batang digambar ulang untuknya.'},
+    lengthUnit:{ko:'m',en:'m',es:'m',fr:'m',id:'m'}
+  };
+
+  var ROW_LABELS = {
+    length:{ko:'전장',en:'Length',es:'Eslora',fr:'Longueur',id:'Panjang'},
+    crew:{ko:'승무원',en:'Crew',es:'Tripulación',fr:'Équipage',id:'Awak'},
+    year:{ko:'첫 비행 · 취역',en:'First flight · commissioned',es:'Primer vuelo · alta',fr:'Premier vol · mise en service',id:'Terbang pertama · bertugas'},
+    cost:{ko:'공개 추정 단가',en:'Est. unit cost (public)',es:'Coste unitario est. (público)',fr:'Coût unitaire est. (public)',id:'Perkiraan biaya unit (publik)'},
+    speed:{ko:'최고 속도',en:'Max speed',es:'Velocidad máxima',fr:'Vitesse max',id:'Kecepatan maks'},
+    sc:{ko:'초음속 순항',en:'Supercruise',es:'Supercrucero',fr:'Supercroisière',id:'Supercruise'},
+    combat:{ko:'작전 반경',en:'Combat radius',es:'Radio de combate',fr:'Rayon d’action',id:'Radius tempur'},
+    ferry:{ko:'항속 거리',en:'Ferry range',es:'Alcance de traslado',fr:'Rayon de convoyage',id:'Jangkauan feri'},
+    ceiling:{ko:'실용 상한',en:'Service ceiling',es:'Techo de servicio',fr:'Plafond pratique',id:'Ketinggian layanan'},
+    thrust:{ko:'엔진 추력',en:'Thrust',es:'Empuje',fr:'Poussée',id:'Daya dorong'},
+    arms:{ko:'무장',en:'Armament',es:'Armamento',fr:'Armement',id:'Persenjataan'},
+    disp:{ko:'배수량',en:'Displacement',es:'Desplazamiento',fr:'Déplacement',id:'Perpindahan'},
+    speedKn:{ko:'속도',en:'Speed',es:'Velocidad',fr:'Vitesse',id:'Kecepatan'},
+    prop:{ko:'추진',en:'Propulsion',es:'Propulsión',fr:'Propulsion',id:'Propulsi'},
+    depth:{ko:'공개 시험 심도',en:'Published test depth',es:'Profundidad de prueba',fr:'Profondeur d’essai',id:'Kedalaman uji'},
+    stealth:{ko:'은밀성',en:'Stealth',es:'Sigilo',fr:'Discrétion',id:'Siluman'},
+    endurance:{ko:'작전 지속성',en:'Endurance',es:'Autonomía',fr:'Endurance',id:'Ketahanan'},
+    deter:{ko:'억지력 · 무장',en:'Deterrence · armament',es:'Disuasión · armamento',fr:'Dissuasion · armement',id:'Deterensi · persenjataan'},
+    costRow:{ko:'공개 추정 건조비용',en:'Est. unit cost (public)',es:'Coste unitario est. (público)',fr:'Coût unitaire est. (public)',id:'Perkiraan biaya unit (publik)'}
+  };
+
+  /* ================= PLATFORM DATA (public representative values) ================= */
+  var P = {
+    f22: {
+      key:'f22', group:'air', code:'F-22', sil:'#sil-f22', viewBox:'-40 0 80 100',
+      name:{ko:'F-22 RAPTOR', en:'F-22 RAPTOR'},
+      chipName:{ko:'F-22 랩터', en:'F-22 Raptor'},
+      chipTag:{ko:'미국 · 5세대', en:'USA · 5th gen'},
+      nation:{ko:'미국 · 미 공군', en:'United States · USAF'},
+      role:{ko:'세계 최초의 5세대 스텔스 전투기 — 공중 우세', en:'The world’s first 5th-gen stealth fighter — air dominance'},
+      length:18.92, crew:1, year:1997, costM:143,
+      mach:2.25, kmh:2414, sc:1.76, combat:850, ferry:3220, ceiling:20000,
+      thrust:{ko:'2 × 160 kN (후연)', en:'2 × 160 kN (afterburner)'},
+      arms:{ko:'내부 무장실 — 공대공 미사일 8발급', en:'Internal bay — 8 air-to-air missiles class'},
+      yearText:{ko:'1997 (첫 비행) · 2005 실전 배치', en:'1997 (first flight) · 2005 in service'},
+      costText:{ko:'약 $143M (FY2009)', en:'≈$143M (FY2009)'},
+      speedText:{ko:'마하 2.25 · 2,414 km/h', en:'Mach 2.25 · 2,414 km/h'}
+    },
+    su57: {
+      key:'su57', group:'air', code:'Su-57', sil:'#sil-su57', viewBox:'-39 0 78 100',
+      name:{ko:'Su-57', en:'Su-57'},
+      chipName:{ko:'Su-57', en:'Su-57'},
+      chipTag:{ko:'러시아 · 5세대', en:'Russia · 5th gen'},
+      nation:{ko:'러시아', en:'Russia'},
+      role:{ko:'러시아의 5세대 스텔스 다목적 전투기', en:'Russia’s 5th-gen stealth multirole fighter'},
+      length:20.1, crew:1, year:2010, costM:40,
+      mach:2.0, kmh:2135, sc:1.3, combat:1250, ferry:4000, ceiling:18800,
+      thrust:{ko:'2 × 142 kN (후연)', en:'2 × 142 kN (afterburner)'},
+      arms:{ko:'내부 무장실 + 외부 하드포인트', en:'Internal bay + external hardpoints'},
+      yearText:{ko:'2010 (첫 비행)', en:'2010 (first flight)'},
+      costText:{ko:'약 $40M (수출가 추정)', en:'≈$40M (export est.)'},
+      speedText:{ko:'마하 2.0 · 2,135 km/h', en:'Mach 2.0 · 2,135 km/h'}
+    },
+    j20: {
+      key:'j20', group:'air', code:'J-20', sil:'#sil-j20', viewBox:'-35 0 70 100',
+      name:{ko:'J-20', en:'J-20'},
+      chipName:{ko:'J-20', en:'J-20'},
+      chipTag:{ko:'중국 · 5세대', en:'China · 5th gen'},
+      nation:{ko:'중국 · 인민해방군 공군', en:'China · PLAAF'},
+      role:{ko:'중국의 5세대 스텔스 전투기 — 대형 델타익', en:'China’s 5th-gen stealth fighter — large delta wing'},
+      length:21.2, crew:1, year:2011, costM:110,
+      mach:2.0, kmh:2130, sc:null, combat:2000, ferry:5500, ceiling:20000,
+      thrust:{ko:'2 × WS-10C (142–147 kN)', en:'2 × WS-10C (142–147 kN)'},
+      arms:{ko:'내부 무장실 — 공대공 미사일', en:'Internal bay — air-to-air missiles'},
+      yearText:{ko:'2011 (첫 비행)', en:'2011 (first flight)'},
+      costText:{ko:'약 $110M (추정)', en:'≈$110M (est.)'},
+      speedText:{ko:'마하 2.0 · 2,130 km/h', en:'Mach 2.0 · 2,130 km/h'}
+    },
+    ford: {
+      key:'ford', group:'sea', code:'CVN-78', sil:'#sil-ford', viewBox:'-6 -72 350 92',
+      name:{ko:'제럴드 R. 포드급 항공모함', en:'Gerald R. Ford-class aircraft carrier'},
+      chipName:{ko:'포드급', en:'Ford class'},
+      chipTag:{ko:'CVN · 항공모함', en:'CVN · carrier'},
+      shortName:{ko:'포드급', en:'Ford'},
+      nation:{ko:'미국 · 미 해군', en:'United States · U.S. Navy'},
+      role:{ko:'수면 위의 힘 — 이동하는 비행장', en:'Power above the surface — a moving airfield'},
+      length:337, crew:4300, year:2017, costM:12998,
+      disp:100000, speedKn:30, depth:null,
+      yearText:{ko:'2017 (취역)', en:'2017 (commissioned)'},
+      costText:{ko:'약 $130억 (FY2018)', en:'≈$13.0B (FY2018)'},
+      dispText:{ko:'약 100,000 톤 (만재)', en:'≈100,000 t (full load)'},
+      speedText:{ko:'30노트 이상', en:'30+ knots'},
+      speedShort:{ko:'30노트+', en:'30+ kn'},
+      prop:{ko:'원자로 2기 A1B · 4축', en:'2 × A1B reactors · 4 shafts'},
+      stealth:{ko:'낮음 — 10만 톤의 레이더 표적', en:'Low — a 100,000-ton radar target'},
+      endurance:{ko:'50년 수명 · 항속 거리 제한 없음', en:'50-year service life · unlimited range'},
+      deter:{ko:'재래식 전력 투사 — 항공기 75기 이상', en:'Conventional power projection — 75+ aircraft'},
+      costRow:{ko:'약 $130억 (FY2018, 1번함)', en:'≈$13.0B (FY2018, lead ship)'},
+      badges:{ko:['CVN-78','원자로 2기 A1B','항공기 75기 이상'], en:['CVN-78','2 × A1B reactors','75+ aircraft']}
+    },
+    virginia: {
+      key:'virginia', group:'sea', code:'SSN-774', sil:'#sil-va', viewBox:'-6 -20 128 30',
+      name:{ko:'버지니아급 공격 핵잠수함', en:'Virginia-class attack submarine'},
+      chipName:{ko:'버지니아급', en:'Virginia class'},
+      chipTag:{ko:'SSN · 공격원잠', en:'SSN · attack sub'},
+      shortName:{ko:'버지니아급', en:'Virginia'},
+      nation:{ko:'미국 · 미 해군', en:'United States · U.S. Navy'},
+      role:{ko:'보이지 않는 힘 — 공격 원잠', en:'The unseen power — attack submarine'},
+      length:115, crew:135, year:2004, costM:4300,
+      disp:7900, speedKn:25, depth:240,
+      yearText:{ko:'2004 (취역)', en:'2004 (commissioned)'},
+      costText:{ko:'약 $43억 (2023, VPM 포함)', en:'≈$4.3B (2023, with VPM)'},
+      dispText:{ko:'수중 7,900톤 · Block V 10,200톤', en:'7,900 t submerged · Block V 10,200 t'},
+      speedText:{ko:'25노트 이상', en:'25+ knots'},
+      speedShort:{ko:'25노트+', en:'25+ kn'},
+      prop:{ko:'원자로 1기 S9G · 펌프젯', en:'1 × S9G reactor · pump-jet'},
+      stealth:{ko:'최상 — 수심 240 m+, 소음 미공개', en:'Highest — 240 m+, noise unpublished'},
+      endurance:{ko:'식량·정비만이 한계 — 원자로는 무제한', en:'Limited only by food and maintenance — reactor unlimited'},
+      deter:{ko:'어뢰관 25발분 · 토마호크 40발(Block V)', en:'25 torpedo-tube weapons · 40 Tomahawks (Block V)'},
+      costRow:{ko:'약 $43억 (2023, VPM 포함)', en:'≈$4.3B (2023, with VPM)'},
+      badges:{ko:['SSN-774','원자로 1기 S9G','승조원 135명'], en:['SSN-774','1 × S9G reactor','135 crew']}
+    },
+    ohio: {
+      key:'ohio', group:'sea', code:'SSBN-726', sil:'#sil-ohio', viewBox:'-6 -24 184 34',
+      name:{ko:'오하이오급 전략 핵잠수함', en:'Ohio-class ballistic-missile submarine'},
+      chipName:{ko:'오하이오급', en:'Ohio class'},
+      chipTag:{ko:'SSBN · 전략원잠', en:'SSBN · ballistic sub'},
+      shortName:{ko:'오하이오급', en:'Ohio'},
+      nation:{ko:'미국 · 미 해군', en:'United States · U.S. Navy'},
+      role:{ko:'보이지 않는 한 방 — 핵 억지력의 중추', en:'The unseen single strike — the core of nuclear deterrence'},
+      length:170, crew:155, year:1981, costM:3720,
+      disp:18750, speedKn:20, depth:240,
+      yearText:{ko:'1981 (취역)', en:'1981 (commissioned)'},
+      costText:{ko:'약 $37억 (2025년 달러 환산)', en:'≈$3.72B (2025 dollars)'},
+      dispText:{ko:'수중 18,750톤', en:'18,750 t submerged'},
+      speedText:{ko:'20노트 (공식) · 25노트 (보고)', en:'20 knots (official) · 25 (reported)'},
+      speedShort:{ko:'20노트', en:'20 kn'},
+      prop:{ko:'원자로 1기 S8G · 7엽 스크루', en:'1 × S8G reactor · 7-blade screw'},
+      stealth:{ko:'최상 — 70~90일 잠항 억지 순찰', en:'Highest — 70–90-day deterrent patrols'},
+      endurance:{ko:'70~90일 순찰 · 블루·골드 2개 승조', en:'70–90 day patrols · Blue/Gold crews'},
+      deter:{ko:'트라이던트 II D5 20발 — 핵 3축의 중추', en:'20 × Trident II D5 — the core of the triad'},
+      costRow:{ko:'약 $37억 (2025년 달러 환산)', en:'≈$3.72B (2025 dollars)'},
+      badges:{ko:['SSBN-726','원자로 1기 S8G','탄도미사일 20발'], en:['SSBN-726','1 × S8G reactor','20 SLBMs']}
+    }
+  };
+
+  var PLAT_KEYS = ['f22','su57','j20','ford','virginia','ohio'];
+  var SHIP_KEYS = ['ford','virginia','ohio'];
+  var TC = { f22:'var(--c1)', su57:'var(--c2)', j20:'var(--c3)', ford:'var(--c1)', virginia:'var(--c2)', ohio:'var(--c3)' };
+
+  /* ================= formatters ================= */
+  function fmtInt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function easeOut(t){ t = clamp(t,0,1); return 1 - Math.pow(1-t, 3); }
+  function fmtLen(m, unit){
+    if (unit === 'imperial') return fmtInt(Math.round(m * 3.28084)) + ' ft';
+    return (m < 100 ? m.toFixed(2) : String(m)) + ' m';
+  }
+  function fmtKm(km, unit){
+    if (unit === 'imperial') return fmtInt(Math.round(km * 0.621371)) + ' mi';
+    return fmtInt(km) + ' km';
+  }
+  function fmtAlt(m, unit){
+    if (unit === 'imperial') return fmtInt(Math.round(m * 3.28084)) + ' ft';
+    return fmtInt(m) + ' m';
+  }
+  function fmtMass(t, unit){
+    if (unit === 'imperial') return fmtInt(Math.round(t * 1.10231)) + ' short ton';
+    return fmtInt(t) + ' t';
+  }
+  function fmtKmh(kmh, unit){
+    if (unit === 'imperial') return fmtInt(Math.round(kmh * 0.621371)) + ' mph';
+    return fmtInt(kmh) + ' km/h';
+  }
+  function fmtKn(kn, unit){
+    if (unit === 'imperial') return Math.round(kn * 1.15078) + ' mph';
+    return kn + ' kn';
+  }
+  function fmtUSD(usdM){
+    if (usdM >= 1000) return '$' + (usdM/1000).toFixed(1) + 'B';
+    return '$' + Math.round(usdM) + 'M';
+  }
+
+  /* ================= static text i18n ================= */
+  var i18nNodes = Array.prototype.slice.call(document.querySelectorAll('[data-ko]'));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
+
+  function applyStaticLang(){
+    document.documentElement.lang = lang;
+    i18nNodes.forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v === null) v = el.getAttribute('data-en');
+      if (v === null) v = el.getAttribute('data-ko');
+      if (v === null) return;
+      if (v.indexOf('<') >= 0) el.innerHTML = v; else el.textContent = v;
+    });
+    langBtns.forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ================= SKY SCROLLYTELLING ================= */
+  var SKY_TAGS = {
+    ko:['크기 · 전장','속도 · 마하','작전 반경'],
+    en:['SIZE · LENGTH','SPEED · MACH','COMBAT RADIUS'],
+    es:['TAMAÑO · ESLORA','VELOCIDAD · MACH','RADIO DE COMBATE'],
+    fr:['DIMENSIONS · LONGUEUR','VITESSE · MACH','RAYON D’ACTION'],
+    id:['UKURAN · PANJANG','KECEPATAN · MACH','RADIUS TEMPUR']
+  };
+  var SEA_TAGS = {
+    ko:['수면 위의 도시','수면 아래의 침묵','보이지 않는 한 방','대륙을 넘는 사거리'],
+    en:['CITY ON THE SURFACE','SILENCE BENEATH','THE UNSEEN STRIKE','RANGE ACROSS A CONTINENT'],
+    es:['CIUDAD EN LA SUPERFICIE','SILENCIO BAJO EL MAR','EL GOLPE INVISIBLE','ALCANCE CONTINENTAL'],
+    fr:['VILLE EN SURFACE','SILENCE SOUS LA MER','LE COUP INVISIBLE','PORTÉE CONTINENTALE'],
+    id:['KOTA DI PERMUKAAN','KEHENINGAN DI BAWAH','PUKULAN TAK TERLIHAT','JANGKAUAN BENUA']
+  };
+
+  var MAX_LEN = 21.2, MAX_MACH = 2.5, MAX_RAD = 2000, R_MAX = 0.92;
+  var skyTrack = document.getElementById('skyTrack');
+  var skySticky = document.getElementById('skySticky');
+  var skyIdx = document.getElementById('skyIdx');
+  var skyTag = document.getElementById('skyTag');
+  var skyCards = Array.prototype.slice.call(skySticky.querySelectorAll('.ncard'));
+  var skyDots = Array.prototype.slice.call(skySticky.querySelectorAll('.sc-dots button'));
+  var skyPlanes = Array.prototype.slice.call(skySticky.querySelectorAll('.plane')).map(function(el){
+    var key = el.getAttribute('data-key');
+    return {
+      key:key, d:P[key], el:el,
+      fill:el.querySelector('.m-fill'), head:el.querySelector('.m-head'),
+      lenNum:el.querySelector('[data-len]'), machNum:el.querySelector('[data-mach]')
+    };
+  });
+  var skyRv = {};
+  Array.prototype.slice.call(skySticky.querySelectorAll('[data-rv]')).forEach(function(e){ skyRv[e.getAttribute('data-rv')] = e; });
+  var skyRings = { f22:document.getElementById('rr1'), su57:document.getElementById('rr2'), j20:document.getElementById('rr3') };
+  var skyRingLen = {};
+  ['f22','su57','j20'].forEach(function(k){
+    var r = (P[k].combat / MAX_RAD) * R_MAX;
+    skyRings[k].setAttribute('r', r.toFixed(4));
+    skyRingLen[k] = skyRings[k].getTotalLength();
+    skyRings[k].style.strokeDasharray = skyRingLen[k] + '';
+    skyRings[k].style.strokeDashoffset = skyRingLen[k] + '';
+  });
+
+  var skyStep = 1;
+  function skySetStep(idx){
+    var step = idx + 1;
+    if (step === skyStep) return;
+    skyStep = step;
+    skySticky.setAttribute('data-step', String(step));
+    skyIdx.textContent = '0' + step;
+    skyCards.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-card') === String(idx)); });
+    skyDots.forEach(function(d){ d.classList.toggle('is-on', d.getAttribute('data-go') === String(idx)); });
+    skyTag.textContent = SKY_TAGS[lang][idx];
+  }
+  function skyApply(idx, e){
+    if (idx === 0){
+      skyPlanes.forEach(function(p){
+        p.lenNum.textContent = (p.d.length * e).toFixed(1);
+        var w = (p.d.length / MAX_LEN) * 100 * e;
+        p.fill.style.width = w.toFixed(2) + '%';
+        p.head.style.left = w.toFixed(2) + '%';
+      });
+    } else if (idx === 1){
+      skyPlanes.forEach(function(p){
+        p.machNum.textContent = (p.d.mach * e).toFixed(2);
+        var w = (p.d.mach / MAX_MACH) * 100 * e;
+        p.fill.style.width = w.toFixed(2) + '%';
+        p.head.style.left = w.toFixed(2) + '%';
+      });
+    } else {
+      ['f22','su57','j20'].forEach(function(k){
+        skyRv[k].textContent = fmtInt(P[k].combat * e);
+        skyRings[k].style.strokeDashoffset = String(skyRingLen[k] * (1 - e));
+      });
+    }
+  }
+
+  /* ================= SEA SCROLLYTELLING ================= */
+  var seaTrack = document.getElementById('seaTrack');
+  var seaSticky = document.getElementById('seaSticky');
+  var seaIdx = document.getElementById('seaIdx');
+  var seaTag = document.getElementById('seaTag');
+  var seaCards = Array.prototype.slice.call(seaSticky.querySelectorAll('.ncard'));
+  var seaDots = Array.prototype.slice.call(seaSticky.querySelectorAll('.sc-dots button'));
+  var seaStep = 1;
+  function seaSetStep(idx){
+    var step = idx + 1;
+    if (step === seaStep) return;
+    seaStep = step;
+    seaSticky.setAttribute('data-step', String(step));
+    seaIdx.textContent = '0' + step;
+    seaCards.forEach(function(c){ c.classList.toggle('is-on', c.getAttribute('data-card') === String(idx)); });
+    seaDots.forEach(function(d){ d.classList.toggle('is-on', d.getAttribute('data-go') === String(idx)); });
+    seaTag.textContent = SEA_TAGS[lang][idx];
+  }
+
+  /* ================= dots navigation ================= */
+  function bindDots(track, dots, steps){
+    dots.forEach(function(d){
+      d.addEventListener('click', function(){
+        var idx = parseInt(d.getAttribute('data-go'), 10);
+        var total = track.offsetHeight - window.innerHeight;
+        var trackTop = track.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop);
+        var target = trackTop + total * (idx / steps + (idx === 0 ? 0 : 0.06));
+        if (idx === 0) target = trackTop;
+        try { window.scrollTo({ top: target, behavior:'smooth' }); }
+        catch (err) { window.scrollTo(0, target); }
+      });
+    });
+  }
+  bindDots(skyTrack, skyDots, 3);
+  bindDots(seaTrack, seaDots, 4);
+
+  /* ================= COMPARATOR ================= */
+  var cmpState = { ship:'ford', metric:'disp' };
+  var CMP_METRICS = ['disp','length','speedKn','cost'];
+  var CMP_METRIC_LABEL = {
+    disp:ROW_LABELS.disp, length:ROW_LABELS.length, speedKn:ROW_LABELS.speedKn, cost:ROW_LABELS.costRow
+  };
+  function cmpRaw(metric, p){
+    if (metric === 'disp') return p.disp;
+    if (metric === 'length') return p.length;
+    if (metric === 'speedKn') return p.speedKn;
+    if (metric === 'cost') return p.costM;
+    return 0;
+  }
+  function cmpFmt(metric, p){
+    if (metric === 'disp') return fmtInt(p.disp) + ' <small>t</small>';
+    if (metric === 'length') return p.length + ' <small>m</small>';
+    if (metric === 'speedKn') return S(p.speedShort);
+    if (metric === 'cost') return fmtUSD(p.costM);
+    return '';
+  }
+  function animateBars(root){
+    var els = root.querySelectorAll('[data-w]');
+    window.requestAnimationFrame(function(){
+      window.requestAnimationFrame(function(){
+        Array.prototype.forEach.call(els, function(el){ el.style.width = el.getAttribute('data-w') + '%'; });
+      });
+    });
+  }
+  function renderCmpChips(){
+    var box = document.getElementById('cmpChips');
+    box.innerHTML = CMP_METRICS.map(function(m){
+      return '<button type="button" class="mchip' + (m === cmpState.metric ? ' is-on' : '') + '" data-cmetric="' + m + '">' + S(CMP_METRIC_LABEL[m]) + '</button>';
+    }).join('');
+  }
+  function renderCmpBars(){
+    var box = document.getElementById('cmpList');
+    var metric = cmpState.metric;
+    var max = 0;
+    SHIP_KEYS.forEach(function(k){ var v = cmpRaw(metric, P[k]); if (v > max) max = v; });
+    box.innerHTML = SHIP_KEYS.map(function(k){
+      var p = P[k];
+      var v = cmpRaw(metric, p);
+      var w = max > 0 ? (v / max) * 100 : 0;
+      return '<div class="cb-row" style="--c:' + TC[k] + '">' +
+        '<span class="cb-name"><i></i>' + S(p.shortName) + '</span>' +
+        '<span class="cb-track"><i data-w="' + w.toFixed(1) + '"></i></span>' +
+        '<span class="cb-val">' + cmpFmt(metric, p) + '</span>' +
+      '</div>';
+    }).join('');
+    animateBars(box);
+    renderCmpChips();
+  }
+  function renderCmp(){
+    var p = P[cmpState.ship];
+    var panel = document.getElementById('cmpPanel');
+    panel.setAttribute('data-ship', p.key);
+    var badges = (p.badges[lang] || p.badges.en);
+    document.getElementById('cmpVis').innerHTML =
+      '<svg viewBox="' + p.viewBox + '" role="img" aria-label="' + p.code + '"><use href="' + p.sil + '"/></svg>' +
+      '<div class="cmp-badges">' + badges.map(function(b){ return '<span>' + b + '</span>'; }).join('') + '</div>';
+    document.getElementById('cmpName').textContent = S(p.name);
+    document.getElementById('cmpNat').textContent = S(p.nation);
+    document.getElementById('cmpRole').textContent = S(p.role);
+    var rows = [
+      [ROW_LABELS.disp, S(p.dispText)],
+      [ROW_LABELS.length, p.length + ' m'],
+      [ROW_LABELS.prop, S(p.prop)],
+      [ROW_LABELS.speedKn, S(p.speedText)],
+      [ROW_LABELS.stealth, S(p.stealth)],
+      [ROW_LABELS.endurance, S(p.endurance)],
+      [ROW_LABELS.deter, S(p.deter)],
+      [ROW_LABELS.costRow, S(p.costRow)]
+    ];
+    document.getElementById('cmpRows').innerHTML = rows.map(function(r, i){
+      var hot = (i === 0 || i === 1 || i === 3 || i === 7);
+      return '<div class="srow' + (hot ? ' hot' : '') + '"><span class="k">' + S(r[0]) + '</span><span class="v">' + r[1] + '</span></div>';
+    }).join('');
+    renderCmpBars();
+  }
+  var cmpTabs = Array.prototype.slice.call(document.querySelectorAll('.ctab'));
+  cmpTabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      cmpState.ship = t.getAttribute('data-ship');
+      cmpTabs.forEach(function(x){
+        var on = x === t;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderCmp();
+    });
+  });
+  document.getElementById('cmpChips').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.mchip') : null;
+    if (!b) return;
+    cmpState.metric = b.getAttribute('data-cmetric');
+    renderCmpBars();
+  });
+
+  var budgetEl = document.getElementById('budget');
+  function renderBudget(){
+    var b = parseFloat(budgetEl.value);
+    if (isNaN(b)) b = 13;
+    document.getElementById('bgOut').textContent = '$' + b.toFixed(1) + 'B';
+    var unitWord = T('shipsUnit');
+    document.getElementById('bgList').innerHTML = SHIP_KEYS.map(function(k){
+      var p = P[k];
+      var n = Math.floor(b / (p.costM / 1000));
+      return '<div class="bg-item" data-ship="' + k + '"><span class="n"><i></i>' + S(p.shortName) + '</span><span class="c">×' + n + '<small>' + unitWord + '</small></span></div>';
+    }).join('');
+  }
+  budgetEl.addEventListener('input', renderBudget);
+
+  /* ================= SPEC LAB ================= */
+  var lab = { filter:'all', unit:'metric', selected:['f22','su57','j20'], metric:'length' };
+
+  function domainOf(sel){
+    var air = 0, sea = 0;
+    sel.forEach(function(k){ if (P[k].group === 'air') air++; else sea++; });
+    if (air && sea) return 'mixed';
+    return air ? 'air' : 'sea';
+  }
+  var METRICS = {
+    length: { order:['mixed','air','sea'], get:function(p){ return p.length; }, fmt:function(p){ return fmtLen(p.length, lab.unit); } },
+    crew: { order:['mixed','air','sea'], get:function(p){ return p.crew; }, fmt:function(p){ return fmtInt(p.crew); } },
+    cost: { order:['mixed','air','sea'], get:function(p){ return p.costM; }, fmt:function(p){ return fmtUSD(p.costM); } },
+    mach: { order:['air'], get:function(p){ return p.mach; }, fmt:function(p){ return 'Mach ' + p.mach.toFixed(2); } },
+    combat: { order:['air'], get:function(p){ return p.combat; }, fmt:function(p){ return fmtKm(p.combat, lab.unit); } },
+    ferry: { order:['air'], get:function(p){ return p.ferry; }, fmt:function(p){ return fmtKm(p.ferry, lab.unit); } },
+    ceiling: { order:['air'], get:function(p){ return p.ceiling; }, fmt:function(p){ return fmtAlt(p.ceiling, lab.unit); } },
+    disp: { order:['sea'], get:function(p){ return p.disp; }, fmt:function(p){ return fmtMass(p.disp, lab.unit); } },
+    speedKn: { order:['sea'], get:function(p){ return p.speedKn; }, fmt:function(p){ return fmtKn(p.speedKn, lab.unit); } },
+    depth: { order:['sea'], get:function(p){ return p.depth; }, fmt:function(p){ return p.depth ? fmtAlt(p.depth, lab.unit) + '+' : '—'; } }
+  };
+  var METRIC_ORDER = {
+    mixed:['length','crew','cost'],
+    air:['mach','combat','ferry','ceiling','length','cost'],
+    sea:['disp','length','speedKn','depth','crew','cost']
+  };
+  var METRIC_LABEL = {
+    length:ROW_LABELS.length, crew:ROW_LABELS.crew, cost:ROW_LABELS.cost,
+    mach:ROW_LABELS.speed, combat:ROW_LABELS.combat, ferry:ROW_LABELS.ferry, ceiling:ROW_LABELS.ceiling,
+    disp:ROW_LABELS.disp, speedKn:ROW_LABELS.speedKn, depth:ROW_LABELS.depth
+  };
+
+  var MATRIX_ROWS = [
+    { id:'length', grp:'common', get:function(p){ return p.length; }, fmt:function(p){ return fmtLen(p.length, lab.unit); }, bar:true },
+    { id:'crew', grp:'common', get:function(p){ return p.crew; }, fmt:function(p){ return fmtInt(p.crew); }, bar:true },
+    { id:'year', grp:'common', fmt:function(p){ return S(p.yearText); } },
+    { id:'cost', grp:'common', fmt:function(p){ return S(p.costText); } },
+    { id:'speed', grp:'air', get:function(p){ return p.mach; }, fmt:function(p){ return 'Mach ' + p.mach.toFixed(2) + ' · ' + fmtKmh(p.kmh, lab.unit); }, bar:true },
+    { id:'sc', grp:'air', fmt:function(p){ return p.sc ? 'Mach ' + p.sc.toFixed(2) : T('notPub'); } },
+    { id:'combat', grp:'air', get:function(p){ return p.combat; }, fmt:function(p){ return fmtKm(p.combat, lab.unit); }, bar:true },
+    { id:'ferry', grp:'air', get:function(p){ return p.ferry; }, fmt:function(p){ return fmtKm(p.ferry, lab.unit); }, bar:true },
+    { id:'ceiling', grp:'air', get:function(p){ return p.ceiling; }, fmt:function(p){ return fmtAlt(p.ceiling, lab.unit); }, bar:true },
+    { id:'thrust', grp:'air', fmt:function(p){ return S(p.thrust); } },
+    { id:'arms', grp:'air', fmt:function(p){ return S(p.arms); } },
+    { id:'disp', grp:'sea', get:function(p){ return p.disp; }, fmt:function(p){ return fmtMass(p.disp, lab.unit); }, bar:true },
+    { id:'speedKn', grp:'sea', get:function(p){ return p.speedKn; }, fmt:function(p){ return fmtKn(p.speedKn, lab.unit); }, bar:true },
+    { id:'prop', grp:'sea', fmt:function(p){ return S(p.prop); } },
+    { id:'depth', grp:'sea', get:function(p){ return p.depth; }, fmt:function(p){ return p.depth ? fmtAlt(p.depth, lab.unit) + '+' : '—'; }, bar:true },
+    { id:'stealth', grp:'sea', fmt:function(p){ return S(p.stealth); } },
+    { id:'endurance', grp:'sea', fmt:function(p){ return S(p.endurance); } },
+    { id:'deter', grp:'sea', fmt:function(p){ return S(p.deter); } }
+  ];
+  var MATRIX_LABEL = {
+    length:ROW_LABELS.length, crew:ROW_LABELS.crew, year:ROW_LABELS.year, cost:ROW_LABELS.cost,
+    speed:ROW_LABELS.speed, sc:ROW_LABELS.sc, combat:ROW_LABELS.combat, ferry:ROW_LABELS.ferry,
+    ceiling:ROW_LABELS.ceiling, thrust:ROW_LABELS.thrust, arms:ROW_LABELS.arms,
+    disp:ROW_LABELS.disp, speedKn:ROW_LABELS.speedKn, prop:ROW_LABELS.prop, depth:ROW_LABELS.depth,
+    stealth:ROW_LABELS.stealth, endurance:ROW_LABELS.endurance, deter:ROW_LABELS.deter
+  };
+
+  function labAvailableMetrics(){
+    return METRIC_ORDER[domainOf(lab.selected)];
+  }
+  function labEnsureMetric(){
+    var avail = labAvailableMetrics();
+    if (avail.indexOf(lab.metric) < 0) lab.metric = avail[0];
+  }
+  function renderLabChips(){
+    var box = document.getElementById('platChips');
+    box.innerHTML = PLAT_KEYS.map(function(k){
+      var p = P[k];
+      var on = lab.selected.indexOf(k) >= 0;
+      return '<button type="button" class="pchip' + (on ? ' is-on' : ' is-off') + '" data-key="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="chk" aria-hidden="true"></span>' +
+        '<span class="ico ' + p.group + '"><svg viewBox="' + p.viewBox + '" aria-hidden="true"><use href="' + p.sil + '"/></svg></span>' +
+        '<span class="nm">' + S(p.chipName) + '</span>' +
+        '<span class="tag">' + S(p.chipTag) + '</span>' +
+      '</button>';
+    }).join('');
+    var pk = lab.filter;
+    Array.prototype.slice.call(box.querySelectorAll('.pchip')).forEach(function(b){
+      var k = b.getAttribute('data-key');
+      if (pk !== 'all' && P[k].group !== pk) b.hidden = true;
+    });
+  }
+  function renderLabRace(){
+    var avail = labAvailableMetrics();
+    var chips = document.getElementById('labChips');
+    chips.innerHTML = avail.map(function(m){
+      return '<button type="button" class="mchip' + (m === lab.metric ? ' is-on' : '') + '" data-lmetric="' + m + '">' + S(METRIC_LABEL[m]) + '</button>';
+    }).join('');
+    document.getElementById('raceMetric').textContent = T('raceMetric');
+    var metric = METRICS[lab.metric];
+    var vals = lab.selected.map(function(k){ return { k:k, v:metric.get(P[k]) }; });
+    var max = 0;
+    vals.forEach(function(o){ if (o.v !== null && o.v !== undefined && o.v > max) max = o.v; });
+    var box = document.getElementById('raceBars');
+    box.innerHTML = vals.map(function(o){
+      var p = P[o.k];
+      var has = (o.v !== null && o.v !== undefined);
+      var w = (has && max > 0) ? (o.v / max) * 100 : 0;
+      return '<div class="rb-row" style="--c:' + TC[o.k] + '">' +
+        '<span class="rb-name"><i></i>' + S(p.chipName) + '</span>' +
+        '<span class="rb-track">' + (has ? '<i data-w="' + w.toFixed(1) + '"></i>' : '') + '</span>' +
+        '<span class="rb-val">' + (has ? metric.fmt(p) : '—') + '</span>' +
+      '</div>';
+    }).join('');
+    animateBars(box);
+  }
+  function renderMatrix(){
+    var sel = lab.selected;
+    var hasAir = sel.some(function(k){ return P[k].group === 'air'; });
+    var hasSea = sel.some(function(k){ return P[k].group === 'sea'; });
+    var html = '<thead><tr><th scope="col">' + T('metricCol') + '</th>';
+    sel.forEach(function(k){
+      var p = P[k];
+      html += '<th scope="col"><span>' + S(p.name) + '</span><span class="th-sub">' + S(p.chipTag) + '</span></th>';
+    });
+    html += '</tr></thead><tbody>';
+    var groups = ['common'];
+    if (hasAir) groups.push('air');
+    if (hasSea) groups.push('sea');
+    groups.forEach(function(g){
+      var rows = MATRIX_ROWS.filter(function(r){ return r.grp === g; });
+      var gName = g === 'common' ? T('grpCommon') : (g === 'air' ? T('grpAir') : T('grpSea'));
+      html += '<tr class="grp"><td colspan="' + (sel.length + 1) + '">' + gName + '</td></tr>';
+      rows.forEach(function(r){
+        html += '<tr><th scope="row">' + S(MATRIX_LABEL[r.id]) + '</th>';
+        var max = 0;
+        if (r.get){
+          sel.forEach(function(k){
+            if ((g === 'air' && P[k].group !== 'air') || (g === 'sea' && P[k].group !== 'sea')) return;
+            var v = r.get(P[k]);
+            if (v !== null && v !== undefined && v > max) max = v;
+          });
+        }
+        sel.forEach(function(k){
+          var p = P[k];
+          var okGroup = (g === 'common') || (g === 'air' && p.group === 'air') || (g === 'sea' && p.group === 'sea');
+          if (!okGroup){ html += '<td class="dim">—</td>'; return; }
+          var v = r.get ? r.get(p) : null;
+          var isNum = (v !== null && v !== undefined);
+          var isBest = isNum && max > 0 && v >= max;
+          var cell = '<td style="--tc:' + TC[k] + '"' + (isBest ? ' class="best"' : '') + '><span class="mv">' + r.fmt(p) + '</span>';
+          if (r.bar && isNum && max > 0){
+            cell += '<span class="mbar"><i data-w="' + ((v / max) * 100).toFixed(1) + '"></i></span>';
+          }
+          cell += '</td>';
+          html += cell;
+        });
+        html += '</tr>';
+      });
+    });
+    html += '</tbody>';
+    var table = document.getElementById('matrix');
+    table.innerHTML = html;
+    animateBars(table);
+  }
+  function renderLab(){
+    labEnsureMetric();
+    renderLabChips();
+    renderLabRace();
+    renderMatrix();
+  }
+
+  document.getElementById('platChips').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.pchip') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-key');
+    var i = lab.selected.indexOf(k);
+    if (i >= 0){
+      if (lab.selected.length === 1) return;
+      lab.selected.splice(i, 1);
+    } else {
+      lab.selected.push(k);
+      if (lab.selected.length > 3) lab.selected.shift();
+    }
+    renderLab();
+  });
+  document.getElementById('labChips').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.mchip') : null;
+    if (!b) return;
+    lab.metric = b.getAttribute('data-lmetric');
+    renderLabRace();
+    animateBars(document.getElementById('raceBars'));
+  });
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      lab.filter = b.getAttribute('data-filter');
+      segBtns.forEach(function(x){ x.classList.toggle('is-on', x === b); });
+      if (lab.filter === 'air') lab.selected = ['f22','su57','j20'];
+      else if (lab.filter === 'sea') lab.selected = ['ford','virginia','ohio'];
+      renderLab();
+    });
+  });
+  var unitBtns = Array.prototype.slice.call(document.querySelectorAll('.unit-btn'));
+  unitBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      lab.unit = b.getAttribute('data-unit');
+      unitBtns.forEach(function(x){ x.classList.toggle('is-on', x === b); });
+      renderLab();
+    });
+  });
+
+  /* ================= language switching ================= */
+  function syncTags(){
+    skyTag.textContent = SKY_TAGS[lang][skyStep - 1];
+    seaTag.textContent = SEA_TAGS[lang][seaStep - 1];
+  }
+  function setLang(l){
+    if (LANGS.indexOf(l) < 0) l = 'ko';
+    lang = l;
+    applyStaticLang();
+    renderCmp();
+    renderBudget();
+    renderLab();
+    syncTags();
+  }
+  langBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+
+  /* ================= reveal ================= */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin:'0px 0px -8% 0px', threshold:0.08 });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* ================= master scroll measure ================= */
+  var hdr = document.getElementById('hdr');
+  var progress = document.getElementById('progress');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var navSections = [
+    ['act1', document.getElementById('act1')],
+    ['sky', document.getElementById('sky')],
+    ['sea', document.getElementById('sea')],
+    ['lab', document.getElementById('lab')],
+    ['epilogue', document.getElementById('epilogue')]
+  ];
+  var ticking = false;
+  function measure(){
+    ticking = false;
+    var doc = document.documentElement;
+    var vh = window.innerHeight || doc.clientHeight;
+    var y = window.pageYOffset || doc.scrollTop || 0;
+    var maxScroll = Math.max(1, doc.scrollHeight - vh);
+    progress.style.width = clamp(y / maxScroll * 100, 0, 100).toFixed(2) + '%';
+    hdr.classList.toggle('is-scrolled', y > 24);
+
+    /* sky */
+    var total = skyTrack.offsetHeight - vh;
+    if (total > 0){
+      var top = skyTrack.getBoundingClientRect().top;
+      var sy = clamp(-top, 0, total);
+      var t = Math.min(2.9999, (sy / total) * 3);
+      var idx = Math.min(2, Math.floor(t));
+      var lp = clamp(t - idx, 0, 1);
+      skySetStep(idx);
+      skyApply(idx, easeOut(lp / 0.6));
+    } else {
+      skyApply(0, 1);
+    }
+
+    /* sea */
+    var stotal = seaTrack.offsetHeight - vh;
+    if (stotal > 0){
+      var stop = seaTrack.getBoundingClientRect().top;
+      var my = clamp(-stop, 0, stotal);
+      var ts = Math.min(3.9999, (my / stotal) * 4);
+      var sidx = Math.min(3, Math.floor(ts));
+      seaSetStep(sidx);
+    }
+
+    /* nav highlight */
+    var cur = null;
+    for (var i = 0; i < navSections.length; i++){
+      var r = navSections[i][1].getBoundingClientRect();
+      if (r.top <= vh * 0.42) cur = navSections[i][0];
+    }
+    navLinks.forEach(function(a){ a.classList.toggle('is-on', a.getAttribute('data-nav') === cur); });
+  }
+  function requestMeasure(){
+    if (!ticking){ ticking = true; window.requestAnimationFrame(measure); }
+  }
+  window.addEventListener('scroll', requestMeasure, { passive:true });
+  window.addEventListener('resize', requestMeasure);
+  window.addEventListener('load', requestMeasure);
+
+  /* ================= init ================= */
+  setLang('ko');
+  requestMeasure();
+  window.setTimeout(requestMeasure, 60);
+})();
+</script>
+</body>
+</html>
