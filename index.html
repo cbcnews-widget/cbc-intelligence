@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CBC INTELLIGENCE — BEYOND THE FUTURE</title>
+<meta name="description" content="세상 모든 지식과 지혜의 서막. 2026. 12. 26.">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="CBC INTELLIGENCE — BEYOND THE FUTURE">
+<meta property="og:description" content="세상 모든 지식과 지혜의 서막. 2026. 12. 26.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050506'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23E6C775' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E6C775'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#050506;
+    --gold:#E6C775;
+    --gold-hi:#F4E6BB;
+    --gold-deep:#9A7C3B;
+    --ink:#E9E3D2;
+    --pad-x:clamp(22px,4vw,56px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--bg);-webkit-text-size-adjust:100%}
+  html,body{margin:0}
+  body{
+    min-height:100svh;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+    font-weight:400;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+    isolation:isolate;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* ---------- 배경: 딥 블랙 + 샴페인 골드 빛결 (CSS only) ---------- */
+  .stage{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    pointer-events:none;
+    background:
+      radial-gradient(130% 100% at 50% 38%, #101012 0%, #0A0A0C 30%, #060607 60%, #050506 100%);
+  }
+  .orb{position:absolute;border-radius:50%;will-change:transform,opacity}
+  .orb-a{
+    left:50%;top:44%;width:min(74vw,980px);aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 50% 50%, rgba(230,199,117,.15) 0%, rgba(230,199,117,.065) 30%, rgba(230,199,117,.018) 52%, transparent 68%);
+    animation:orbA 16s ease-in-out infinite alternate;
+  }
+  .orb-b{
+    left:-14%;top:-18%;width:min(60vw,780px);aspect-ratio:1;
+    background:radial-gradient(circle, rgba(255,232,170,.09) 0%, transparent 66%);
+    animation:orbB 24s ease-in-out infinite alternate;
+  }
+  .orb-c{
+    right:-16%;bottom:-22%;width:min(66vw,840px);aspect-ratio:1;
+    background:radial-gradient(circle, rgba(230,199,117,.09) 0%, transparent 66%);
+    animation:orbC 28s ease-in-out infinite alternate;
+  }
+  @keyframes orbA{from{transform:translate(-50%,-50%) scale(1);opacity:.85}to{transform:translate(-50%,-50%) scale(1.14);opacity:1}}
+  @keyframes orbB{from{transform:translate(0,0) scale(1)}to{transform:translate(15%,13%) scale(1.18)}}
+  @keyframes orbC{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-12%,-10%) scale(.94)}}
+
+  .silk{
+    position:absolute;inset:-18%;
+    -webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 48%, #000 0%, rgba(0,0,0,.55) 46%, transparent 74%);
+    mask-image:radial-gradient(ellipse 62% 56% at 50% 48%, #000 0%, rgba(0,0,0,.55) 46%, transparent 74%);
+  }
+  .silk i{
+    position:absolute;left:-40%;top:-30%;width:180%;height:160%;display:block;
+    background:repeating-linear-gradient(102deg, transparent 0 56px, rgba(230,199,117,.065) 56px 57px, transparent 57px 112px);
+    animation:silk 26s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes silk{from{transform:translate3d(-90px,0,0)}to{transform:translate3d(90px,0,0)}}
+
+  .beam{
+    position:absolute;left:-34%;top:50%;width:58%;height:175vh;
+    transform:translate(-10vw,-50%) rotate(24deg);
+    background:linear-gradient(90deg, transparent 0%, rgba(255,238,190,.04) 40%, rgba(255,238,190,.075) 50%, rgba(255,238,190,.04) 60%, transparent 100%);
+    animation:beam 24s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes beam{from{transform:translate(-10vw,-50%) rotate(24deg)}to{transform:translate(44vw,-50%) rotate(24deg)}}
+
+  .vignette{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 82% 74% at 50% 50%, transparent 42%, rgba(0,0,0,.46) 100%);
+  }
+  .grain{
+    position:absolute;inset:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .frame{
+    position:absolute;inset:clamp(10px,1.5vw,24px);
+    border:1px solid rgba(230,199,117,.13);
+  }
+  .frame::before,.frame::after{
+    content:"";position:absolute;width:16px;height:16px;
+  }
+  .frame::before{top:-1px;left:-1px;border-top:1px solid rgba(230,199,117,.62);border-left:1px solid rgba(230,199,117,.62)}
+  .frame::after{bottom:-1px;right:-1px;border-bottom:1px solid rgba(230,199,117,.62);border-right:1px solid rgba(230,199,117,.62)}
+
+  /* ---------- 상단 ---------- */
+  .top{
+    position:relative;z-index:6;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(26px,4.2vh,46px) var(--pad-x) 0;
+  }
+  .brand{
+    margin:0;
+    font-size:clamp(10.5px,.95vw,13px);
+    font-weight:500;
+    letter-spacing:.44em;text-indent:.44em;
+    color:var(--gold);
+    text-transform:uppercase;
+    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .lang{
+    position:absolute;
+    right:var(--pad-x);
+    top:calc(clamp(26px,4.2vh,46px) - 5px);
+    display:flex;align-items:center;gap:9px;
+    font-size:11px;letter-spacing:.18em;
+  }
+  .lang-btn{
+    appearance:none;-webkit-appearance:none;
+    background:none;border:0;padding:7px 3px;margin:0;
+    font:inherit;letter-spacing:.18em;
+    color:rgba(230,199,117,.4);
+    cursor:pointer;
+    transition:color .3s ease;
+  }
+  .lang-btn.is-on{color:var(--gold)}
+  .lang-btn:hover{color:rgba(230,199,117,.8)}
+  .lang-btn:focus-visible{outline:1px solid rgba(230,199,117,.65);outline-offset:3px}
+  .lang-sep{width:1px;height:10px;background:rgba(230,199,117,.28)}
+
+  /* ---------- 메인 ---------- */
+  .hero{
+    position:relative;z-index:2;
+    flex:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:clamp(20px,4vh,44px) var(--pad-x) clamp(16px,3vh,30px);
+  }
+  .eyebrow{
+    display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,18px);
+    margin:0 0 clamp(22px,3.8vh,40px);
+    color:rgba(230,199,117,.8);
+    font-size:clamp(10px,.82vw,12px);
+    font-weight:500;
+    letter-spacing:.52em;text-indent:.52em;
+    transition:opacity .9s ease;
+    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .15s both;
+  }
+  .eyebrow.is-gone{opacity:0;animation:none;transition:opacity .9s ease}
+  .ey-line{display:block;width:clamp(26px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.55))}
+  .ey-line:last-child{transform:scaleX(-1)}
+
+  .title{
+    margin:0;
+    font-family:Georgia,'Times New Roman','Noto Serif KR','Noto Serif CJK KR',serif;
+    font-weight:400;
+    font-size:clamp(32px,6.6vw,94px);
+    line-height:1.1;
+    letter-spacing:.135em;text-indent:.135em;
+    color:var(--gold);
+    animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .3s both;
+  }
+  .title .nowrap{white-space:nowrap}
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .title{
+      background:linear-gradient(180deg,#FFF7DE 0%,#F3DE9E 28%,#E6C775 55%,#B8944A 82%,#8C6E30 100%);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+  }
+
+  .tagline{
+    margin:clamp(22px,3.6vh,36px) 0 0;
+    font-size:clamp(14.5px,1.3vw,19px);
+    font-weight:300;
+    letter-spacing:.32em;text-indent:.32em;
+    color:#EDE6D4;
+    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .55s both;
+  }
+  html[lang="en"] .tagline{letter-spacing:.16em;text-indent:.16em}
+
+  .date{
+    display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,20px);
+    margin:clamp(12px,2vh,20px) 0 0;
+    color:rgba(230,199,117,.74);
+    font-size:clamp(11.5px,1vw,14px);
+    letter-spacing:.46em;text-indent:.46em;
+    font-variant-numeric:tabular-nums;
+    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .7s both;
+  }
+  .date-line{display:block;width:clamp(18px,4vw,48px);height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.42))}
+  .date-line:last-child{transform:scaleX(-1)}
+
+  .countdown{
+    display:flex;align-items:flex-start;justify-content:center;
+    gap:clamp(8px,1.9vw,30px);
+    margin:clamp(28px,5vh,52px) 0 0;
+    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .85s both;
+  }
+  .unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(46px,5vw,84px)}
+  .num{
+    font-family:Georgia,'Times New Roman','Noto Serif KR',serif;
+    font-weight:400;
+    font-size:clamp(38px,4.6vw,64px);
+    line-height:1;
+    letter-spacing:.02em;
+    color:#F2E3B3;
+    font-variant-numeric:tabular-nums lining-nums;
+    text-shadow:0 0 28px rgba(230,199,117,.26);
+  }
+  .lab{
+    margin-top:clamp(8px,1.2vh,12px);
+    font-size:clamp(9.5px,.8vw,11.5px);
+    font-weight:500;
+    letter-spacing:.34em;text-indent:.34em;
+    color:rgba(230,199,117,.62);
+  }
+  .colon{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:clamp(24px,2.9vw,42px);
+    line-height:1;
+    color:rgba(230,199,117,.3);
+    margin-top:.22em;
+  }
+  .opened{
+    margin:clamp(28px,5vh,52px) 0 0;
+    font-family:Georgia,'Times New Roman','Noto Serif KR',serif;
+    font-size:clamp(28px,3.9vw,54px);
+    letter-spacing:.46em;text-indent:.46em;
+    color:var(--gold);
+    animation:openIn 1.8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .opened{
+      background:linear-gradient(180deg,#FFF7DE 0%,#F3DE9E 32%,#E6C775 58%,#B8944A 86%,#8C6E30 100%);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+  }
+  [hidden]{display:none !important}
+
+  /* ---------- 하단 ---------- */
+  .foot{
+    position:relative;z-index:2;
+    padding:0 var(--pad-x) clamp(20px,3.2vh,34px);
+    text-align:center;
+    font-size:clamp(8.5px,.72vw,10.5px);
+    letter-spacing:.32em;text-indent:.32em;
+    color:rgba(230,199,117,.36);
+    animation:fade 1.2s ease 1s both;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes openIn{
+    from{opacity:0;letter-spacing:.7em;filter:blur(8px)}
+    to{opacity:1;letter-spacing:.46em;filter:blur(0)}
+  }
+
+  /* ---------- 좁은 화면 (모바일) ---------- */
+  @media (max-width:560px){
+    .title{font-size:clamp(30px,9vw,44px);letter-spacing:.11em;text-indent:.11em;line-height:1.24}
+    .tagline{letter-spacing:.24em;text-indent:.24em;line-height:1.5}
+    html[lang="en"] .tagline{letter-spacing:.1em;text-indent:.1em;line-height:1.55}
+    .brand{letter-spacing:.34em;text-indent:.34em}
+    .eyebrow{letter-spacing:.4em;text-indent:.4em}
+    .date{letter-spacing:.36em;text-indent:.36em}
+    .countdown{gap:6px}
+    .unit{min-width:44px}
+    .num{font-size:clamp(34px,10.4vw,46px)}
+    .colon{font-size:clamp(20px,6vw,28px)}
+    .lab{letter-spacing:.22em;text-indent:.22em}
+  }
+  @media (max-width:340px){
+    .num{font-size:30px}
+    .unit{min-width:38px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .orb,.silk i,.beam{animation:none !important}
+    .brand,.eyebrow,.title,.tagline,.date,.countdown,.foot,.opened{animation-duration:.01s !important;animation-delay:0s !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+  <span class="silk"><i></i></span>
+  <span class="beam"></span>
+  <span class="vignette"></span>
+  <span class="grain"></span>
+  <span class="frame"></span>
+</div>
+
+<header class="top">
+  <p class="brand">CBC INTELLIGENCE</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" class="lang-btn is-on" data-lang="ko" aria-pressed="true">KR</button>
+    <span class="lang-sep" aria-hidden="true"></span>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main class="hero">
+  <p class="eyebrow" id="eyebrow">
+    <span class="ey-line" aria-hidden="true"></span>
+    <span class="ey-text" data-ko="COMING SOON" data-en="COMING SOON">COMING SOON</span>
+    <span class="ey-line" aria-hidden="true"></span>
+  </p>
+
+  <h1 class="title"><span class="nowrap">BEYOND</span> <span class="nowrap">THE FUTURE</span></h1>
+
+  <p class="tagline" data-ko="세상 모든 지식과 지혜의 서막" data-en="The Overture to All Knowledge and Wisdom">세상 모든 지식과 지혜의 서막</p>
+
+  <p class="date">
+    <span class="date-line" aria-hidden="true"></span>
+    <span>2026. 12. 26</span>
+    <span class="date-line" aria-hidden="true"></span>
+  </p>
+
+  <section class="countdown" id="countdown" aria-label="Countdown">
+    <div class="unit"><span class="num" id="cd-d">00</span><span class="lab" data-ko="일" data-en="DAYS">일</span></div>
+    <span class="colon" aria-hidden="true">:</span>
+    <div class="unit"><span class="num" id="cd-h">00</span><span class="lab" data-ko="시" data-en="HRS">시</span></div>
+    <span class="colon" aria-hidden="true">:</span>
+    <div class="unit"><span class="num" id="cd-m">00</span><span class="lab" data-ko="분" data-en="MIN">분</span></div>
+    <span class="colon" aria-hidden="true">:</span>
+    <div class="unit"><span class="num" id="cd-s">00</span><span class="lab" data-ko="초" data-en="SEC">초</span></div>
+  </section>
+
+  <p class="opened" id="opened" hidden>NOW OPEN</p>
+</main>
+
+<footer class="foot">© 2026 CBC INTELLIGENCE</footer>
+
+<script>
+(function(){
+  var TARGET = Date.UTC(2026, 11, 26, 3, 30, 0); /* 2026-12-26 12:30:00 KST */
+  var countdown = document.getElementById('countdown');
+  var opened = document.getElementById('opened');
+  var eyebrow = document.getElementById('eyebrow');
+  var done = false;
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function put(id, v){
+    var el = document.getElementById(id);
+    if (el && el.textContent !== v) el.textContent = v;
+  }
+  function tick(){
+    var diff = TARGET - Date.now();
+    if (diff <= 0){
+      if (!done){
+        done = true;
+        countdown.hidden = true;
+        opened.hidden = false;
+        eyebrow.classList.add('is-gone');
+      }
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600);  s -= h * 3600;
+    var m = Math.floor(s / 60);    s -= m * 60;
+    put('cd-d', pad(d));
+    put('cd-h', pad(h));
+    put('cd-m', pad(m));
+    put('cd-s', pad(s));
+  }
+  tick();
+  setInterval(tick, 200);
+
+  /* 언어 토글: 기본 KR */
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-ko]'));
+  function setLang(lang){
+    document.documentElement.lang = (lang === 'en') ? 'en' : 'ko';
+    items.forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    });
+    btns.forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+})();
+</script>
+</body>
+</html>
