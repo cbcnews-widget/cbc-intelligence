@@ -253,6 +253,24 @@
       -webkit-text-fill-color:transparent;
     }
   }
+
+  .enter{
+    display:inline-flex;align-items:center;gap:12px;
+    margin:clamp(22px,3.6vh,36px) 0 0;padding:15px 32px;
+    border:1px solid rgba(230,199,117,.65);border-radius:999px;
+    color:#F4E6BB;text-decoration:none;
+    font-size:clamp(12px,1.05vw,14px);letter-spacing:.3em;text-indent:.3em;
+    background:linear-gradient(180deg,rgba(230,199,117,.16),rgba(230,199,117,.04));
+    box-shadow:0 0 36px -10px rgba(230,199,117,.55);
+    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease;
+    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .enter:hover{background:rgba(230,199,117,.22);border-color:var(--gold);color:#FFF7DE;box-shadow:0 0 48px -8px rgba(230,199,117,.7)}
+  .enter:focus-visible{outline:1px solid rgba(230,199,117,.85);outline-offset:4px}
+  .enter .enter-arrow{letter-spacing:0;text-indent:0;font-size:1.15em;line-height:1}
+  @media (max-width:560px){
+    .enter{padding:13px 24px;letter-spacing:.22em;text-indent:.22em}
+  }
   [hidden]{display:none !important}
 
   /* ---------- 하단 ---------- */
@@ -283,7 +301,7 @@
     html[lang="en"] .tagline{letter-spacing:.1em;text-indent:.1em;line-height:1.55}
     .brand{letter-spacing:.34em;text-indent:.34em}
     .eyebrow{letter-spacing:.4em;text-indent:.4em}
-    .date{letter-spacing:.36em;text-indent:.36em}
+    .date{letter-spacing:.24em;text-indent:.24em}
     .countdown{gap:6px}
     .unit{min-width:44px}
     .num{font-size:clamp(34px,10.4vw,46px)}
@@ -297,7 +315,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .orb,.silk i,.beam{animation:none !important}
-    .brand,.eyebrow,.title,.tagline,.date,.countdown,.foot,.opened{animation-duration:.01s !important;animation-delay:0s !important}
+    .brand,.eyebrow,.title,.tagline,.date,.countdown,.foot,.opened,.enter{animation-duration:.01s !important;animation-delay:0s !important}
   }
 </style>
 </head>
@@ -336,7 +354,7 @@
 
   <p class="date">
     <span class="date-line" aria-hidden="true"></span>
-    <span>2026. 12. 26</span>
+    <span>2026. 12. 26 · 00:00 KST</span>
     <span class="date-line" aria-hidden="true"></span>
   </p>
 
@@ -351,15 +369,18 @@
   </section>
 
   <p class="opened" id="opened" hidden>NOW OPEN</p>
+
+  <a class="enter" id="enter" href="./ep01/" hidden>ENTER REPORT <span class="enter-arrow" aria-hidden="true">→</span></a>
 </main>
 
 <footer class="foot">© 2026 CBC INTELLIGENCE</footer>
 
 <script>
 (function(){
-  var TARGET = Date.UTC(2026, 11, 26, 3, 30, 0); /* 2026-12-26 12:30:00 KST */
+  var TARGET = Date.UTC(2026, 11, 25, 15, 0, 0); /* 2026-12-26 00:00:00 KST (성탄절 자정) */
   var countdown = document.getElementById('countdown');
   var opened = document.getElementById('opened');
+  var enter = document.getElementById('enter');
   var eyebrow = document.getElementById('eyebrow');
   var done = false;
 
@@ -375,6 +396,7 @@
         done = true;
         countdown.hidden = true;
         opened.hidden = false;
+        enter.hidden = false;
         eyebrow.classList.add('is-gone');
       }
       return;
