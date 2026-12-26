@@ -834,20 +834,23 @@ body.lg-lock{overflow:hidden}
   .aha-pop::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:rgba(230,199,117,.35);margin:0 auto 10px}
 }
 
-/* 우측 빈 여백 세로형 책갈피 탭 — ▶ A / h / a (본문 흐름 무손상 · 1024px+) */
+/* 우측 빈 여백 세로형 책갈피 탭 — 3D 입체 화이트 일체형 aha (2026-12-26 22:36 ❤️BOSS 최종) */
 .aha-host{position:relative}
-.aha-tab{display:none;position:absolute;left:calc(100% + 16px);top:0;z-index:5;
-  flex-direction:column;align-items:center;justify-content:flex-start;
-  width:30px;padding:7px 0 8px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(214,176,86,.85);background:#131924;color:var(--gold);
-  font-family:var(--serif);font-weight:700;font-size:12.5px;line-height:1.1;letter-spacing:0;
-  box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 14px rgba(230,199,117,.12);
-  -webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s,background .15s}
+.aha-tab{display:none;position:absolute;left:calc(100% + 14px);top:0;z-index:5;
+  flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;
+  width:26px;padding:3px 0 4px;border-radius:10px;cursor:pointer;
+  border:2px solid #2c323e;background:linear-gradient(180deg,#ffffff 0%,#eceff4 100%);color:#12141a;
+  font-family:var(--sans);font-weight:700;font-size:13px;line-height:1;letter-spacing:0;
+  box-shadow:0 4px 0 #9ca4b2,0 5px 0 #2c323e,0 8px 14px rgba(0,0,0,.45);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,box-shadow .1s ease}
 @media (min-width:1024px){.aha-tab{display:flex}}
-.aha-tab .aha-tab-ic{font-size:8px;line-height:1;margin-bottom:3px;color:var(--gold)}
-.aha-tab:hover{border-color:var(--gold2);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(230,199,117,.28)}
+.aha-tab .aha-tab-play{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff5a5f 0%,#ee343a 42%,#b0141c 100%);color:#FFFFFF;font-size:5.5px;line-height:1;padding-left:1px;
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.3)}
+.aha-tab:hover{background:linear-gradient(180deg,#ffffff 0%,#f2f4f8 100%)}
+.aha-tab:active{transform:translateY(3px);box-shadow:0 1px 0 #9ca4b2,0 2px 0 #2c323e,0 3px 6px rgba(0,0,0,.45)}
 .aha-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.aha-tab.is-open{background:rgba(230,199,117,.2)}
+.aha-tab.is-open{outline:2px solid var(--gold);outline-offset:1px}
 
 /* ---------- ⑤ 아하 모아 보기 ---------- */
 .aha-all{background:linear-gradient(180deg,rgba(10,18,32,0),rgba(10,18,32,.55) 14%,rgba(10,18,32,.55) 86%,rgba(10,18,32,0))}
@@ -3525,7 +3528,7 @@ body.lg-lock{overflow:hidden}
       tab.type = 'button'; tab.className = 'aha-tab'; tab.setAttribute('data-aha', t.k);
       tab.setAttribute('aria-label', 'Aha — ' + t.t); tab.setAttribute('aria-haspopup', 'dialog'); tab.setAttribute('aria-expanded', 'false');
       tab.title = t.t;
-      tab.innerHTML = '<span class="aha-tab-ic" aria-hidden="true">▶</span><span>A</span><span>h</span><span>a</span>';
+      tab.innerHTML = '<span class="aha-tab-play" aria-hidden="true">▶</span><span>a</span><span>h</span><span>a</span>';
       host.appendChild(tab);
       on(tab, 'click', function () { open(t.k, tab); });
       tabItems.push({ tab: tab, term: tb, host: host, key: t.k, _top: 0 });
@@ -3549,9 +3552,9 @@ body.lg-lock{overflow:hidden}
         g.items.sort(function (a, b) { return a._top - b._top; });
         var lastBottom = -1e9;
         g.items.forEach(function (x) {
-          var h = x.tab.offsetHeight || 64;
+          var h = x.tab.offsetHeight || 70;
           var top = Math.round(x._top - h / 2);
-          if (top < lastBottom + 6) top = lastBottom + 6;
+          if (top < lastBottom + 10) top = lastBottom + 10;
           x.tab.style.top = top + 'px';
           lastBottom = top + h;
         });
