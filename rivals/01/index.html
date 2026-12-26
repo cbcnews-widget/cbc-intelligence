@@ -475,6 +475,138 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
   .cover-bg{transform:none}
 }
 
+/* ==========================================================================
+   LIVING / LIVE EDITION — shared module (top-right pill, popover, update log)
+   Added 2026-12-26 · CBC INTELLIGENCE Snow Fall+ common Lego module
+   ========================================================================== */
+.ci-lv{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;z-index:95}
+.ci-lv-btn{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(105,201,238,.34);background:linear-gradient(180deg,rgba(14,30,50,.82),rgba(7,14,26,.80));
+  color:#BFE9FF;font-family:var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:9.5px;font-weight:700;
+  letter-spacing:.16em;line-height:1;text-transform:uppercase;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:border-color .2s,color .2s,background .2s}
+.ci-lv-btn:hover{border-color:rgba(126,214,245,.62);color:#E8F7FF;background:linear-gradient(180deg,rgba(20,44,70,.92),rgba(10,20,34,.86))}
+.ci-lv-btn:focus-visible{outline:2px solid #7FD6F5;outline-offset:2px}
+.ci-lv-btn[aria-expanded="true"]{border-color:rgba(126,214,245,.72);color:#EFFAFF;background:linear-gradient(180deg,rgba(24,52,80,.95),rgba(12,24,40,.92))}
+.ci-lv-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5CC6E8;flex:0 0 auto;
+  box-shadow:0 0 0 0 rgba(92,198,232,.55),0 0 8px rgba(92,198,232,.7);animation:ciLvPulse 2.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes ciLvPulse{0%{box-shadow:0 0 0 0 rgba(92,198,232,.5),0 0 8px rgba(92,198,232,.7)}70%{box-shadow:0 0 0 7px rgba(92,198,232,0),0 0 11px rgba(92,198,232,.5)}100%{box-shadow:0 0 0 0 rgba(92,198,232,0),0 0 8px rgba(92,198,232,.7)}}
+@media (prefers-reduced-motion:reduce){ .ci-lv-dot{animation:none} }
+
+.ci-lv-pop{position:absolute;top:calc(100% + 11px);right:0;z-index:96;width:min(316px,calc(100vw - 24px));padding:14px 14px 12px;border-radius:14px;
+  border:1px solid rgba(120,200,235,.30);background:linear-gradient(180deg,rgba(12,23,40,.985),rgba(7,13,24,.985));
+  box-shadow:0 26px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.05);color:#E9E4D6;text-align:left;
+  font-family:var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-weight:400;letter-spacing:0}
+.ci-lv-pop[hidden]{display:none!important}
+.ci-lv-pop::before{content:"";position:absolute;top:-6px;right:18px;width:10px;height:10px;transform:rotate(45deg);
+  background:rgba(12,23,40,.985);border-left:1px solid rgba(120,200,235,.30);border-top:1px solid rgba(120,200,235,.30)}
+.ci-lv-head{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}
+.ci-lv-k{display:inline-flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.22em;color:#7FD6F5;text-transform:uppercase}
+.ci-lv-k .ci-lv-dot{width:5px;height:5px}
+.ci-lv-ed{font-family:var(--serif,'Noto Serif KR',Georgia,serif);font-size:15.5px;font-weight:700;line-height:1.35;color:#F5EFE0}
+.ci-lv-dl{margin:0;padding:0}
+.ci-lv-dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ci-lv-dl dt{font-size:10px;line-height:1.5;letter-spacing:.05em;color:#8D99AD;word-break:keep-all}
+.ci-lv-dl dd{margin:0;font-size:11.5px;line-height:1.55;color:#D9E2EE;word-break:keep-all}
+.ci-lv-dl dd.ci-lv-date{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11.5px;letter-spacing:.02em;color:#F4E6BB}
+.ci-lv-ver{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid rgba(92,198,232,.32);border-radius:999px;font-size:9px;line-height:1.5;letter-spacing:.05em;color:#7FD6F5;vertical-align:1px}
+.ci-lv-note{margin:9px 0 11px;padding:8px 10px;border-radius:9px;border:1px solid rgba(92,198,232,.16);background:rgba(92,198,232,.07);
+  font-size:10.5px;line-height:1.6;color:#A9C6DA;word-break:keep-all}
+.ci-lv-copy{display:flex;align-items:center;justify-content:center;width:100%;height:34px;padding:0 10px;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(230,199,117,.42);background:rgba(230,199,117,.10);color:#F4E6BB;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  transition:background .2s,border-color .2s,color .2s}
+.ci-lv-copy:hover{background:rgba(230,199,117,.19);border-color:rgba(230,199,117,.62);color:#FFF7DC}
+.ci-lv-copy:focus-visible{outline:2px solid #7FD6F5;outline-offset:2px}
+.ci-lv-copy .ci-cp-idle,.ci-lv-copy .ci-cp-done{display:inline-flex;align-items:center;gap:6px}
+.ci-lv-copy .ci-cp-done{display:none}
+.ci-lv-copy.is-copied{border-color:rgba(92,198,232,.58);background:rgba(92,198,232,.14);color:#D5F3FF}
+.ci-lv-copy.is-copied .ci-cp-idle{display:none}
+.ci-lv-copy.is-copied .ci-cp-done{display:inline-flex}
+.ci-lv-star{font-size:12px;line-height:1;color:#E6C775}
+.ci-lv-copy.is-copied .ci-lv-star{color:#7FD6F5}
+.ci-lv-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header placement: inline on wide screens, floating chip below the bar on narrow ones */
+.hdr-live .ci-hd-tag{display:inline-block}
+@media (max-width:720px){ .topbar > .ci-lv{position:absolute;top:calc(100% + 6px);right:10px} }
+@media (max-width:1150px){ .hdr > .ci-lv{position:absolute;top:calc(100% + 6px);right:10px} }
+@media (max-width:560px){ .hdr-live .ci-hd-tag{display:none} }
+/* bilingual pages (rivals 01/03): in the six non-KO/EN language modes show Korean only */
+html:not([lang="ko"]):not([lang="en"]) .ci-lv .l-en,
+html:not([lang="ko"]):not([lang="en"]) .ci-log .l-en{display:none!important}
+
+/* ---------- UPDATE LOG box (just above the sources section) ---------- */
+.ci-log{position:relative;padding:0 var(--pad,24px) clamp(10px,2vw,22px)}
+.ci-log-box{max-width:880px;margin:0 auto;padding:clamp(20px,2.6vw,30px) clamp(18px,2.6vw,32px);border-radius:14px;
+  border:1px solid var(--line,rgba(230,199,117,.18));background:linear-gradient(180deg,rgba(12,21,36,.78),rgba(8,14,24,.72))}
+.ci-log-k{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--gold,#E6C775);text-transform:uppercase}
+.ci-log-k i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5CC6E8;box-shadow:0 0 8px rgba(92,198,232,.7);flex:0 0 auto}
+.ci-log-h{margin:0 0 14px;font-family:var(--serif,'Noto Serif KR',Georgia,serif);font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.35;color:var(--ink2,#F5F1E6)}
+.ci-log-list{margin:0;padding:0;list-style:none}
+.ci-log-list li{display:grid;grid-template-columns:96px 50px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(255,255,255,.08);margin:0}
+.ci-log-list li:first-child{border-top:0;padding-top:0}
+.ci-log-date{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.02em;color:#F4E6BB;white-space:nowrap}
+.ci-log-ver{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;color:#7FD6F5;border:1px solid rgba(92,198,232,.30);border-radius:999px;padding:2px 6px;text-align:center;white-space:nowrap;justify-self:start}
+.ci-log-x{font-size:12.5px;line-height:1.7;color:#C3CDDC;word-break:keep-all}
+.ci-log-list li.ci-log-next{grid-template-columns:96px minmax(0,1fr)}
+.ci-log-tag{font-family:var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:10.5px;letter-spacing:.04em;color:#7FD6F5;font-weight:700}
+@media (max-width:620px){
+  .ci-log-list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .ci-log-x{grid-column:1 / -1}
+  .ci-log-list li.ci-log-next{grid-template-columns:minmax(0,1fr)}
+  .ci-log-ver{justify-self:end}
+}
+/* ==========================================================================
+   2026-12-26 mobile readability patch — ❤️BOSS 19:25 실측 영상 반영
+   ① 표지 스탯 카드 ≤560px 1열(잘림 0) ② 모바일 언어 드롭다운(≤720px)
+   ③ word-break:keep-all + 제목 균형 줄바꿈 ④ 본문 17px·line-height 1.78~1.8
+   ========================================================================== */
+h1,h2,h3,h4,p,li,figcaption,blockquote{word-break:keep-all}
+h1,h2,h3,.ch-h,.ch-title{text-wrap:balance}
+@media (max-width:560px){
+  .narr p{font-size:17px;line-height:1.8}
+  .narr p.lead{font-size:18.5px;line-height:1.8}
+  .prose{font-size:17px;line-height:1.78}
+}
+/* while a language menu is open, keep the floating pill out of its way */
+body.ci-lm-open .hdr > .ci-lv,
+body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
+
+/* ---------- rivals 01/03: mobile language dropdown (clean [KO ▾], never clipped) ---------- */
+.ci-langm{display:none;position:relative;flex:0 0 auto}
+.ci-langm-btn{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:7px;cursor:pointer;
+  border:1px solid rgba(230,199,117,.30);background:rgba(10,18,32,.62);color:var(--gold,#E6C775);
+  font-family:var(--sans,system-ui,sans-serif);font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1}
+.ci-langm-btn i{font-style:normal;font-size:9px;opacity:.8}
+.ci-langm-btn:focus-visible{outline:2px solid #7FD6F5;outline-offset:2px}
+.ci-langm-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:97;width:min(240px,calc(100vw - 24px));padding:6px;border-radius:11px;
+  border:1px solid rgba(230,199,117,.24);background:rgba(9,15,27,.985);box-shadow:0 18px 48px rgba(0,0,0,.62);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.ci-langm-menu[hidden]{display:none!important}
+.ci-langm-menu button{text-align:left;padding:8px 9px;border-radius:6px;border:0;background:none;color:#B9C4D4;font-size:12px;cursor:pointer;font-family:inherit;letter-spacing:0}
+.ci-langm-menu button:hover{background:rgba(230,199,117,.1);color:#F4E6BB}
+.ci-langm-menu button.is-on{color:var(--gold,#E6C775);font-weight:700}
+@media (max-width:900px){
+  /* keep the 8-button bar from being squeezed: tuck the pill under the bar */
+  .topbar > .ci-lv{position:absolute;top:calc(100% + 6px);right:10px}
+}
+@media (max-width:720px){
+  .topbar .lang{display:none}
+  .topbar .ci-langm{display:block;margin-left:auto}
+}
+@media (max-width:560px){
+  /* cover stat cards: one column → 1,074.0조 vs 832.6조 no longer clipped */
+  .duel{grid-template-columns:1fr;gap:8px}
+  .duel-card{padding:12px 14px 11px}
+  .duel-val{font-size:21px;gap:7px}
+  .duel-lab{font-size:12px;line-height:1.45}
+  .duel-note{font-size:11px;line-height:1.55}
+}
+
+/* fix 2026-12-26: the popover sits inside .hdr-live (white-space:nowrap) — reset inherited typography */
+.ci-lv-pop{white-space:normal;text-transform:none;letter-spacing:0}
+.ci-lv-pop *{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -493,6 +625,41 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
     <button type="button" data-lang="id" aria-pressed="false">ID</button>
     <button type="button" data-lang="es" aria-pressed="false">ES</button>
   </nav>
+  <div class="ci-langm" id="ciLangm">
+    <button type="button" class="ci-langm-btn" id="ciLangmBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ciLangmMenu"><span id="ciLangmCur">KO</span><i aria-hidden="true">▾</i></button>
+    <div class="ci-langm-menu" id="ciLangmMenu" role="group" aria-label="Language" hidden>
+      <button type="button" data-lang="ko">한국어</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="zh-CN">简体中文</button>
+      <button type="button" data-lang="zh-TW">繁體中文</button>
+      <button type="button" data-lang="th">ไทย</button>
+      <button type="button" data-lang="id">Bahasa Indonesia</button>
+      <button type="button" data-lang="es">Español</button>
+    </div>
+  </div>
+  <div class="ci-lv" id="ciLv">
+  <button type="button" class="ci-lv-btn" id="ciLvBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ciLvPop" aria-label="업데이트 안내">
+    <span class="ci-lv-dot" aria-hidden="true"></span><span>LIVING</span>
+  </button>
+  <div class="ci-lv-pop" id="ciLvPop" role="dialog" aria-label="업데이트 안내" hidden>
+    <div class="ci-lv-head">
+      <span class="ci-lv-k"><span class="ci-lv-dot" aria-hidden="true"></span>LIVING EDITION</span>
+      <span class="ci-lv-ed"><span class="l-ko">삼성전자 vs SK하이닉스</span><span class="l-en">Samsung Electronics vs SK hynix</span></span>
+    </div>
+    <dl class="ci-lv-dl">
+      <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd class="ci-lv-date">2026-12-26<span class="ci-lv-ver">v2.0</span></dd></div>
+      <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cadence</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated as new filings, quarterly results and court rulings are released</span></dd></div>
+      <div><dt><span class="l-ko">다음 점검 예정</span><span class="l-en">Next check</span></dt><dd><span class="l-ko">2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</span><span class="l-en">After FY2026 Q4 results and annual reports (January 2027)</span></dd></div>
+    </dl>
+    <p class="ci-lv-note"><span class="l-ko">확인된 1차 자료만 반영합니다. 새 공시·판결·통계가 나오면 계속 업데이트됩니다.</span><span class="l-en">Only verified primary sources are reflected. This report is updated as new filings, rulings and statistics are released.</span></p>
+    <button type="button" class="ci-lv-copy" id="ciLvCopy">
+      <span class="ci-cp-idle"><span class="ci-lv-star" aria-hidden="true">★</span> <span class="l-ko">주소 복사 (즐겨찾기)</span><span class="l-en">Copy link (bookmark)</span></span>
+      <span class="ci-cp-done"><span class="ci-lv-star" aria-hidden="true">✓</span> <span class="l-ko">복사됨</span><span class="l-en">Copied</span></span>
+    </button>
+    <span class="ci-lv-sr" id="ciLvFb" role="status" aria-live="polite"></span>
+  </div>
+</div>
 </header>
 
 <aside class="rail" id="rail" aria-label="챕터 타임라인">
@@ -1506,6 +1673,25 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
   </div>
 </section>
 
+<!-- ============ UPDATE LOG ============ -->
+<section class="ci-log" id="update-log" aria-labelledby="ciLogH">
+  <div class="ci-log-box">
+    <p class="ci-log-k"><i aria-hidden="true"></i><span class="l-ko">UPDATE LOG · 업데이트 기록</span><span class="l-en">UPDATE LOG</span></p>
+    <h2 class="ci-log-h" id="ciLogH"><span class="l-ko">이 리포트는 계속 자랍니다</span><span class="l-en">This report keeps growing</span></h2>
+    <ol class="ci-log-list">
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-26">2026-12-26</time></span>
+        <span class="ci-log-ver">v2.0</span>
+        <span class="ci-log-x"><span class="l-ko">Snow Fall+ 전면 재건축 — 1차 출처 107건·자체 제작 비주얼 10장·인터랙티브 그래픽 12개 검증 완료</span><span class="l-en">Snow Fall+ full rebuild — 107 primary sources, 10 original visuals and 12 interactive graphics verified</span></span>
+      </li>
+      <li class="ci-log-next">
+        <span class="ci-log-date ci-log-tag"><span class="l-ko">다음 갱신</span><span class="l-en">Next update</span></span>
+        <span class="ci-log-x"><span class="l-ko">2026 Q4 실적·사업보고서 발표 후 — 새 공시·판결문이 나오면 같은 날 반영합니다.</span><span class="l-en">After FY2026 Q4 results and annual reports — new filings and rulings are reflected the same day.</span></span>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ SOURCES & DISCLAIMER ============ -->
 <section class="ch sources" id="sources" data-ch="8">
   <div class="wrap wide">
@@ -2420,6 +2606,103 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
     setLang(saved);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* ===== LIVING / LIVE EDITION · pill popover + bookmark link copy (2026-12-26) ===== */
+(function(){
+  var root = document.getElementById('ciLv');
+  if (!root) return;
+  var btn = document.getElementById('ciLvBtn');
+  var pop = document.getElementById('ciLvPop');
+  var copy = document.getElementById('ciLvCopy');
+  var fb = document.getElementById('ciLvFb');
+  if (!btn || !pop) return;
+  var timer = null;
+  function setOpen(open){
+    pop.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(pop.hidden);
+  });
+  document.addEventListener('click', function(e){
+    if (pop.hidden) return;
+    if (root.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Escape' || e.key === 'Esc') && !pop.hidden){ setOpen(false); if (btn.focus) btn.focus(); }
+  });
+  function cleanUrl(){
+    return location.origin + location.pathname;
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function markCopied(ok){
+    if (copy) copy.classList.toggle('is-copied', !!ok);
+    if (fb) fb.textContent = ok ? (document.documentElement.lang === 'en' ? 'Copied' : '복사됨') : '';
+    if (timer) clearTimeout(timer);
+    if (ok) timer = setTimeout(function(){
+      if (copy) copy.classList.remove('is-copied');
+      if (fb) fb.textContent = '';
+    }, 2600);
+  }
+  if (copy) copy.addEventListener('click', function(e){
+    e.stopPropagation();
+    var url = cleanUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ markCopied(true); }, function(){ markCopied(legacyCopy(url)); });
+    } else {
+      markCopied(legacyCopy(url));
+    }
+  });
+})();
+
+/* ===== mobile language dropdown + open-menu guard (2026-12-26 · rivals 01/03) ===== */
+(function(){
+  var wrap = document.getElementById('ciLangm');
+  var btn = document.getElementById('ciLangmBtn');
+  var menu = document.getElementById('ciLangmMenu');
+  var cur = document.getElementById('ciLangmCur');
+  var nav = document.getElementById('langNav');
+  if (!wrap || !btn || !menu || !nav) return;
+  function currentBtn(){ return nav.querySelector('button.is-on') || nav.querySelector('button'); }
+  function sync(){
+    var on = currentBtn();
+    var lang = on ? on.getAttribute('data-lang') : 'ko';
+    if (cur && on) cur.textContent = on.textContent.trim();
+    menu.querySelectorAll('button[data-lang]').forEach(function(b){
+      var isOn = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('is-on', isOn);
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+  }
+  function close(){ menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('ci-lm-open'); }
+  function open(){ menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.body.classList.add('ci-lm-open'); }
+  btn.addEventListener('click', function(){ if (menu.hidden) open(); else close(); });
+  document.addEventListener('click', function(e){ if (menu.hidden) return; if (wrap.contains(e.target)) return; close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden){ close(); if (btn.focus) btn.focus(); } });
+  menu.querySelectorAll('button[data-lang]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang');
+      var src = nav.querySelector('button[data-lang="' + l + '"]');
+      if (src) src.click();
+      close(); sync();
+    });
+  });
+  if (window.MutationObserver) new MutationObserver(sync).observe(nav, {attributes:true, subtree:true, attributeFilter:['class']});
+  document.addEventListener('DOMContentLoaded', sync);
+  setTimeout(sync, 0); setTimeout(sync, 500);
 })();
 
 </script>
