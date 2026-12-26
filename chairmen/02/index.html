@@ -769,6 +769,20 @@ h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 .ds-foot .btn{font-size:12.5px}
 .ds-back{opacity:.85}
 
+/* ---------- 2-Track 인물 화풍 금형 (2026-12-27) ---------- */
+.ds-col{display:flex;flex-direction:column;min-width:0}
+.ds-col .ds-card{flex:1 1 auto}
+.ds-portrait{margin:0 0 10px;border:1px solid rgba(230,199,117,.32);border-radius:12px;overflow:hidden;background:#0B1120;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ds-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ds-portrait figcaption{margin:0;padding:7px 10px 8px;border-top:1px solid rgba(230,199,117,.16);font-family:var(--sans);font-size:10.5px;line-height:1.5;color:var(--dim);letter-spacing:.01em;text-align:left}
+.ci-illus{margin:clamp(26px,4vw,46px) auto 0;max-width:520px;padding:12px 12px 0;border-radius:16px;background:linear-gradient(180deg,#F7F0E0,#EFE5CF);border:1px solid rgba(230,199,117,.45);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.ci-illus.wide{max-width:720px}
+.ci-illus img{display:block;width:100%;height:auto;border-radius:8px}
+.ci-illus figcaption{margin:0;padding:10px 2px 12px;font-family:var(--sans);font-size:11.5px;line-height:1.6;color:#4B4334;text-align:left;word-break:keep-all}
+.ci-illus figcaption b{color:#2A2418;font-weight:700}
+@media (max-width:420px){.ds-portrait figcaption{font-size:10px;padding:6px 8px 7px}.ci-illus{padding:8px 8px 0;border-radius:13px}.ci-illus figcaption{font-size:11px;padding:8px 1px 10px}}
+
+
 /* ---------- score (취임일=100) ---------- */
 .score-stage{position:relative;margin-top:6px}
 #scoreSvg{width:100%;height:auto;display:block;background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
@@ -1240,7 +1254,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     <i class="pulse" aria-hidden="true"></i><span class="lb-t">LIVING</span><span class="lb-s">&middot; SNOW FALL</span>
   </button>
   <div class="livepop" id="livePop" role="dialog" aria-label="LIVING SNOW FALL" hidden>
-    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING SNOW FALL <span class="lp-v">v2.1</span></div>
+    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING SNOW FALL <span class="lp-v">v2.2</span></div>
     <dl class="lp-dl">
       <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd>2026-12-27</dd></div>
       <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cycle</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated when new primary filings, quarterly results or rulings are released</span></dd></div>
@@ -1353,7 +1367,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>두 회장의 시간표는 서로 다르지만 잣대는 하나다. 이재용은 2022년 10월 27일 삼성전자 회장이 됐고, 최태원은 1998년 9월 1일 SK㈜ 회장·2012년 2월 14일 SK하이닉스 회장이 됐다. 이 리포트는 취임일을 100으로 두고 그 뒤 회사의 매출·영업이익·시가총액·연구개발비가 어느 방향으로 움직였는지를 같은 그래프 위에 올린다. 이재용의 기준은 취임 회계연도 FY2022, 최태원의 기준은 SK하이닉스 회장 취임 이듬해인 FY2013이다. 취임 회계연도인 FY2012의 SK하이닉스 영업손익이 -0.23조 원의 적자였기 때문이다.</p>
       <p>이 리포트의 기준일은 2026년 12월 26일이다. 숫자는 2026년 3분기 실적발표(삼성전자 10월 29일, SK하이닉스 10월 28일), 2025 회계연도 사업보고서, 2026년 12월 24일 코스피 종가, 2026년 11월의 지분 공시를 표준으로 삼았다. 새 공시가 나오면 이 페이지는 같은 자리에서 바뀐다. 상단의 LIVING SNOW FALL 배지와 하단의 UPDATE LOG가 그 약속을 기록한다.</p>
       <p>이 페이지의 모든 숫자에는 출처가 붙어 있다. 131건의 1차 출처 목록은 실적발표와 사업보고서, 분기보고서, DART 공시, 대법원 판결, 공정거래위원회·KRX 기록, 시장 통계, 그리고 각 사 공식 발표다. 본문에서 궁금한 숫자를 보면 그 숫자가 어느 문서의 몇 월 며칠 자인지 목록에서 되짚을 수 있다.</p>
-      <p>이 리포트는 두 사람의 공적 기록을 [인물 호적초본]이라는 같은 형식에 담았다. 출생과 학력, 취임 이력, 지분 구조, 확정 판결, 주요 경영 과제를 1차 공시·판결문·공식 발표로만 적었고, 얼굴 사진은 쓰지 않았다. 대신 그 시절의 결정적 사건과 공장, 제품을 일러스트레이션으로 곁들였다. 두 사람을 나란히 놓는 방식은 하나다. 같은 잣대, 같은 날짜, 같은 출처.</p>
+      <p>이 리포트는 두 사람의 공적 기록을 [인물 호적초본]이라는 같은 형식에 담았다. 출생과 학력, 취임 이력, 지분 구조, 확정 판결, 주요 경영 과제를 1차 공시·판결문·공식 발표로만 적었고, 언론사 보도사진·가짜 실사 AI 합성은 한 장도 쓰지 않았다. 사진 초상 대신 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상과, 그 시절의 결정적 사건과 공장·제품을 담은 일러스트레이션을 곁들였다. 두 사람을 나란히 놓는 방식은 하나다. 같은 잣대, 같은 날짜, 같은 출처.</p>
     </div>
 
     <div class="narr l-en" lang="en">
@@ -1366,7 +1380,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>Quarter by quarter the speed is clearer. In Q1 2025 operating profit was KRW 6.69tn for Samsung and KRW 7.44tn for SK hynix — a gap of KRW 0.75tn. Q2: KRW 4.68tn and 9.21tn. Q3: KRW 12.17tn and 11.38tn. Q4: KRW 20.10tn and 19.17tn. In 2026: Q1 KRW 57.23tn and 37.61tn, Q2 KRW 89.50tn and 60.54tn, Q3 KRW 107.44tn and 83.33tn. Within eighteen months quarterly operating profit grew about tenfold, and the gap widened from KRW 0.75tn to KRW 24.11tn.</p>
       <p>How to read the numbers is fixed too. Both companies report consolidated accounts with a December year-end. Every 2026 figure is a nine-month total, not a full year. HBM share is a market-research estimate and market value is ordinary-share closes. And because the two inaugurations are twenty-four years apart (1 September 1998 and 27 October 2022), this report offers two rulers: an index with inauguration = 100, and a &lsquo;+4 year window&rsquo;.</p>
       <p>The two timetables differ; the measure is one. Lee became Samsung Electronics chairman on 27 October 2022; Chey became SK Corporation chairman on 1 September 1998 and SK hynix chairman on 14 February 2012. Setting inauguration at 100, this report brings revenue, operating profit, market value and R&amp;D onto one graph. Lee&rsquo;s base is FY2022; Chey&rsquo;s is FY2013, the year after he took the SK hynix chair, because FY2012 showed a KRW 0.23tn operating loss.</p>
-      <p>The public record of both men is set out in a [Personal Dossier]: birth, education, career, shareholding, final rulings and management tasks, from primary filings, court rulings and official releases only. No photographs of faces; original illustrations of the decisive factories and products instead. One measure, one calendar, one set of sources.</p>
+      <p>The public record of both men is set out in a [Personal Dossier]: birth, education, career, shareholding, final rulings and management tasks, from primary filings, court rulings and official releases only. No press photographs and no photorealistic AI composites; editorial engraving portraits drawn from verified official sources (CC, PD, KOGL), and original illustrations of the decisive factories and products, instead. One measure, one calendar, one set of sources.</p>
     </div>
 
     <figure class="hero-fig bleed reveal" data-parallax>
@@ -1384,8 +1398,8 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <div class="stat" role="listitem"><b>9,440억</b><span class="l-ko">최태원, 2026.7.24 파기환송심 → 12.24 대법원 재상고 기각 확정</span><span class="l-en">Chey&rsquo;s property division final at KRW 944bn on 24 Dec 2026</span></div>
       <div class="stat" role="listitem"><b>2,000 vs 7,500</b><span class="l-ko">2026년 7월 AI 동맹(억 달러, 5년) — 삼성전자·브로드컴 vs SK·엔비디아 등</span><span class="l-en">July 2026 AI alliances (USD bn, five years): Samsung–Broadcom vs SK–NVIDIA and others</span></div>
     </div>
-    <p class="smallnote l-ko">모든 수치는 각 사 실적발표·사업보고서·DART 공시·대법원 판결문과 시장 데이터(기준일 명시)에 근거합니다. 삼성전자와 SK하이닉스의 비교는 &lsquo;삼성전자 연결 vs SK하이닉스 연결&rsquo;이고, 오너 지분율은 2026년 11월 공시 기준입니다. 통화 단위는 조 원이며 반올림 차이는 원문을 따릅니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 실존 인물의 초상이나 외부 언론 사진을 사용하지 않았습니다.</p>
-    <p class="smallnote l-en">All figures rest on each company&rsquo;s earnings releases, annual reports and DART disclosures, Supreme Court rulings and market data with as-of dates stated. The comparison is Samsung Electronics consolidated against SK hynix consolidated, and owner stakes are as of the November 2026 filings. Amounts are in KRW trillion and rounding follows the source. Every image is an original CBC INTELLIGENCE illustration; no real person&rsquo;s likeness or third-party press photograph is used.</p>
+    <p class="smallnote l-ko">모든 수치는 각 사 실적발표·사업보고서·DART 공시·대법원 판결문과 시장 데이터(기준일 명시)에 근거합니다. 삼성전자와 SK하이닉스의 비교는 &lsquo;삼성전자 연결 vs SK하이닉스 연결&rsquo;이고, 오너 지분율은 2026년 11월 공시 기준입니다. 통화 단위는 조 원이며 반올림 차이는 원문을 따릅니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며, 인물 일러스트는 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상·스토리 만평이고 언론사 보도사진·가짜 실사 AI 합성은 사용하지 않았습니다.</p>
+    <p class="smallnote l-en">All figures rest on each company&rsquo;s earnings releases, annual reports and DART disclosures, Supreme Court rulings and market data with as-of dates stated. The comparison is Samsung Electronics consolidated against SK hynix consolidated, and owner stakes are as of the November 2026 filings. Amounts are in KRW trillion and rounding follows the source. Every image is an original CBC INTELLIGENCE illustration; the portrait illustrations are editorial engraving portraits and story caricatures newly drawn from verified official sources (CC, PD, KOGL), with no press photograph and no photorealistic AI composite.</p>
   </div>
 </section>
 
@@ -1659,6 +1673,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>그 회사의 2026년 3분기 매출은 104.62조 원, 영업이익은 83.33조 원이다. 한 분기의 영업이익이 인수 금액(3조 3,747억 원)의 24배가 넘는다. 물론 사이클은 한 번 꺾였다. 2012년 영업손익 -0.23조, 2023년 -7.73조 원의 적자. 그 적자를 감당한 뒤 2024년 23.47조, 2025년 47.21조, 2026년 9개월 누계 181.49조 원이 됐다.</p>
       <p>이 베팅이 두 회장의 30년을 가른 첫 장면인 이유는 따로 있다. SK는 통신 회사가 메모리 회사를 가질 수 있다는 것을 보여 줬고, 2013년 12월 SK하이닉스가 TSV 기반 HBM을 세계 최초로 개발하면서 &lsquo;통신 회사가 산 반도체 회사&rsquo;가 AI 시대의 병목을 쥐게 됐다. 2026년 7월 두 회장이 샌프란시스코에서 각각 2,000억 달러와 7,500억 달러의 동맹을 발표한 자리에도, 그 출발점에는 2012년 2월 14일의 3조 3,747억 원이 서 있다.</p>
     </div>
+    <figure class="ci-illus reveal">
+      <img src="assets/illust_ctw_track2.webp" alt="최태원 SK그룹 회장 — 황금 HBM 반도체 칩과 차트 서류가방을 들고 반도체 회로 지구본을 걷는 잉크 펜·색연필 스토리 만평(원자료: 대한민국 국회, 공공누리 제1유형)" width="640" height="853" loading="lazy">
+      <figcaption><span class="l-ko"><b>CBC INTELLIGENCE 에디토리얼 일러스트</b> · 원자료: 대한민국 국회 · 공공누리 제1유형(KOGL Type 1) · 잉크 펜·색연필 스토리 만평(2차 변형)</span><span class="l-en"><b>CBC INTELLIGENCE editorial illustration</b> · Source: National Assembly of the Republic of Korea · KOGL Type 1 · ink-and-coloured-pencil story caricature</span></figcaption>
+    </figure>
     <div class="narr l-en" lang="en">
       <p class="lead">On 14 February 2012 SK Telecom completed the purchase of 21.05% of Hynix for KRW 3,374.7bn. Chey Tae-won was elected chairman of Hynix that day and in March the company became SK hynix. At the time Hynix&rsquo;s market value was around KRW 16tn; 2011 revenue was KRW 10.40tn and operating profit KRW 0.33tn.</p>
       <p>In the third quarter of 2026 that company reported KRW 104.62tn of revenue and KRW 83.33tn of operating profit — one quarter&rsquo;s profit more than twenty-four times the acquisition price. The cycle did break once: a KRW 0.23tn loss in 2012 and a KRW 7.73tn loss in 2023, then KRW 23.47tn (2024), KRW 47.21tn (2025) and KRW 181.49tn in nine months of 2026.</p>
@@ -1845,6 +1863,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>그러면 시가총액이란 무엇인가. 그것은 회사의 가격이 아니라 시장이 그 회사의 미래 현금흐름에 붙인 현재의 추측이다. 2026년 12월 24일의 1,074.0조 원은 2026년 9개월 누계 영업이익 254.17조 원에 시장이 붙인 가격표이고, 같은 날의 832.6조 원은 9개월 누계 영업이익 181.49조 원에 붙인 가격표다. 두 가격표는 서로 다른 사업 구성을 가진 두 회사의 미래를 말하고 있다.</p>
       <p>&lsquo;이익 대비 가격&rsquo;이라는 가장 단순한 잣대로 보면 방향이 다르다. 2026년 12월 24일 시가총액을 2025 회계연도 영업이익으로 나누면 삼성전자는 24.6배(1,074.0÷43.60), SK하이닉스는 17.6배(832.6÷47.21)다. 이 숫자는 2026년의 폭발적 이익을 전혀 모른 채 2025년의 이익만으로 계산한 것이고, 미래의 기대가 어디에 붙어 있는지는 보여 주지 않는다. 그래서 이 리포트는 이런 단순 배수를 결론으로 쓰지 않는다.</p>
     </div>
+    <figure class="ci-illus reveal">
+      <img src="assets/illust_ljy_track2.webp" alt="이재용 삼성전자 회장 — 황금 실리콘 웨이퍼와 반도체 회로 지구본을 안고 걷는 잉크 펜·색연필 스토리 만평(원자료: KOREA.NET 전한, CC BY-SA 2.0)" width="640" height="853" loading="lazy">
+      <figcaption><span class="l-ko"><b>CBC INTELLIGENCE 에디토리얼 일러스트</b> · 원자료: KOREA.NET 전한(CC BY-SA 2.0) · 잉크 펜·색연필 스토리 만평(2차 변형)</span><span class="l-en"><b>CBC INTELLIGENCE editorial illustration</b> · Source: KOREA.NET (Jeon Han, CC BY-SA 2.0) · ink-and-coloured-pencil story caricature</span></figcaption>
+    </figure>
     <div class="narr l-en" lang="en">
       <p class="lead">On 24 December 2026 Samsung Electronics was worth KRW 1,074.0tn and SK hynix KRW 832.6tn — a gap of KRW 241.4tn and a ratio of 1.29. A year earlier, on 30 December 2025, they were KRW 709.8tn and KRW 473.9tn: a gap of KRW 235.9tn and a ratio of 1.50. The faster riser over the year was SK hynix (+76%).</p>
       <p>Three cautions. At end-2024 Samsung was worth KRW 317.59tn and SK hynix KRW 126.60tn: in two years, 3.4 times and 6.6 times. In 2025 SK hynix shares rose 279.1% and Samsung&rsquo;s 124.5%. Share prices move before earnings and earnings follow late. Second, these are ordinary shares; including preferred shares S&amp;P Global puts Samsung at KRW 1,176.5tn on the same day. A market-value comparison without its basis is not a comparison. Third, SK hynix sits under Chey through SK Inc → SK Square (32.22%) → SK hynix (20.00%), and Samsung Electronics under Lee through Samsung C&amp;T (22.01%) → Samsung Life → Samsung Electronics (8.51%). The chains differ in length.</p>
@@ -1867,13 +1889,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     <div class="narr l-ko">
       <p class="lead">호적초본은 원래 한 사람의 신분을 증명하는 문서다. 이 리포트는 그 형식을 빌려 <b>[인물 호적초본]</b>이라는 이름의 새 표준을 만들었다. 주민등록번호도, 가족관계도, 사생활도 넣지 않는다. 대신 그 사람이 공적으로 남긴 것만 한 장에 담는다 &mdash; 태어난 날과 다닌 학교, 회사에 들어온 날과 자리에 오른 날, 들고 있는 주식과 그것이 이어지는 사슬, 판결문에 적힌 날짜와 주문, 그리고 지금 책임지고 있는 과제.</p>
       <p>이 문서에는 정부나 법원의 관인을 흉내 낸 인장이 없다. 대신 <b>CBC INTELLIGENCE</b>가 직접 설계한 기하학 엠블럼과 고정폭 일련번호를 넣는다. 이재용은 <b>DOSSIER NO. C02-A</b>, 최태원은 <b>DOSSIER NO. C02-B</b>. 같은 시리즈의 두 부(副)다.</p>
-      <p>초상 사진은 쓰지 않는다. 두 사람의 얼굴을 한 장도 쓰지 않았다. 대신 그 시절의 결정적 사건과 공장, 제품을 일러스트레이션으로 배치했다. 이재용의 호적초본에는 2026년 2월의 HBM4 모듈이, 최태원의 호적초본에는 2012년 이천의 메모리 팹이 실린다. 법적 기록은 양쪽을 같은 잣대로 적었다. 이재용에게는 실형 확정과 무죄 확정이 있고, 최태원에게는 징역 4년 확정과 사면, 그리고 9년에 걸친 이혼·재산분할 확정이 있다. 두 사람 모두 확정 판결을 남긴 오너이며, 이 문서는 어느 쪽에도 우열을 매기지 않는다.</p>
+      <p>초상 사진은 쓰지 않는다. 언론사 보도사진·가짜 실사 AI 합성 대신, 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상 두 점을 두 카드의 첫 자리에 두었다. 그리고 그 시절의 결정적 사건과 공장, 제품을 일러스트레이션으로 배치했다. 이재용의 호적초본에는 2026년 2월의 HBM4 모듈이, 최태원의 호적초본에는 2012년 이천의 메모리 팹이 실린다. 법적 기록은 양쪽을 같은 잣대로 적었다. 이재용에게는 실형 확정과 무죄 확정이 있고, 최태원에게는 징역 4년 확정과 사면, 그리고 9년에 걸친 이혼·재산분할 확정이 있다. 두 사람 모두 확정 판결을 남긴 오너이며, 이 문서는 어느 쪽에도 우열을 매기지 않는다.</p>
     </div>
 
     <div class="narr l-en" lang="en">
       <p class="lead">A family register exists to prove who a person is. This report borrows the form and makes a new standard called the <b>[Personal Dossier]</b>. No resident number, no family history, no private life. Only what a person has left in public: the day they were born and the schools they attended, the day they joined a company and the day they rose to the chair, the shares they hold and the chain those shares run through, the dates and orders written in rulings, and the tasks they are responsible for now.</p>
       <p>There is no official seal imitating a government or court stamp. Instead it carries a geometric emblem designed by <b>CBC INTELLIGENCE</b> and a fixed-width serial: <b>DOSSIER NO. C02-A</b> for Lee Jae-yong, <b>DOSSIER NO. C02-B</b> for Chey Tae-won.</p>
-      <p>No portraits. Not one photograph of either face is used. Instead each dossier carries an illustration of the decisive factory or product: the HBM4 module of February 2026 in Lee&rsquo;s, the Icheon memory fab of 2012 in Chey&rsquo;s. The legal records are written on the same scale: one has a final prison term and a final acquittal; the other a four-year sentence, a pardon, and a nine-year divorce case made final. Both chairmen have final rulings on the public record, and this document ranks neither.</p>
+      <p>No photographs of faces — no press photograph and no photorealistic AI composite. Instead each dossier card opens with an editorial engraving portrait drawn from a verified official source (CC, PD, KOGL), and each dossier carries an illustration of the decisive factory or product: the HBM4 module of February 2026 in Lee&rsquo;s, the Icheon memory fab of 2012 in Chey&rsquo;s. The legal records are written on the same scale: one has a final prison term and a final acquittal; the other a four-year sentence, a pardon, and a nine-year divorce case made final. Both chairmen have final rulings on the public record, and this document ranks neither.</p>
     </div>
 
     <!-- ===== INTERACTIVE 07 · [인물 호적초본] DOSSIER ===== -->
@@ -1886,7 +1908,12 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       </div>
 
       <div class="ds-duel" id="dsDuel" role="group" aria-label="대결판 — 인물 선택">
-        <button type="button" class="ds-card s" id="dsBtnS" data-ds="s" aria-pressed="false" aria-controls="dsPanel">
+        <div class="ds-col">
+          <figure class="ds-portrait">
+            <img src="assets/portrait_ljy_track1.webp" alt="이재용 삼성전자 회장 — 에디토리얼 동판화(WSJ Hedcut 화풍) 호적초본 초상 · 원자료: KOREA.NET 전한(CC BY-SA 2.0)" width="720" height="720" loading="lazy">
+            <figcaption><span class="l-ko">에디토리얼 동판화 · 원자료: KOREA.NET 전한 · CC BY-SA 2.0</span><span class="l-en">Editorial engraving · Source: KOREA.NET (Jeon Han) · CC BY-SA 2.0</span></figcaption>
+          </figure>
+          <button type="button" class="ds-card s" id="dsBtnS" data-ds="s" aria-pressed="false" aria-controls="dsPanel">
           <span class="ds-top"><span class="ds-no">DOSSIER NO. C02-A</span><span class="ds-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" width="30" height="30"><polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/><circle cx="32" cy="32" r="5.5" fill="currentColor"/></svg></span></span>
           <span class="ds-name">이재용</span>
           <span class="ds-role l-ko">삼성전자 회장 · 삼성그룹 제3대 총수</span>
@@ -1894,7 +1921,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
           <span class="ds-facts"><b>1968</b> 출생 · <b>1991</b> 입사 · <b>2022.10.27</b> 취임</span>
           <span class="ds-open"><span class="l-ko">[인물 호적초본] 열기</span><span class="l-en">Open the dossier</span> <i aria-hidden="true">▸</i></span>
         </button>
-        <button type="button" class="ds-card h" id="dsBtnH" data-ds="h" aria-pressed="false" aria-controls="dsPanel">
+        </div>
+        <div class="ds-col">
+          <figure class="ds-portrait">
+            <img src="assets/portrait_ctw_track1.webp" alt="최태원 SK그룹 회장 — 에디토리얼 동판화(WSJ Hedcut 화풍) 호적초본 초상 · 원자료: 대한민국 국회(공공누리 제1유형)" width="720" height="720" loading="lazy">
+            <figcaption><span class="l-ko">에디토리얼 동판화 · 원자료: 대한민국 국회 · 공공누리 제1유형(KOGL Type 1)</span><span class="l-en">Editorial engraving · Source: National Assembly of the Republic of Korea · KOGL Type 1</span></figcaption>
+          </figure>
+          <button type="button" class="ds-card h" id="dsBtnH" data-ds="h" aria-pressed="false" aria-controls="dsPanel">
           <span class="ds-top"><span class="ds-no">DOSSIER NO. C02-B</span><span class="ds-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" width="30" height="30"><polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/><circle cx="32" cy="32" r="5.5" fill="currentColor"/></svg></span></span>
           <span class="ds-name">최태원</span>
           <span class="ds-role l-ko">SK그룹 회장 · SK하이닉스 회장 · 대한상공회의소 회장</span>
@@ -1902,19 +1935,20 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
           <span class="ds-facts"><b>1960</b> 출생 · <b>1991</b> 입사 · <b>1998.9.1</b> SK㈜ 회장 · <b>2012.2.14</b> SK하이닉스 회장</span>
           <span class="ds-open"><span class="l-ko">[인물 호적초본] 열기</span><span class="l-en">Open the dossier</span> <i aria-hidden="true">▸</i></span>
         </button>
+        </div>
       </div>
 
       <div class="ds-panel" id="dsPanel" hidden>
         <div class="ds-frame" id="dsFrame"></div>
       </div>
 
-      <p class="viz-note l-ko">수록 원칙: 1차 공시(사업보고서&middot;분기보고서&middot;DART)&middot;법원 판결문&middot;정부 공식 발표&middot;기업 공식 발표&middot;공식 프로필만. 추측&middot;사생활&middot;평가 0%. 얼굴 사진&middot;캐리커처 0장(대신 자체 제작 일러스트레이션). 인장은 정부&middot;법원 관인을 모방하지 않은 CBC INTELLIGENCE 자체 기하학 엠블럼.</p>
-      <p class="viz-note l-en">Rule: primary filings (annual, quarterly, DART), court rulings, official government and company statements and official profiles only. No speculation, private life or judgement. No face photos or caricatures (original illustrations instead). The emblem is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal.</p>
+      <p class="viz-note l-ko">수록 원칙: 1차 공시(사업보고서&middot;분기보고서&middot;DART)&middot;법원 판결문&middot;정부 공식 발표&middot;기업 공식 발표&middot;공식 프로필만. 추측&middot;사생활&middot;평가 0%. 언론사 보도사진&middot;가짜 실사 AI 합성 0장(대신 공식 검증 원본 CC&middot;PD&middot;KOGL 기반 자체 제작 에디토리얼 동판화 초상&middot;스토리 만평). 인장은 정부&middot;법원 관인을 모방하지 않은 CBC INTELLIGENCE 자체 기하학 엠블럼.</p>
+      <p class="viz-note l-en">Rule: primary filings (annual, quarterly, DART), court rulings, official government and company statements and official profiles only. No speculation, private life or judgement. No press photographs and no photorealistic AI composites — original editorial engraving portraits and story illustrations drawn from verified official sources (CC, PD, KOGL) instead. The emblem is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal.</p>
     </section>
 
     <div class="narr l-ko">
       <p>호적초본에 넣을 수 있는 것과 넣을 수 없는 것을 먼저 밝혀 둔다. 공개된 공시와 판결문이 있는 것은 그것을 적고, 없는 것은 없다고 적는다. 이재용 회장의 형사 기록은 2017년 2월 구속에서 2025년 7월 17일 대법원 무죄 확정까지 열한 개의 날짜로 정리되고, 최태원 회장의 기록은 2013년 1월 1심 선고에서 2026년 12월 24일 대법원 확정까지 형사·가사 두 줄로 정리된다. 두 사람의 기록을 서로 다른 칸에 두지 않았다. 같은 칸에, 날짜 순으로 적었다.</p>
-      <p>얼굴을 쓰지 않은 이유도 같다. 초상은 사람을 설명하지 않고 사람에 대한 이미지만 남긴다. 이 문서가 보여 주려는 것은 얼굴이 아니라 결정이다. 1938년의 상회, 1953년의 방직기, 1983년의 웨이퍼, 2012년의 메모리 팹, 2016년의 HBM2, 2026년의 HBM4 모듈. 그 물건들이 두 회장이 자리에 있는 동안 무엇을 만들었는지를 더 정확하게 말해 준다.</p>
+      <p>얼굴 사진을 쓰지 않은 이유도 같다. 사진 초상은 사람을 설명하지 않고 사람에 대한 이미지만 남긴다. 이 문서가 먼저 보여 주려는 것은 얼굴이 아니라 결정이다. 다만 독자가 두 사람을 바로 알아보도록, 카드 첫 자리에 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상만 두었다. 1938년의 상회, 1953년의 방직기, 1983년의 웨이퍼, 2012년의 메모리 팹, 2016년의 HBM2, 2026년의 HBM4 모듈. 그 물건들이 두 회장이 자리에 있는 동안 무엇을 만들었는지를 더 정확하게 말해 준다.</p>
       <p>호적초본은 다섯 칸이다. 첫째 칸은 기본&middot;학력&middot;취임 이력, 둘째 칸은 지분 구조와 지배 사슬, 셋째 칸은 핵심 공적 연표, 넷째 칸은 확정 판결과 법적 기록, 다섯째 칸은 주요 경영 과제다. 다섯 칸은 두 사람에게 같은 순서와 같은 너비로 배정됐고, 칸이 비어 있으면 비어 있다고 적었다.</p>
       <p>문서 위의 고정폭 일련번호 C02-A와 C02-B는 &lsquo;회장 대 회장 제2호의 첫 번째 인물, 두 번째 인물&rsquo;이라는 뜻이다. 뒤에 붙은 CBC INTELLIGENCE ORIGINAL RECORD는 이 문서가 외부 기관의 공식 증명서가 아니라 이 리포트가 자체 제작한 편집물이라는 표시다. 엠블럼은 정육각형 두 겹과 중앙의 원으로 이뤄진 기하학 도형이며, 어떤 정부나 법원의 관인도 닮지 않게 설계했다.</p>
       <p>학력란을 나란히 읽는 것도 이 문서의 방식이다. 이재용 회장은 경복고와 서울대 동양사학, 게이오대 경영학 석사, 하버드 경영대학원 박사과정 수료를 거쳤고, 최태원 회장은 신일고와 고려대 물리학 학사, 시카고대 대학원 경제학 석·박사 통합과정을 수료했다. 1991년에 두 사람 모두 각자의 회사에 입사했고, 같은 해에 시작해 서른 해가 지난 지금 한 사람은 2022년에, 다른 사람은 1998년에 회장 자리에 앉아 있다. 두 사람의 학력은 서로 다르지만, 두 사람의 경력이 시작된 해는 같다.</p>
@@ -1928,7 +1962,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 
     <div class="narr l-en" lang="en">
       <p>What can and cannot go into a dossier is stated up front. Where a filing or a ruling exists, it is written; where none exists, that is written too. Lee&rsquo;s criminal record runs through eleven dates from his arrest in February 2017 to the Supreme Court&rsquo;s final acquittal on 17 July 2025; Chey&rsquo;s runs in two lines, criminal and family, from the first-instance sentence of January 2013 to the Supreme Court&rsquo;s final order of 24 December 2026. The two men&rsquo;s records are not placed in different boxes. They are in the same box, in date order.</p>
-      <p>No faces for the same reason: a portrait does not explain a person, it leaves an image. What this document shows is decisions — the trading house of 1938, the loom of 1953, the wafer of 1983, the memory fab of 2012, HBM2 in 2016, the HBM4 module of 2026. Those objects say more accurately what the two built while they held the chair.</p>
+      <p>No photographic portraits, for the same reason: a photograph does not explain a person, it leaves an image. What this document shows is decisions — the trading house of 1938, the loom of 1953, the wafer of 1983, the memory fab of 2012, HBM2 in 2016, the HBM4 module of 2026. Those objects say more accurately what the two built while they held the chair &mdash; and each dossier card opens with one editorial engraving portrait, drawn from a verified official source (CC, PD, KOGL), only as a signpost.</p>
       <h3>Two dossiers side by side</h3>
       <p>Lee Jae-yong&rsquo;s dossier starts on 23 June 1968 and runs through joining Samsung Electronics in 1991, president and COO in October 2010, vice chairman in December 2012 and chairman on 27 October 2022. The legal record lists the arrest of February 2017, 18 January 2021 (2 years 6 months final), 13 August 2021 (parole), 12 August 2022 (special reinstatement), 5 February 2024 (first-instance acquittal), 3 February 2025 (appeal acquittal), 17 July 2025 (Supreme Court acquittal final) and 29 October 2026 (merger damages claim dismissed). His shares are 22.01% of Samsung C&amp;T and 1.99% of Samsung Electronics on a C&amp;T → Samsung Life → Samsung Electronics chain with no circular holdings. He is not a registered director of Samsung Electronics.</p>
       <p>Chey Tae-won&rsquo;s dossier starts on 3 December 1960: SK Corporation in 1991, chairman of SK Corporation on 1 September 1998, chairman of SK hynix on 14 February 2012. The legal record lists 31 January 2013 (four years at first instance), 27 February 2014 (Supreme Court final), 14 August 2015 (pardon), July 2017 (divorce mediation), 1 December 2022 (first-instance KRW 66.5bn), 30 May 2024 (appeal KRW 1,380.8bn), 16 October 2025 (remanded; divorce final), 24 July 2026 (remand court KRW 944bn) and 24 December 2026 (Supreme Court appeal dismissed, final). His shares are 15.49% of SK Inc (22.93% with related parties) on a three-step chain SK Inc → SK Square 32.22% → SK hynix 20.00%.</p>
@@ -2133,6 +2167,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>다음 날인 25일, 삼성전자는 브로드컴과 차세대 AI 가속기용 HBM, 2나노 이하 파운드리, 첨단 패키징을 묶은 5년 2,000억 달러 MOU를 체결했다. 같은 날 이재용 회장은 오픈AI 본사에서 샘 올트먼 CEO와 HBM4·HBM5, 파운드리 협력을 논의했다. SK가 &lsquo;AI 인프라 전체&rsquo;를 산다면, 삼성은 &lsquo;칩을 만드는 원스톱 공장&rsquo;을 판다. 하나의 지도 위에 두 회사가 같은 엔비디아를 중심으로 그려져 있고, 두 회사의 선은 그 중심에서 각기 다른 방향으로 뻗는다.</p>
       <p>이 장면이 2012년 2월 14일의 3조 3,747억 원과 이어지는 이유는 하나다. 14년 전 최태원이 통신 회사가 메모리 회사를 가질 수 있다는 것을 증명했고, 14년 뒤 그 메모리 회사는 매출 104.62조·영업이익 83.33조의 회사가 됐다. 반대로 이재용은 2022년 회장이 되고 나서야 DS 수장을 교체하고 HBM4를 세계 최초로 출하하며 이 시장에 들어왔다. 두 오너의 30년은 결국 &lsquo;같은 제품을 약 14년의 시차로 만들기 시작한&rsquo; 두 회사의 기록이다.</p>
     </div>
+    <figure class="ci-illus wide reveal">
+      <img src="assets/illust_meeting_ljy_ctw.webp" alt="이재용 삼성전자 회장과 최태원 SK그룹 회장이 탁자에 마주 앉아 황금 웨이퍼 원반과 커피잔을 사이에 두고 이야기하는 잉크 펜·색연필 회담 일러스트(실제 회동 장면이 아닌 상징 편집 일러스트)" width="720" height="540" loading="lazy">
+      <figcaption><span class="l-ko"><b>CBC INTELLIGENCE 에디토리얼 일러스트</b> · 원자료: KOREA.NET 전한(CC BY-SA 2.0) · 대한민국 국회(공공누리 제1유형) · 두 회장의 동맹을 상징하는 회담 일러스트(실제 회동 장면이 아닌 편집 일러스트)</span><span class="l-en"><b>CBC INTELLIGENCE editorial illustration</b> · Sources: KOREA.NET (Jeon Han, CC BY-SA 2.0) · National Assembly of the Republic of Korea (KOGL Type 1) · a symbolic meeting-table illustration, not a photograph of an actual meeting</span></figcaption>
+    </figure>
     <div class="narr l-en" lang="en">
       <p class="lead">On 24 July 2026 at the K-AI Summit in San Francisco, SK signed a comprehensive letter of intent with NVIDIA worth more than USD 500bn. At the same event it announced USD 250bn of cooperation with Microsoft, Anthropic and AWS, bringing SK&rsquo;s disclosed five-year total to USD 750bn. SK Telecom will build up to 2GW of AI factory from 2027.</p>
       <p>The next day, 25 July, Samsung signed a five-year USD 200bn MOU with Broadcom covering HBM for next-generation AI accelerators, sub-2nm foundry and advanced packaging. That same day Lee met Sam Altman at OpenAI on HBM4, HBM5 and foundry. If SK buys the whole AI infrastructure, Samsung sells the one-stop factory that makes the chip. On one map both sit around the same NVIDIA, with their lines running in different directions.</p>
@@ -2348,12 +2386,12 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     <div class="narr l-ko">
       <p class="lead">체크리스트의 열 질문은 이 리포트가 숫자를 대할 때 지킨 규칙을 그대로 독자에게 되묻는 형식이다. 두 회사 모두 연결 단독 기준인가, 9개월 누계와 연간을 구분했는가, 삼성전자 이익의 99%가 반도체에서 나온다는 것을 알고 있는가, SK하이닉스의 2023년 적자를 지우지 않았는가, HBM 점유율의 출처와 기준을 밝혔는가, 시가총액과 연구개발비의 기준 시점을 맞췄는가, 취임일=100의 기준 연도를 아는가, 확정 판결과 다른 사건을 섞지 않았는가, 동맹 금액의 단위를 확인했는가.</p>
       <p>열 개를 모두 체크하지 않아도 괜찮다. 중요한 것은 체크한 개수가 아니라, 이 리포트의 어느 문장이 어떤 기준 위에 서 있는지 아는 일이다. 기준을 아는 독자는 어떤 숫자가 와도 스스로 검증할 수 있다. 그것이 이 페이지가 131건의 출처와 13개의 인터랙티브 그래픽을 함께 놓은 이유다.</p>
-      <p>이 리포트가 지킨 규칙을 마지막으로 적는다. 첫째, 모든 숫자에는 기준일과 출처가 있다. 둘째, 추정치에는 &lsquo;추정&rsquo;이라는 단어를 붙였다. 셋째, 매수·매도 추천은 한 줄도 없다. 넷째, 두 회장의 얼굴 사진·캐리커처·실제 기업 로고를 쓰지 않았다. 다섯째, 확정 판결과 다른 사건을 섞지 않았고, 없는 기록을 지어내지 않았다. 여섯째, 정기 갱신 주기를 과장하지 않는다. 이 여섯 규칙 위에 서 있지 않은 문장이 있다면, 그것은 이 리포트의 것이 아니다.</p>
+      <p>이 리포트가 지킨 규칙을 마지막으로 적는다. 첫째, 모든 숫자에는 기준일과 출처가 있다. 둘째, 추정치에는 &lsquo;추정&rsquo;이라는 단어를 붙였다. 셋째, 매수·매도 추천은 한 줄도 없다. 넷째, 두 회장의 언론사 보도사진·가짜 실사 AI 합성·실제 기업 로고를 쓰지 않았다. 인물 삽화는 공개 라이선스 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상과 스토리 만평이다. 다섯째, 확정 판결과 다른 사건을 섞지 않았고, 없는 기록을 지어내지 않았다. 여섯째, 정기 갱신 주기를 과장하지 않는다. 이 여섯 규칙 위에 서 있지 않은 문장이 있다면, 그것은 이 리포트의 것이 아니다.</p>
     </div>
     <div class="narr l-en" lang="en">
       <p class="lead">The ten questions turn the rules this report kept back on the reader: are both companies consolidated stand-alone figures; did you separate nine months from a full year; do you know that about 99% of Samsung&rsquo;s profit came from chips; did you keep SK hynix&rsquo;s 2023 loss; did you state the source and basis of the HBM share; did you match the dates of market value and R&amp;D; do you know the base year of inauguration = 100; did you keep final rulings apart; did you check the units of the alliance amounts?</p>
       <p>You need not tick all ten. What matters is not the count but knowing which standard each sentence stands on. A reader who knows the standard can check any number. That is why this page carries 131 sources and 13 interactive graphics together.</p>
-      <p>The rules this report kept, finally: every number has an as-of date and a source; every estimate is labelled; not one line recommends buying or selling; no face photo, caricature or company logo is used; final rulings are not mixed with other cases and no missing record is invented; the update cadence is not inflated. A sentence that does not stand on these six rules is not this report&rsquo;s.</p>
+      <p>The rules this report kept, finally: every number has an as-of date and a source; every estimate is labelled; not one line recommends buying or selling; no press photograph of the two chairmen, no photorealistic AI composite and no company logo is used, and portrait illustrations are editorial engravings and story caricatures newly drawn from publicly licensed official sources (CC, PD, KOGL); final rulings are not mixed with other cases and no missing record is invented; the update cadence is not inflated. A sentence that does not stand on these six rules is not this report&rsquo;s.</p>
     </div>
   </div>
   <div class="wrap wide">
@@ -2384,6 +2422,14 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p class="ch-dek l-en">Only the actual record, by date. No inflated update cadence: the version rises only on days when new primary filings, quarterly results or rulings are released.</p>
     </header>
     <ol class="ul-list reveal">
+      <li>
+        <span class="ul-d">2026-12-27</span>
+        <div class="ul-body">
+          <b><span class="l-ko">v2.2 &middot; 2-Track 인물 화풍 금형 — [인물 호적초본] 동판화 초상 2점 &middot; 본문 크림지 스토리 만평 3점</span><span class="l-en">v2.2 &middot; 2-Track portrait mould &mdash; two engraving portraits in the [Personal Dossier] &middot; three cream-paper story illustrations</span></b>
+          <p class="l-ko">[인물 호적초본] 대결판의 두 회장 카드 상단에 공식 검증 원본(이재용 KOREA.NET 전한 CC BY-SA 2.0 &middot; 최태원 대한민국 국회 공공누리 제1유형)을 기반으로 한 <b>에디토리얼 동판화(WSJ Hedcut 화풍)</b> 초상을 넣고, 본문 인터루드 「3조 3,747억 원의 베팅」&middot;「1,074조 원과 832.6조 원의 무게」&middot;「같은 엔비디아, 두 개의 지도」에 <b>잉크 펜&middot;색연필 스토리 만평</b>(단독 2점 + 두 회장 회담 테이블 상징 컷 1점)을 크림지 프레임으로 배치했습니다. 모든 일러스트 우하단에 C-과녁 터널 엠블럼 &middot; CBC INTELLIGENCE 워터마크를 각인했습니다. 본문&middot;그래픽&middot;출처&middot;AHA INDEX&middot;하단 닫기 단추는 그대로입니다.</p>
+          <p class="l-en">Added two <b>editorial engraving portraits</b> (WSJ Hedcut style) to the top of the two dossier cards in the [Personal Dossier], drawn from verified official sources (Lee: KOREA.NET, Jeon Han, CC BY-SA 2.0; Chey: National Assembly of the Republic of Korea, KOGL Type 1), and three <b>ink-and-coloured-pencil story illustrations</b> in cream-paper frames inside the interludes &ldquo;The KRW 3,374.7bn bet&rdquo;, &ldquo;The weight of KRW 1,074tn and KRW 832.6tn&rdquo; and &ldquo;The same NVIDIA, two maps&rdquo; (two single portraits and one symbolic meeting-table cut). Every illustration carries the C-target-tunnel emblem and CBC INTELLIGENCE watermark at bottom right. Body text, graphics, sources, the AHA INDEX and the bottom close button are unchanged.</p>
+        </div>
+      </li>
       <li>
         <span class="ul-d">2026-12-27</span>
         <div class="ul-body">
@@ -2571,8 +2617,8 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <div class="disc-k">GLOBAL STANDARD DISCLAIMER</div>
       <p class="disc-ko" lang="ko">본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p class="disc-en" lang="en">This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security.</p>
-      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 실존 인물의 초상&middot;캐리커처&middot;외부 언론 사진&middot;타사 자산&middot;실제 기업 로고를 사용하지 않았습니다. [인물 호적초본]의 엠블럼은 CBC INTELLIGENCE가 자체 설계한 기하학 도형이며 정부&middot;법원의 관인을 모방하지 않았습니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장 데이터에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 종목의 매수&middot;매도를 권하지 않습니다.</p>
-      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; no real person&rsquo;s likeness, caricature, third-party press photograph, outside asset or actual company logo is used. The emblem in the [Personal Dossier] is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal. All figures come from company filings, official releases and market data; estimates are labelled. This report recommends no purchase or sale of any security.</p>
+      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 인물 초상 일러스트(에디토리얼 동판화 초상&middot;스토리 만평)는 공개 라이선스 공식 검증 원본(CC&middot;PD&middot;KOGL)을 바탕으로 새로 그렸으며, 외부 언론 보도사진&middot;가짜 실사 AI 합성&middot;타사 자산&middot;실제 기업 로고를 사용하지 않았습니다. [인물 호적초본]의 엠블럼은 CBC INTELLIGENCE가 자체 설계한 기하학 도형이며 정부&middot;법원의 관인을 모방하지 않았습니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장 데이터에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 종목의 매수&middot;매도를 권하지 않습니다.</p>
+      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; the portrait illustrations (editorial engraving portraits and story caricatures) are newly drawn from publicly licensed official sources (CC, PD, KOGL); no third-party press photograph, photorealistic AI composite, outside asset or actual company logo is used. The emblem in the [Personal Dossier] is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal. All figures come from company filings, official releases and market data; estimates are labelled. This report recommends no purchase or sale of any security.</p>
     </div>
   </div>
   <footer class="foot">
