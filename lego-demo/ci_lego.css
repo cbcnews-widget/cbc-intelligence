@@ -1,7 +1,7 @@
 /* ============================================================
    CBC INTELLIGENCE · LEGO v1 공용 모듈 스타일 (ci_lego.css)
    외부 폰트·CDN·요청 0 · 6종 레고: 아하!(RECAP) / PHOTO REEL /
-   DEPTH FOLD / SPLIT-SYNC DUAL + 생애 필름 / 글자 크기 / 반응 바
+   DEPTH FOLD / SPLIT-SYNC DUAL + 생애 연대기(수동 넘김) / 글자 크기 / 반응 바
    ============================================================ */
 
 :root{
@@ -20,7 +20,7 @@ html[data-lg-fs="3"]{--lg-fs:19px}
 body.lg-lock{overflow:hidden}
 [hidden]{display:none !important}
 
-/* ---------- 공용 버튼 (▶ 15초 아하! · 사진 영화관 · 동시 재생) ---------- */
+/* ---------- 공용 버튼 (▶ 15초 아하! · 사진 영화관) ---------- */
 .lg-play{
   display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;
   min-height:52px;padding:12px 20px 12px 14px;border-radius:999px;cursor:pointer;
@@ -119,14 +119,16 @@ body.lg-lock{overflow:hidden}
 .lg-table th{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--lg-gold)}
 .lg-table td.wrap{white-space:normal;min-width:150px}
 
-/* ---------- ④ ⚖️ SPLIT-SYNC DUAL + ▶ 15초 생애 필름 ---------- */
+/* ---------- ④ ⚖️ SPLIT-SYNC DUAL + 5막 생애 연대기 (자동 재생 0 · 독자 수동 넘김) ---------- */
 .lg-dual{border:1px solid var(--lg-line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(12,20,38,.9),rgba(7,11,20,.9))}
 .lg-dual-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border-bottom:1px solid var(--lg-line2)}
 .lg-dual-tabs{display:none;gap:6px}
 .lg-dual-tab{min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid var(--lg-line);background:transparent;color:var(--lg-muted);font-family:var(--lg-sans);font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.3}
 .lg-dual-tab.is-on{background:var(--lg-gold);border-color:transparent;color:#0A0F18}
-.lg-dual-sync{margin-left:auto;min-height:38px;padding:6px 14px;border-radius:99px;border:1px solid var(--lg-gold);background:rgba(230,199,117,.14);color:var(--lg-gold2);font-family:var(--lg-sans);font-size:13px;font-weight:800;cursor:pointer;line-height:1.3;white-space:nowrap}
-.lg-dual-sync.is-on{background:var(--lg-gold);color:#0A0F18}
+.lg-dual-sync{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lg-dual-step{min-height:38px;padding:6px 13px;border-radius:99px;border:1px solid var(--lg-line);background:rgba(255,255,255,.04);color:var(--lg-gold2);font-family:var(--lg-sans);font-size:12.5px;font-weight:800;cursor:pointer;line-height:1.3;white-space:nowrap}
+.lg-dual-step:hover{border-color:rgba(230,199,117,.6);background:rgba(230,199,117,.14)}
+.lg-dual-step:focus-visible{outline:2px solid var(--lg-cyan);outline-offset:2px}
 .lg-dual-grid{display:grid;grid-template-columns:1fr 1fr}
 .lg-dual-side{min-width:0;padding:14px 14px 16px}
 .lg-dual-side + .lg-dual-side{border-left:1px solid var(--lg-line2)}
@@ -150,11 +152,10 @@ body.lg-lock{overflow:hidden}
 .lg-mini-prog i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--lg-cyan)}
 .lg-dual-side[data-dual-side="b"] .lg-mini-prog i{background:var(--lg-gold)}
 .lg-mini-ctrl{display:flex;align-items:center;gap:6px;padding:9px 10px 10px}
-.lg-mini-btn{flex:0 0 auto;width:40px;height:44px;border-radius:10px;border:1px solid var(--lg-line);background:rgba(255,255,255,.04);color:var(--lg-ink);font-size:12px;cursor:pointer;line-height:1}
+.lg-mini-btn{flex:1 1 0;min-width:0;height:44px;padding:0 8px;border-radius:10px;border:1px solid var(--lg-line);background:rgba(255,255,255,.04);color:var(--lg-ink);font-family:var(--lg-sans);font-size:13px;font-weight:700;cursor:pointer;line-height:1;white-space:nowrap}
+.lg-mini-btn:hover{border-color:rgba(230,199,117,.55);background:rgba(230,199,117,.12);color:var(--lg-gold2)}
 .lg-mini-btn:focus-visible{outline:2px solid var(--lg-cyan);outline-offset:1px}
-.lg-mini-play{flex:1 1 auto;min-width:0;height:44px;padding:0 8px;border-radius:10px;border:1px solid rgba(230,199,117,.5);background:rgba(230,199,117,.16);color:var(--lg-gold2);font-family:var(--lg-sans);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lg-mini-play.is-on{background:var(--lg-gold);color:#0A0F18;border-color:transparent}
-.lg-mini-count{flex:0 0 auto;min-width:34px;text-align:right;font-size:11.5px;color:var(--lg-dim);font-variant-numeric:tabular-nums}
+.lg-mini-count{flex:0 0 auto;min-width:52px;padding:0 2px;text-align:center;font-family:var(--lg-serif);font-size:14px;font-weight:700;color:var(--lg-gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .lg-vs-list{list-style:none;margin:12px 0 0;padding:0}
 .lg-vs-list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 2px;border-bottom:1px dashed rgba(255,255,255,.09);font-size:13px;line-height:1.45}
@@ -192,6 +193,31 @@ body.lg-lock{overflow:hidden}
 .lg-react button[aria-pressed="true"]::after{content:" ✓";font-size:11px}
 .lg-corr{margin:14px 0 0;padding:11px 12px;border-radius:10px;border:1px dashed rgba(230,199,117,.3);background:rgba(230,199,117,.04);font-size:12.5px;line-height:1.65;color:var(--lg-muted);word-break:keep-all}
 .lg-corr b{color:var(--lg-gold2)}
+
+/* ---------- 표지 VS 타이틀 · 긴 이름용 폴백 (.vs-long) ----------
+   기본(클래스 없음) = 가로 1줄 대결: 삼성전자  VS  SK하이닉스 (페이지 CSS)
+   이름이 길어 한 줄에 안 들어가면 <body class="vs-long"> 또는 <h1 class="vs-title vs-long"> 만 붙인다.
+   → 정중앙 3단 대칭:  삼성전자  /  ────  VS  ────  /  SK하이닉스  (align-items:center · text-align:center) */
+.vs-title.vs-long, body.vs-long .vs-title{
+  flex-direction:column !important; flex-wrap:nowrap !important;
+  align-items:center !important; justify-content:center !important;
+  text-align:center !important; column-gap:0 !important; row-gap:0 !important;
+  white-space:normal !important;
+}
+.hero h1.vs-title.vs-long, body.vs-long .hero h1.vs-title{
+  font-size:clamp(28px,7.6vw,72px) !important; line-height:1.1 !important; letter-spacing:-.01em !important;
+}
+.vs-title.vs-long .vs-word, body.vs-long .vs-title .vs-word{display:block; text-align:center}
+.vs-title.vs-long .vs-c, body.vs-long .vs-title .vs-c{
+  align-self:center !important; justify-content:center !important; align-items:center !important;
+  gap:.62em; margin:.24em 0 .2em !important; padding:0 !important; font-size:.56em; line-height:1;
+}
+.vs-title.vs-long .vs-c::before, .vs-title.vs-long .vs-c::after,
+body.vs-long .vs-title .vs-c::before, body.vs-long .vs-title .vs-c::after{
+  content:""; display:block; flex:0 0 auto; width:2.2em; height:1px; border-radius:1px; pointer-events:none;
+}
+.vs-title.vs-long .vs-c::before, body.vs-long .vs-title .vs-c::before{background:linear-gradient(90deg,rgba(230,199,117,0),rgba(230,199,117,.95))}
+.vs-title.vs-long .vs-c::after, body.vs-long .vs-title .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
 
 @media (prefers-reduced-motion:reduce){
   .lg-th,.lg-fold-body,.lg-play{transition:none}

@@ -2,7 +2,7 @@
    CBC INTELLIGENCE · LEGO v1 공용 모듈 엔진 (ci_lego.js)
    의존성 0 · 외부 요청 0 · ES5 스타일 · 전역 window.CI_LEGO
    모듈: ① ▶ 15초 아하!(RECAP PLAY) ② 🎬 PHOTO STORY REEL
-        ③ 📖 DEPTH FOLD ④ ⚖️ SPLIT-SYNC DUAL + 15초 생애 필름
+        ③ 📖 DEPTH FOLD ④ ⚖️ SPLIT-SYNC DUAL + 5막 생애 연대기(수동 넘김)
         ⑤ [가- 가 가+] ⑥ 💡 원클릭 반응 바
    ============================================================ */
 (function () {
@@ -15,9 +15,11 @@
 
   /* ================= ①+② 극장(시네마 오버레이) ================= */
   var TH = (function () {
-    var el = null, r = {}, st = { items: [], i: 0, speed: 1, sp: 0, dur: 2500, playing: false, elapsed: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
-    /* 배속 순환: 1x(2.5초) → 0.5x(5초) → 0.25x(10초) → 1x · 느리게·여유롭게 보기 중심 */
-    var SPEEDS = [1, 0.5, 0.25];
+    var el = null, r = {}, st = { items: [], i: 0, speed: 0.25, sp: 1, dur: 2500, playing: false, elapsed: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
+    /* 배속 기어: 자동차 1→4단처럼 오름차순 [0.15, 0.25, 0.5, 1] · 기본 시작 = 0.25x(약 10초/컷)
+       버튼을 누를 때마다 기어 올리듯 0.25x → 0.5x → 1x → 0.15x → 0.25x 순환 */
+    var SPEEDS = [0.15, 0.25, 0.5, 1];
+    var DEF_SP = 1; /* 인덱스 1 = 0.25x (기본 시작) */
     function speedLabel(v) { return v + 'x'; }
     function speedAria(v) { return '재생 속도 ' + v + '배 · 누르면 ' + SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length] + '배'; }
 
@@ -45,7 +47,7 @@
             '<button type="button" class="lg-th-btn" data-th-prev aria-label="이전 화면">◀</button>' +
             '<button type="button" class="lg-th-btn is-main" data-th-toggle aria-label="일시정지">⏸</button>' +
             '<button type="button" class="lg-th-btn" data-th-next aria-label="다음 화면">▶</button>' +
-            '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="1" aria-label="재생 속도 1배 · 누르면 0.5배">1x</button>' +
+            '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="0.25" aria-label="재생 속도 0.25배 · 누르면 0.5배">0.25x</button>' +
           '</div>' +
         '</div>';
       D.body.appendChild(el);
@@ -121,9 +123,9 @@
       if (!el) build();
       opts = opts || {};
       if (!items || !items.length) return;
-      st.items = items; st.i = 0; st.speed = 1; st.sp = 0; st.dur = opts.dur || 2500; st.elapsed = 0; st.finished = false; st.last = 0;
+      st.items = items; st.i = 0; st.sp = DEF_SP; st.speed = SPEEDS[DEF_SP]; st.dur = opts.dur || 2500; st.elapsed = 0; st.finished = false; st.last = 0;
       r.kind.textContent = opts.kind || '▶ 15초 아하!';
-      r.speed.textContent = '1x'; r.speed.setAttribute('data-speed', '1'); r.speed.setAttribute('aria-label', speedAria(1));
+      r.speed.textContent = speedLabel(st.speed); r.speed.setAttribute('data-speed', String(st.speed)); r.speed.setAttribute('aria-label', speedAria(st.speed));
       r.toggle.textContent = '⏸'; r.toggle.setAttribute('aria-label', '일시정지');
       st.opener = D.activeElement;
       render();
@@ -181,20 +183,19 @@
     });
   }
 
-  /* ================= ④ ⚖️ SPLIT-SYNC DUAL + 생애 필름 ================= */
+  /* ================= ④ ⚖️ SPLIT-SYNC DUAL + 5막 생애 연대기 (자동 재생 0 · 독자 수동 넘김) ================= */
   function Mini(root) {
     var dataEl = q('.lg-mini-data', root);
     var items = dataEl ? parse(dataEl.textContent) : null;
     this.root = root; this.items = items || []; this.n = this.items.length;
-    this.i = 0; this.playing = false; this.finished = false; this.elapsed = 0; this.last = 0; this.iv = 0; this.dur = 3000;
+    this.i = 0;
     this.el = {
       yr: q('[data-mini-yr]', root), line: q('[data-mini-line]', root), num: q('[data-mini-num]', root),
-      lab: q('[data-mini-lab]', root), cnt: q('[data-mini-count]', root), bar: q('[data-mini-bar]', root), play: q('[data-mini-play]', root)
+      lab: q('[data-mini-lab]', root), cnt: q('[data-mini-count]', root), bar: q('[data-mini-bar]', root)
     };
     var self = this;
     on(q('[data-mini-prev]', root), 'click', function () { self.step(-1); });
     on(q('[data-mini-next]', root), 'click', function () { self.step(1); });
-    on(this.el.play, 'click', function () { if (self.playing) self.pause(); else self.play(); });
     if (this.n) this.render();
   }
   Mini.prototype.render = function () {
@@ -202,49 +203,17 @@
     e.yr.textContent = it.yr || ''; e.line.textContent = it.line || '';
     e.num.textContent = it.num || ''; e.lab.textContent = it.lab || '';
     e.cnt.textContent = (this.i + 1) + ' / ' + this.n;
-    e.bar.style.transform = 'scaleX(0)';
-  };
-  Mini.prototype.setLabel = function () {
-    var e = this.el.play;
-    e.classList.toggle('is-on', this.playing);
-    e.textContent = this.playing ? '⏸ 일시정지' : (this.finished ? '↻ 다시 보기' : '▶ 15초 생애 필름');
-    e.setAttribute('aria-pressed', this.playing ? 'true' : 'false');
-  };
-  Mini.prototype.tick = function () {
-    if (!this.playing) return;
-    var now = (W.performance && W.performance.now ? W.performance.now() : Date.now());
-    this.elapsed += now - this.last; this.last = now;
-    var p = this.elapsed / this.dur;
-    if (p >= 1) {
-      if (this.i < this.n - 1) { this.i++; this.elapsed = 0; this.last = now; this.render(); }
-      else { this.elapsed = this.dur; this.el.bar.style.transform = 'scaleX(1)'; this.end(); }
-    } else this.el.bar.style.transform = 'scaleX(' + p + ')';
-  };
-  Mini.prototype.play = function () {
-    if (!this.n || this.playing) return;
-    if (this.finished) { this.i = 0; this.elapsed = 0; this.finished = false; this.render(); }
-    this.playing = true; this.last = (W.performance && W.performance.now ? W.performance.now() : Date.now());
-    this.setLabel();
-    var self = this; this.iv = W.setInterval(function () { self.tick(); }, 60);
-    if (this.onState) this.onState();
-  };
-  Mini.prototype.pause = function () {
-    if (!this.playing) return;
-    this.playing = false; W.clearInterval(this.iv); this.setLabel();
-    if (this.onState) this.onState();
-  };
-  Mini.prototype.end = function () {
-    this.playing = false; this.finished = true; W.clearInterval(this.iv); this.setLabel();
-    if (this.onState) this.onState();
+    /* 진행 막대 = 5막 중 지금 몇 번째 막인지 (자동 재생 없음 · 독자가 직접 넘김) */
+    e.bar.style.transform = 'scaleX(' + (this.n ? (this.i + 1) / this.n : 0) + ')';
   };
   Mini.prototype.step = function (d) {
     if (!this.n) return;
-    this.i = (this.i + d + this.n) % this.n; this.elapsed = 0; this.finished = false; this.render();
-    if (this.playing) this.last = (W.performance && W.performance.now ? W.performance.now() : Date.now());
-    this.setLabel();
-    if (this.onState) this.onState();
+    this.i = (this.i + d + this.n) % this.n; this.render();
   };
-  Mini.prototype.reset = function () { this.i = 0; this.elapsed = 0; this.finished = false; this.render(); this.setLabel(); };
+  Mini.prototype.setIndex = function (i) {
+    if (!this.n) return;
+    this.i = ((i % this.n) + this.n) % this.n; this.render();
+  };
 
   function initDuals() {
     qa('[data-lg-dual]').forEach(function (root) {
@@ -260,26 +229,14 @@
       }
       tabs.forEach(function (t) { on(t, 'click', function () { setMode(t.getAttribute('data-dual-tab')); }); });
       setMode('both');
-      var sync = q('[data-dual-sync]', root);
-      function refresh() {
-        var all = minis.length > 0 && minis.every(function (m) { return m.playing; });
-        if (sync) {
-          sync.classList.toggle('is-on', all);
-          sync.textContent = all ? '⏸ 함께 멈추기' : '⚡ 동시 재생';
-          sync.setAttribute('aria-pressed', all ? 'true' : 'false');
-        }
-      }
-      minis.forEach(function (m) { m.onState = refresh; });
-      on(sync, 'click', function () {
-        var all = minis.every(function (m) { return m.playing; });
-        if (all) minis.forEach(function (m) { m.pause(); });
-        else {
-          if (W.matchMedia && W.matchMedia('(max-width:560px)').matches && root.getAttribute('data-mode') !== 'both') setMode('both');
-          minis.forEach(function (m) { m.reset(); m.play(); });
-        }
-        refresh();
+      /* 동시 이전 / 동시 다음 — 두 사람을 같은 막 번호로 나란히 이동 (자동 재생 없음) */
+      qa('[data-dual-step]', root).forEach(function (b) {
+        on(b, 'click', function () {
+          var d = parseInt(b.getAttribute('data-dual-step'), 10) || 0;
+          var base = minis.length ? minis[0].i : 0;
+          minis.forEach(function (m) { m.setIndex(base + d); });
+        });
       });
-      refresh();
     });
   }
 
