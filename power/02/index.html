@@ -1688,6 +1688,7 @@
     applyStack(curStep);
     simUpdateText();
     simDraw();
+    if (bdPlayTxt) bdPlayTxt.textContent = T(bdTimer ? 'b.pause' : 'b.play');
     closeMenu();
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
