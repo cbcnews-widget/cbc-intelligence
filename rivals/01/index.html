@@ -739,8 +739,9 @@ html[data-ci-fs] .narr p.lead{font-size:var(--ci-fs-lead);line-height:1.8}
 html[data-ci-fs] .ch-dek, html[data-ci-fs] .cover-lead{font-size:var(--ci-fs);line-height:1.8}
 
 /* ---------- ③ 3D 입체 화이트 aha 키캡 (2026-12-26 22:36 ❤️BOSS 최종 합격 · 표지 가로형 ▶ aha) + 극장 ---------- */
-.cover-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px 14px;margin-top:clamp(16px,2.6vh,26px)}
-@media (max-width:700px){.cover-cta{justify-content:center}}
+/* 2026-12-27 ❤️BOSS — 표지 [ Easy | ▶ aha ] 도 경계 캡슐과 같은 ──── [ Easy | ▶ aha ] ──── 정중앙(모바일·PC 공통) */
+.cover-cta{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:clamp(16px,2.6vh,26px)}
+.cover-cta-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
 /* ---------- ③ [ Easy | ▶ aha ] 3D 입체 화이트 슬림 가로 캡슐 (2026-12-26 23:44 ❤️BOSS 최종 합격 · 모바일·PC 100% 동일 1종) + 극장 ---------- */
 /* 148×34px 내외 · border-radius 999px · #343a48 1.5px 테두리 · 흰 그라디언트 · 하단 3D 베벨 · :active translateY(2px) */
 .aha-easy{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
@@ -990,7 +991,9 @@ body.lang-other .aha-bd,body.aha-ko-off .aha-bd{display:none !important}
     </div>
 
     <div class="cover-cta">
+      <i class="cover-cta-l" aria-hidden="true"></i>
       <button type="button" class="aha-easy aha-easy--cover" data-lg-recap="gold06" aria-haspopup="dialog" aria-label="Aha — 6막 핵심 요약 재생"><span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span></button>
+      <i class="cover-cta-l" aria-hidden="true"></i>
     </div>
 
     <a class="scrollcue" href="#prologue" aria-label="아래로"><span class="l-ko">아래로</span><span class="l-en">Scroll</span><i class="chev"></i></a>
