@@ -999,7 +999,7 @@ table.ledger td:last-child{color:#7E8BA0;white-space:nowrap;font-size:11.5px}
         r.addEventListener('click', function(){ cmpSel = i; renderCmp(); });
         svg.appendChild(r);
         if (sel){
-          var vt = svgEl('text', {x:(b.x+bw/2).toFixed(1), y:(y-6).toFixed(1), 'text-anchor':'middle', 'font-size':12.5, fill:b.col, 'font-weight':700});
+          var vt = svgEl('text', {x:(b.x+bw/2).toFixed(1), y:(y - (b.cls === 's' ? 7 : 21)).toFixed(1), 'text-anchor':'middle', 'font-size':12, fill:b.col, 'font-weight':700});
           vt.textContent = cmpMetric === 'pm' ? b.v.toFixed(1) + '%' : fmt(b.v);
           svg.appendChild(vt);
         }
