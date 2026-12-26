@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>삼성전자 vs SK하이닉스 — AI 메모리 왕좌 13년 | CBC INTELLIGENCE · LEGO v1 시연</title>
+<meta name="description" content="CBC INTELLIGENCE 15대 레고 모듈 공용 엔진 v1 첫 시연. 삼성전자 vs SK하이닉스 HBM 13년 전쟁을 ▶ 15초 아하!, PHOTO STORY REEL, DEPTH FOLD, SPLIT-SYNC 생애 필름으로 쉽게 읽는다. (비공개 시험장 · 검색엔진 비노출)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06090F">
+<meta name="color-scheme" content="dark">
+<script>/* 표지 VS 오프닝 — 첫 진입 딱 1회(약 1.2초)만 · prefers-reduced-motion 존중 · 무한 반복 없음 */
+(function(){try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('vs-play');setTimeout(function(){document.documentElement.classList.remove('vs-play');},1200);}}catch(e){}})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090F'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23E6C775' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23E6C775'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ci_lego.css">
+<style>
+/* ---------- 데모 페이지 전용 (LEGO 공용 CSS는 ci_lego.css) ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{background:#06090F;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#06090F;color:#E9E4D6;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif;font-size:var(--lg-fs);line-height:1.75;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,ol,ul,dl,dd,dt{margin:0;padding:0}
+img,svg{max-width:100%}
+img{height:auto}
+a{color:inherit}
+ol,ul{list-style:none}
+button{font-family:inherit}
+[id]{scroll-margin-top:64px}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
+.wrap.narrow{max-width:760px}
+
+/* 상단 1줄 헤더 (C-과녁 터널 엠블럼 + 가-가가+ + LIVING) */
+.top{position:sticky;top:0;z-index:80;height:52px;display:flex;align-items:center;gap:6px;padding:0 10px 0 12px;background:rgba(6,9,15,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(230,199,117,.13)}
+.top .emb{flex:0 0 auto;display:block;width:20px;height:20px}
+.top .brand{flex:0 0 auto;font-family:'Noto Serif KR','Noto Serif CJK KR',Georgia,serif;font-weight:700;font-size:10.5px;letter-spacing:.1em;color:var(--lg-gold);text-decoration:none;white-space:nowrap}
+.top .mid{flex:1 1 auto;min-width:0;font-size:10.5px;letter-spacing:.08em;color:var(--lg-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .rt{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
+@media(max-width:760px){.top .mid{display:none}}
+@media(min-width:761px){.top{gap:12px;padding:0 18px}.top .brand{font-size:12.5px;letter-spacing:.16em}.top .emb{width:24px;height:24px}.top .mid{font-size:11.5px;letter-spacing:.12em}.top .mid b{color:var(--lg-muted);font-weight:600}}
+
+/* LIVING 팝오버 (데모 전용 최소 구현) */
+.lv{position:relative}
+.lv-btn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:99px;border:1px solid rgba(90,190,255,.42);background:rgba(30,110,180,.2);color:#BFE8FF;font-size:10px;font-weight:800;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+.lv-dot{width:5px;height:5px;border-radius:50%;background:#4BC2FF;display:inline-block}
+.lv-pop{position:absolute;right:0;top:36px;width:min(304px,calc(100vw - 22px));padding:14px;border-radius:14px;background:#0C1424;border:1px solid var(--lg-line);box-shadow:0 18px 50px rgba(0,0,0,.65);font-size:12px;line-height:1.6;color:var(--lg-muted);z-index:90}
+.lv-pop h4{margin:0 0 8px;font-size:11px;color:var(--lg-gold);letter-spacing:.14em}
+.lv-pop dl{margin:0 0 8px;display:grid;gap:6px}
+.lv-pop dl div{display:flex;gap:10px;justify-content:space-between}
+.lv-pop dt{color:var(--lg-dim);white-space:nowrap}
+.lv-pop dd{margin:0;color:var(--lg-ink);text-align:right}
+.lv-note{margin:0 0 8px;font-size:11.5px;color:var(--lg-dim)}
+.lv-copy{width:100%;height:40px;border-radius:10px;border:1px solid var(--lg-line);background:rgba(255,255,255,.04);color:var(--lg-ink);font-weight:700;font-size:12.5px;cursor:pointer}
+
+/* 표지 */
+.hero{position:relative;min-height:86svh;display:flex;align-items:flex-end;padding:70px 0 40px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2}
+.hero-sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,9,15,.72) 0%,rgba(6,9,15,.24) 28%,rgba(6,9,15,.72) 58%,rgba(6,9,15,.97) 90%,#06090F 100%),radial-gradient(120% 70% at 72% 26%,rgba(92,198,232,.1),transparent 60%)}
+.hero-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11.5px;letter-spacing:.2em;color:var(--lg-gold);font-weight:700;margin-bottom:12px}
+.hero-k i{display:inline-block;width:22px;height:1px;background:var(--lg-gold);opacity:.6}
+.hero-k .tag{letter-spacing:.1em;color:#0A0F18;background:var(--lg-gold);padding:3px 8px;border-radius:99px;font-size:10.5px}
+.hero h1{font-family:'Noto Serif KR','Noto Serif CJK KR',Georgia,serif;font-weight:700;font-size:clamp(40px,8.4vw,88px);line-height:1.03;letter-spacing:-.02em;color:var(--lg-ink2);text-shadow:0 8px 40px rgba(0,0,0,.5)}
+.hero h1 em{font-style:italic;color:var(--lg-gold);font-weight:400;padding:0 .05em}
+
+/* ---------- 표지 VS 시네마 오프닝 (순수 CSS · 첫 진입 1회 · 1.2초) ---------- */
+.vs-title{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.16em;row-gap:0}
+.vs-word{position:relative;display:inline-block;white-space:nowrap}
+.vs-c{position:relative;display:inline-flex;align-items:center;justify-content:center;align-self:center;padding:0 .03em;font-style:italic;font-weight:700;font-size:.56em;line-height:1;letter-spacing:0;color:var(--lg-gold);text-shadow:0 0 22px rgba(230,199,117,.45)}
+.vs-word-vs{position:relative;z-index:2;display:inline-block}
+.vs-spark{position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,rgba(255,255,255,.92) 20%,rgba(244,230,187,.5) 44%,rgba(230,199,117,0) 70%);opacity:0;pointer-events:none;z-index:1}
+.vs-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vs-beam{position:absolute;left:0;top:50%;width:56%;height:.14em;margin-top:-.07em;border-radius:99px;opacity:0;filter:blur(1.5px)}
+.vs-beam-l{background:linear-gradient(90deg,rgba(92,198,232,0) 0%,rgba(92,198,232,.9) 32%,#FFFFFF 54%,rgba(92,198,232,.9) 76%,rgba(92,198,232,0) 100%);box-shadow:0 0 26px rgba(92,198,232,.85)}
+.vs-beam-r{background:linear-gradient(90deg,rgba(230,199,117,0) 0%,rgba(230,199,117,.9) 32%,#FFF6D8 54%,rgba(230,199,117,.9) 76%,rgba(230,199,117,0) 100%);box-shadow:0 0 26px rgba(230,199,117,.85)}
+@media(max-width:700px){
+  .vs-title{flex-direction:column;align-items:flex-start;row-gap:0}
+  .vs-c{align-self:center;margin:-.05em 0}
+}
+@keyframes vsTypeL{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vsTypeR{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vsBeamL{0%{opacity:0;transform:translateX(-128%) rotate(-7deg)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateX(102%) rotate(-7deg)}}
+@keyframes vsBeamR{0%{opacity:0;transform:translateX(102%) rotate(7deg)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateX(-128%) rotate(7deg)}}
+@keyframes vsImpact{0%{opacity:0;transform:scale(2.6) rotate(-7deg);filter:brightness(4) drop-shadow(0 0 18px #FFFFFF)}28%{opacity:1;transform:scale(.86) rotate(0deg);filter:brightness(2.6) drop-shadow(0 0 22px rgba(255,255,255,.9))}52%{transform:scale(1.12)}74%{transform:scale(.97)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes vsSpark{0%{opacity:0;transform:scale(.2)}14%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+html.vs-play .vs-l .vs-t{animation:vsTypeL .34s steps(4,end) .08s both}
+html.vs-play .vs-r .vs-t{animation:vsTypeR .40s steps(6,end) .12s both}
+html.vs-play .vs-beam-l{animation:vsBeamL .48s cubic-bezier(.5,0,.3,1) both}
+html.vs-play .vs-beam-r{animation:vsBeamR .48s cubic-bezier(.5,0,.3,1) both}
+html.vs-play .vs-c .vs-word-vs{animation:vsImpact .62s cubic-bezier(.16,1,.3,1) .42s both}
+html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
+@media(prefers-reduced-motion:reduce){
+  html.vs-play .vs-l .vs-t,html.vs-play .vs-r .vs-t,html.vs-play .vs-beam-l,html.vs-play .vs-beam-r,html.vs-play .vs-c .vs-word-vs,html.vs-play .vs-spark{animation:none}
+  .vs-beam,.vs-spark{display:none}
+}
+.hero-sub{margin-top:12px;font-family:'Noto Serif KR','Noto Serif CJK KR',Georgia,serif;font-size:clamp(17px,2.4vw,26px);color:var(--lg-gold2)}
+.hero-lead{margin-top:12px;max-width:640px;font-size:1em;line-height:1.82;color:#D6D2C4;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero-lead b{color:#F4E6BB}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:20px}
+.hero-cta .or{font-size:12px;color:var(--lg-dim);letter-spacing:.04em}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+@media(min-width:760px){.duel{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.duel-c{background:rgba(10,18,32,.78);border:1px solid var(--lg-line);border-radius:12px;padding:11px 12px;min-width:0}
+.duel-l{font-size:11.5px;color:var(--lg-muted);line-height:1.4}
+.duel-v{display:flex;align-items:baseline;gap:5px;margin-top:6px;font-family:'Noto Serif KR',Georgia,serif;font-weight:700;font-size:clamp(14.5px,4.2vw,24px);line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
+.duel-v .s{color:var(--lg-cyan)} .duel-v .h{color:var(--lg-gold)} .duel-v .vs{font-size:.52em;font-style:italic;color:var(--lg-dim);font-weight:400}
+.duel-n{margin-top:5px;font-size:10.5px;line-height:1.45;color:var(--lg-dim)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:16px;font-size:11.5px;color:var(--lg-muted)}
+.hero-meta .live{display:inline-flex;align-items:center;gap:6px;color:var(--lg-gold2);letter-spacing:.04em}
+.hero-meta .live i{width:7px;height:7px;border-radius:50%;background:#E87261;box-shadow:0 0 0 0 rgba(232,114,97,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,114,97,.55)}70%{box-shadow:0 0 0 9px rgba(232,114,97,0)}100%{box-shadow:0 0 0 0 rgba(232,114,97,0)}}
+
+/* 섹션 공통 */
+.sec{padding:54px 0 26px;border-top:1px solid rgba(230,199,117,.1)}
+.sec:first-of-type{border-top:0}
+.sec-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:11px;letter-spacing:.18em;color:var(--lg-gold);font-weight:800}
+.sec-k .num{display:inline-flex;width:22px;height:22px;border-radius:50%;border:1px solid rgba(230,199,117,.5);align-items:center;justify-content:center;font-size:11px;letter-spacing:0}
+.sec-h{font-family:'Noto Serif KR','Noto Serif CJK KR',Georgia,serif;font-weight:700;font-size:clamp(25px,5.2vw,40px);line-height:1.2;letter-spacing:-.01em;color:var(--lg-ink2);margin-top:8px}
+.sec-d{margin-top:10px;max-width:640px;color:var(--lg-muted);font-size:1em;line-height:1.78}
+.sec-d b{color:var(--lg-ink2)}
+.sec-act{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* 1분 요약 이야기 */
+.story{max-width:680px;margin:22px auto 0;font-family:'Noto Serif KR','Noto Serif CJK KR',Georgia,serif;font-size:1em;line-height:1.98;color:#E9E4D6}
+.story p{margin:0 0 1.25em}
+.story .lead{font-size:1.08em;line-height:1.9;color:var(--lg-ink2)}
+.story .lead::first-letter{float:left;font-size:3em;line-height:.86;padding:.08em .12em 0 0;color:var(--lg-gold);font-weight:700}
+.easy{display:block;margin:10px 0 1.25em;padding:10px 12px;border-left:3px solid var(--lg-gold);background:rgba(230,199,117,.07);border-radius:0 10px 10px 0;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;font-size:.86em;line-height:1.65;color:#E6DFC9}
+.easy b{color:var(--lg-gold2)}
+
+/* 사진 그리드 아래 안내 */
+.smallnote{margin-top:10px;font-size:12px;line-height:1.6;color:var(--lg-dim)}
+.hint-m{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:var(--lg-dim)}
+@media(min-width:561px){.hint-m{display:none}}
+
+/* 듀얼 아래 안내 */
+.dual-note{margin-top:12px;font-size:12px;line-height:1.65;color:var(--lg-dim)}
+
+/* 반응 섹션 */
+.react-wrap{margin-top:18px}
+
+/* 꼬리말 */
+.foot{margin-top:40px;padding:26px 0 46px;border-top:1px solid rgba(230,199,117,.14);font-size:12px;line-height:1.7;color:var(--lg-dim)}
+.foot b{color:var(--lg-muted)}
+.foot .row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px}
+@media(max-width:420px){.hero{padding-top:62px}}
+</style>
+</head>
+<body>
+
+<!-- ============ 상단 1줄 헤더 ============ -->
+<header class="top" id="topbar">
+  <svg class="emb" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="lgEm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF0C8"/><stop offset="48%" stop-color="#D9B45F"/><stop offset="100%" stop-color="#8F6B28"/></linearGradient></defs>
+    <path d="M96 36 A44 44 0 1 0 96 84" fill="none" stroke="url(#lgEm)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M81 44 A26 26 0 1 0 81 76" fill="none" stroke="url(#lgEm)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    <line x1="88" y1="60" x2="112" y2="60" stroke="url(#lgEm)" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="60" y1="6" x2="60" y2="19" stroke="url(#lgEm)" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+    <line x1="60" y1="101" x2="60" y2="114" stroke="url(#lgEm)" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+    <polygon points="60,48 72,60 60,72 48,60" fill="url(#lgEm)"/>
+  </svg>
+  <a class="brand" href="#top">CBC INTELLIGENCE</a>
+  <div class="mid">기업 라이벌전 · 01 <b>&nbsp;SAMSUNG ELECTRONICS vs SK hynix</b></div>
+  <div class="rt">
+    <div class="lg-fs" role="group" aria-label="글자 크기">
+      <button type="button" data-lg-fs="1" aria-pressed="false" aria-label="글자 작게">가-</button>
+      <button type="button" data-lg-fs="2" aria-pressed="true" aria-label="글자 보통">가</button>
+      <button type="button" data-lg-fs="3" aria-pressed="false" aria-label="글자 크게">가+</button>
+    </div>
+    <div class="lv">
+      <button type="button" class="lv-btn" id="lvBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="lvPop"><span class="lv-dot" aria-hidden="true"></span>LIVING</button>
+      <div class="lv-pop" id="lvPop" role="dialog" aria-label="업데이트 기록" hidden>
+        <h4>● LIVING EDITION · 레고 v1 시연</h4>
+        <dl>
+          <div><dt>최종 업데이트</dt><dd>2026-12-26 <span style="color:var(--lg-gold)">v1.0</span></dd></div>
+          <div><dt>업데이트 주기</dt><dd>새 1차 공시·분기 실적·판결문 발표 시</dd></div>
+          <div><dt>다음 점검 예정</dt><dd>2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</dd></div>
+        </dl>
+        <p class="lv-note">확인된 1차 자료만 반영합니다. 이 페이지는 검색엔진에 노출되지 않는 비공개 시험장(noindex, nofollow)입니다.</p>
+        <button type="button" class="lv-copy" id="lvCopy">★ 주소 복사 (즐겨찾기)</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 표지 ============ -->
+<section class="hero" id="cover">
+  <img class="hero-bg" src="assets/hero_wafer.jpg" alt="클린룸에서 들고 있는 실리콘 웨이퍼 — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1344" height="756" fetchpriority="high">
+  <div class="hero-sh" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-k"><span>기업 라이벌전 · 제1호</span><i></i><span class="tag">LEGO v1 첫 시연 · 비공개 시험장</span></div>
+    <h1 class="vs-title" aria-label="삼성전자 vs SK하이닉스">
+      <span class="vs-word vs-l"><span class="vs-t" aria-hidden="true">삼성전자</span></span>
+      <span class="vs-c" aria-hidden="true"><span class="vs-spark"></span><span class="vs-word-vs">VS</span></span>
+      <span class="vs-word vs-r"><span class="vs-t" aria-hidden="true">SK하이닉스</span></span>
+      <span class="vs-fx" aria-hidden="true"><i class="vs-beam vs-beam-l"></i><i class="vs-beam vs-beam-r"></i></span>
+    </h1>
+    <p class="hero-sub">HBM 13년 전쟁 — AI 반도체, 왕좌는 어떻게 뒤집혔나</p>
+    <p class="hero-lead">아주 쉽게 말하면, 이렇습니다. AI 두뇌(그래픽카드) 옆에 바짝 붙어 <b>‘밥’을 10배 빨리 먹여 주는 초고속 아파트형 메모리</b>, HBM. 이 HBM을 놓고 두 회사가 13년 동안 1등 자리를 주고받은 이야기입니다.</p>
+    <div class="hero-cta">
+      <button type="button" class="lg-play" data-lg-recap="rc43" aria-haspopup="dialog">
+        <span class="lg-ic" aria-hidden="true">▶</span><span>15초 아하!</span>
+        <small>43년 전쟁 한 번에 · 6컷 · 동영상 0MB</small>
+      </button>
+      <span class="or">누르면 어두운 극장에서 착·착·착 자동 재생</span>
+    </div>
+
+    <div class="duel" role="list" aria-label="핵심 승부 지표">
+      <div class="duel-c" role="listitem">
+        <div class="duel-l">2026년 3분기 영업이익</div>
+        <div class="duel-v"><span class="s">107.44조</span><span class="vs">vs</span><span class="h">83.33조</span></div>
+        <div class="duel-n">한 분기에 두 회사가 합쳐 190조 원 · 글로벌 테크 기업 최초 분기 100조 돌파</div>
+      </div>
+      <div class="duel-c" role="listitem">
+        <div class="duel-l">2025년 한 해 영업이익</div>
+        <div class="duel-v"><span class="s">43.60조</span><span class="vs">vs</span><span class="h">47.21조</span></div>
+        <div class="duel-n">SK하이닉스가 연간으로 처음 앞섰다 (창립 이후 최초)</div>
+      </div>
+      <div class="duel-c" role="listitem">
+        <div class="duel-l">HBM 판매 몫 (2026년 3분기)</div>
+        <div class="duel-v"><span class="s">35%</span><span class="vs">vs</span><span class="h">44%</span></div>
+        <div class="duel-n">1년 전 23% 대 56%였던 격차가 9%p로 (마이크론 21%)</div>
+      </div>
+      <div class="duel-c" role="listitem">
+        <div class="duel-l">회사 값 · 시가총액 (2026.12.24)</div>
+        <div class="duel-v"><span class="s">1,074조</span><span class="vs">vs</span><span class="h">832.6조</span></div>
+        <div class="duel-n">코스피 종가 · 보통주 기준, KRX 통계</div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <span class="live"><i aria-hidden="true"></i>LIVE · 살아있는 기업 호적초본</span>
+      <span>최근 업데이트 2026-12-26 · 1차 출처 107건 · 자체 일러스트 10장 · 레고 모듈 6종</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ① 15초 아하! (RECAP PLAY) ============ -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="sec-k"><span class="num">1</span>▶ 15초 아하! · RECAP PLAY</div>
+    <h2 class="sec-h">1분이면 끝, 43년 전쟁</h2>
+    <p class="sec-d">어려운 말은 잠시 내려놓습니다. <b>사진 한 장 + 핵심 문장 한 줄 + 숫자 하나</b>가 2.5초마다 <b>착·착·착</b> 넘어갑니다. 멈추고 싶으면 일시정지, 더 빠르게 보려면 1.5배속.</p>
+
+    <div class="story">
+      <p class="lead">1983년 2월 8일 아침, 도쿄의 오쿠라호텔 객실에서 이병철 삼성그룹 창업회장이 서울로 국제전화를 걸었습니다. “누가 뭐래도 삼성은 반도체 사업을 할 것이니 이 사실을 내외에 공표해 주시오.” 그해 10월, 현대그룹도 이천 벌판에 반도체 공장을 짓기 시작했습니다.</p>
+      <p>그로부터 43년. 1992년에는 삼성이 D램 세계 1위에 올랐고, 2013년에는 SK하이닉스가 <b>칩을 층층이 쌓는 ‘아파트형 메모리’ HBM</b>을 세계 처음 만들었습니다.</p>
+      <span class="easy"><b>1초 비유</b> · <b>HBM</b> = AI 두뇌(GPU) 옆에 바짝 붙어 ‘밥’을 10배 빨리 먹여 주는 <b>초고속 아파트형 메모리</b>. 칩을 12층까지 쌓아 올려 한꺼번에 더 많은 양을 더 빠르게 오갑니다.</span>
+      <p>2022년 말 챗봇이 등장하자 HBM은 품절템이 됐습니다. 2024년 4분기, SK하이닉스는 한 분기 이익으로 삼성전자 전체를 처음 앞섰고, 2025년에는 한 해 이익도 47.21조 대 43.60조로 앞섰습니다.</p>
+      <p>2026년, 판은 다시 뒤집혔습니다. 삼성이 4나노 ‘기초 판’을 얹은 HBM4로 반격해 3분기 영업이익 107.44조 원을 냈습니다. 1년 만에 HBM 판매 몫 격차도 33%p에서 9%p로 좁혀졌습니다.</p>
+      <span class="easy"><b>1초 비유</b> · <b>베이스 다이</b> = 칩 아파트 맨 밑에 까는 <b>‘1층 로비’</b>. <b>‘먼저 개발했다’</b>는 자랑거리지만, <b>‘제때 대량 생산했다’</b>는 생존 조건이었습니다.</span>
+    </div>
+
+    <div class="sec-act" style="justify-content:center">
+      <button type="button" class="lg-play" data-lg-recap="rchbm" aria-haspopup="dialog">
+        <span class="lg-ic" aria-hidden="true">▶</span><span>아하! 15초 보기</span>
+        <small>HBM이 뭐길래 · 5컷</small>
+      </button>
+      <button type="button" class="lg-play" data-lg-recap="rcnext" aria-haspopup="dialog">
+        <span class="lg-ic" aria-hidden="true">▶</span><span>15초 아하!</span>
+        <small>2027~2029 내년의 달력 · 4컷</small>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ② PHOTO STORY REEL ============ -->
+<section class="sec" id="reel">
+  <div class="wrap">
+    <div class="sec-k"><span class="num">2</span>🎬 PHOTO STORY REEL · 사진으로 보는 이야기</div>
+    <h2 class="sec-h">사진 10장, 한 번에 영화로</h2>
+    <p class="sec-d">기사 속 사진 10장을 연대 순서대로 묶었습니다. 버튼 하나로 <b>슬라이드 + 한 줄 설명 + 연대</b>가 영화처럼 넘어갑니다. 모든 그림은 <b>CBC INTELLIGENCE 자체 제작 일러스트</b>(기록사진 아님)입니다.</p>
+
+    <ol class="lg-reel-list" aria-label="기사 사진 10장 미리보기">
+      <li><img src="assets/hero_wafer.jpg" alt="웨이퍼 일러스트" loading="lazy" width="1344" height="756"><span>2026</span></li>
+      <li><img src="assets/lab_1983.jpg" alt="1983년 실험실 일러스트" loading="lazy" width="1248" height="832"><span>1983</span></li>
+      <li><img src="assets/two_roots.jpg" alt="두 반도체 단지 일러스트" loading="lazy" width="1344" height="756"><span>1974</span></li>
+      <li><img src="assets/hbm_stack.jpg" alt="HBM 적층 구조 일러스트" loading="lazy" width="1344" height="756"><span>2013</span></li>
+      <li><img src="assets/fab_night.jpg" alt="밤의 반도체 단지 일러스트" loading="lazy" width="1344" height="756"><span>2026</span></li>
+      <li><img src="assets/datacenter.jpg" alt="데이터센터 일러스트" loading="lazy" width="1344" height="756"><span>2022</span></li>
+      <li><img src="assets/euv.jpg" alt="EUV 노광 장비 개념 일러스트" loading="lazy" width="1248" height="832"><span>2026</span></li>
+      <li><img src="assets/boardroom.jpg" alt="해질녘 빈 회의실 일러스트" loading="lazy" width="1344" height="756"><span>2026</span></li>
+      <li><img src="assets/supply_chain.jpg" alt="항만과 화물기 일러스트" loading="lazy" width="1344" height="756"><span>2027</span></li>
+      <li><img src="assets/package_macro.jpg" alt="첨단 패키지 매크로 일러스트" loading="lazy" width="1248" height="832"><span>2024</span></li>
+    </ol>
+
+    <div class="sec-act">
+      <button type="button" class="lg-play" data-lg-reel="reel01" aria-haspopup="dialog">
+        <span class="lg-ic" aria-hidden="true">🎬</span><span>사진 10장, 영화로 보기</span>
+        <small>PHOTO STORY REEL · 자동 넘김 · ◀ ▶ 이동 · Esc 닫기</small>
+      </button>
+    </div>
+    <p class="smallnote">사진을 누르지 않아도 돼요. 버튼을 누르면 1장부터 자동으로 넘어갑니다. (동영상 파일 0MB · 전부 코드로 재생)</p>
+  </div>
+</section>
+
+<!-- ============ ③ 📖 DEPTH FOLD ============ -->
+<section class="sec" id="depth">
+  <div class="wrap narrow">
+    <div class="sec-k"><span class="num">3</span>📖 DEPTH FOLD · 상세 기록 펼치기</div>
+    <h2 class="sec-h">쉽게 읽고, 깊게 확인한다</h2>
+    <p class="sec-d">일반 독자는 접힌 채로 완독합니다. 공시 원문·판결·전문가 해설을 궁금한 분만 <b>한 번 탭</b>해서 엽니다. <b>20,000자 깊이는 그대로 보존</b>됩니다.</p>
+
+    <details class="lg-fold">
+      <summary>
+        <span class="lg-fold-ic" aria-hidden="true">📖</span>
+        <span class="lg-fold-t">상세 기록 펼치기<small>HBM 4세대 한눈에 — 공시·발표 수치 원표 + 1초 용어 사전</small></span>
+        <span class="lg-fold-x"><span class="o">열기</span><span class="c">닫기</span></span>
+      </summary>
+      <div class="lg-fold-body"><div class="lg-fold-in">
+        <p class="hint-m">↔ 표가 화면보다 넓으면 옆으로 밀어서 보세요.</p>
+        <div class="lg-tw"><table class="lg-table">
+          <thead><tr><th>세대</th><th>출시·양산</th><th>용량</th><th>입출구</th><th>속도(핀당)</th><th>대역폭</th><th>기초 판(베이스 다이)</th></tr></thead>
+          <tbody>
+            <tr><td>HBM3</td><td>2022</td><td>24GB (12단)</td><td>1,024</td><td>6.4 Gbps</td><td>819 GB/s</td><td class="wrap">D램 공정 · 자체 설계</td></tr>
+            <tr><td>HBM3E</td><td>2024</td><td>36GB (12단)</td><td>1,024</td><td>9.6 Gbps</td><td>1.28 TB/s</td><td class="wrap">D램 공정 · 자체 설계</td></tr>
+            <tr><td>HBM4</td><td>2026</td><td>최대 48GB (16단)</td><td>2,048</td><td>11.7 → 13 Gbps</td><td>3.3 TB/s</td><td class="wrap">삼성 4nm · SK TSMC 12nm</td></tr>
+            <tr><td>HBM4E</td><td>2027 목표</td><td>12단 48GB · 16단 64GB(예정)</td><td>2,048</td><td>14 → 16 Gbps</td><td>3.6 TB/s</td><td class="wrap">삼성 4nm · SK TSMC · 코어 1c D램</td></tr>
+          </tbody>
+        </table></div>
+        <h4>날짜로 보는 ‘세계 최초’</h4>
+        <ul>
+          <li><span class="k">2013-12-26</span> SK하이닉스, TSV 기반 1세대 HBM 세계 최초 개발(AMD 공동) — 4단, 1,024 입출구, 128GB/s(GDDR5의 4배 이상), 전력 약 40% 절감.</li>
+          <li><span class="k">2016-01-19</span> 삼성전자, 4GB HBM2 세계 최초 양산 — 256GB/s.</li>
+          <li><span class="k">2019-08</span> SK하이닉스 HBM2E 개발 — MR-MUF 첫 적용, 방열 성능 36% 개선(2020-07 양산).</li>
+          <li><span class="k">2021-10-20</span> SK하이닉스 HBM3 세계 최초 개발(819GB/s, 24GB) → <span class="k">2022-06-08</span> 양산·엔비디아 H100 공급.</li>
+          <li><span class="k">2024-02-27</span> 삼성전자 36GB HBM3E 12단 세계 최초 개발 → <span class="k">2024-03</span> SK하이닉스 8단 세계 최초 양산 → <span class="k">2024-09-26</span> SK하이닉스 12단 36GB 세계 최초 양산.</li>
+          <li><span class="k">2025-09-12</span> SK하이닉스 HBM4 세계 최초 양산 체제 → <span class="k">2026-02-12</span> 삼성전자 HBM4 세계 최초 양산 출하(1c D램+4nm 베이스 다이, 핀당 11.7Gbps·최대 13Gbps, 스택당 3.3TB/s).</li>
+          <li><span class="k">2026-05-29</span> 삼성전자 HBM4E 12단 48GB 샘플 세계 최초 → <span class="k">2026-06-18</span> SK하이닉스 HBM4E 12단 48GB 샘플(핀당 16Gbps, 전력 효율 20% 이상 개선).</li>
+        </ul>
+        <h4>1초 용어 사전 (전문가는 건너뛰세요)</h4>
+        <ul>
+          <li><span class="k">TSV</span> = 칩에 수천 개의 미세한 엘리베이터 통로를 뚫어 위아래 층을 잇는 기술.</li>
+          <li><span class="k">MR-MUF</span> = 층과 층 사이에 액체 보호재를 부어 열을 빼 주는 SK하이닉스의 ‘특제 접착제’ 공법(2019).</li>
+          <li><span class="k">베이스 다이</span> = 아파트 맨 밑 ‘1층 로비’ 칩. HBM4부터 삼성은 4나노, SK는 TSMC 12나노 공정으로 만든다.</li>
+          <li><span class="k">EUV</span> = 빛으로 칩을 그리는 초정밀 인쇄기. 4나노·1c D램을 찍는 전제 조건.</li>
+          <li><span class="k">CoWoS</span> = GPU 옆자리에 HBM을 나란히 앉히는 TSMC의 ‘테이블’(인터포저). 2026년 월 12~14만 장, OSAT 포함 약 20만 장.</li>
+        </ul>
+      </div></div>
+    </details>
+
+    <details class="lg-fold">
+      <summary>
+        <span class="lg-fold-ic" aria-hidden="true">📖</span>
+        <span class="lg-fold-t">상세 기록 펼치기<small>분기 매출·영업이익 & HBM 판매 몫 원표 (2024 Q1 ~ 2026 Q3)</small></span>
+        <span class="lg-fold-x"><span class="o">열기</span><span class="c">닫기</span></span>
+      </summary>
+      <div class="lg-fold-body"><div class="lg-fold-in">
+        <p class="hint-m">↔ 표가 화면보다 넓으면 옆으로 밀어서 보세요.</p>
+        <h4>분기 실적 (조 원)</h4>
+        <div class="lg-tw"><table class="lg-table">
+          <thead><tr><th>분기</th><th>삼성 매출</th><th>삼성 영업이익</th><th>SK 매출</th><th>SK 영업이익</th></tr></thead>
+          <tbody>
+            <tr><td>24Q1</td><td>71.92</td><td>6.61</td><td>12.43</td><td>2.89</td></tr>
+            <tr><td>24Q2</td><td>74.07</td><td>10.44</td><td>16.42</td><td>5.47</td></tr>
+            <tr><td>24Q3</td><td>79.10</td><td>9.18</td><td>17.57</td><td>7.03</td></tr>
+            <tr><td>24Q4</td><td>75.79</td><td>6.49</td><td>19.77</td><td>8.08</td></tr>
+            <tr><td>25Q1</td><td>79.14</td><td>6.69</td><td>17.64</td><td>7.44</td></tr>
+            <tr><td>25Q2</td><td>74.57</td><td>4.68</td><td>22.23</td><td>9.21</td></tr>
+            <tr><td>25Q3</td><td>86.06</td><td>12.17</td><td>24.45</td><td>11.38</td></tr>
+            <tr><td>25Q4</td><td>93.80</td><td>20.10</td><td>32.83</td><td>19.17</td></tr>
+            <tr><td>26Q1</td><td>133.87</td><td>57.23</td><td>52.58</td><td>37.61</td></tr>
+            <tr><td>26Q2</td><td>171.50</td><td>89.50</td><td>79.32</td><td>60.54</td></tr>
+            <tr><td>26Q3</td><td>195.25</td><td>107.44</td><td>104.62</td><td>83.33</td></tr>
+          </tbody>
+        </table></div>
+        <h4>HBM 판매 몫 (매출 기준, %)</h4>
+        <div class="lg-tw"><table class="lg-table">
+          <thead><tr><th>분기</th><th>SK하이닉스</th><th>삼성전자</th><th>마이크론</th></tr></thead>
+          <tbody>
+            <tr><td>25Q2</td><td>64</td><td>15</td><td>21</td></tr>
+            <tr><td>25Q3</td><td>56</td><td>23</td><td>21</td></tr>
+            <tr><td>25Q4</td><td>57</td><td>22</td><td>21</td></tr>
+            <tr><td>26Q1</td><td>58</td><td>21</td><td>21</td></tr>
+            <tr><td>26Q2</td><td>52</td><td>31</td><td>17</td></tr>
+            <tr><td>26Q3</td><td>44</td><td>35</td><td>21</td></tr>
+          </tbody>
+        </table></div>
+        <h4>연간 영업이익 (조 원)</h4>
+        <div class="lg-tw"><table class="lg-table">
+          <thead><tr><th>연도</th><th>삼성전자</th><th>SK하이닉스</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>2013</td><td>36.79</td><td>3.38</td><td>HBM 원년</td></tr>
+            <tr><td>2023</td><td>6.57</td><td>−7.73</td><td>D램 불황</td></tr>
+            <tr><td>2024</td><td>32.73</td><td>23.47</td><td>4Q24 분기 첫 추월</td></tr>
+            <tr><td>2025</td><td>43.60</td><td>47.21</td><td>연간 첫 추월</td></tr>
+            <tr><td>2026 (3Q 누계)</td><td>254.17</td><td>181.49</td><td>삼성 재역전</td></tr>
+          </tbody>
+        </table></div>
+        <p>기준: 각 사 실적발표·사업보고서·DART 공시, HBM 점유율은 Counterpoint Research(매출 기준, 2026-12-11 발표). 반올림 차이로 합계·비율은 0.1%p 수준 차이가 날 수 있음.</p>
+      </div></div>
+    </details>
+
+    <details class="lg-fold">
+      <summary>
+        <span class="lg-fold-ic" aria-hidden="true">📖</span>
+        <span class="lg-fold-t">상세 기록 펼치기<small>두 회장의 2026년 — 법원 판결·공시 타임라인 (공적 기록만)</small></span>
+        <span class="lg-fold-x"><span class="o">열기</span><span class="c">닫기</span></span>
+      </summary>
+      <div class="lg-fold-body"><div class="lg-fold-in">
+        <h4>이재용 · 삼성전자 회장 (2022-10-27 이사회 의결, 미등기 임원) · 1968년 6월 23일생 — 삼성 고 이건희 회장의 장남, 창업주 이병철 회장의 손자</h4>
+        <ul>
+          <li><span class="k">2017.02</span> 구속기소(뇌물공여 등) → 2017.08 1심 징역 5년 → 2018.02 항소심 징역 2년 6개월·집행유예 4년 → 2021.01.18 파기환송심 징역 2년 6개월 실형 → 2022.08.12 특별사면·복권.</li>
+          <li><span class="k">2020.09.01</span> 자본시장법 위반 등 기소 → 2024.02 1심 무죄 → 2025.02 항소심 무죄 → 2025.07.17 대법원 상고 기각, 무죄 확정(2025도2805).</li>
+          <li><span class="k">2026.04</span> 고 이건희 선대회장 상속세 약 12조 원 연부연납 완납.</li>
+          <li><span class="k">2026.10.12</span> 삼성전자 766만 7,100주 장외 취득. 다음 날 홍라희 명예관장의 삼성전자 1,115만 8,000주 증여 공시(예정일 11-12) — 증여재산 가액 약 2조 6,367억 원, 예상 증여세 약 1조 5,800억 원(보도).</li>
+          <li><span class="k">2026.10.29</span> 서울중앙지법, 옛 삼성물산 주주 26명 손해배상 청구 기각.</li>
+          <li><span class="k">2026.11.12</span> 증여 이전 완료 — 삼성전자 보통주 지분율 1.99% 확정(DART 2026-11-13 공시).</li>
+          <li><span class="k">지배구조</span> (2026년 11월 공시) 이재용 → 삼성물산 22.01%(최대주주) → 삼성전자 5.11% · 삼성생명 → 삼성전자 8.51%(최대주주). 특수관계인 포함 삼성전자 지분율은 약 19.7%(2026-09-30 분기보고서 기준).</li>
+        </ul>
+        <h4>최태원 · SK(주) 대표이사 회장 · 2012-02-14부터 SK하이닉스 대표이사 회장 · 1960년 12월 3일생 — SK 고 최종현 선대회장의 장남</h4>
+        <ul>
+          <li><span class="k">2012.02.14</span> SK텔레콤, 하이닉스 지분 인수 대금 3조 3,747억 원 납입 · 최태원 대표이사 회장 선임(2012.03 상호 SK하이닉스).</li>
+          <li><span class="k">2017.07</span> 이혼 조정 신청 → 2018.02 이혼 소송 → 2024.05.30 항소심: 위자료 20억 원, 재산분할 1조 3,808억 원.</li>
+          <li><span class="k">2025.10.16</span> 대법원, 재산분할 부분 파기환송(위자료 20억 원 확정 · 이혼 확정).</li>
+          <li><span class="k">2026.07.24</span> 서울고법 파기환송심: 재산분할 9,440억 원(최태원 3분의 2, 노소영 3분의 1).</li>
+          <li><span class="k">2026.11.02</span> SK(주) 보통주 165만 3,924주 처분 — 지분율 17.76% → 15.49%(특수관계인 포함 22.93%).</li>
+          <li><span class="k">2026.12.24</span> 대법원, 재상고 기각 — 9,440억 원 확정(2026므10577). 최 회장 측은 판결 직후 전액 지급.</li>
+          <li><span class="k">지배구조</span> (2026년 11월 공시) 최태원 → SK(주) 15.49% → SK스퀘어 32.22% → SK하이닉스 20.00%. 최 회장이 직접 보유한 SK하이닉스 주식은 3,620주(0.00%).</li>
+        </ul>
+        <p>출처: 대법원·서울고법 판결문, DART 공시, 각 사 분기보고서. 실존 인물의 얼굴 이미지는 사용하지 않았습니다.</p>
+      </div></div>
+    </details>
+
+    <details class="lg-fold">
+      <summary>
+        <span class="lg-fold-ic" aria-hidden="true">📖</span>
+        <span class="lg-fold-t">상세 기록 펼치기<small>2027~2030 증설 달력 — 어디에 얼마를 짓나 (팹·투자액)</small></span>
+        <span class="lg-fold-x"><span class="o">열기</span><span class="c">닫기</span></span>
+      </summary>
+      <div class="lg-fold-body"><div class="lg-fold-in">
+        <h4>SK하이닉스</h4>
+        <ul>
+          <li><span class="k">용인 1기 팹</span> 31조 원(2024.07 9.4조 + 2026.02.25 21.6조 추가) · 첫 클린룸 2027.02(5월→3개월 조기) · 2~6단계 2030.12까지.</li>
+          <li><span class="k">용인 2기 팹</span> 2027.07 착공 · 35조 2,000억 원 규모(보도).</li>
+          <li><span class="k">청주 M15X</span> 20조 원 · 2025.10 첫 클린룸 · 2026 Q1 웨이퍼 투입.</li>
+          <li><span class="k">청주 P&amp;T7</span> 19조 원 · 2026.04.22 착공 · WT 라인 2027.10 · WLP 라인 2028.02.</li>
+          <li><span class="k">인디애나(웨스트 라파예트)</span> $4B+ · 2026.08.27 착공 · 클린룸 2028.10 · 양산 2029 하반기 · 고용 약 1,000명 · CHIPS 보조금 $458M.</li>
+        </ul>
+        <h4>삼성전자</h4>
+        <ul>
+          <li><span class="k">온양 HBM 패키징 5라인</span> 46조 원(건설 6조+장비 40조) · 2026.11.12 착공 · 가동 목표 2028.06(1년 조기) · 충청권 투자 60조 원.</li>
+          <li><span class="k">평택 P4·P5</span> P4 Ph3 2026.10 개소 · Ph2 임시 사용 승인 2026.11 · P5 2028년 목표.</li>
+          <li><span class="k">기흥 복합 R&amp;D단지</span> 2030년까지 20조 원 · <span class="k">용인 국가산단</span> 팹 6기, 첫 팹 2029.10 목표·토목 착공 2027 상반기.</li>
+          <li><span class="k">테일러(텍사스)</span> 2나노 시험생산 2026.09(테슬라 AI5) · CHIPS 보조금 47억 4,500만 달러.</li>
+        </ul>
+      </div></div>
+    </details>
+
+    <details class="lg-fold">
+      <summary>
+        <span class="lg-fold-ic" aria-hidden="true">📖</span>
+        <span class="lg-fold-t">상세 기록 펼치기<small>전문가 해설 · 지켜볼 숫자 5개 · 독자 체크리스트 10문항</small></span>
+        <span class="lg-fold-x"><span class="o">열기</span><span class="c">닫기</span></span>
+      </summary>
+      <div class="lg-fold-body"><div class="lg-fold-in">
+        <span class="q">“HBM의 주종이 HBM3E에서 HBM4로 바뀌고 시장이 커지면서 점유율에도 변화가 생기고 있다. 3사 모두 HBM4 매출이 본격화되면서 삼성전자의 점유율은 계속 높아질 것” — 최정구, 카운터포인트리서치 책임연구원(2026-12-11)</span>
+        <span class="q">“기존에 검증된 설계를 쓰는 관례를 깨고 1c D램과 4나노 로직 공정을 택한 도약” — 황상준, 삼성전자 메모리 개발 총괄 부사장(2026-02-12 HBM4 양산 출하 발표문)</span>
+        <h4>수요 쪽 큰 숫자</h4>
+        <ul>
+          <li>NVIDIA FY2026 매출 $215.9B · 데이터센터 $193.7B · HBM4 요구 속도 핀당 11Gbps.</li>
+          <li>상위 5개 클라우드·하이퍼스케일러 2026년 설비투자 약 $700B 전망(엔비디아 발표 기준).</li>
+          <li>TSMC CoWoS 2026년 월 12~14만 장, OSAT 포함 약 20만 장.</li>
+        </ul>
+        <h4>공통으로 지켜볼 다섯 숫자</h4>
+        <ol>
+          <li>카운터포인트의 분기 HBM 점유율</li>
+          <li>산업통상부의 월 반도체 수출과 DDR5 16Gb 고정가격</li>
+          <li>HBM4·HBM4E 고객 인증과 양산 개시 날짜</li>
+          <li>2027~2028년 생산능력 중 장기계약 비중</li>
+          <li>시설투자와 순현금</li>
+        </ol>
+        <h4>독자 체크리스트 — 열 질문에 스스로 답해 보세요</h4>
+        <ol>
+          <li>HBM 점유율의 ‘방향’을 보고 있는가 (한 분기 반등이 아니라)</li>
+          <li>‘개발’ 발표와 ‘양산 출하’ 발표를 구분하고 있는가</li>
+          <li>DDR5 16Gb 고정가와 NAND 가격을 따로 읽고 있는가</li>
+          <li>장기공급계약(LTA) 비중과 2027~2028년 생산능력 커버리지를 확인했는가</li>
+          <li>현금·순현금과 2001년의 부채 구조를 비교했는가</li>
+          <li>시설투자 속도가 수요 가이던스와 맞는지 대조했는가</li>
+          <li>환율 민감도가 가정인지 공시인지 확인했는가</li>
+          <li>CHIPS 보조금·수출통제·관세를 실적표에 반영했는가</li>
+          <li>오너·지배구조 사건을 날짜와 공시로 확인했는가</li>
+          <li>내 시나리오가 틀렸음을 확인할 숫자를 적어 두었는가</li>
+        </ol>
+      </div></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ④ ⚖️ SPLIT-SYNC DUAL + 15초 생애 필름 ============ -->
+<section class="sec" id="dual">
+  <div class="wrap">
+    <div class="sec-k"><span class="num">4</span>⚖️ SPLIT-SYNC DUAL · 위·아래 듀얼 비교 + ▶ 15초 생애 필름</div>
+    <h2 class="sec-h">두 회장, 15초 생애 필름</h2>
+    <p class="sec-d">PC에서는 <b>좌우 2분할</b>로 나란히, 휴대폰에서는 글자를 쪼개지 않고 <b>[이재용 | 최태원 | 위·아래 보기]</b>로 전환합니다. <b>⚡ 동시 재생</b>을 누르면 두 사람의 5막이 같은 박자로 넘어갑니다. (공적 기록만 사용)</p>
+
+    <div class="lg-dual" data-lg-dual style="margin-top:18px">
+      <div class="lg-dual-top">
+        <div class="lg-dual-tabs" role="group" aria-label="모바일 보기 전환">
+          <button type="button" class="lg-dual-tab" data-dual-tab="a" aria-pressed="false">이재용</button>
+          <button type="button" class="lg-dual-tab" data-dual-tab="b" aria-pressed="false">최태원</button>
+          <button type="button" class="lg-dual-tab is-on" data-dual-tab="both" aria-pressed="true">위·아래 보기</button>
+        </div>
+        <button type="button" class="lg-dual-sync" data-dual-sync aria-pressed="false">⚡ 동시 재생</button>
+      </div>
+
+      <div class="lg-dual-grid">
+        <article class="lg-dual-side" data-dual-side="a">
+          <div class="lg-side-head">
+            <span class="lg-side-who a">A · SAMSUNG</span>
+            <span class="lg-side-name">이재용</span>
+            <span class="lg-side-role">삼성전자 회장 (2022-10-27 이사회 의결) · 1968년 6월 23일생</span>
+          </div>
+          <div class="lg-mini">
+            <div class="lg-mini-stage">
+              <div class="lg-mini-yr" data-mini-yr>1968 · 출생</div>
+              <p class="lg-mini-line" data-mini-line>삼성 고 이건희 회장의 장남(창업주 이병철 회장의 손자)으로 1968년 6월 23일 태어났다.</p>
+              <div class="lg-mini-num"><b data-mini-num>1968</b><span data-mini-lab>6월 23일 출생</span></div>
+            </div>
+            <div class="lg-mini-prog"><i data-mini-bar></i></div>
+            <div class="lg-mini-ctrl">
+              <button type="button" class="lg-mini-btn" data-mini-prev aria-label="이재용 필름 이전 장면">◀</button>
+              <button type="button" class="lg-mini-play" data-mini-play aria-pressed="false">▶ 15초 생애 필름</button>
+              <button type="button" class="lg-mini-btn" data-mini-next aria-label="이재용 필름 다음 장면">▶</button>
+              <span class="lg-mini-count" data-mini-count>1 / 5</span>
+            </div>
+            <script type="application/json" class="lg-mini-data">
+            [
+              {"yr":"1968 · 출생","line":"삼성 고 이건희 회장의 장남(창업주 이병철 회장의 손자)으로 1968년 6월 23일 태어났다.","num":"1968","lab":"6월 23일 출생"},
+              {"yr":"2017 → 2022 · 사법 기록","line":"뇌물 사건으로 구속기소. 징역 5년 → 2년6개월 → 실형을 거쳐 2022년 8월 특별사면·복권됐다.","num":"2022.08","lab":"특별사면·복권"},
+              {"yr":"2022.10.27 · 회장 취임","line":"이사회 의결로 삼성전자 회장에 선임됐다. 등기이사가 아닌 미등기 임원이다.","num":"회장 취임","lab":"삼성전자"},
+              {"yr":"2025.07.17 · 무죄 확정","line":"자본시장법 사건, 대법원이 무죄를 확정했다.","num":"무죄","lab":"대법원 확정 (2025도2805)"},
+              {"yr":"2026 · 성적표","line":"3분기 영업이익 107.44조, 글로벌 테크 기업 최초 분기 100조 돌파. 10월 장외 취득과 11월 증여로 삼성전자 지분은 1.99%.","num":"107.44조","lab":"삼성전자 3분기 영업이익"}
+            ]
+            </script>
+          </div>
+          <ul class="lg-vs-list" aria-label="삼성전자 주요 숫자">
+            <li><span>2026년 3분기 영업이익</span><b>107.44조 원</b></li>
+            <li><span>시가총액 (2026.12.24)</span><b>1,074조 원</b></li>
+            <li><span>2025년 연구개발비</span><b>37.75조 원</b></li>
+            <li><span>임직원 수 (2025)</span><b>128,881명</b></li>
+          </ul>
+        </article>
+
+        <article class="lg-dual-side" data-dual-side="b">
+          <div class="lg-side-head">
+            <span class="lg-side-who b">B · SK hynix</span>
+            <span class="lg-side-name">최태원</span>
+            <span class="lg-side-role">SK(주) 대표이사 회장 · 2012-02-14부터 SK하이닉스 회장 · 1960년 12월 3일생</span>
+          </div>
+          <div class="lg-mini">
+            <div class="lg-mini-stage">
+              <div class="lg-mini-yr" data-mini-yr>1960 · 출생</div>
+              <p class="lg-mini-line" data-mini-line>SK 고 최종현 선대회장의 장남으로 1960년 12월 3일 태어났다.</p>
+              <div class="lg-mini-num"><b data-mini-num>1960</b><span data-mini-lab>12월 3일 출생</span></div>
+            </div>
+            <div class="lg-mini-prog"><i data-mini-bar></i></div>
+            <div class="lg-mini-ctrl">
+              <button type="button" class="lg-mini-btn" data-mini-prev aria-label="최태원 필름 이전 장면">◀</button>
+              <button type="button" class="lg-mini-play" data-mini-play aria-pressed="false">▶ 15초 생애 필름</button>
+              <button type="button" class="lg-mini-btn" data-mini-next aria-label="최태원 필름 다음 장면">▶</button>
+              <span class="lg-mini-count" data-mini-count>1 / 5</span>
+            </div>
+            <script type="application/json" class="lg-mini-data">
+            [
+              {"yr":"1960 · 출생","line":"SK 고 최종현 선대회장의 장남으로 1960년 12월 3일 태어났다.","num":"1960","lab":"12월 3일 출생"},
+              {"yr":"2012.02.14 · SK하이닉스 회장","line":"SK텔레콤이 하이닉스 지분값 3조 3,747억 원을 낸 날, 대표이사 회장에 선임됐다.","num":"3조 3,747억","lab":"하이닉스 지분 인수"},
+              {"yr":"2013.12.26 · HBM 세계 1호","line":"SK하이닉스가 세계 처음으로 HBM을 만들었다. 칩을 층층이 쌓는 ‘AI용 초고속 아파트형 메모리’.","num":"세계 1호","lab":"HBM 최초 개발"},
+              {"yr":"2017 → 2026 · 이혼 소송","line":"9년 5개월 만에 끝났다. 대법원이 재산분할 9,440억 원을 확정했고, 전액을 지급했다.","num":"9,440억","lab":"재산분할 확정 (2026.12.24)"},
+              {"yr":"2026 · 성적표","line":"SK하이닉스 3분기 영업이익 83.33조. HBM 판매 몫 44%로 여전히 1위.","num":"83.33조","lab":"SK하이닉스 3분기 영업이익"}
+            ]
+            </script>
+          </div>
+          <ul class="lg-vs-list" aria-label="SK하이닉스 주요 숫자">
+            <li><span>2026년 3분기 영업이익</span><b>83.33조 원</b></li>
+            <li><span>시가총액 (2026.12.24)</span><b>832.6조 원</b></li>
+            <li><span>2025년 연구개발비</span><b>6.73조 원</b></li>
+            <li><span>임직원 수 (2025)</span><b>34,549명</b></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <p class="dual-note">삼성전자는 임직원 128,881명·연구개발비 37.75조 원, SK하이닉스는 34,549명·6.73조 원입니다. 그런데 2025년 이익은 SK하이닉스가 더 냈습니다 — ‘얼마나 많이 가졌는가’가 아니라 <b>‘무엇에 걸었는가’</b>의 승부였습니다. 아래 숫자표는 각 사 공시 기준입니다.</p>
+  </div>
+</section>
+
+<!-- ============ ⑥ 💡 반응 바 + 정정·제보 ============ -->
+<section class="sec" id="react">
+  <div class="wrap narrow">
+    <div class="sec-k"><span class="num">6</span>💡 REACTION BAR · 원클릭 반응 + 정정·제보</div>
+    <h2 class="sec-h">이 기사, 어땠나요?</h2>
+    <div class="react-wrap lg-react" data-lg-react="rivals01-lego">
+      <p class="lg-react-q">한 번만 눌러 주세요</p>
+      <p class="lg-react-sub">가짜 숫자 0% — 집계 숫자를 보여 드리지 않습니다. 누른 표시는 이 기기의 브라우저에만 저장됩니다.</p>
+      <div class="lg-react-btns">
+        <button type="button" data-react="insight" aria-pressed="false">💡 인사이트</button>
+        <button type="button" data-react="goose" aria-pressed="false">🔥 소름</button>
+        <button type="button" data-react="more" aria-pressed="false">🔍 더 파주세요</button>
+        <button type="button" data-react="cheer" aria-pressed="false">👏 응원</button>
+      </div>
+      <p class="lg-corr"><b>정정·제보 안내</b> · 잘못된 숫자나 빠진 사실을 발견하셨나요? CBC INTELLIGENCE는 공식 정정·반론 창구로 접수된 내용만 반영합니다. 이 페이지는 비공개 시험장이라 접수 기능은 연결되어 있지 않습니다. (정식 기사에서는 공식 창구 주소가 여기에 붙습니다.)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap narrow">
+    <b>CBC INTELLIGENCE · 15대 레고 모듈 공용 엔진 v1 첫 시연</b>
+    <div class="row"><span>기업 라이벌전 01 『삼성전자 vs SK하이닉스』 비공개 시험장</span><span>정식 공개본 rivals/01 무접촉</span></div>
+    <div class="row"><span>이미지: CBC INTELLIGENCE 자체 제작 일러스트레이션 10장 재사용</span><span>외부 요청 0건 · 동영상 0MB</span></div>
+    <div class="row"><span>데이터: 각 사 실적발표·DART 공시·판결문·Counterpoint Research (기준일은 본문 표기)</span></div>
+  </div>
+</footer>
+
+<!-- ============ 레고 데이터 (JSON) ============ -->
+<script type="application/json" data-lg-recap-data="rc43">
+[
+ {"yr":"1983","line":"도쿄의 호텔방에서 서울로 걸려 나간 국제전화 한 통. ‘삼성은 반도체를 합니다.’ 그해 10월 현대도 이천에 공장을 짓기 시작했다.","num":"1983","lab":"두 회사의 출발점","img":"assets/lab_1983.jpg","alt":"1983년 스타일의 반도체 실험실 일러스트"},
+ {"yr":"1992","line":"삼성이 D램 세계 1등을 처음 차지했다. 판매 몫 13.5%, 도시바를 콧등 차이로 앞섰다.","num":"1위","lab":"D램 점유율 13.5% (도시바 12.8%)","img":"assets/two_roots.jpg","alt":"계곡을 사이에 둔 두 반도체 단지 일러스트"},
+ {"yr":"2013","line":"SK하이닉스가 칩을 위아래로 쌓는 ‘아파트형 메모리’ HBM을 세계 처음 만들었다.","num":"세계 1호","lab":"TSV 기반 HBM 최초 개발","img":"assets/hbm_stack.jpg","alt":"HBM 적층 구조 일러스트"},
+ {"yr":"2024","line":"챗봇 열풍으로 HBM이 불티나게 팔렸다. SK하이닉스가 한 분기 이익으로 삼성전자 전체를 처음 앞섰다.","num":"8.08조","lab":"4Q24 SK하이닉스 영업이익 (삼성 6.5조)","img":"assets/datacenter.jpg","alt":"AI 데이터센터 서버랙 복도 일러스트"},
+ {"yr":"2025","line":"한 해 이익도 SK하이닉스가 처음 앞섰다. 47.21조 대 43.60조.","num":"47.21조","lab":"2025년 SK하이닉스 영업이익","img":"assets/fab_night.jpg","alt":"밤의 반도체 단지 일러스트"},
+ {"yr":"2026","line":"삼성이 HBM4로 반격했다. 3분기 영업이익 107.44조, 글로벌 테크 기업 최초 분기 100조 돌파.","num":"107.44조","lab":"삼성전자 3분기 영업이익","img":"assets/hero_wafer.jpg","alt":"클린룸의 실리콘 웨이퍼 일러스트"}
+]
+</script>
+<script type="application/json" data-lg-recap-data="rchbm">
+[
+ {"yr":"HBM 이란","line":"메모리 칩을 아파트처럼 12층까지 쌓아 올린 것. AI 두뇌(GPU) 옆에 바짝 붙어 밥을 빠르게 먹여 댄다.","num":"12층","lab":"칩을 수직으로 쌓는다","img":"assets/hbm_stack.jpg","alt":"HBM 적층 구조 일러스트"},
+ {"yr":"2013","line":"SK하이닉스가 세계 처음 개발. 그런데 팔 곳이 없어 한동안 회사 안에서 ‘오지’로 불렸다.","num":"2013","lab":"세계 최초 HBM","img":"assets/lab_1983.jpg","alt":"1983년 스타일의 반도체 실험실 일러스트"},
+ {"yr":"2016","line":"삼성이 HBM2를 세계 처음 대량 생산. 이듬해 엔비디아 AI 칩에 실리며 표준이 됐다.","num":"2016","lab":"삼성 HBM2 첫 양산","img":"assets/package_macro.jpg","alt":"첨단 패키지 매크로 일러스트"},
+ {"yr":"2022","line":"챗봇 등장 후 품절템으로. 2024년 3월 SK하이닉스가 HBM3 시장의 90% 이상을 쥐었다.","num":"90%↑","lab":"HBM3 판매 몫 (2024.03)","img":"assets/datacenter.jpg","alt":"AI 데이터센터 서버랙 복도 일러스트"},
+ {"yr":"2026","line":"삼성은 4나노 ‘기초 판’을 얹은 HBM4로 반격. 1년 만에 격차가 33%p에서 9%p로 줄었다.","num":"35% vs 44%","lab":"3Q26 HBM 판매 몫 (삼성 vs SK)","img":"assets/euv.jpg","alt":"EUV 노광 장비 개념 일러스트"}
+]
+</script>
+<script type="application/json" data-lg-recap-data="rcnext">
+[
+ {"yr":"2027.02","line":"SK하이닉스 용인 1기 팹 첫 클린룸이 문을 연다. 당초 5월에서 3개월 앞당겼다.","num":"31조","lab":"용인 1기 팹 투자액","img":"assets/fab_night.jpg","alt":"밤의 반도체 단지 일러스트"},
+ {"yr":"2027","line":"삼성은 HBM4E를 양산한다. 더 빠르고 더 많은 층(최대 16단 64GB 예정).","num":"3.6TB/s","lab":"HBM4E 스택당 대역폭","img":"assets/hbm_stack.jpg","alt":"HBM 적층 구조 일러스트"},
+ {"yr":"2028.06","line":"삼성 온양 HBM 포장 라인 5개가 가동된다. 1년 앞당겼고, 46조 원이 들어간다.","num":"46조","lab":"온양 HBM 패키징 투자","img":"assets/package_macro.jpg","alt":"첨단 패키지 매크로 일러스트"},
+ {"yr":"2029","line":"SK하이닉스 미국 인디애나 공장 양산. 40억 달러 이상, 1,000명 고용.","num":"2029","lab":"인디애나 양산 목표","img":"assets/supply_chain.jpg","alt":"항만과 화물기 일러스트"}
+]
+</script>
+<script type="application/json" data-lg-reel-data="reel01">
+[
+ {"img":"assets/hero_wafer.jpg","yr":"2026","line":"웨이퍼, 반도체의 ‘빵 반죽’","cap":"동그랗고 얇은 이 접시 위에 반도체 칩 수백 개가 한꺼번에 태어난다."},
+ {"img":"assets/lab_1983.jpg","yr":"1983","line":"새벽 같은 실험실","cap":"도쿄 선언 직후, 한국 반도체는 이 작은 실험실에서 시작됐다. (당시를 재현한 개념 그림)"},
+ {"img":"assets/two_roots.jpg","yr":"1974 → 1983","line":"계곡을 사이에 둔 두 공장","cap":"삼성은 기흥에, 현대는 이천에 터를 잡았다. 같은 해, 한 달 차이였다."},
+ {"img":"assets/hbm_stack.jpg","yr":"2013","line":"층층이 쌓는 ‘아파트형 메모리’","cap":"HBM의 비밀은 쌓기. 칩 12장을 위아래로 쌓고, 수천 개의 미세한 통로로 잇는다."},
+ {"img":"assets/fab_night.jpg","yr":"2026","line":"밤에도 불이 꺼지지 않는 단지","cap":"지금 이 불빛의 주인공은 HBM이다. 공장 문이 먼저 열리는 쪽이 다음 판을 가져간다."},
+ {"img":"assets/datacenter.jpg","yr":"2022 →","line":"챗봇이 켜지자 서버실이 뻥 뚫렸다","cap":"AI는 GPU 옆자리에 앉는 HBM을 가장 먼저, 가장 많이 달라고 외쳤다."},
+ {"img":"assets/euv.jpg","yr":"2026","line":"빛으로 칩을 그리는 인쇄기","cap":"4나노처럼 더 잘게 그리는 EUV 장비. 삼성의 HBM4 ‘기초 판’이 이 빛 위에서 태어난다."},
+ {"img":"assets/boardroom.jpg","yr":"2026","line":"해질녘의 회의실","cap":"법원과 공시가 적어 둔 두 회장의 2026년. 사람 모습 대신 기록으로만 보여 준다."},
+ {"img":"assets/supply_chain.jpg","yr":"2027 →","line":"항만과 화물기에 실린 웨이퍼","cap":"칩은 한 나라에서 다 만들어지지 않는다. 미국 공장으로 가는 웨이퍼도 한국에서 출발한다."},
+ {"img":"assets/package_macro.jpg","yr":"2024 → 2026","line":"마지막 승부는 ‘포장’","cap":"칩을 쌓은 다음엔 포장 싸움. SK하이닉스는 2019년 ‘특제 접착제’ 공법으로 판을 뒤집었다."}
+]
+</script>
+
+<script src="ci_lego.js"></script>
+<script>
+/* LIVING 팝오버 · 주소 복사 (데모 페이지 전용 최소 코드) */
+(function () {
+  var btn = document.getElementById('lvBtn'), pop = document.getElementById('lvPop'), copy = document.getElementById('lvCopy');
+  if (!btn || !pop) return;
+  function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); var open = pop.hidden; pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
+  copy.addEventListener('click', function () {
+    var t = location.href, idle = '★ 주소 복사 (즐겨찾기)';
+    function done() { copy.textContent = '✓ 주소가 복사됐어요'; setTimeout(function () { copy.textContent = idle; }, 1800); }
+    function fail() { copy.textContent = '주소창의 주소를 길게 눌러 복사해 주세요'; setTimeout(function () { copy.textContent = idle; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(fail);
+    else fail();
+  });
+})();
+</script>
+</body>
+</html>
