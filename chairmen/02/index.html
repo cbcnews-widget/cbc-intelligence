@@ -941,6 +941,21 @@ body.ci-lm-open .livewrap{visibility:hidden}
 }
 .ds-corr{flex:1 1 100%;margin:10px 0 0;font-size:11.5px;color:#8C97A8;line-height:1.6}
 
+/* ---------- 표지 좌·우 38% 동판화 실루엣 (2026-12-27 ❤️BOSS 확정 1안 · 은은한 실루엣) ----------
+   배경 이미지(z-index:-2) → cover-shade(-1) → cover-ghost(0) → cover-in(1, 본문) 순.
+   테두리·그림자 0, pointer-events none, 투명도 38% — 얼굴은 절대 화면 밖으로 잘리지 않게 안쪽으로 당김. */
+.cover-ghost{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none}
+.cover-ghost img{position:absolute;display:block;height:auto;aspect-ratio:1/1;opacity:.38;
+  pointer-events:none;-webkit-user-select:none;user-select:none;
+  border:0;border-radius:0;box-shadow:none;background:transparent}
+.cover-ghost .gh-l{left:-95px;top:102px;width:320px}
+.cover-ghost .gh-r{right:-66px;top:140px;width:320px}
+.cover-in{position:relative;z-index:1}
+@media (min-width:1000px){
+  .cover-ghost .gh-l{left:-16px;top:205px;width:480px}
+  .cover-ghost .gh-r{right:-16px;top:215px;width:480px}
+}
+
 </style>
 
 <style id="ci-gold-1227">
@@ -1292,6 +1307,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 <section class="cover" id="cover" data-ch="0" data-year="1998">
   <img class="cover-bg" src="assets/hero_duel.jpg" alt="밤의 데이터센터, 왼쪽은 푸른 HBM 메모리 스택의 빛, 오른쪽은 금빛 웨이퍼와 클린룸의 라인 — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1344" height="756" fetchpriority="high">
   <div class="cover-shade" aria-hidden="true"></div>
+  <div class="cover-ghost" aria-hidden="true">
+    <img class="gh-l" src="assets/ghost_ljy_l.webp" alt="" width="1024" height="1024" decoding="async" draggable="false">
+    <img class="gh-r" src="assets/ghost_ctw_r.webp" alt="" width="1024" height="1024" decoding="async" draggable="false">
+  </div>
   <div class="cover-in">
     <div class="cover-kicker"><span>회장 대 회장 · 제2호</span><i></i><span>CHAIRMAN vs CHAIRMAN · NO. 02</span></div>
     <h1 class="cover-h1 vs-h1">
