@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대한민국 부동산 인텔리전스 — 집값의 온도 | CBC INTELLIGENCE</title>
+<meta name="description" content="전국 17개 시·도 아파트 가격 히트맵, 4대 시장 온도계, 스트레스 DSR·PIR 계산기, 청약 캘린더와 역대 부동산 정책 연표를 공식 통계만으로 읽는다.">
+<meta name="theme-color" content="#06090F">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="대한민국 부동산 인텔리전스 — 집값의 온도 | CBC INTELLIGENCE">
+<meta property="og:description" content="전국 17개 시·도 아파트 가격 히트맵, 4대 시장 온도계, 스트레스 DSR·PIR 계산기, 청약 캘린더와 역대 부동산 정책 연표를 공식 통계만으로 읽는다.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090F'/%3E%3Cpath d='M10 34 32 14l22 20v18H10z' fill='none' stroke='%23E6C775' stroke-width='4'/%3E%3Crect x='27' y='36' width='10' height='16' fill='%235CC6E8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#06090F; --bg2:#0A1220; --ink:#E8E3D5; --muted:#8D99AD;
+    --gold:#E6C775; --goldHi:#F4E6BB; --goldDeep:#8C6E30;
+    --up:#E87261; --down:#5CC6E8; --line:rgba(230,199,117,.16); --line2:rgba(141,153,173,.18);
+    --hdr:58px; --pad:clamp(18px,4vw,56px);
+    --sans:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans JP','Noto Sans TC','Noto Sans SC','Noto Sans Thai','Segoe UI',sans-serif;
+    --serif:Georgia,'Times New Roman','Noto Serif KR','Noto Serif JP','Noto Serif TC','Noto Serif SC',serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.62}
+  html[lang="ja"] body,html[lang="zh-CN"] body,html[lang="zh-TW"] body,html[lang="th"] body{word-break:normal;overflow-wrap:anywhere}
+  button,input,select{font-family:inherit}
+  a{color:inherit}
+  [hidden]{display:none !important}
+  ::selection{background:rgba(230,199,117,.28);color:#fff}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* header */
+  .hdr{position:fixed;left:0;right:0;top:0;height:var(--hdr);z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  .hdr.is-scrolled{background:rgba(6,9,15,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--line)}
+  .brand{font-size:clamp(10.5px,.9vw,12.5px);font-weight:600;letter-spacing:.36em;color:var(--gold);text-decoration:none;white-space:nowrap}
+  .nav{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);margin:0 auto}
+  .nav a{color:#93A2B8;text-decoration:none;font-size:11.5px;letter-spacing:.06em;white-space:nowrap;transition:color .2s}
+  .nav a:hover{color:var(--gold)}
+  .lang{display:flex;align-items:center;gap:0}
+  .lang-btn{appearance:none;background:none;border:0;padding:8px 5px;margin:0;font-size:11px;letter-spacing:.06em;color:rgba(230,199,117,.42);cursor:pointer;white-space:nowrap}
+  .lang-btn.is-on{color:var(--gold);font-weight:600}
+  .lang-btn:hover{color:var(--goldHi)}
+  .lang-sep{width:1px;height:10px;background:rgba(230,199,117,.25);margin:0 4px}
+  .lang-m{position:relative;display:none}
+  .lang-toggle{appearance:none;background:rgba(230,199,117,.06);border:1px solid rgba(230,199,117,.3);border-radius:8px;color:var(--gold);font-size:11px;letter-spacing:.1em;padding:7px 10px;cursor:pointer}
+  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;padding:6px;border-radius:12px;background:rgba(10,16,28,.97);border:1px solid rgba(230,199,117,.28);box-shadow:0 24px 48px -20px rgba(0,0,0,.9);display:grid;grid-template-columns:1fr 1fr;gap:2px;z-index:95}
+  .lang-menu .lang-btn{padding:9px 6px;text-align:center;border-radius:8px}
+  .lang-menu .lang-btn.is-on{background:rgba(230,199,117,.12)}
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,rgba(230,199,117,.35),var(--gold));pointer-events:none}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.tile:focus-visible{outline:1px solid rgba(230,199,117,.7);outline-offset:2px}
+
+  /* shared */
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:0;color:rgba(230,199,117,.85);font-size:clamp(10px,.86vw,12px);font-weight:500;letter-spacing:.4em;text-indent:.4em}
+  .ey-line{display:block;width:clamp(22px,5vw,56px);height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.6))}
+  .ey-line:last-child{transform:scaleX(-1)}
+  .sec{padding:clamp(64px,10vh,110px) 0;position:relative}
+  .sec-head{max-width:860px;margin:0 auto clamp(28px,4vh,44px);padding:0 var(--pad);text-align:center}
+  .sec-head .eyebrow{margin-bottom:14px}
+  .sec h2{margin:0 0 14px;font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.22;color:var(--goldHi)}
+  .sec .lead{margin:0;color:#B4BECB;font-size:clamp(14px,1.15vw,16.5px);line-height:1.75}
+  .wide{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+  .note{font-size:11.5px;line-height:1.75;color:#6C788B;margin:16px 0 0}
+  .note b{color:#8C99AC;font-weight:500}
+  .card{background:linear-gradient(160deg,rgba(17,26,41,.92),rgba(9,14,24,.92));border:1px solid var(--line);border-radius:18px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);font-size:11px;color:#A9B5C6;letter-spacing:.02em}
+  .live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#E87261;box-shadow:0 0 0 0 rgba(232,114,97,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,114,97,.55)}70%{box-shadow:0 0 0 7px rgba(232,114,97,0)}100%{box-shadow:0 0 0 0 rgba(232,114,97,0)}}
+  .pos{color:var(--up)} .neg{color:var(--down)} .zero{color:#93A2B8}
+
+  /* cover */
+  .cover{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--hdr) + 46px) var(--pad) 56px;text-align:center;overflow:hidden}
+  .cover::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(60% 45% at 50% 18%,rgba(230,199,117,.14),transparent 70%),
+    radial-gradient(40% 34% at 82% 78%,rgba(92,198,232,.10),transparent 70%),
+    radial-gradient(38% 30% at 12% 72%,rgba(232,114,97,.08),transparent 70%);
+    pointer-events:none}
+  .cover>*{position:relative}
+  .cover .kicker{font-family:var(--serif);letter-spacing:.32em;font-size:clamp(10px,1vw,12.5px);color:rgba(230,199,117,.7);margin:0 0 20px}
+  .cover h1{margin:0;font-size:clamp(34px,5.6vw,74px);line-height:1.14;letter-spacing:-.03em;font-weight:800;color:#F6EFDD}
+  .cover h1 span{display:block}
+  .cover h1 .l2{color:var(--gold);background:linear-gradient(90deg,#F4E6BB,#D9B45C 55%,#F4E6BB);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .cover .lead{max-width:720px;margin:22px auto 0;color:#BAC4D2;font-size:clamp(14px,1.2vw,17px);line-height:1.8}
+  .live-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 0}
+  .live-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(232,114,97,.4);background:rgba(232,114,97,.08);color:#FFD9D0;font-size:11.5px;letter-spacing:.14em;font-weight:600}
+  .asof-chip{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(230,199,117,.05);color:#C9B98D;font-size:11.5px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:min(1040px,100%);margin:38px auto 0;text-align:left}
+  .kpi{padding:18px 18px 16px;border-radius:16px;background:linear-gradient(165deg,rgba(18,27,43,.9),rgba(8,13,22,.9));border:1px solid var(--line)}
+  .kpi .kl{font-size:11.5px;color:#93A2B8;letter-spacing:.03em;min-height:2.6em}
+  .kpi .kv{font-family:var(--serif);font-size:clamp(22px,2.5vw,34px);font-weight:700;color:var(--goldHi);line-height:1.2;margin-top:6px;letter-spacing:-.01em;white-space:nowrap}
+  .kpi .ks{font-size:11.5px;color:#7F8DA2;margin-top:8px}
+  .kpi .kv.neg{color:var(--down)}
+  .scroll-hint{margin-top:36px;font-size:11px;letter-spacing:.28em;color:rgba(230,199,117,.55)}
+
+  /* map */
+  .map-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+  .map-card{padding:clamp(12px,1.6vw,22px)}
+  .map-svg{width:100%;height:auto;display:block;overflow:visible}
+  .tile{cursor:pointer}
+  .tile rect{transition:fill .5s ease,stroke .25s ease}
+  .tile text{pointer-events:none;font-family:var(--sans)}
+  .tile .tn{font-size:21px;font-weight:600;letter-spacing:.02em}
+  .tile .tv{font-size:21px;font-weight:700;font-family:var(--serif)}
+  .tile.is-sel rect{stroke:var(--goldHi);stroke-width:3}
+  .aggs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .agg{padding:12px 12px 10px;border-radius:12px;border:1px solid var(--line2);background:rgba(10,16,28,.6);text-align:center}
+  .agg .ak{font-size:11px;color:#8D99AD}
+  .agg .av{font-family:var(--serif);font-size:22px;font-weight:700;margin-top:2px}
+  .ctrl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+  .fbtn,.pbtn,.era-btn,.cfbtn,.reset-btn{appearance:none;border:1px solid var(--line2);background:rgba(15,22,36,.7);color:#A9B5C6;border-radius:999px;padding:8px 13px;font-size:12px;letter-spacing:.02em;cursor:pointer;transition:all .2s}
+  .fbtn:hover,.era-btn:hover,.cfbtn:hover{border-color:rgba(230,199,117,.45);color:var(--goldHi)}
+  .fbtn.is-on,.era-btn.is-on,.cfbtn.is-on{background:rgba(230,199,117,.14);border-color:rgba(230,199,117,.6);color:var(--goldHi);font-weight:600}
+  .pbtn{background:rgba(230,199,117,.12);border-color:rgba(230,199,117,.5);color:var(--goldHi);font-weight:600}
+  .fdesc{margin:12px 0 0;font-size:12.5px;color:#93A2B8}
+  .legend{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:11px;color:#8D99AD;flex-wrap:wrap}
+  .leg-bar{height:8px;width:130px;border-radius:999px;background:linear-gradient(90deg,#2E9CD6,#26303B 50%,#E87261)}
+  .side{display:flex;flex-direction:column;gap:16px}
+  .panel{padding:18px}
+  .panel h3{margin:0 0 10px;font-size:12px;letter-spacing:.18em;color:rgba(230,199,117,.85);font-weight:600;text-transform:uppercase}
+  .sel-name{font-size:24px;font-weight:700;color:var(--goldHi);margin:0 0 4px}
+  .sel-head{font-size:12px;color:#8D99AD;margin:0 0 10px}
+  .sel-rows{display:grid;gap:8px}
+  .sel-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;background:rgba(10,16,28,.55);border:1px solid var(--line2)}
+  .sel-row .k{font-size:12px;color:#93A2B8}
+  .sel-row .v{font-family:var(--serif);font-size:17px;font-weight:700}
+  .top5{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+  .top5 li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#BAC4D2;padding:5px 2px;border-bottom:1px dashed rgba(141,153,173,.14)}
+  .top5 li:last-child{border-bottom:0}
+  .top5 b{font-family:var(--serif);font-size:14px}
+  .jeonse-box{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(230,199,117,.05);font-size:12.5px;color:#C9D3E3;line-height:1.7}
+  .jeonse-box b{color:var(--goldHi);font-weight:600}
+
+  /* thermometer */
+  .therm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .tcard{padding:clamp(18px,2.2vw,28px);display:flex;flex-direction:column;gap:14px}
+  .tcard h3{margin:0;font-size:clamp(18px,1.8vw,24px);font-weight:700;color:var(--goldHi);display:flex;align-items:center;gap:10px}
+  .tcard h3 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .tbig{display:flex;flex-wrap:wrap;gap:14px 22px}
+  .tstat .tk{font-size:11.5px;color:#8D99AD;margin:0}
+  .tstat .tv{font-family:var(--serif);font-size:clamp(22px,2.1vw,32px);font-weight:700;line-height:1.15;margin-top:2px;white-space:nowrap}
+  .tstat .ts{font-size:11.5px;color:#7F8DA2}
+  .tsmall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+  .tsmall .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(141,153,173,.14);padding:5px 0;font-size:12.5px;color:#A9B5C6}
+  .tsmall .row b{font-family:var(--serif);font-size:14.5px;color:#E8E3D5}
+  .tchart{width:100%;height:auto;display:block}
+  .tnote{margin:0;font-size:12px;color:#7F8DA2;line-height:1.7}
+  .tchart-cap{font-size:11px;color:#6C788B;margin:2px 0 0}
+  .lgd{display:flex;gap:14px;font-size:11px;color:#8D99AD;flex-wrap:wrap}
+  .lgd i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+
+  /* calculator */
+  .calc-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:18px;align-items:start}
+  .calc-in{padding:clamp(16px,2vw,24px)}
+  .fld{margin-bottom:16px}
+  .fld label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:12px;color:#93A2B8;margin-bottom:6px}
+  .fld label output{font-family:var(--serif);font-size:15px;color:var(--goldHi);font-weight:700;white-space:nowrap}
+  .fld input[type=range]{width:100%;accent-color:#E6C775;height:22px;margin:0}
+  .fld input[type=number],.fld select{width:100%;background:rgba(8,13,22,.9);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:9px 11px;font-size:14px}
+  .fld .hint{font-size:11px;color:#6C788B;margin-top:4px;display:block}
+  .zone-spec{font-size:11px;color:#8C99AC;margin-top:6px;display:block}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .calc-out{display:flex;flex-direction:column;gap:14px}
+  .badge{padding:9px 14px;border-radius:999px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;flex-wrap:wrap}
+  .badge.ok{background:rgba(92,198,232,.12);border:1px solid rgba(92,198,232,.45);color:#BFEAF7}
+  .badge.over{background:rgba(232,114,97,.12);border:1px solid rgba(232,114,97,.5);color:#FFD3CA}
+  .badge.short{background:rgba(230,199,117,.12);border:1px solid rgba(230,199,117,.5);color:var(--goldHi)}
+  .out-big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .out-big .ob{padding:16px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(19,29,46,.9),rgba(8,13,22,.9))}
+  .ob .k{font-size:11.5px;color:#8D99AD}
+  .ob .v{font-family:var(--serif);font-size:clamp(20px,2.2vw,30px);font-weight:700;color:var(--goldHi);line-height:1.2;margin-top:4px}
+  .ob .s{font-size:11.5px;color:#7F8DA2;margin-top:4px}
+  .out-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+  .out-rows .or{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed rgba(141,153,173,.16);padding:8px 0;font-size:12.5px;color:#A9B5C6}
+  .out-rows .or b{font-family:var(--serif);font-size:15px;color:#F0EADB;white-space:nowrap}
+  .lims{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* calendar */
+  .cal-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .cal-stats .cs{padding:14px;border-radius:14px;border:1px solid var(--line2);background:rgba(10,16,28,.6)}
+  .cs .k{font-size:11px;color:#8D99AD;min-height:2.4em}
+  .cs .v{font-family:var(--serif);font-size:clamp(17px,1.7vw,23px);font-weight:700;color:var(--goldHi);margin-top:2px}
+  .cal-stats .cs.wide{grid-column:span 2}
+  .cal-wrap{padding:clamp(12px,1.8vw,22px)}
+  .cal-head,.cal-row{display:grid;grid-template-columns:minmax(0,2.4fr) .7fr .7fr .55fr .9fr .7fr;gap:8px;align-items:center;padding:9px 8px}
+  .cal-head{font-size:11px;color:#7F8DA2;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+  .cal-row{font-size:12.5px;border-bottom:1px dashed rgba(141,153,173,.14);color:#C9D3E3}
+  .cal-row:last-child{border-bottom:0}
+  .cal-row .nm{font-weight:500;color:#F0EADB;word-break:keep-all}
+  .cal-row .hh,.cal-row .rg,.cal-row .ann{font-variant-numeric:tabular-nums}
+  .cal-row .ty{font-size:10.5px;color:#93A2B8;border:1px solid var(--line2);border-radius:999px;padding:2px 7px;display:inline-block;white-space:nowrap}
+  .cal-row .ty.public{border-color:rgba(92,198,232,.4);color:#BFEAF7}
+  .cal-row .ty.noorder{border-color:rgba(230,199,117,.4);color:var(--goldHi)}
+  .cal-more{display:inline-block;margin-top:14px;font-size:12px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(230,199,117,.4)}
+
+  /* timeline */
+  .tl-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+  .era-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .era-btn{padding:8px 13px;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;border-radius:12px}
+  .era-btn small{font-size:10px;opacity:.7;font-family:var(--serif)}
+  .chart-card{padding:clamp(14px,2vw,24px)}
+  .tl-chart{width:100%;height:auto;display:block}
+  .tl-events{padding:18px;display:flex;flex-direction:column;gap:12px}
+  .tl-events h3{margin:0;font-size:20px;color:var(--goldHi);font-weight:700}
+  .tl-events h3 small{font-size:12px;color:#8C99AC;font-family:var(--serif);margin-left:8px;font-weight:400}
+  .tl-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .tl-list li{font-size:12.5px;color:#C9D3E3;line-height:1.65;padding:10px 12px;border-radius:12px;background:rgba(10,16,28,.55);border:1px solid var(--line2)}
+  .tl-list li b{display:block;font-family:var(--serif);color:var(--gold);font-size:12px;letter-spacing:.02em;margin-bottom:2px}
+
+  /* next */
+  .next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .ncard{padding:22px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(18,27,43,.9),rgba(8,13,22,.9));position:relative;overflow:hidden}
+  .ncard::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(230,199,117,.14),transparent 70%)}
+  .ncard .tag{font-size:10.5px;letter-spacing:.16em;color:rgba(230,199,117,.8)}
+  .ncard h3{margin:8px 0 8px;font-size:19px;color:var(--goldHi);font-weight:700}
+  .ncard p{margin:0;font-size:12.5px;color:#A9B5C6;line-height:1.7}
+
+  /* sources */
+  .src-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .src-card{padding:clamp(16px,2vw,24px)}
+  .src-card h3{margin:0 0 12px;font-size:14px;letter-spacing:.12em;color:rgba(230,199,117,.9)}
+  .src-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .src-list li{font-size:12px;color:#A9B5C6;line-height:1.55;display:flex;gap:8px;justify-content:space-between;border-bottom:1px dashed rgba(141,153,173,.12);padding-bottom:7px}
+  .src-list a{color:#D5C48E;text-decoration:none;border-bottom:1px solid rgba(230,199,117,.25);word-break:break-word}
+  .src-list .sd{color:#6C788B;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rules{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .rules li{font-size:12.5px;color:#C9D3E3;padding-left:18px;position:relative;line-height:1.65}
+  .rules li::before{content:"◆";position:absolute;left:0;top:0;color:var(--gold);font-size:9px}
+  .disc{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(230,199,117,.04);font-size:12px;color:#A9B5C6;line-height:1.75}
+  .disc p{margin:0 0 8px}
+  .disc p:last-child{margin:0}
+  .disc .en{font-family:var(--serif);font-size:11.5px;color:#8C99AC}
+  footer{border-top:1px solid var(--line);padding:30px var(--pad) 40px;text-align:center;color:#6C788B;font-size:11.5px;line-height:1.8}
+  footer a{color:var(--gold);text-decoration:none}
+  .totop{display:inline-block;margin-top:8px;color:#93A2B8;text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:11px}
+
+  /* responsive */
+  @media (max-width:1080px){
+    .nav{display:none}
+    .lang{display:none}
+    .lang-m{display:block}
+  }
+  @media (max-width:980px){
+    .map-grid,.tl-grid,.src-grid,.calc-grid{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .therm-grid{grid-template-columns:1fr}
+    .next-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .cal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cal-stats .cs.wide{grid-column:span 2}
+    .cal-head{display:none}
+    .cal-row{grid-template-columns:1fr auto;gap:4px 10px;padding:11px 4px}
+    .cal-row .nm{grid-column:1/-1;font-size:13.5px}
+    .cal-row .hh{grid-column:1;color:#93A2B8;font-size:11.5px}
+    .cal-row .rg{grid-column:2;justify-self:end;font-size:11.5px;color:#93A2B8}
+    .cal-row .ty{grid-column:1;justify-self:start}
+    .cal-row .tm{grid-column:2;justify-self:end;font-size:11.5px;color:#C9B98D;font-variant-numeric:tabular-nums}
+    .cal-row .ann{grid-column:1/-1;font-size:11px;color:#7F8DA2}
+    .out-big,.out-rows,.tsmall{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .aggs{grid-template-columns:repeat(3,1fr);gap:6px}
+    .agg .av{font-size:18px}
+    .kpi .kv{font-size:22px}
+    .tile .tn,.tile .tv{font-size:22px}
+  }
+  @media (max-width:420px){
+    .kpis{grid-template-columns:1fr}
+    .kpi .kl{min-height:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top">CBC INTELLIGENCE</a>
+  <nav class="nav" aria-label="sections">
+    <a href="#map" data-i18n="nav.map">시도 히트맵</a>
+    <a href="#therm" data-i18n="nav.therm">시장 온도계</a>
+    <a href="#calc" data-i18n="nav.calc">DSR 계산기</a>
+    <a href="#cal" data-i18n="nav.cal">청약 캘린더</a>
+    <a href="#timeline" data-i18n="nav.tl">정책 연표</a>
+    <a href="#sources" data-i18n="nav.src">출처</a>
+  </nav>
+  <div class="lang" id="langDesk" role="group" aria-label="언어 선택"></div>
+  <div class="lang-m">
+    <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택" data-i18n-aria="ui.langAria"><span id="langCur">KO</span> ▾</button>
+    <div class="lang-menu" id="langMenu" hidden></div>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<main>
+<section class="cover" id="top">
+  <p class="eyebrow"><span class="ey-line"></span><span data-i18n="cv.eyebrow">제4기둥 · 대한민국 부동산 인텔리전스</span><span class="ey-line"></span></p>
+  <p class="kicker" data-i18n="cv.kicker">THE TEMPERATURE OF HOME</p>
+  <h1><span data-i18n="cv.h1a">대한민국 집값의 온도,</span><span class="l2" data-i18n="cv.h1b">하나의 지도 위에서</span></h1>
+  <p class="lead" data-i18n="cv.lead">2026년 12월 21일 기준. 서울 아파트값은 3년 8개월 만에 가장 빠르게 식고, 지방 미분양은 다시 5만 호를 넘었다. 국민의 가장 큰 자산이 어디로 움직이는지, 공식 통계만으로 읽는다.</p>
+  <div class="live-row">
+    <span class="live-badge"><span class="live-dot"></span><span data-i18n="cv.badge">공식 통계 라이브</span></span>
+    <span class="asof-chip" data-i18n="cv.asofVal">2026.12.24 14:00 KST · 한국부동산원 주간아파트가격동향 (12.21 기준)</span>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="kl" data-i18n="cv.k1l">전국 아파트 매매 · 이번 주</div><div class="kv" data-i18n="cv.k1v">0.00%</div><div class="ks" data-i18n="cv.k1s">직전 주 대비 보합</div></div>
+    <div class="kpi"><div class="kl" data-i18n="cv.k2l">서울 아파트 매매 · 이번 주</div><div class="kv neg" data-i18n="cv.k2v">−0.11%</div><div class="ks" data-i18n="cv.k2s">2023년 4월 이후 최대 낙폭</div></div>
+    <div class="kpi"><div class="kl" data-i18n="cv.k3l">전국 아파트 매매 · 연초 대비</div><div class="kv pos" data-i18n="cv.k3v">+3.46%</div><div class="ks" data-i18n="cv.k3s">서울 +8.64% · 경기 +7.51%</div></div>
+    <div class="kpi"><div class="kl" data-i18n="cv.k4l">전국 미분양 · 10월 말</div><div class="kv" data-i18n="cv.k4v">67,412호</div><div class="ks" data-i18n="cv.k4s">준공 후 27,545호 · 지방 74.5%</div></div>
+  </div>
+  <div class="scroll-hint">▾ <span data-i18n="cv.scroll">아래로 내려 읽기</span></div>
+</section>
+
+<section class="sec" id="map">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="mp.eyebrow">MODULE 01</span><span class="ey-line"></span></p>
+    <h2 data-i18n="mp.h2">전국 17개 시·도 아파트 가격 히트맵</h2>
+    <p class="lead" data-i18n="mp.lead">한국부동산원 주간 아파트 매매가격지수 변동률. 네 개의 시간 프레임을 재생하면 1년의 흐름 → 올해의 누적 → 최근 한 달 → 이번 주까지 색이 이동한다.</p>
+  </div>
+  <div class="wide">
+    <div class="map-grid">
+      <div class="card map-card">
+        <svg class="map-svg" id="mapSvg" viewBox="0 0 800 720" role="img" aria-label="전국 17개 시·도 아파트 가격 히트맵" data-i18n-aria="mp.h2"></svg>
+        <div class="ctrl-row">
+          <button type="button" class="pbtn" id="mapPlay" aria-pressed="false">▶ <span id="mapPlayTxt" data-i18n="mp.play">타임랩스 재생</span></button>
+          <button type="button" class="fbtn" data-frame="0"></button>
+          <button type="button" class="fbtn" data-frame="1"></button>
+          <button type="button" class="fbtn" data-frame="2"></button>
+          <button type="button" class="fbtn" data-frame="3"></button>
+        </div>
+        <p class="fdesc" id="mapDesc"></p>
+        <div class="aggs" id="mapAggs"></div>
+        <div class="legend">
+          <span data-i18n="mp.legendD">하락</span>
+          <span class="leg-bar" aria-hidden="true"></span>
+          <span data-i18n="mp.legend">상승</span>
+          <span>· <span data-i18n="mp.scaleNote">색의 진하기는 프레임별 최대 변동폭에 맞춘 상대 스케일</span></span>
+        </div>
+        <p class="note" data-i18n="mp.tileNote">시·도 타일 지도 — 실제 지리적 위치를 근사한 등면적 카토그램</p>
+      </div>
+      <div class="side">
+        <div class="card panel" id="selPanel">
+          <h3 data-i18n="mp.sel">선택한 지역</h3>
+          <p class="sel-name" id="selName">—</p>
+          <p class="sel-head" id="selHead" data-i18n="mp.pick">타일을 누르면 지역별 4개 프레임 값을 봅니다</p>
+          <div class="sel-rows" id="selRows"></div>
+        </div>
+        <div class="card panel">
+          <h3 data-i18n="mp.topUp">이번 주 가장 많이 오른 곳</h3>
+          <ul class="top5" id="topUp"></ul>
+        </div>
+        <div class="card panel">
+          <h3 data-i18n="mp.topDown">이번 주 가장 많이 내린 곳</h3>
+          <ul class="top5" id="topDown"></ul>
+        </div>
+        <div class="jeonse-box">
+          <b data-i18n="mp.jeonT">아파트 전세 · 이번 주</b><br>
+          <span data-i18n="mp.jeonV">전국 +0.05% · 서울 +0.03% · 수도권 +0.09% · 지방 +0.03%</span><br>
+          <span data-i18n="mp.jeonY">연초 대비 전국 +4.99% · 서울 +10.03%</span>
+        </div>
+      </div>
+    </div>
+    <p class="note" data-i18n="mp.note">수치는 한국부동산원 R-ONE 주간 아파트 매매가격지수로 계산한 변동률이며 공표 수치와 소수점 둘째 자리에서 차이가 날 수 있다. 2026년 7월 광주·전남 행정통합 이후 일부 월간 통계는 '전남광주'로 합산 공표된다. 2025년 누계는 12월 15일 주차 기준이다.</p>
+  </div>
+</section>
+
+<section class="sec" id="therm">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="th.eyebrow">MODULE 02</span><span class="ey-line"></span></p>
+    <h2 data-i18n="th.h2">4대 시장 온도계</h2>
+    <p class="lead" data-i18n="th.lead">아파트 매매·전세, 오피스텔·상업용, 미분양. 지금 대한민국 주택시장을 구성하는 네 개의 온도를 같은 시계로 읽는다.</p>
+  </div>
+  <div class="wide">
+    <div class="therm-grid">
+      <article class="card tcard" id="tc1">
+        <h3><span class="dot" style="background:#E87261"></span><span data-i18n="th.c1t">아파트 매매</span></h3>
+        <div class="tbig">
+          <div class="tstat"><p class="tk" data-i18n="th.c1k1">전국 · 주간</p><div class="tv zero" id="th1a">0.00%</div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c1k2">서울 · 주간</p><div class="tv neg" id="th1b">−0.11%</div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c1k3">전국 · 연초 대비</p><div class="tv pos" id="th1c">+3.46%</div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c1k4">서울 · 연초 대비</p><div class="tv pos" id="th1d">+8.64%</div></div>
+        </div>
+        <div class="lgd"><span><i style="background:#E87261"></i><span data-i18n="reg.seoul">서울</span></span><span><i style="background:#5CC6E8"></i><span data-i18n="mp.nat">전국</span></span></div>
+        <svg class="tchart" id="ch1" viewBox="0 0 560 210" role="img" aria-label="주간 변동률 (%)" data-i18n-aria="th.chartSale"></svg>
+        <p class="tchart-cap" data-i18n="th.chartSale">주간 변동률 (%)</p>
+        <p class="tnote" data-i18n="th.c1note">최근 7주 주간 변동률 추이(%) — 전국 대비 서울의 꺾임이 뚜렷하다. 서울 주간 하락률 −0.11%는 2023년 4월 2주 이후 약 3년 8개월 만에 가장 큰 폭이다.</p>
+      </article>
+
+      <article class="card tcard" id="tc2">
+        <h3><span class="dot" style="background:#5CC6E8"></span><span data-i18n="th.c2t">아파트 전세</span></h3>
+        <div class="tbig">
+          <div class="tstat"><p class="tk" data-i18n="th.c2k1">전국 · 이번 주</p><div class="tv pos" id="th2a">+0.05%</div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c2k2">서울 · 이번 주</p><div class="tv pos" id="th2b">+0.03%</div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c2k3">전국 · 연초 대비</p><div class="tv pos" id="th2c">+4.99%</div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c2k4">서울 · 연초 대비</p><div class="tv pos" id="th2d">+10.03%</div></div>
+        </div>
+        <svg class="tchart" id="ch2" viewBox="0 0 560 190" role="img" aria-label="연초 대비 전세가격지수 변동률 (%)" data-i18n-aria="th.c2bar"></svg>
+        <p class="tchart-cap" data-i18n="th.c2bar">연초 대비 전세가격지수 변동률 (%)</p>
+        <p class="tnote" data-i18n="th.c2note">매매는 멈췄는데 전세는 오른다 — 서울 전세는 연초 이후 10% 넘게 올라 매매(+8.64%)보다 빠르다.</p>
+      </article>
+
+      <article class="card tcard" id="tc3">
+        <h3><span class="dot" style="background:#E6C775"></span><span data-i18n="th.c3t">오피스텔 · 상업용</span></h3>
+        <div class="tsmall" id="th3rows"></div>
+        <svg class="tchart" id="ch3" viewBox="0 0 560 120" role="img" aria-label="오피스텔 · 상업용" data-i18n-aria="th.c3t"></svg>
+        <p class="tnote" data-i18n="th.c3note">서울 오피스 임대료는 19개 분기 연속 올랐지만, 오피스텔 매매가격은 전국 기준 3분기 연속 하락했다.</p>
+      </article>
+
+      <article class="card tcard" id="tc4">
+        <h3><span class="dot" style="background:#8D99AD"></span><span data-i18n="th.c4t">미분양</span></h3>
+        <div class="tbig">
+          <div class="tstat"><p class="tk" data-i18n="th.c4k1">전국 미분양 (10월 말)</p><div class="tv" id="th4a">67,412<span style="font-size:.5em;font-weight:400;margin-left:4px" data-i18n="th.unitHo">호</span></div><div class="ts" id="th4as"></div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c4k2">준공 후 미분양</p><div class="tv" id="th4b">27,545</div><div class="ts" id="th4bs"></div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c4k3">지방 비중</p><div class="tv" id="th4c">74.5%</div><div class="ts" id="th4cs"></div></div>
+          <div class="tstat"><p class="tk" data-i18n="th.c4k4">수도권 미분양</p><div class="tv" id="th4d">17,190</div><div class="ts" id="th4ds"></div></div>
+        </div>
+        <div class="lgd"><span><i style="background:#E6C775"></i><span data-i18n="th.unsoldTotal">미분양</span></span><span><i style="background:#E87261"></i><span data-i18n="th.unsoldDone">준공 후</span></span></div>
+        <svg class="tchart" id="ch4" viewBox="0 0 560 220" role="img" aria-label="미분양 추이 (호)" data-i18n-aria="th.chartUnsold"></svg>
+        <p class="tchart-cap" data-i18n="th.c4note">2026년 1~10월 미분양과 준공 후 미분양 추이(축 눈금: 만 호). 지방 미분양이 다시 5만 호를 넘어서며 전국의 74.5%를 차지했다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calc">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="cl.eyebrow">MODULE 03</span><span class="ey-line"></span></p>
+    <h2 data-i18n="cl.h2">내 연봉·금리·DSR·전세가율 스트레스 계산기</h2>
+    <p class="lead" data-i18n="cl.lead">연소득·현금·매입가·금리·만기를 움직여 보면 스트레스 DSR 한도, 월 원리금, 소득 대비 부담(PIR·DSR), 전세가율 시나리오가 실시간으로 바뀐다.</p>
+  </div>
+  <div class="wide">
+    <div class="calc-grid">
+      <div class="card calc-in">
+        <div class="fld">
+          <label for="inIncome"><span data-i18n="cl.income">연소득 (세전)</span><output id="oIncome"></output></label>
+          <input type="number" id="inIncome" min="0" max="1000000" step="100" value="6000" inputmode="numeric">
+          <span class="hint" data-i18n="cl.unitMan">만원</span>
+        </div>
+        <div class="fld">
+          <label for="inCash"><span data-i18n="cl.cash">보유 현금</span><output id="oCash"></output></label>
+          <input type="number" id="inCash" min="0" max="10000000" step="500" value="20000" inputmode="numeric">
+          <span class="hint" data-i18n="cl.unitMan">만원</span>
+        </div>
+        <div class="fld">
+          <label for="inPrice"><span data-i18n="cl.price">매입가</span><output id="oPrice"></output></label>
+          <input type="number" id="inPrice" min="100" max="1000000" step="500" value="90000" inputmode="numeric">
+          <span class="hint" data-i18n="cl.unitMan">만원</span>
+        </div>
+        <div class="fld">
+          <label for="inAdj"><span data-i18n="cl.adj">금리 변동 슬라이더</span><output id="oAdj"></output></label>
+          <input type="range" id="inAdj" min="-1" max="2" step="0.1" value="0">
+          <span class="hint" id="hintRate"></span>
+        </div>
+        <div class="fld">
+          <label for="inTerm"><span data-i18n="cl.term">만기</span><output id="oTerm"></output></label>
+          <input type="range" id="inTerm" min="10" max="50" step="5" value="30">
+        </div>
+        <div class="fld">
+          <label for="inZone"><span data-i18n="cl.zone">지역 유형</span></label>
+          <select id="inZone">
+            <option value="reg" data-i18n="cl.zReg">수도권 규제지역</option>
+            <option value="cap" data-i18n="cl.zCap">수도권 비규제</option>
+            <option value="local" data-i18n="cl.zLocal">지방</option>
+          </select>
+          <span class="zone-spec" id="zoneSpec"></span>
+        </div>
+        <div class="fld">
+          <label for="inJeonse"><span data-i18n="cl.jeon">전세가율 가정</span><output id="oJeonse"></output></label>
+          <input type="range" id="inJeonse" min="40" max="80" step="5" value="55">
+        </div>
+        <button type="button" class="reset-btn" id="calcReset" data-i18n="cl.reset">초기화</button>
+      </div>
+      <div class="calc-out">
+        <div class="badge ok" id="calcBadge">—</div>
+        <div class="out-big">
+          <div class="ob"><div class="k" data-i18n="cl.r2">적용 가능 대출</div><div class="v" id="vLoan">—</div><div class="s" id="sLoan"></div></div>
+          <div class="ob"><div class="k" data-i18n="cl.r4">월 원리금 (실제 금리)</div><div class="v" id="vPay">—</div><div class="s" id="sPay"></div></div>
+          <div class="ob"><div class="k" data-i18n="cl.r6">스트레스 DSR</div><div class="v" id="vSdsr">—</div><div class="s" id="sSdsr"></div></div>
+          <div class="ob"><div class="k" data-i18n="cl.r7">PIR (소득 대비 집값)</div><div class="v" id="vPir">—</div><div class="s" id="sPir"></div></div>
+        </div>
+        <div class="card panel">
+          <div class="out-rows">
+            <div class="or"><span data-i18n="cl.r1">DSR 한도 (스트레스 금리 기준)</span><b id="vDsrLim">—</b></div>
+            <div class="or"><span data-i18n="cl.r3">필요 자기자본</span><b id="vEquity">—</b></div>
+            <div class="or"><span data-i18n="cl.r5">DSR (실제 금리)</span><b id="vDsr">—</b></div>
+            <div class="or"><span data-i18n="cl.r9">월 원리금 / 월 소득</span><b id="vBurden">—</b></div>
+            <div class="or"><span data-i18n="cl.r8">전세가율 시나리오 갭</span><b id="vGap">—</b></div>
+            <div class="or"><span data-i18n="cl.rJeonse">전세가 (시나리오)</span><b id="vEquity2">—</b></div>
+          </div>
+          <p class="ts" id="jeonLine" style="margin:10px 0 0;color:#93A2B8"></p>
+          <div class="lims" style="margin-top:12px">
+            <span class="chip"><span data-i18n="cl.limitNeed">필요 대출</span> <b id="cNeed">—</b></span>
+            <span class="chip"><span data-i18n="cl.limitLtv">LTV 한도</span> <b id="cLtv">—</b></span>
+            <span class="chip"><span data-i18n="cl.limitDsr">DSR 한도</span> <b id="cDsr">—</b></span>
+            <span class="chip"><span data-i18n="cl.limitCap">가격대 한도</span> <b id="cCap">—</b></span>
+          </div>
+        </div>
+        <p class="note" data-i18n="cl.baseNote">기준 금리 4.98% = 은행 신규 주택담보대출 가중평균금리(2026년 10월, 한국은행). 슬라이더는 −1.0%p ~ +2.0%p.</p>
+        <p class="note" data-i18n="cl.assum">가정: 원리금균등상환, DSR 40%(은행권), 스트레스 금리 = 적용 금리 + 지역별 가산, 신용대출·기존 부채 없음, 취득세·중개보수 제외.</p>
+        <p class="note" data-i18n="cl.note">이 계산기는 2026년 12월 현재 제도(스트레스 DSR 3단계, 10·15 대책의 LTV·스트레스 금리·가격대별 한도)를 단순화한 순수 산술 모델이다. 실제 은행 심사는 신용점수·기존 부채·카드론·분양가·담보 평가 등에 따라 달라진다. 특정 지역·단지의 매입을 권하거나 집값을 예측하지 않는다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cal">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="ca.eyebrow">MODULE 04-A</span><span class="ey-line"></span></p>
+    <h2 data-i18n="ca.h2">청약홈 분양 캘린더</h2>
+    <p class="lead" data-i18n="ca.lead">한국부동산원 청약홈 공개 공고 기준. 12월 마감 단지의 1순위 경쟁률과 12월 28일~1월 20일 접수 일정.</p>
+  </div>
+  <div class="wide">
+    <div class="cal-stats" id="calStats"></div>
+    <div class="card cal-wrap">
+      <div class="ctrl-row" style="margin:0 0 12px">
+        <button type="button" class="cfbtn is-on" data-cf="all" data-i18n="ca.fAll">전체</button>
+        <button type="button" class="cfbtn" data-cf="next" data-i18n="ca.fNext">12.28 접수</button>
+        <button type="button" class="cfbtn" data-cf="later" data-i18n="ca.fLater">1월 접수</button>
+      </div>
+      <div class="cal-head">
+        <span data-i18n="ca.thName">단지</span><span data-i18n="ca.thRegion">지역</span><span data-i18n="ca.thType">구분</span><span data-i18n="ca.thHh">세대</span><span data-i18n="ca.thFrom">접수</span><span data-i18n="ca.thAnn">당첨 발표</span>
+      </div>
+      <div id="calRows"></div>
+      <a class="cal-more" href="https://www.applyhome.co.kr/" target="_blank" rel="noopener" data-i18n="ca.more">청약홈에서 전체 공고 보기</a>
+    </div>
+    <p class="note" data-i18n="ca.note">단지명은 청약홈 공고 표기 그대로다. 접수 기간은 특별공급~2순위 전체 일정이며, 자격·일정은 입주자모집공고문으로 최종 확인해야 한다. 분양가·경쟁률은 투자 판단 권유가 아니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="timeline">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="tl.eyebrow">MODULE 04-B</span><span class="ey-line"></span></p>
+    <h2 data-i18n="tl.h2">역대 정부 부동산 정책 연표</h2>
+    <p class="lead" data-i18n="tl.lead">노무현 정부부터 2026년 현 정부까지. 정책의 방향이 바뀔 때마다 전국 아파트 매매가격의 연간 변동률은 어떻게 움직였나.</p>
+  </div>
+  <div class="wide">
+    <div class="era-tabs" id="eraTabs"></div>
+    <div class="tl-grid">
+      <div class="card chart-card">
+        <svg class="tl-chart" id="tlChart" viewBox="0 0 620 330" role="img" aria-label="전국 아파트 매매가격지수 연간 변동률 (%)" data-i18n-aria="tl.chartT"></svg>
+        <p class="tchart-cap" data-i18n="tl.chartT">전국 아파트 매매가격지수 연간 변동률 (%)</p>
+        <p class="note" style="margin-top:8px" data-i18n="tl.chartNote">한국부동산원 주간 아파트 매매가격지수, 연도별 = 전년도 마지막 주 대비. 2026년은 12월 21일 기준. 지수 산출 방식이 현행과 같은 2013년부터 수록한다. 노무현 정부기인 2006년 서울 아파트 연간 상승률은 부동산원 재가공 통계 기준 +23.46%로 역대 최고였다.</p>
+      </div>
+      <div class="card tl-events">
+        <h3 id="eraTitle">—<small id="eraPeriod"></small></h3>
+        <ol class="tl-list" id="eraList"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="next">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="nx.eyebrow">COMING NEXT</span><span class="ey-line"></span></p>
+    <h2 data-i18n="nx.h2">다음에 열릴 세 개의 방</h2>
+    <p class="lead" data-i18n="nx.lead">이 페이지는 살아 있다. 같은 공식 통계 위에 다음 모듈이 차례로 붙는다.</p>
+  </div>
+  <div class="wide">
+    <div class="next-grid">
+      <article class="ncard"><div class="tag" data-i18n="nx.soon">준비 중</div><h3 data-i18n="nx.rivalT">지역 라이벌전</h3><p data-i18n="nx.rivalD">강남 vs 서초 vs 송파 · 판교 vs 동탄 · 마용성 vs 과천 · 해운대 vs 수성구 — 같은 기간, 같은 조건에서 누가 더 빨랐나.</p></article>
+      <article class="ncard"><div class="tag" data-i18n="nx.soon">준비 중</div><h3 data-i18n="nx.redevT">재건축·신도시 30년 타임랩스</h3><p data-i18n="nx.redevD">1기 신도시부터 재건축 단지까지, 30년 시세와 공급의 궤적을 연도별로.</p></article>
+      <article class="ncard"><div class="tag" data-i18n="nx.soon">준비 중</div><h3 data-i18n="nx.pirT">글로벌 PIR 비교</h3><p data-i18n="nx.pirD">서울 vs 도쿄 vs 뉴욕 vs 런던 vs 싱가포르 — 소득 대비 집값, 도시별 공식 통계로.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <div class="sec-head">
+    <p class="eyebrow"><span class="ey-line"></span><span data-i18n="sr.eyebrow">SOURCES &amp; DISCLAIMER</span><span class="ey-line"></span></p>
+    <h2 data-i18n="sr.h2">출처와 원칙</h2>
+    <p class="lead" data-i18n="sr.lead">이 페이지의 모든 수치는 한국부동산원·국토교통부·한국은행·금융위원회·청약홈이 공표한 공식 통계와 그 보도자료에 근거한다. 추정·전망·창작 수치는 없다.</p>
+  </div>
+  <div class="wide">
+    <div class="src-grid">
+      <div class="card src-card">
+        <h3 data-i18n="sr.srcT">공식 출처</h3>
+        <ol class="src-list" id="srcList"></ol>
+      </div>
+      <div class="card src-card">
+        <h3 data-i18n="sr.ruleT">제작 원칙</h3>
+        <ul class="rules">
+          <li data-i18n="sr.r1">공식 공표 수치만 — 창작 0, 추정 0</li>
+          <li data-i18n="sr.r2">사고팔라는 권유, 목표 가격, 특정 단지 권유 0</li>
+          <li data-i18n="sr.r3">외부 이미지·스크립트·추적 코드 0 — 모든 그래픽은 SVG 자체 제작</li>
+          <li data-i18n="sr.r4">8개 언어 동시 제공 — 한국어·영어·일본어·중국어(간체·번체)·태국어·인도네시아어·스페인어</li>
+        </ul>
+        <div class="disc">
+          <p><b data-i18n="sr.discT">면책</b></p>
+          <p data-i18n="sr.discKo">이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.</p>
+          <p class="en" data-i18n="sr.discEn">This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div data-i18n="sr.credit">CBC INTELLIGENCE · 대한민국 부동산 인텔리전스 (realestate/) · 기준 2026-12-26</div>
+  <a class="totop" href="#top" data-i18n="ui.top">맨 위로</a>
+</footer>
+
+<script id="data" type="application/json">{"asof":{"weekly":"2026-12-21 (공표 2026-12-24)","monthly":"2026-11 (공표 2026-12-15)","unsold":"2026-10 (공표 2026-11-30)","q3":"2026 3분기 (공표 2026-10-15 / 10-29)","rate":"2026-12-24","calendar":"2026-12-26"},"map":{"regions":[{"id":"seoul","c":1,"r":1},{"id":"incheon","c":0,"r":1},{"id":"gyeonggi","c":2,"r":1},{"id":"gangwon","c":3,"r":0},{"id":"chungnam","c":1,"r":2},{"id":"chungbuk","c":2,"r":2},{"id":"gyeongbuk","c":3,"r":2},{"id":"jeonbuk","c":0,"r":3},{"id":"sejong","c":1,"r":3},{"id":"daejeon","c":2,"r":3},{"id":"daegu","c":3,"r":3},{"id":"ulsan","c":4,"r":3},{"id":"gwangju","c":0,"r":4},{"id":"jeonnam","c":1,"r":4},{"id":"gyeongnam","c":3,"r":4},{"id":"busan","c":4,"r":4},{"id":"jeju","c":1,"r":5}],"frames":[{"id":"y25","agg":{"nat":0.86,"cap":3.03,"noncap":-1.19},"values":{"seoul":8.25,"busan":-1.18,"daegu":-3.78,"incheon":-0.71,"gwangju":-1.96,"daejeon":-2.17,"ulsan":1.76,"sejong":1.81,"gyeonggi":1.15,"gangwon":-1.11,"chungbuk":0.41,"chungnam":-1.32,"jeonbuk":1.34,"jeonnam":-1.85,"gyeongbuk":-1.62,"gyeongnam":-0.91,"jeju":-2.13}},{"id":"ytd","agg":{"nat":3.46,"cap":6.91,"noncap":0.24},"values":{"seoul":8.64,"busan":-0.09,"daegu":-0.92,"incheon":0.7,"gwangju":-1.52,"daejeon":0.38,"ulsan":3.76,"sejong":-0.39,"gyeonggi":7.51,"gangwon":-0.37,"chungbuk":1.88,"chungnam":-1.63,"jeonbuk":2.92,"jeonnam":1.5,"gyeongbuk":-0.89,"gyeongnam":1.46,"jeju":-2.49}},{"id":"w4","agg":{"nat":0.05,"cap":0.15,"noncap":-0.05},"values":{"seoul":-0.26,"busan":-0.11,"daegu":-0.05,"incheon":-0.06,"gwangju":-0.31,"daejeon":0.14,"ulsan":-0.04,"sejong":0.1,"gyeonggi":0.41,"gangwon":-0.08,"chungbuk":0.13,"chungnam":-0.13,"jeonbuk":0.01,"jeonnam":0.15,"gyeongbuk":-0.14,"gyeongnam":0.0,"jeju":-0.22}},{"id":"wk","agg":{"nat":0.0,"cap":0.01,"noncap":-0.02},"values":{"seoul":-0.11,"busan":-0.04,"daegu":-0.01,"incheon":-0.01,"gwangju":-0.09,"daejeon":0.05,"ulsan":-0.01,"sejong":0.03,"gyeonggi":0.08,"gangwon":-0.03,"chungbuk":0.07,"chungnam":-0.04,"jeonbuk":-0.02,"jeonnam":0.04,"gyeongbuk":-0.04,"gyeongnam":-0.01,"jeju":-0.06}}],"top":{"up":[{"v":0.36,"r":"gyeonggi"},{"v":0.27,"r":"gyeonggi"},{"v":0.26,"r":"gyeonggi"},{"v":0.24,"r":"gyeonggi"},{"v":0.24,"r":"gyeonggi"}],"down":[{"v":-0.73,"r":"seoul"},{"v":-0.46,"r":"seoul"},{"v":-0.41,"r":"gyeonggi"},{"v":-0.31,"r":"seoul"},{"v":-0.21,"r":"gyeonggi"}]},"jeonseWeek":{"nat":0.05,"seoul":0.03,"cap":0.09,"noncap":0.03},"jeonseYtd":{"nat":4.99,"seoul":10.03,"cap":8.08,"noncap":2.09}},"therm":{"weeks":["11.9","11.16","11.23","11.30","12.7","12.14","12.21"],"saleNat":[0.07,0.06,0.05,0.03,0.02,0.0,0.0],"saleSeoul":[0.07,0.03,0.01,-0.01,-0.05,-0.1,-0.11],"unsoldMonths":["1","2","3","4","5","6","7","8","9","10"],"unsoldTotal":[66576,66208,65283,65179,65239,67464,68217,69134,65941,67412],"unsoldDone":[29555,31307,30429,29504,29350,29786,29152,28080,27549,27545],"unsold":{"total":67412,"mom":1471,"momPct":2.2,"yoyPct":-2.4,"done":27545,"doneShare":40.9,"cap":17190,"noncap":50222,"noncapShare":74.5,"seoul":796,"gyeonggi":13001,"incheon":3393,"chungnam":11307,"gyeongnam":7124,"daeguDone":3055},"office":{"rentSeoul":0.3,"rentNat":0.16,"rentStreak":19,"vacNat":8.2,"vacSeoul":5.4,"yieldNat":1.47,"yieldSeoul":2.04,"retailRent":-0.02,"retailVac":13.7},"officetel":{"seoulSale":0.07,"seoulSalePrev":0.24,"natSale":-0.33,"natSalePrev":-0.3,"seoulJeonse":0.37,"natJeonse":0.15,"seoulWolse":1.02,"natWolse":0.86,"avgPrice":22086,"jeonseRatio":86.46}},"calc":{"base":{"income":8000,"cash":55000,"price":90000,"rate":4.98,"adj":0.0,"term":30,"zone":"reg","jeonse":55},"zones":{"reg":{"ltv":40,"stress":3.0,"capMode":"priceTier"},"cap":{"ltv":70,"stress":1.5,"cap":60000},"local":{"ltv":70,"stress":0.75,"cap":null}},"dsrLimit":40,"priceTiers":[{"upTo":150000,"cap":60000},{"upTo":250000,"cap":40000},{"upTo":null,"cap":20000}]},"calendar":{"stats":{"closed":34,"supply":12715,"apps":26817,"ratio":2.11,"topRatio":77.84,"wkN":12,"wkSupply":4155,"nextN":9,"nextSupply":3423},"items":[{"name":"평택지제역자이 (불법행위 재공급)","region":"gyeonggi","type":"etc","hh":1,"from":"12.28","to":"12.28","ann":"01.04","w":"next"},{"name":"해링턴 플레이스 문래 (무순위)","region":"seoul","type":"noorder","hh":128,"from":"12.28","to":"12.28","ann":"01.04","w":"next"},{"name":"호반써밋 초량 (무순위)","region":"busan","type":"noorder","hh":45,"from":"12.28","to":"12.28","ann":"12.31","w":"next"},{"name":"아르뮤제자이 (무순위)","region":"gyeonggi","type":"noorder","hh":156,"from":"12.28","to":"12.28","ann":"01.04","w":"next"},{"name":"검단 서해그랑블 라비에","region":"incheon","type":"apt","hh":620,"from":"12.28","to":"12.30","ann":"01.07","w":"next"},{"name":"수원당수지구 B-3블록 공공분양","region":"gyeonggi","type":"public","hh":394,"from":"12.28","to":"12.30","ann":"01.14","w":"next"},{"name":"지웰 엘리움 양주 덕계역 (2회차)","region":"gyeonggi","type":"apt","hh":240,"from":"12.28","to":"12.30","ann":"01.06","w":"next"},{"name":"엘리프 진주","region":"gyeongnam","type":"apt","hh":588,"from":"12.28","to":"12.30","ann":"01.06","w":"next"},{"name":"영종에테르자이르네","region":"incheon","type":"apt","hh":438,"from":"12.28","to":"12.30","ann":"01.07","w":"next"},{"name":"괴정역 푸르지오 더 센트럴","region":"busan","type":"apt","hh":228,"from":"12.28","to":"12.30","ann":"01.07","w":"next"},{"name":"대전도안 라온프라이빗","region":"daejeon","type":"apt","hh":264,"from":"12.28","to":"12.30","ann":"01.06","w":"next"},{"name":"에르노 클래식 청주","region":"chungbuk","type":"apt","hh":612,"from":"12.28","to":"12.31","ann":"01.08","w":"next"},{"name":"장안 솔렌시아 아파트","region":"seoul","type":"apt","hh":39,"from":"12.31","to":"01.06","ann":"01.12","w":"later"},{"name":"디에이치 반포124","region":"seoul","type":"apt","hh":1801,"from":"01.04","to":"01.07","ann":"01.13","w":"later"},{"name":"서대문포레스트힐 중앙하이츠","region":"seoul","type":"apt","hh":77,"from":"01.04","to":"01.07","ann":"01.13","w":"later"},{"name":"영등포자이 디그니티 (조합원 취소분)","region":"seoul","type":"apt","hh":4,"from":"01.04","to":"01.06","ann":"01.12","w":"later"},{"name":"천안역 파크드림 리센트","region":"chungnam","type":"apt","hh":267,"from":"01.18","to":"01.20","ann":"01.26","w":"later"}]},"timeline":{"annualYears":[2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"annualVals":[1.42,3.0,5.92,0.86,1.01,-0.4,-1.66,6.83,13.51,-7.18,-5.12,0.01,0.91,3.54],"eras":[{"id":"roh","years":[],"events":["t1","t2","t3","t4"]},{"id":"lee","years":[],"events":["t1","t2","t3","t4"]},{"id":"park","years":[2013,2014,2015,2016],"events":["t1","t2","t3","t4"]},{"id":"moon","years":[2017,2018,2019,2020,2021],"events":["t1","t2","t3","t4","t5"]},{"id":"yoon","years":[2022,2023,2024,2025],"events":["t1","t2","t3","t4"]},{"id":"now","years":[2026],"events":["t1","t2","t3","t4","t5","t6"]}]},"next":["rival","redev","pir"],"sources":[{"n":"한국부동산원 주간아파트가격동향 (2026.12.21 기준)","d":"2026-12-24","u":"https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?bbsId=1154&mi=9565&nttSn=119030"},{"n":"한국부동산원 2026년 11월 전국주택가격동향조사","d":"2026-12-15","u":"https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118820"},{"n":"한국부동산원 2026년 3분기 오피스텔 가격동향조사","d":"2026-10-15","u":"https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?bbsId=1154&mi=9565&nttSn=117826"},{"n":"한국부동산원 2026년 3분기 상업용부동산 임대동향조사","d":"2026-10-29","u":"https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118007"},{"n":"국토교통부 2026년 10월 주택통계","d":"2026-11-30","u":"https://www.molit.go.kr/"},{"n":"국가통계포털(KOSIS) 미분양주택현황","d":"2026-10","u":"https://kosis.kr/"},{"n":"한국은행 경제통계시스템(ECOS) 기준금리·시장금리·은행 가중평균금리","d":"2026-12-24","u":"https://ecos.bok.or.kr/"},{"n":"청약홈 APT 분양정보","d":"2026-12-26","u":"https://www.applyhome.co.kr/"},{"n":"국토교통부 2025.10.15 주택시장 안정화 대책","d":"2025-10-15","u":"https://www.molit.go.kr/"},{"n":"금융위원회 10.15 대책 FAQ","d":"2025-10-15","u":"https://www.fsc.go.kr/po020201/85518"},{"n":"금융위원회 3단계 스트레스 DSR 시행(2025.7.1)","d":"2025-05-21","u":"https://www.fsc.go.kr/edu/cardnews?cnId=2741"},{"n":"국토교통부 동탄·기흥·구리 규제지역 지정","d":"2026-06-30","u":"https://www.korea.kr/news/policyNewsView.do?newsId=148967354"},{"n":"국회예산정책처 2026년 개정세법 심의 결과","d":"2026-12-08","u":"https://nabo.go.kr/"},{"n":"연합뉴스 11월 서울 주택가격 상승률 0.45%","d":"2026-12-15","u":"https://www.yna.co.kr/view/AKR20261215084400003"},{"n":"연합뉴스 10.15 대출한도 축소·스트레스 금리 3%","d":"2025-10-15","u":"https://www.yna.co.kr/view/AKR20251015036851002"},{"n":"연합뉴스 종부세법·소득세법 개정안 국회 통과","d":"2026-12-02","u":"https://www.yna.co.kr/view/AKR20261202184600001"},{"n":"연합뉴스 서울 오피스 임대료 19개 분기 연속 상승","d":"2026-10-29","u":"https://www.yna.co.kr/view/AKR20261029115000003"},{"n":"한국경제 2026년 10월 주택통계(지방 미분양 5만 돌파)","d":"2026-11-30","u":"https://www.hankyung.com/article/202611307861i"},{"n":"연합뉴스 2025년 서울 아파트 연간 8.98%","d":"2026-01-15","u":"https://www.yna.co.kr/view/AKR20260115095351003"},{"n":"한국부동산원 부동산통계정보시스템(R-ONE)","d":"2026-12","u":"https://www.reb.or.kr/r-one/"}]}</script>
+<script id="i18n" type="application/json">{"ko":{"meta.title":"대한민국 부동산 인텔리전스 — 집값의 온도 | CBC INTELLIGENCE","meta.desc":"전국 17개 시·도 아파트 가격 히트맵, 4대 시장 온도계, 스트레스 DSR·PIR 계산기, 청약 캘린더와 역대 부동산 정책 연표를 공식 통계만으로 읽는다.","nav.map":"시도 히트맵","nav.therm":"시장 온도계","nav.calc":"DSR 계산기","nav.cal":"청약 캘린더","nav.tl":"정책 연표","nav.src":"출처","ui.langAria":"언어 선택","ui.lang":"언어","ui.live":"LIVE","ui.top":"맨 위로","ui.prev":"이전","ui.next":"다음","cv.eyebrow":"제4기둥 · 대한민국 부동산 인텔리전스","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"대한민국 집값의 온도,","cv.h1b":"하나의 지도 위에서","cv.lead":"2026년 12월 21일 기준. 서울 아파트값은 3년 8개월 만에 가장 빠르게 식고, 지방 미분양은 다시 5만 호를 넘었다. 국민의 가장 큰 자산이 어디로 움직이는지, 공식 통계만으로 읽는다.","cv.badge":"공식 통계 라이브","cv.asofLabel":"최신 공표","cv.asofVal":"2026.12.24 14:00 KST · 한국부동산원 주간아파트가격동향 (12.21 기준)","cv.k1l":"전국 아파트 매매 · 이번 주","cv.k1v":"0.00%","cv.k1s":"직전 주 대비 보합","cv.k2l":"서울 아파트 매매 · 이번 주","cv.k2v":"−0.11%","cv.k2s":"2023년 4월 이후 최대 낙폭","cv.k3l":"전국 아파트 매매 · 연초 대비","cv.k3v":"+3.46%","cv.k3s":"서울 +8.64% · 경기 +7.51%","cv.k4l":"전국 미분양 · 10월 말","cv.k4v":"67,412호","cv.k4s":"준공 후 27,545호 · 지방 74.5%","cv.scroll":"아래로 내려 읽기","mp.eyebrow":"MODULE 01","mp.h2":"전국 17개 시·도 아파트 가격 히트맵","mp.lead":"한국부동산원 주간 아파트 매매가격지수 변동률. 네 개의 시간 프레임을 재생하면 1년의 흐름 → 올해의 누적 → 최근 한 달 → 이번 주까지 색이 이동한다.","mp.tileNote":"시·도 타일 지도 — 실제 지리적 위치를 근사한 등면적 카토그램","mp.play":"타임랩스 재생","mp.pause":"일시정지","mp.f0":"2025년 누계","mp.f1":"2026년 연초 대비","mp.f2":"최근 4주","mp.f3":"이번 주 (12.21)","mp.f0s":"2025년 12월 15일 주차 누계 · 전년 말 대비","mp.f1s":"2026년 12월 21일 주차 누계 · 전년 말 대비","mp.f2s":"2026년 12월 21일 기준 최근 4주 누적","mp.f3s":"2026년 12월 21일 기준 주간 변동률","mp.nat":"전국","mp.cap":"수도권","mp.noncap":"지방","mp.legend":"상승","mp.legend0":"보합","mp.legendD":"하락","mp.scaleNote":"색의 진하기는 프레임별 최대 변동폭에 맞춘 상대 스케일","mp.topUp":"이번 주 가장 많이 오른 곳","mp.topDown":"이번 주 가장 많이 내린 곳","mp.up1":"경기 군포시","mp.up2":"경기 화성시 동탄구","mp.up3":"경기 구리시","mp.up4":"경기 남양주시","mp.up5":"경기 용인시 기흥구","mp.dn1":"서울 송파구","mp.dn2":"서울 강남구","mp.dn3":"경기 이천시","mp.dn4":"서울 서초구","mp.dn5":"경기 부천시 오정구","mp.sel":"선택한 지역","mp.pick":"타일을 누르면 지역별 4개 프레임 값을 봅니다","mp.jeonT":"아파트 전세 · 이번 주","mp.jeonV":"전국 +0.05% · 서울 +0.03% · 수도권 +0.09% · 지방 +0.03%","mp.jeonY":"연초 대비 전국 +4.99% · 서울 +10.03%","mp.note":"수치는 한국부동산원 R-ONE 주간 아파트 매매가격지수로 계산한 변동률이며 공표 수치와 소수점 둘째 자리에서 차이가 날 수 있다. 2026년 7월 광주·전남 행정통합 이후 일부 월간 통계는 '전남광주'로 합산 공표된다. 2025년 누계는 12월 15일 주차 기준이다.","reg.seoul":"서울","reg.busan":"부산","reg.daegu":"대구","reg.incheon":"인천","reg.gwangju":"광주","reg.daejeon":"대전","reg.ulsan":"울산","reg.sejong":"세종","reg.gyeonggi":"경기","reg.gangwon":"강원","reg.chungbuk":"충북","reg.chungnam":"충남","reg.jeonbuk":"전북","reg.jeonnam":"전남","reg.gyeongbuk":"경북","reg.gyeongnam":"경남","reg.jeju":"제주","th.eyebrow":"MODULE 02","th.h2":"4대 시장 온도계","th.lead":"아파트 매매·전세, 오피스텔·상업용, 미분양. 지금 대한민국 주택시장을 구성하는 네 개의 온도를 같은 시계로 읽는다.","th.c1t":"아파트 매매","th.c1k1":"전국 · 주간","th.c1k2":"서울 · 주간","th.c1k3":"전국 · 연초 대비","th.c1k4":"서울 · 연초 대비","th.c1note":"최근 7주 주간 변동률 추이(%) — 전국 대비 서울의 꺾임이 뚜렷하다. 서울 주간 하락률 −0.11%는 2023년 4월 2주 이후 약 3년 8개월 만에 가장 큰 폭이다.","th.c2t":"아파트 전세","th.c2k1":"전국 · 이번 주","th.c2k2":"서울 · 이번 주","th.c2k3":"전국 · 연초 대비","th.c2k4":"서울 · 연초 대비","th.c2note":"매매는 멈췄는데 전세는 오른다 — 서울 전세는 연초 이후 10% 넘게 올라 매매(+8.64%)보다 빠르다.","th.c2bar":"연초 대비 전세가격지수 변동률 (%)","th.c3t":"오피스텔 · 상업용","th.c3k1":"서울 오피스텔 매매 (3Q)","th.c3k2":"전국 오피스텔 매매 (3Q)","th.c3k3":"서울 오피스 임대료 (3Q)","th.c3k4":"전국 오피스 공실률 (3Q)","th.c3k5":"서울 오피스텔 월세 (3Q)","th.c3k6":"일반상가 공실률 (3Q)","th.c3note":"서울 오피스 임대료는 19개 분기 연속 올랐지만, 오피스텔 매매가격은 전국 기준 3분기 연속 하락했다.","th.c4t":"미분양","th.c4k1":"전국 미분양 (10월 말)","th.c4k2":"준공 후 미분양","th.c4k3":"지방 비중","th.c4k4":"수도권 미분양","th.c4note":"2026년 1~10월 미분양과 준공 후 미분양 추이(축 눈금: 만 호). 지방 미분양이 다시 5만 호를 넘어서며 전국의 74.5%를 차지했다.","th.monthFmt":"{m}월","th.unsoldTotal":"미분양","th.unsoldDone":"준공 후","th.unitHo":"호","th.chartSale":"주간 변동률 (%)","th.chartUnsold":"미분양 추이 (호)","th.subMoM":"전월 대비","th.subYoY":"전년 동월 대비","cl.eyebrow":"MODULE 03","cl.h2":"내 연봉·금리·DSR·전세가율 스트레스 계산기","cl.lead":"연소득·현금·매입가·금리·만기를 움직여 보면 스트레스 DSR 한도, 월 원리금, 소득 대비 부담(PIR·DSR), 전세가율 시나리오가 실시간으로 바뀐다.","cl.income":"연소득 (세전)","cl.cash":"보유 현금","cl.price":"매입가","cl.rate":"은행 주담대 평균금리 (2026.10)","cl.adj":"금리 변동 슬라이더","cl.term":"만기","cl.zone":"지역 유형","cl.jeon":"전세가율 가정","cl.unitMan":"만원","cl.unitEok":"억원","cl.unitPct":"%","cl.unitYr":"년","cl.zReg":"수도권 규제지역","cl.zCap":"수도권 비규제","cl.zLocal":"지방","cl.zRegS":"LTV 40% · 스트레스 +3.0%p · 가격대별 한도 6/4/2억","cl.zCapS":"LTV 70% · 스트레스 +1.5%p · 한도 6억","cl.zLocalS":"LTV 70% · 스트레스 +0.75%p","cl.r1":"DSR 한도 (스트레스 금리 기준)","cl.r2":"적용 가능 대출","cl.r3":"필요 자기자본","cl.r4":"월 원리금 (실제 금리)","cl.r5":"DSR (실제 금리)","cl.r6":"스트레스 DSR","cl.r7":"PIR (소득 대비 집값)","cl.r8":"전세가율 시나리오 갭","cl.r9":"월 원리금 / 월 소득","cl.limitLtv":"LTV 한도","cl.limitDsr":"DSR 한도","cl.limitCap":"가격대 한도","cl.limitNeed":"필요 대출","cl.badgeOver":"DSR 40% 초과 — 한도 내 조정","cl.badgeOk":"DSR 40% 이내","cl.badgeShort":"보유 현금 부족","cl.shortS":"현금으로 {x} 부족","cl.termsFmt":"{r}% · {t}년 · {z}","cl.jeonGapFmt":"전세가 {j} 가정 시 갭 {g} · 보유 현금 충당 {e}%","cl.note":"이 계산기는 2026년 12월 현재 제도(스트레스 DSR 3단계, 10·15 대책의 LTV·스트레스 금리·가격대별 한도)를 단순화한 순수 산술 모델이다. 실제 은행 심사는 신용점수·기존 부채·카드론·분양가·담보 평가 등에 따라 달라진다. 특정 지역·단지의 매입을 권하거나 집값을 예측하지 않는다.","cl.baseNote":"기준 금리 4.98% = 은행 신규 주택담보대출 가중평균금리(2026년 10월, 한국은행). 슬라이더는 −1.0%p ~ +2.0%p.","cl.assum":"가정: 원리금균등상환, DSR 40%(은행권), 스트레스 금리 = 적용 금리 + 지역별 가산, 신용대출·기존 부채 없음, 취득세·중개보수 제외.","cl.reset":"초기화","ca.eyebrow":"MODULE 04-A","ca.h2":"청약홈 분양 캘린더","ca.lead":"한국부동산원 청약홈 공개 공고 기준. 12월 마감 단지의 1순위 경쟁률과 12월 28일~1월 20일 접수 일정.","ca.s1":"12월 1순위 마감 단지","ca.s2":"공급 세대","ca.s3":"접수 건수","ca.s4":"합산 경쟁률","ca.s5":"최고 경쟁률 — 남양주 왕숙 한신더휴 센텀 (공공분양)","ca.s6":"이번 주 (12.21~27)","ca.s7":"다음 주 (12.28~1.3)","ca.v1":"34개 단지","ca.v2":"12,715세대","ca.v3":"26,817건","ca.v4":"2.11 : 1","ca.v5":"77.84 : 1","ca.v6":"12개 단지 · 4,155세대","ca.v7":"9개 단지 · 3,423세대","ca.fAll":"전체","ca.fNext":"12.28 접수","ca.fLater":"1월 접수","ca.thName":"단지","ca.thRegion":"지역","ca.thType":"구분","ca.thHh":"세대","ca.thFrom":"접수","ca.thAnn":"당첨 발표","ca.typeApt":"민영","ca.typePublic":"공공분양","ca.typeNo":"무순위","ca.typeEtc":"기타","ca.note":"단지명은 청약홈 공고 표기 그대로다. 접수 기간은 특별공급~2순위 전체 일정이며, 자격·일정은 입주자모집공고문으로 최종 확인해야 한다. 분양가·경쟁률은 투자 판단 권유가 아니다.","ca.more":"청약홈에서 전체 공고 보기","tl.eyebrow":"MODULE 04-B","tl.h2":"역대 정부 부동산 정책 연표","tl.lead":"노무현 정부부터 2026년 현 정부까지. 정책의 방향이 바뀔 때마다 전국 아파트 매매가격의 연간 변동률은 어떻게 움직였나.","tl.chartT":"전국 아파트 매매가격지수 연간 변동률 (%)","tl.chartNote":"한국부동산원 주간 아파트 매매가격지수, 연도별 = 전년도 마지막 주 대비. 2026년은 12월 21일 기준. 지수 산출 방식이 현행과 같은 2013년부터 수록한다. 노무현 정부기인 2006년 서울 아파트 연간 상승률은 부동산원 재가공 통계 기준 +23.46%로 역대 최고였다.","tl.roh":"노무현 정부","tl.rohP":"2003–2008","tl.lee":"이명박 정부","tl.leeP":"2008–2013","tl.park":"박근혜 정부","tl.parkP":"2013–2017","tl.moon":"문재인 정부","tl.moonP":"2017–2022","tl.yoon":"윤석열 정부","tl.yoonP":"2022–2025","tl.now":"현 정부","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"2003.10.29 · 10·29 대책 — 투기과열지구·재건축 안전진단·주택거래신고 강화","tl.roh.t2":"2005.8.31 · 8·31 부동산 제도 개혁 — 종합부동산세·실거래가 신고·분양가상한제 도입","tl.roh.t3":"2006.3.30 · 3·30 대책 — 재건축 개발이익 환수·안전진단 강화","tl.roh.t4":"2006.11.15 · 11·15 대책 — 청약제도 개편·분양가 규제 강화","tl.lee.t1":"2008.9.1 · 9·1 주택시장 안정 대책 — 재건축 규제 완화·DTI 도입","tl.lee.t2":"2009.10.29 · 보금자리주택 공급 확대 — 서민 주거 안정","tl.lee.t3":"2011.3.22 · 3·22 대책 — 전세자금 지원·보금자리 지구 조정","tl.lee.t4":"2011.8.18 · 8·18 대책 — DTI 규제 완화","tl.park.t1":"2013.8.28 · 8·28 대책 — 취득세 감면·LTV·DTI 완화","tl.park.t2":"2014.7.24 · 7·24 대책 — 재건축·재개발 규제 완화","tl.park.t3":"2014.9.1 · 9·1 대책 — LTV·DTI 확대·재건축 초과이익환수 유예","tl.park.t4":"2016.11.3 · 11·3 대책 — 분양권 전매 제한·1순위 청약 강화","tl.moon.t1":"2017.8.2 · 8·2 대책 — 조정대상지역 확대·다주택자 양도세 중과","tl.moon.t2":"2017.9.13 · 9·13 대책 — LTV·DTI·청약 규제 강화","tl.moon.t3":"2019.12.16 · 12·16 대책 — 시가 15억 초과 고가주택 주담대 금지","tl.moon.t4":"2020.6.17 · 6·17 대책 — 전세대출 제한·LTV 규제 강화","tl.moon.t5":"2021.2.4 · 2·4 대책 — 공공재개발·공공재건축 확대","tl.yoon.t1":"2022.5.10 · 취임 — 규제지역 해제·세제 완화 기조","tl.yoon.t2":"2023.1.3 · 1·3 대책 — 규제지역 대폭 해제 (강남3구·용산 제외)","tl.yoon.t3":"2023.9.26 · 9·26 대책 — 재건축 안전진단 완화·공급 활성화","tl.yoon.t4":"2024.8.8 · 8·8 대책 — 신축·재건축 공급 확대·세제 지원","tl.now.t1":"2025.6.27 · 6·27 가계부채 관리 강화방안 — 수도권·규제지역 주담대 6억 한도·다주택자 주담대 금지","tl.now.t2":"2025.7.1 · 스트레스 DSR 3단계 시행 — 스트레스 금리 1.5%p (지방 0.75%)","tl.now.t3":"2025.10.15 · 10·15 주택시장 안정화 대책 — 서울 전역·경기 12곳 규제지역, LTV 40%, 스트레스 금리 3.0%p, 가격대별 한도 6/4/2억","tl.now.t4":"2026.5.10 · 다주택자 양도세 중과 재개 — 2022년부터 이어진 한시 유예 종료","tl.now.t5":"2026.6.30 · 동탄·기흥·구리 규제지역 추가 지정 — 7.1 효력 · 7.5 토지거래허가구역","tl.now.t6":"2026.8.3 → 12.2 · 2026년 세제개편안 발표·국회 통과 — 실거주 중심 종부세·양도세, 2027년 시행","nx.eyebrow":"COMING NEXT","nx.h2":"다음에 열릴 세 개의 방","nx.lead":"이 페이지는 살아 있다. 같은 공식 통계 위에 다음 모듈이 차례로 붙는다.","nx.soon":"준비 중","nx.rivalT":"지역 라이벌전","nx.rivalD":"강남 vs 서초 vs 송파 · 판교 vs 동탄 · 마용성 vs 과천 · 해운대 vs 수성구 — 같은 기간, 같은 조건에서 누가 더 빨랐나.","nx.redevT":"재건축·신도시 30년 타임랩스","nx.redevD":"1기 신도시부터 재건축 단지까지, 30년 시세와 공급의 궤적을 연도별로.","nx.pirT":"글로벌 PIR 비교","nx.pirD":"서울 vs 도쿄 vs 뉴욕 vs 런던 vs 싱가포르 — 소득 대비 집값, 도시별 공식 통계로.","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"출처와 원칙","sr.lead":"이 페이지의 모든 수치는 한국부동산원·국토교통부·한국은행·금융위원회·청약홈이 공표한 공식 통계와 그 보도자료에 근거한다. 추정·전망·창작 수치는 없다.","sr.srcT":"공식 출처","sr.ruleT":"제작 원칙","sr.r1":"공식 공표 수치만 — 창작 0, 추정 0","sr.r2":"사고팔라는 권유, 목표 가격, 특정 단지 권유 0","sr.r3":"외부 이미지·스크립트·추적 코드 0 — 모든 그래픽은 SVG 자체 제작","sr.r4":"8개 언어 동시 제공 — 한국어·영어·일본어·중국어(간체·번체)·태국어·인도네시아어·스페인어","sr.discT":"면책","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · 대한민국 부동산 인텔리전스 (realestate/) · 기준 2026-12-26","sr.backTop":"맨 위로","cl.pirUnit":"배","cl.rJeonse":"전세가 (시나리오)"},"en":{"meta.title":"Korea Real Estate Intelligence — The Temperature of Home | CBC INTELLIGENCE","meta.desc":"A 17-region apartment price heatmap, four market thermometers, a stress DSR and PIR calculator, a subscription calendar and a timeline of Korean housing policy — read through official statistics only.","nav.map":"Region heatmap","nav.therm":"Thermometers","nav.calc":"DSR calculator","nav.cal":"Subscription","nav.tl":"Policy timeline","nav.src":"Sources","ui.langAria":"Choose language","ui.lang":"Language","ui.live":"LIVE","ui.top":"Back to top","ui.prev":"Previous","ui.next":"Next","cv.eyebrow":"PILLAR IV · KOREA REAL ESTATE INTELLIGENCE","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"Korea's home prices,","cv.h1b":"on a single map","cv.lead":"As of 21 December 2026. Seoul apartment prices are cooling at the fastest weekly pace in three years and eight months, while unsold homes outside the capital have again topped 50,000. Here is where the nation's largest asset is heading — told only with official statistics.","cv.badge":"OFFICIAL STATISTICS, LIVE","cv.asofLabel":"Latest release","cv.asofVal":"24 Dec 2026, 14:00 KST · Korea Real Estate Board weekly apartment price trend (week of 21 Dec)","cv.k1l":"National apartment prices · this week","cv.k1v":"0.00%","cv.k1s":"Unchanged from the previous week","cv.k2l":"Seoul apartment prices · this week","cv.k2v":"−0.11%","cv.k2s":"Largest weekly fall since April 2023","cv.k3l":"National apartment prices · year to date","cv.k3v":"+3.46%","cv.k3s":"Seoul +8.64% · Gyeonggi +7.51%","cv.k4l":"Unsold homes · end of October","cv.k4v":"67,412","cv.k4s":"Completed but unsold 27,545 · 74.5% outside the capital","cv.scroll":"Scroll to read","mp.eyebrow":"MODULE 01","mp.h2":"Apartment price heatmap of Korea's 17 regions","mp.lead":"Weekly change in the Korea Real Estate Board apartment sale-price index. Play the four time frames and the colours travel from the year's run → this year's accumulation → the past month → this week.","mp.tileNote":"Tile map of provinces and metropolitan cities — an equal-area cartogram approximating real geography","mp.play":"Play timelapse","mp.pause":"Pause","mp.f0":"2025 cumulative","mp.f1":"2026 year to date","mp.f2":"Last 4 weeks","mp.f3":"This week (21 Dec)","mp.f0s":"Cumulative to the week of 15 Dec 2025 · vs end-2024","mp.f1s":"Cumulative to the week of 21 Dec 2026 · vs end-2025","mp.f2s":"Four-week cumulative change to 21 Dec 2026","mp.f3s":"Weekly change, week of 21 Dec 2026","mp.nat":"Nationwide","mp.cap":"Capital area","mp.noncap":"Outside capital","mp.legend":"Rising","mp.legend0":"Flat","mp.legendD":"Falling","mp.scaleNote":"Colour depth is scaled to each frame's largest move","mp.topUp":"Biggest weekly gains","mp.topDown":"Biggest weekly declines","mp.up1":"Gunpo, Gyeonggi","mp.up2":"Hwaseong Dongtan-gu, Gyeonggi","mp.up3":"Guri, Gyeonggi","mp.up4":"Namyangju, Gyeonggi","mp.up5":"Yongin Giheung-gu, Gyeonggi","mp.dn1":"Songpa-gu, Seoul","mp.dn2":"Gangnam-gu, Seoul","mp.dn3":"Icheon, Gyeonggi","mp.dn4":"Seocho-gu, Seoul","mp.dn5":"Bucheon Ojeong-gu, Gyeonggi","mp.sel":"Selected region","mp.pick":"Tap a tile to see that region's value in all four frames","mp.jeonT":"Apartment jeonse (deposit lease) · this week","mp.jeonV":"Nationwide +0.05% · Seoul +0.03% · Capital area +0.09% · Outside capital +0.03%","mp.jeonY":"Year to date: nationwide +4.99% · Seoul +10.03%","mp.note":"Changes are calculated from the Korea Real Estate Board (REB) R-ONE weekly apartment sale-price index and may differ from published figures in the second decimal. Since the July 2026 Gwangju–Jeonnam administrative merger, some monthly series are published as a combined 'Jeonnam-Gwangju' figure. The 2025 cumulative figure is as of the week of 15 December.","reg.seoul":"Seoul","reg.busan":"Busan","reg.daegu":"Daegu","reg.incheon":"Incheon","reg.gwangju":"Gwangju","reg.daejeon":"Daejeon","reg.ulsan":"Ulsan","reg.sejong":"Sejong","reg.gyeonggi":"Gyeonggi","reg.gangwon":"Gangwon","reg.chungbuk":"Chungbuk","reg.chungnam":"Chungnam","reg.jeonbuk":"Jeonbuk","reg.jeonnam":"Jeonnam","reg.gyeongbuk":"Gyeongbuk","reg.gyeongnam":"Gyeongnam","reg.jeju":"Jeju","th.eyebrow":"MODULE 02","th.h2":"Four market thermometers","th.lead":"Apartments for sale and on jeonse, officetels and commercial property, and unsold homes. Four temperatures that make up the Korean housing market, read on one clock.","th.c1t":"Apartment sale prices","th.c1k1":"Nationwide · weekly","th.c1k2":"Seoul · weekly","th.c1k3":"Nationwide · YTD","th.c1k4":"Seoul · YTD","th.c1note":"Weekly change over the last seven weeks (%). Seoul's turn is unmistakable: a weekly fall of −0.11% is the largest since the second week of April 2023, about three years and eight months ago.","th.c2t":"Apartment jeonse","th.c2k1":"Nationwide · this week","th.c2k2":"Seoul · this week","th.c2k3":"Nationwide · YTD","th.c2k4":"Seoul · YTD","th.c2note":"Sales have stalled; deposits keep climbing. Seoul jeonse is up more than 10% this year — faster than sale prices (+8.64%).","th.c2bar":"Jeonse price index change, year to date (%)","th.c3t":"Officetel · Commercial","th.c3k1":"Seoul officetel sale prices (Q3)","th.c3k2":"Nationwide officetel sale prices (Q3)","th.c3k3":"Seoul office rents (Q3)","th.c3k4":"Nationwide office vacancy (Q3)","th.c3k5":"Seoul officetel monthly rent (Q3)","th.c3k6":"General retail vacancy (Q3)","th.c3note":"Seoul office rents have risen for 19 consecutive quarters, while officetel sale prices fell for a third straight quarter nationwide.","th.c4t":"Unsold homes","th.c4k1":"Nationwide unsold (end-Oct)","th.c4k2":"Completed but unsold","th.c4k3":"Share outside the capital","th.c4k4":"Unsold in the capital area","th.c4note":"Unsold homes and completed-but-unsold homes, Jan–Oct 2026 (axis: 10,000 units). Unsold homes outside the capital topped 50,000 again, 74.5% of the national total.","th.monthFmt":"{m}","th.unsoldTotal":"Unsold","th.unsoldDone":"Completed · unsold","th.unitHo":"units","th.chartSale":"Weekly change (%)","th.chartUnsold":"Unsold homes (units)","th.subMoM":"MoM","th.subYoY":"YoY","cl.eyebrow":"MODULE 03","cl.h2":"Your salary, rate, DSR and jeonse-ratio stress calculator","cl.lead":"Move income, cash, purchase price, rate and term to see the stress DSR limit, monthly payment, income burden (PIR · DSR) and a jeonse-ratio scenario update in real time.","cl.income":"Annual income (pre-tax)","cl.cash":"Cash on hand","cl.price":"Purchase price","cl.rate":"Average bank mortgage rate (Oct 2026)","cl.adj":"Rate adjustment slider","cl.term":"Term","cl.zone":"Region type","cl.jeon":"Assumed jeonse ratio","cl.unitMan":"10k KRW","cl.unitEok":"100M KRW","cl.unitPct":"%","cl.unitYr":"yrs","cl.zReg":"Capital area, regulated","cl.zCap":"Capital area, unregulated","cl.zLocal":"Outside the capital","cl.zRegS":"LTV 40% · stress +3.0pp · tiered cap 600/400/200M KRW","cl.zCapS":"LTV 70% · stress +1.5pp · cap 600M KRW","cl.zLocalS":"LTV 70% · stress +0.75pp","cl.r1":"DSR limit (at stress rate)","cl.r2":"Borrowing available","cl.r3":"Equity needed","cl.r4":"Monthly payment (actual rate)","cl.r5":"DSR (actual rate)","cl.r6":"Stress DSR","cl.r7":"PIR (price ÷ income)","cl.r8":"Jeonse-ratio scenario gap","cl.r9":"Monthly payment ÷ monthly income","cl.limitLtv":"LTV limit","cl.limitDsr":"DSR limit","cl.limitCap":"Price-tier cap","cl.limitNeed":"Loan needed","cl.badgeOver":"Above the 40% DSR — capped at the limit","cl.badgeOk":"Within the 40% DSR","cl.badgeShort":"Cash shortfall","cl.shortS":"{x} short in cash","cl.termsFmt":"{r}% · {t} yrs · {z}","cl.jeonGapFmt":"Jeonse at {j} → gap {g} · cash covers {e}%","cl.note":"This calculator is a purely arithmetic model simplifying the rules in force in December 2026 (stage-3 stress DSR; LTV, stress rate and price-tier caps under the 15 Oct 2025 package). Actual bank underwriting depends on credit score, existing debt, card loans, pre-sale price and collateral valuation. It does not recommend buying any region or complex, nor forecast prices.","cl.baseNote":"Base rate 4.98% = weighted average rate on new bank mortgage loans (October 2026, Bank of Korea). The slider spans −1.0pp to +2.0pp.","cl.assum":"Assumptions: equal monthly instalments; 40% DSR (banks); stress rate = applied rate + regional add-on; no credit loans or other debt; acquisition tax and brokerage fees excluded.","cl.reset":"Reset","ca.eyebrow":"MODULE 04-A","ca.h2":"Subscription (cheongyak) calendar","ca.lead":"From public notices on the REB Subscription Home. First-priority competition for December's closings, and the application schedule from 28 December to 20 January.","ca.s1":"First-priority complexes closed in Dec","ca.s2":"Homes offered","ca.s3":"Applications received","ca.s4":"Combined ratio","ca.s5":"Top ratio — Wangsuk HanShin The Hue Centum, Namyangju (public sale)","ca.s6":"This week (21–27 Dec)","ca.s7":"Next week (28 Dec–3 Jan)","ca.v1":"34 complexes","ca.v2":"12,715 homes","ca.v3":"26,817 applications","ca.v4":"2.11 : 1","ca.v5":"77.84 : 1","ca.v6":"12 complexes · 4,155 homes","ca.v7":"9 complexes · 3,423 homes","ca.fAll":"All","ca.fNext":"Applying 28 Dec","ca.fLater":"Applying in January","ca.thName":"Complex","ca.thRegion":"Region","ca.thType":"Type","ca.thHh":"Homes","ca.thFrom":"Apply","ca.thAnn":"Winners","ca.typeApt":"Private","ca.typePublic":"Public sale","ca.typeNo":"No-rank","ca.typeEtc":"Other","ca.note":"Complex names appear as published on Subscription Home. Application windows run from special supply to second priority; eligibility and dates must be confirmed in the official notice. Prices and competition ratios are not investment advice.","ca.more":"See all notices on Subscription Home","tl.eyebrow":"MODULE 04-B","tl.h2":"A timeline of Korean housing policy, government by government","tl.lead":"From the Roh Moo-hyun administration to the current government in 2026: how did the annual change in national apartment prices move each time policy turned?","tl.chartT":"Annual change in the national apartment sale-price index (%)","tl.chartNote":"Korea Real Estate Board weekly apartment sale-price index; each year is measured against the final week of the previous year. 2026 is as of 21 December. The chart starts in 2013, when the index method matches today's. In 2006, under the Roh administration, Seoul apartment prices rose 23.46% for the year on the REB's reworked series — the highest on record.","tl.roh":"Roh Moo-hyun administration","tl.rohP":"2003–2008","tl.lee":"Lee Myung-bak administration","tl.leeP":"2008–2013","tl.park":"Park Geun-hye administration","tl.parkP":"2013–2017","tl.moon":"Moon Jae-in administration","tl.moonP":"2017–2022","tl.yoon":"Yoon Suk-yeol administration","tl.yoonP":"2022–2025","tl.now":"Current administration","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"29 Oct 2003 · 10·29 package — overheated districts, reconstruction safety checks, transaction reporting","tl.roh.t2":"31 Aug 2005 · 8·31 reform — comprehensive real estate holding tax, actual-price reporting, price caps on new sales","tl.roh.t3":"30 Mar 2006 · 3·30 package — clawback of reconstruction gains, tighter safety review","tl.roh.t4":"15 Nov 2006 · 11·15 package — subscription rules revamped, tighter sale-price regulation","tl.lee.t1":"1 Sep 2008 · 9·1 package — reconstruction rules eased, DTI introduced","tl.lee.t2":"29 Oct 2009 · Bogeumjari housing expanded — affordable homes","tl.lee.t3":"22 Mar 2011 · 3·22 package — jeonse loans, Bogeumjari districts adjusted","tl.lee.t4":"18 Aug 2011 · 8·18 package — DTI rules eased","tl.park.t1":"28 Aug 2013 · 8·28 package — acquisition tax cuts, LTV and DTI eased","tl.park.t2":"24 Jul 2014 · 7·24 package — reconstruction and redevelopment rules eased","tl.park.t3":"1 Sep 2014 · 9·1 package — LTV and DTI widened, reconstruction levy deferred","tl.park.t4":"3 Nov 2016 · 11·3 package — resale of pre-sale rights restricted, first-priority tightened","tl.moon.t1":"2 Aug 2017 · 8·2 package — more adjustment zones, heavier capital gains tax on multi-home owners","tl.moon.t2":"13 Sep 2017 · 9·13 package — LTV, DTI and subscription tightened","tl.moon.t3":"16 Dec 2019 · 12·16 package — mortgages banned above KRW 1.5bn","tl.moon.t4":"17 Jun 2020 · 6·17 package — jeonse loans restricted, LTV tightened","tl.moon.t5":"4 Feb 2021 · 2·4 package — public redevelopment and reconstruction expanded","tl.yoon.t1":"10 May 2022 · Inauguration — deregulation and tax relief stance","tl.yoon.t2":"3 Jan 2023 · 1·3 package — most regulated zones lifted (Gangnam 3 districts and Yongsan excepted)","tl.yoon.t3":"26 Sep 2023 · 9·26 package — safety review eased, supply revived","tl.yoon.t4":"8 Aug 2024 · 8·8 package — more housing supply, tax support","tl.now.t1":"27 Jun 2025 · 6·27 household-debt plan — KRW 600M mortgage cap in the capital, multi-home mortgages banned","tl.now.t2":"1 Jul 2025 · Stress DSR stage 3 — stress rate 1.5pp (0.75pp outside the capital)","tl.now.t3":"15 Oct 2025 · 10·15 housing package — all of Seoul and 12 Gyeonggi districts regulated; LTV 40%; stress rate 3.0pp; caps 600/400/200M KRW by price","tl.now.t4":"10 May 2026 · Capital gains surcharge on multi-home owners returns — two-year relief ends","tl.now.t5":"30 Jun 2026 · Dongtan, Giheung and Guri added as regulated zones — in force 1 Jul; land-permit zones from 5 Jul","tl.now.t6":"3 Aug → 2 Dec 2026 · 2026 tax reform announced and passed by the National Assembly — residence-based holding and capital gains tax from 2027","nx.eyebrow":"COMING NEXT","nx.h2":"Three rooms opening next","nx.lead":"This page is alive. More modules attach to the same official statistics.","nx.soon":"IN PROGRESS","nx.rivalT":"Regional rivalries","nx.rivalD":"Gangnam vs Seocho vs Songpa · Pangyo vs Dongtan · Ma–Yong–Seong vs Gwacheon · Haeundae vs Suseong — who moved faster, on the same clock and the same terms.","nx.redevT":"Redevelopment and new-town 30-year timelapse","nx.redevD":"From the first-generation new towns to redevelopment complexes: thirty years of prices and supply, year by year.","nx.pirT":"Global PIR comparison","nx.pirD":"Seoul vs Tokyo vs New York vs London vs Singapore — price-to-income ratios from each city's official statistics.","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"Sources and principles","sr.lead":"Every number on this page rests on official statistics and press releases published by the Korea Real Estate Board, the Ministry of Land, Infrastructure and Transport, the Bank of Korea, the Financial Services Commission and Subscription Home. There are no estimates, forecasts or invented figures.","sr.srcT":"Official sources","sr.ruleT":"Editorial principles","sr.r1":"Published official figures only — no estimates, no invented numbers","sr.r2":"No calls to buy or sell, no target levels, no recommendation of any complex","sr.r3":"No external images, scripts or trackers — every graphic is hand-built SVG","sr.r4":"Eight languages at once — Korean, English, Japanese, Chinese (Simplified · Traditional), Thai, Indonesian, Spanish","sr.discT":"Disclaimer","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · Korea Real Estate Intelligence (realestate/) · as of 26 Dec 2026","sr.backTop":"Back to top","cl.pirUnit":"×","cl.rJeonse":"Jeonse deposit (scenario)"},"ja":{"meta.title":"韓国不動産インテリジェンス — 家価格の温度 | CBC INTELLIGENCE","meta.desc":"全国17の市・道のアパート価格ヒートマップ、4つの市場温度計、ストレスDSR・PIR計算機、請約カレンダー、歴代の不動産政策年表を公式統計だけで読む。","nav.map":"地域ヒートマップ","nav.therm":"市場温度計","nav.calc":"DSR計算機","nav.cal":"請約カレンダー","nav.tl":"政策年表","nav.src":"出典","ui.langAria":"言語を選択","ui.lang":"言語","ui.live":"LIVE","ui.top":"ページ上部へ","ui.prev":"前へ","ui.next":"次へ","cv.eyebrow":"第4の柱 · 韓国不動産インテリジェンス","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"韓国の家価格の温度を、","cv.h1b":"ひとつの地図の上で","cv.lead":"2026年12月21日基準。ソウルのアパート価格は3年8か月ぶりの速さで冷え込み、地方の未分譲は再び5万戸を超えた。国民の最大の資産がどこへ動くのか、公式統計だけで読む。","cv.badge":"公式統計ライブ","cv.asofLabel":"最新公表","cv.asofVal":"2026.12.24 14:00 KST · 韓国不動産院 週間アパート価格動向（12.21基準）","cv.k1l":"全国アパート売買 · 今週","cv.k1v":"0.00%","cv.k1s":"前週比 横ばい","cv.k2l":"ソウル アパート売買 · 今週","cv.k2v":"−0.11%","cv.k2s":"2023年4月以来 最大の下落幅","cv.k3l":"全国アパート売買 · 年初来","cv.k3v":"+3.46%","cv.k3s":"ソウル +8.64% · 京畿 +7.51%","cv.k4l":"全国 未分譲 · 10月末","cv.k4v":"67,412戸","cv.k4s":"完工後未分譲 27,545戸 · 地方 74.5%","cv.scroll":"下へスクロールして読む","mp.eyebrow":"MODULE 01","mp.h2":"全国17市・道 アパート価格ヒートマップ","mp.lead":"韓国不動産院の週間アパート売買価格指数の変動率。4つの時間フレームを再生すると、1年の流れ → 今年の累積 → 直近1か月 → 今週へと色が移る。","mp.tileNote":"市・道タイル地図 — 実際の地理的位置を近似した等面積カートグラム","mp.play":"タイムラプス再生","mp.pause":"一時停止","mp.f0":"2025年累計","mp.f1":"2026年 年初来","mp.f2":"直近4週","mp.f3":"今週 (12.21)","mp.f0s":"2025年12月15日週までの累計 · 前年末比","mp.f1s":"2026年12月21日週までの累計 · 前年末比","mp.f2s":"2026年12月21日基準 直近4週累積","mp.f3s":"2026年12月21日基準 週間変動率","mp.nat":"全国","mp.cap":"首都圏","mp.noncap":"地方","mp.legend":"上昇","mp.legend0":"横ばい","mp.legendD":"下落","mp.scaleNote":"色の濃さはフレームごとの最大変動幅に合わせた相対スケール","mp.topUp":"今週 上昇率トップ","mp.topDown":"今週 下落率トップ","mp.up1":"京畿 軍浦市","mp.up2":"京畿 華城東灘区","mp.up3":"京畿 九里市","mp.up4":"京畿 南楊州市","mp.up5":"京畿 龍仁器興区","mp.dn1":"ソウル 松坡区","mp.dn2":"ソウル 江南区","mp.dn3":"京畿 利川市","mp.dn4":"ソウル 瑞草区","mp.dn5":"京畿 富川梧亭区","mp.sel":"選択した地域","mp.pick":"タイルを押すと地域別の4フレーム値が表示されます","mp.jeonT":"アパートチョンセ · 今週","mp.jeonV":"全国 +0.05% · ソウル +0.03% · 首都圏 +0.09% · 地方 +0.03%","mp.jeonY":"年初来 全国 +4.99% · ソウル +10.03%","mp.note":"数値は韓国不動産院R-ONEの週間アパート売買価格指数から算出した変動率で、公表値と小数第2位で差が出ることがある。2026年7月の光州・全南行政統合以降、一部の月間統計は「全南光州」として合算公表される。2025年累計は12月15日週基準。","reg.seoul":"ソウル","reg.busan":"釜山","reg.daegu":"大邱","reg.incheon":"仁川","reg.gwangju":"光州","reg.daejeon":"大田","reg.ulsan":"蔚山","reg.sejong":"世宗","reg.gyeonggi":"京畿","reg.gangwon":"江原","reg.chungbuk":"忠北","reg.chungnam":"忠南","reg.jeonbuk":"全北","reg.jeonnam":"全南","reg.gyeongbuk":"慶北","reg.gyeongnam":"慶南","reg.jeju":"済州","th.eyebrow":"MODULE 02","th.h2":"4つの市場温度計","th.lead":"アパート売買・チョンセ、オフィステル・商業用、未分譲。いま韓国の住宅市場を構成する4つの温度を同じ時計で読む。","th.c1t":"アパート売買","th.c1k1":"全国 · 週間","th.c1k2":"ソウル · 週間","th.c1k3":"全国 · 年初来","th.c1k4":"ソウル · 年初来","th.c1note":"直近7週の週間変動率推移（%）。ソウルの折れ曲がりが際立つ。ソウルの週間下落率 −0.11% は2023年4月第2週以来、約3年8か月ぶりの大きさだ。","th.c2t":"アパートチョンセ","th.c2k1":"全国 · 今週","th.c2k2":"ソウル · 今週","th.c2k3":"全国 · 年初来","th.c2k4":"ソウル · 年初来","th.c2note":"売買は止まったのにチョンセは上がる。ソウルのチョンセは年初来10%超の上昇で、売買（+8.64%）より速い。","th.c2bar":"年初来チョンセ価格指数変動率 (%)","th.c3t":"オフィステル · 商業用","th.c3k1":"ソウル オフィステル売買 (3Q)","th.c3k2":"全国 オフィステル売買 (3Q)","th.c3k3":"ソウル オフィス賃料 (3Q)","th.c3k4":"全国 オフィス空室率 (3Q)","th.c3k5":"ソウル オフィステル月額家賃 (3Q)","th.c3k6":"一般商店街 空室率 (3Q)","th.c3note":"ソウルのオフィス賃料は19四半期連続で上昇したが、オフィステル売買価格は全国で3四半期連続で下落した。","th.c4t":"未分譲","th.c4k1":"全国 未分譲（10月末）","th.c4k2":"完工後 未分譲","th.c4k3":"地方の割合","th.c4k4":"首都圏 未分譲","th.c4note":"2026年1〜10月の未分譲と完工後未分譲の推移（軸目盛: 万戸）。地方の未分譲が再び5万戸を超え、全国の74.5%を占めた。","th.monthFmt":"{m}月","th.unsoldTotal":"未分譲","th.unsoldDone":"完工後","th.unitHo":"戸","th.chartSale":"週間変動率 (%)","th.chartUnsold":"未分譲の推移（戸）","th.subMoM":"前月比","th.subYoY":"前年同月比","cl.eyebrow":"MODULE 03","cl.h2":"年収・金利・DSR・チョンセ比率ストレス計算機","cl.lead":"年収・現金・購入価格・金利・期間を動かすと、ストレスDSR上限、月の元利金、所得に対する負担（PIR・DSR）、チョンセ比率シナリオがリアルタイムで変わる。","cl.income":"年収（税引前）","cl.cash":"手持ち現金","cl.price":"購入価格","cl.rate":"銀行の住宅ローン平均金利（2026.10）","cl.adj":"金利変動スライダー","cl.term":"返済期間","cl.zone":"地域区分","cl.jeon":"チョンセ比率の仮定","cl.unitMan":"万ウォン","cl.unitEok":"億ウォン","cl.unitPct":"%","cl.unitYr":"年","cl.zReg":"首都圏 規制地域","cl.zCap":"首都圏 非規制","cl.zLocal":"地方","cl.zRegS":"LTV 40% · ストレス +3.0%p · 価格帯別上限 6/4/2億","cl.zCapS":"LTV 70% · ストレス +1.5%p · 上限 6億","cl.zLocalS":"LTV 70% · ストレス +0.75%p","cl.r1":"DSR上限（ストレス金利基準）","cl.r2":"借入可能額","cl.r3":"必要自己資金","cl.r4":"月の元利金（実金利）","cl.r5":"DSR（実金利）","cl.r6":"ストレスDSR","cl.r7":"PIR（所得に対する価格）","cl.r8":"チョンセ比率シナリオのギャップ","cl.r9":"月の元利金 ÷ 月収","cl.limitLtv":"LTV上限","cl.limitDsr":"DSR上限","cl.limitCap":"価格帯上限","cl.limitNeed":"必要借入","cl.badgeOver":"DSR 40%超過 — 上限内に調整","cl.badgeOk":"DSR 40%以内","cl.badgeShort":"手持ち現金が不足","cl.shortS":"現金で {x} 不足","cl.termsFmt":"{r}% · {t}年 · {z}","cl.jeonGapFmt":"チョンセ {j} 仮定でギャップ {g} · 現金充当 {e}%","cl.note":"この計算機は2026年12月現在の制度（ストレスDSR第3段階、10・15対策のLTV・ストレス金利・価格帯別上限）を単純化した純粋な算術モデルだ。実際の銀行審査は信用点・既存債務・カードローン・分譲価格・担保評価などで変わる。特定の地域・団地の購入を勧めたり、価格を予測したりするものではない。","cl.baseNote":"基準金利 4.98% = 銀行の新規住宅担保ローンの加重平均金利（2026年10月、韓国銀行）。スライダーは −1.0%p 〜 +2.0%p。","cl.assum":"仮定：元利均等返済、DSR 40%（銀行）、ストレス金利 = 適用金利 + 地域別加算、信用ローン・既存債務なし、取得税・仲介手数料は除く。","cl.reset":"初期化","ca.eyebrow":"MODULE 04-A","ca.h2":"請約ホーム分譲カレンダー","ca.lead":"韓国不動産院 請約ホームの公開公告基準。12月に締め切った団地の1順位競争率と、12月28日〜1月20日の受付日程。","ca.s1":"12月 1順位締切団地","ca.s2":"供給戸数","ca.s3":"受付件数","ca.s4":"合算競争率","ca.s5":"最高競争率 — 南楊州 旺宿 ハンシンザヒュー セントム（公共分譲）","ca.s6":"今週（12.21〜27）","ca.s7":"来週（12.28〜1.3）","ca.v1":"34団地","ca.v2":"12,715戸","ca.v3":"26,817件","ca.v4":"2.11 : 1","ca.v5":"77.84 : 1","ca.v6":"12団地 · 4,155戸","ca.v7":"9団地 · 3,423戸","ca.fAll":"すべて","ca.fNext":"12.28 受付","ca.fLater":"1月 受付","ca.thName":"団地","ca.thRegion":"地域","ca.thType":"区分","ca.thHh":"戸数","ca.thFrom":"受付","ca.thAnn":"当選発表","ca.typeApt":"民間","ca.typePublic":"公共分譲","ca.typeNo":"無順位","ca.typeEtc":"その他","ca.note":"団地名は請約ホームの公告表記のまま。受付期間は特別供給〜2順位の全日程で、資格・日程は入居者募集公告で最終確認が必要。分譲価格・競争率は投資判断の勧誘ではない。","ca.more":"請約ホームで全公告を見る","tl.eyebrow":"MODULE 04-B","tl.h2":"歴代政府の不動産政策年表","tl.lead":"盧武鉉政権から2026年の現政権まで。政策の方向が変わるたびに、全国アパート売買価格の年間変動率はどう動いたか。","tl.chartT":"全国アパート売買価格指数の年間変動率 (%)","tl.chartNote":"韓国不動産院の週間アパート売買価格指数、年別 = 前年の最終週比。2026年は12月21日基準。指数の算出方式が現在と同じ2013年から収録。盧武鉉政権期の2006年、ソウルのアパート年間上昇率は不動産院の再加工統計で +23.46% と過去最高だった。","tl.roh":"盧武鉉政権","tl.rohP":"2003–2008","tl.lee":"李明博政権","tl.leeP":"2008–2013","tl.park":"朴槿恵政権","tl.parkP":"2013–2017","tl.moon":"文在寅政権","tl.moonP":"2017–2022","tl.yoon":"尹錫悦政権","tl.yoonP":"2022–2025","tl.now":"現政権","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"2003.10.29 · 10・29対策 — 投機過熱地区・再建築安全診断・住宅取引申告を強化","tl.roh.t2":"2005.8.31 · 8・31不動産制度改革 — 総合不動産税・実取引価格申告・分譲価格上限制を導入","tl.roh.t3":"2006.3.30 · 3・30対策 — 再建築の開発利益還収・安全診断を強化","tl.roh.t4":"2006.11.15 · 11・15対策 — 請約制度を改編、分譲価格規制を強化","tl.lee.t1":"2008.9.1 · 9・1住宅市場安定対策 — 再建築規制を緩和、DTIを導入","tl.lee.t2":"2009.10.29 · ポグムジャリ住宅の供給拡大 — 庶民の住居安定","tl.lee.t3":"2011.3.22 · 3・22対策 — チョンセ資金支援・ポグムジャリ地区を調整","tl.lee.t4":"2011.8.18 · 8・18対策 — DTI規制を緩和","tl.park.t1":"2013.8.28 · 8・28対策 — 取得税減免・LTV・DTI緩和","tl.park.t2":"2014.7.24 · 7・24対策 — 再建築・再開発規制を緩和","tl.park.t3":"2014.9.1 · 9・1対策 — LTV・DTI拡大、再建築超過利益還収を猶予","tl.park.t4":"2016.11.3 · 11・3対策 — 分譲権転売制限、1順位請約を強化","tl.moon.t1":"2017.8.2 · 8・2対策 — 調整対象地域を拡大、多住宅者譲渡税を重課","tl.moon.t2":"2017.9.13 · 9・13対策 — LTV・DTI・請約規制を強化","tl.moon.t3":"2019.12.16 · 12・16対策 — 時価15億超の高価住宅は住宅ローン禁止","tl.moon.t4":"2020.6.17 · 6・17対策 — チョンセローン制限・LTV規制を強化","tl.moon.t5":"2021.2.4 · 2・4対策 — 公共再開発・公共再建築を拡大","tl.yoon.t1":"2022.5.10 · 就任 — 規制地域の解除・税制緩和の基調","tl.yoon.t2":"2023.1.3 · 1・3対策 — 規制地域を大幅解除（江南3区・龍山を除く）","tl.yoon.t3":"2023.9.26 · 9・26対策 — 再建築安全診断を緩和・供給を活性化","tl.yoon.t4":"2024.8.8 · 8・8対策 — 新築・再建築の供給拡大・税制支援","tl.now.t1":"2025.6.27 · 6・27家計負債管理強化方案 — 首都圏・規制地域の住宅ローン6億上限、多住宅者の住宅ローン禁止","tl.now.t2":"2025.7.1 · ストレスDSR第3段階 施行 — ストレス金利 1.5%p（地方 0.75%）","tl.now.t3":"2025.10.15 · 10・15住宅市場安定化対策 — ソウル全域・京畿12か所を規制地域、LTV 40%、ストレス金利 3.0%p、価格帯別上限 6/4/2億","tl.now.t4":"2026.5.10 · 多住宅者の譲渡税重課再開 — 2022年から続いた時限猶予が終了","tl.now.t5":"2026.6.30 · 東灘・器興・九里を規制地域に追加指定 — 7.1効力・7.5土地取引許可区域","tl.now.t6":"2026.8.3 → 12.2 · 2026年税制改正案を発表・国会通過 — 実居住中心の総合不動産税・譲渡税、2027年施行","nx.eyebrow":"COMING NEXT","nx.h2":"次に開く3つの部屋","nx.lead":"このページは生きている。同じ公式統計の上に、次のモジュールが順に加わる。","nx.soon":"準備中","nx.rivalT":"地域ライバル対決","nx.rivalD":"江南 vs 瑞草 vs 松坡 · 板橋 vs 東灘 · 麻龍城 vs 果川 · 海雲台 vs 寿城区 — 同じ期間、同じ条件でどちらが速かったか。","nx.redevT":"再建築・ニュータウン30年タイムラプス","nx.redevD":"第1期ニュータウンから再建築団地まで、30年の相場と供給の軌跡を年ごとに。","nx.pirT":"グローバルPIR比較","nx.pirD":"ソウル vs 東京 vs ニューヨーク vs ロンドン vs シンガポール — 所得に対する住宅価格を、都市別の公式統計で。","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"出典と原則","sr.lead":"このページのすべての数値は、韓国不動産院・国土交通部・韓国銀行・金融委員会・請約ホームが公表した公式統計とその報道資料に基づく。推定・予測・創作の数値はない。","sr.srcT":"公式出典","sr.ruleT":"制作原則","sr.r1":"公式の公表数値のみ — 創作0、推定0","sr.r2":"売買の勧誘・目標価格・特定団地の勧誘 0","sr.r3":"外部画像・スクリプト・追跡コード 0 — すべてのグラフィックはSVGの自作","sr.r4":"8言語で同時提供 — 韓国語・英語・日本語・中国語（簡体・繁体）・タイ語・インドネシア語・スペイン語","sr.discT":"免責","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · 韓国不動産インテリジェンス (realestate/) · 基準 2026-12-26","sr.backTop":"ページ上部へ","cl.pirUnit":"倍","cl.rJeonse":"チョンセ価格（シナリオ）"},"zh-CN":{"meta.title":"韩国房地产情报 — 房价的温度 | CBC INTELLIGENCE","meta.desc":"全国17个市·道的公寓价格热力图、四大市场温度计、压力DSR与PIR计算器、认购日历与历届房地产政策年表，只用官方统计来读。","nav.map":"区域热力图","nav.therm":"市场温度计","nav.calc":"DSR计算器","nav.cal":"认购日历","nav.tl":"政策年表","nav.src":"来源","ui.langAria":"选择语言","ui.lang":"语言","ui.live":"LIVE","ui.top":"回到顶部","ui.prev":"上一个","ui.next":"下一个","cv.eyebrow":"第四支柱 · 韩国房地产情报","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"韩国房价的温度，","cv.h1b":"在一张地图之上","cv.lead":"截至2026年12月21日。首尔公寓价格以三年八个月来最快的速度降温，地方未售房再次突破5万套。国民最大的资产正走向何处，只用官方统计来读。","cv.badge":"官方统计直播","cv.asofLabel":"最新公布","cv.asofVal":"2026.12.24 14:00 KST · 韩国房地产院 周度公寓价格动向（12.21基准）","cv.k1l":"全国公寓买卖 · 本周","cv.k1v":"0.00%","cv.k1s":"较前一周持平","cv.k2l":"首尔公寓买卖 · 本周","cv.k2v":"−0.11%","cv.k2s":"2023年4月以来最大单周跌幅","cv.k3l":"全国公寓买卖 · 年初至今","cv.k3v":"+3.46%","cv.k3s":"首尔 +8.64% · 京畿 +7.51%","cv.k4l":"全国未售房 · 10月末","cv.k4v":"67,412套","cv.k4s":"竣工后未售 27,545套 · 地方 74.5%","cv.scroll":"向下滚动阅读","mp.eyebrow":"MODULE 01","mp.h2":"全国17个市·道公寓价格热力图","mp.lead":"韩国房地产院周度公寓买卖价格指数的变动率。播放四个时间帧，颜色会从一年的走势 → 今年以来的累计 → 最近一个月 → 本周依次移动。","mp.tileNote":"市·道方块地图 — 近似真实地理位置的等面积卡托图","mp.play":"播放延时动画","mp.pause":"暂停","mp.f0":"2025年累计","mp.f1":"2026年年初至今","mp.f2":"最近4周","mp.f3":"本周（12.21）","mp.f0s":"截至2025年12月15日周的累计 · 较上年末","mp.f1s":"截至2026年12月21日周的累计 · 较上年末","mp.f2s":"截至2026年12月21日最近4周累计","mp.f3s":"2026年12月21日周度变动率","mp.nat":"全国","mp.cap":"首都圈","mp.noncap":"地方","mp.legend":"上涨","mp.legend0":"持平","mp.legendD":"下跌","mp.scaleNote":"颜色深浅按每帧最大变动幅度做相对缩放","mp.topUp":"本周涨幅前五","mp.topDown":"本周跌幅前五","mp.up1":"京畿 军浦市","mp.up2":"京畿 华城东滩区","mp.up3":"京畿 九里市","mp.up4":"京畿 南杨州市","mp.up5":"京畿 龙仁器兴区","mp.dn1":"首尔 松坡区","mp.dn2":"首尔 江南区","mp.dn3":"京畿 利川市","mp.dn4":"首尔 瑞草区","mp.dn5":"京畿 富川梧亭区","mp.sel":"所选区域","mp.pick":"点击方块即可查看该区域四个时间帧的数值","mp.jeonT":"公寓全租 · 本周","mp.jeonV":"全国 +0.05% · 首尔 +0.03% · 首都圈 +0.09% · 地方 +0.03%","mp.jeonY":"年初至今 全国 +4.99% · 首尔 +10.03%","mp.note":"数值由韩国房地产院R-ONE周度公寓买卖价格指数计算，与公布数字可能在第二位小数上有差异。2026年7月光州·全南行政合并后，部分月度统计以“全南光州”合并发布。2025年累计为12月15日周基准。","reg.seoul":"首尔","reg.busan":"釜山","reg.daegu":"大邱","reg.incheon":"仁川","reg.gwangju":"光州","reg.daejeon":"大田","reg.ulsan":"蔚山","reg.sejong":"世宗","reg.gyeonggi":"京畿","reg.gangwon":"江原","reg.chungbuk":"忠北","reg.chungnam":"忠南","reg.jeonbuk":"全北","reg.jeonnam":"全南","reg.gyeongbuk":"庆北","reg.gyeongnam":"庆南","reg.jeju":"济州","th.eyebrow":"MODULE 02","th.h2":"四大市场温度计","th.lead":"公寓买卖与全租、写字楼与商业用、未售房。组成当下韩国住宅市场的四支温度计，用同一只时钟来读。","th.c1t":"公寓买卖","th.c1k1":"全国 · 周度","th.c1k2":"首尔 · 周度","th.c1k3":"全国 · 年初至今","th.c1k4":"首尔 · 年初至今","th.c1note":"最近7周周度变动率走势（%）。首尔的拐点十分明显：单周下跌 −0.11%，是2023年4月第二周以来约三年八个月的最大跌幅。","th.c2t":"公寓全租","th.c2k1":"全国 · 本周","th.c2k2":"首尔 · 本周","th.c2k3":"全国 · 年初至今","th.c2k4":"首尔 · 年初至今","th.c2note":"买卖停住了，全租却在上涨——首尔全租年初以来涨超10%，快于买卖（+8.64%）。","th.c2bar":"年初至今全租价格指数变动率（%）","th.c3t":"写字楼 · 商业用","th.c3k1":"首尔写字楼买卖（3Q）","th.c3k2":"全国写字楼买卖（3Q）","th.c3k3":"首尔写字楼租金（3Q）","th.c3k4":"全国写字楼空置率（3Q）","th.c3k5":"首尔写字楼月租（3Q）","th.c3k6":"一般商铺空置率（3Q）","th.c3note":"首尔写字楼租金连续19个季度上涨，而全国写字楼买卖价格已连续3个季度下跌。","th.c4t":"未售房","th.c4k1":"全国未售（10月末）","th.c4k2":"竣工后未售","th.c4k3":"地方占比","th.c4k4":"首都圈未售","th.c4note":"2026年1~10月未售房与竣工后未售房走势（轴刻度：万套）。地方未售房再次突破5万套，占全国的74.5%。","th.monthFmt":"{m}月","th.unsoldTotal":"未售","th.unsoldDone":"竣工后","th.unitHo":"套","th.chartSale":"周度变动率（%）","th.chartUnsold":"未售房走势（套）","th.subMoM":"环比","th.subYoY":"同比","cl.eyebrow":"MODULE 03","cl.h2":"我的年薪·利率·DSR·全租率压力计算器","cl.lead":"拖动年收入、现金、购入价、利率和期限，压力DSR上限、月供、收入负担（PIR·DSR）与全租率情景会实时更新。","cl.income":"年收入（税前）","cl.cash":"持有现金","cl.price":"购入价","cl.rate":"银行房贷平均利率（2026.10）","cl.adj":"利率变动滑块","cl.term":"期限","cl.zone":"区域类型","cl.jeon":"全租率假设","cl.unitMan":"万韩元","cl.unitEok":"亿韩元","cl.unitPct":"%","cl.unitYr":"年","cl.zReg":"首都圈 管制区域","cl.zCap":"首都圈 非管制","cl.zLocal":"地方","cl.zRegS":"LTV 40% · 压力 +3.0%p · 按价格上限 6/4/2亿","cl.zCapS":"LTV 70% · 压力 +1.5%p · 上限 6亿","cl.zLocalS":"LTV 70% · 压力 +0.75%p","cl.r1":"DSR上限（按压力利率）","cl.r2":"可贷金额","cl.r3":"所需自有资金","cl.r4":"月供（实际利率）","cl.r5":"DSR（实际利率）","cl.r6":"压力DSR","cl.r7":"PIR（房价 ÷ 收入）","cl.r8":"全租率情景差额","cl.r9":"月供 ÷ 月收入","cl.limitLtv":"LTV上限","cl.limitDsr":"DSR上限","cl.limitCap":"价格档上限","cl.limitNeed":"所需贷款","cl.badgeOver":"超过DSR 40% — 已按上限调整","cl.badgeOk":"DSR 40%以内","cl.badgeShort":"持有现金不足","cl.shortS":"现金还差 {x}","cl.termsFmt":"{r}% · {t}年 · {z}","cl.jeonGapFmt":"全租 {j} 假设时差额 {g} · 现金覆盖 {e}%","cl.note":"本计算器是把2026年12月现行制度（压力DSR第3阶段、10·15对策的LTV·压力利率·按价格档上限）简化的纯算术模型。实际银行审批会因信用分、既有负债、卡贷、预售价格、抵押评估等而不同。它不推荐购买任何区域或楼盘，也不预测房价。","cl.baseNote":"基准利率 4.98% = 银行新发放住房抵押贷款加权平均利率（2026年10月，韩国银行）。滑块范围 −1.0%p ~ +2.0%p。","cl.assum":"假设：等额本息、DSR 40%（银行）、压力利率 = 适用利率 + 地区加码、无信用贷款或其他负债、不含契税与中介费。","cl.reset":"重置","ca.eyebrow":"MODULE 04-A","ca.h2":"认购Home 分售日历","ca.lead":"依据韩国房地产院认购Home公开公告。12月截止楼盘的1顺位竞争率，以及12月28日至1月20日的申请日程。","ca.s1":"12月1顺位截止楼盘","ca.s2":"供应套数","ca.s3":"申请件数","ca.s4":"合计竞争率","ca.s5":"最高竞争率 — 南杨州 旺宿 韩新The Hue Centum（公共分售）","ca.s6":"本周（12.21~27）","ca.s7":"下周（12.28~1.3）","ca.v1":"34个楼盘","ca.v2":"12,715套","ca.v3":"26,817件","ca.v4":"2.11 : 1","ca.v5":"77.84 : 1","ca.v6":"12个楼盘 · 4,155套","ca.v7":"9个楼盘 · 3,423套","ca.fAll":"全部","ca.fNext":"12.28申请","ca.fLater":"1月申请","ca.thName":"楼盘","ca.thRegion":"地区","ca.thType":"类别","ca.thHh":"套数","ca.thFrom":"申请","ca.thAnn":"中签公布","ca.typeApt":"民营","ca.typePublic":"公共分售","ca.typeNo":"无顺位","ca.typeEtc":"其他","ca.note":"楼盘名称按认购Home公告原样标注。申请期为特别供应至2顺位的全部日程，资格与日程须以入住者招募公告最终确认。分售价格与竞争率并非投资建议。","ca.more":"在认购Home查看全部公告","tl.eyebrow":"MODULE 04-B","tl.h2":"历届政府房地产政策年表","tl.lead":"从卢武铉政府到2026年现政府。每当政策转向，全国公寓买卖价格的年度变动率如何移动？","tl.chartT":"全国公寓买卖价格指数年度变动率（%）","tl.chartNote":"韩国房地产院周度公寓买卖价格指数，年度=较上年最后一周。2026年为12月21日基准。指数算法与现行一致的2013年起收录。卢武铉政府时期2006年首尔公寓年度涨幅按房地产院再加工统计为 +23.46%，为历史最高。","tl.roh":"卢武铉政府","tl.rohP":"2003–2008","tl.lee":"李明博政府","tl.leeP":"2008–2013","tl.park":"朴槿惠政府","tl.parkP":"2013–2017","tl.moon":"文在寅政府","tl.moonP":"2017–2022","tl.yoon":"尹锡悦政府","tl.yoonP":"2022–2025","tl.now":"现政府","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"2003.10.29 · 10·29对策 — 强化过热地区·重建安全诊断·住房交易申报","tl.roh.t2":"2005.8.31 · 8·31房地产制度改革 — 引入综合不动产税·实际交易价申报·分售上限制","tl.roh.t3":"2006.3.30 · 3·30对策 — 收回重建开发利益·强化安全诊断","tl.roh.t4":"2006.11.15 · 11·15对策 — 改组认购制度·强化分售价格管制","tl.lee.t1":"2008.9.1 · 9·1住宅市场稳定对策 — 放宽重建管制·引入DTI","tl.lee.t2":"2009.10.29 · 扩大Bogeumjari住房供应 — 保障平民居住","tl.lee.t3":"2011.3.22 · 3·22对策 — 支持全租资金·调整Bogeumjari地区","tl.lee.t4":"2011.8.18 · 8·18对策 — 放宽DTI管制","tl.park.t1":"2013.8.28 · 8·28对策 — 减免契税·放宽LTV·DTI","tl.park.t2":"2014.7.24 · 7·24对策 — 放宽重建·再开发管制","tl.park.t3":"2014.9.1 · 9·1对策 — 扩大LTV·DTI·暂缓重建超额利益回收","tl.park.t4":"2016.11.3 · 11·3对策 — 限制预售权转卖·强化1顺位认购","tl.moon.t1":"2017.8.2 · 8·2对策 — 扩大调整对象地区·多套房转让税重课","tl.moon.t2":"2017.9.13 · 9·13对策 — 强化LTV·DTI·认购管制","tl.moon.t3":"2019.12.16 · 12·16对策 — 时价超15亿韩元高价房禁止房贷","tl.moon.t4":"2020.6.17 · 6·17对策 — 限制全租贷款·强化LTV管制","tl.moon.t5":"2021.2.4 · 2·4对策 — 扩大公共再开发·公共重建","tl.yoon.t1":"2022.5.10 · 就任 — 解除管制地区·减税基调","tl.yoon.t2":"2023.1.3 · 1·3对策 — 大幅解除管制地区（江南3区·龙山除外）","tl.yoon.t3":"2023.9.26 · 9·26对策 — 放宽重建安全诊断·激活供应","tl.yoon.t4":"2024.8.8 · 8·8对策 — 扩大新建·重建供应·税制支持","tl.now.t1":"2025.6.27 · 6·27家庭负债管理强化方案 — 首都圈·管制地区房贷上限6亿·禁止多套房房贷","tl.now.t2":"2025.7.1 · 压力DSR第3阶段施行 — 压力利率 1.5%p（地方 0.75%）","tl.now.t3":"2025.10.15 · 10·15住宅市场稳定化对策 — 首尔全域·京畿12处划为管制地区，LTV 40%，压力利率 3.0%p，按价格上限 6/4/2亿","tl.now.t4":"2026.5.10 · 恢复多套房转让税重课 — 2022年起的限时缓征结束","tl.now.t5":"2026.6.30 · 东滩·器兴·九里追加划为管制地区 — 7.1生效 · 7.5土地交易许可区域","tl.now.t6":"2026.8.3 → 12.2 · 发布并通过2026年税制改革案 — 以实际居住为中心的综合不动产税·转让税，2027年施行","nx.eyebrow":"COMING NEXT","nx.h2":"接下来开启的三个房间","nx.lead":"这个页面是活的。在同一套官方统计之上，下一个模块会依次加上。","nx.soon":"筹备中","nx.rivalT":"区域对手战","nx.rivalD":"江南 vs 瑞草 vs 松坡 · 板桥 vs 东滩 · 麻龙城 vs 果川 · 海云台 vs 寿城区 — 同一期间、同一条件下谁更快。","nx.redevT":"重建·新城30年延时动画","nx.redevD":"从第一期新城到重建楼盘，三十年行情与供应的轨迹，按年展开。","nx.pirT":"全球PIR比较","nx.pirD":"首尔 vs 东京 vs 纽约 vs 伦敦 vs 新加坡 — 以各城市官方统计看房价收入比。","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"来源与原则","sr.lead":"本页所有数值均依据韩国房地产院·国土交通部·韩国银行·金融委员会·认购Home公布的官方统计及其新闻稿。没有估算、预测或创作数字。","sr.srcT":"官方来源","sr.ruleT":"制作原则","sr.r1":"只用官方公布数字 — 创作0，估算0","sr.r2":"买卖号召、目标价格、特定楼盘劝诱 0","sr.r3":"外部图片·脚本·追踪代码 0 — 所有图形均为自制SVG","sr.r4":"8种语言同时提供 — 韩语·英语·日语·中文（简体·繁体）·泰语·印尼语·西班牙语","sr.discT":"免责声明","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · 韩国房地产情报 (realestate/) · 基准 2026-12-26","sr.backTop":"回到顶部","cl.pirUnit":"倍","cl.rJeonse":"全租价（情景）"},"zh-TW":{"meta.title":"韓國不動產情報 — 房價的溫度 | CBC INTELLIGENCE","meta.desc":"全國17個市·道的公寓價格熱力圖、四大市場溫度計、壓力DSR與PIR計算器、認購日曆與歷屆不動產政策年表，只用官方統計來讀。","nav.map":"區域熱力圖","nav.therm":"市場溫度計","nav.calc":"DSR計算器","nav.cal":"認購日曆","nav.tl":"政策年表","nav.src":"來源","ui.langAria":"選擇語言","ui.lang":"語言","ui.live":"LIVE","ui.top":"回到頂端","ui.prev":"上一個","ui.next":"下一個","cv.eyebrow":"第四支柱 · 韓國不動產情報","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"韓國房價的溫度，","cv.h1b":"在一張地圖之上","cv.lead":"截至2026年12月21日。首爾公寓價格以三年八個月來最快的速度降溫，地方未售屋再次突破5萬戶。國民最大的資產正走向何處，只用官方統計來讀。","cv.badge":"官方統計直播","cv.asofLabel":"最新公布","cv.asofVal":"2026.12.24 14:00 KST · 韓國不動產院 週度公寓價格動向（12.21基準）","cv.k1l":"全國公寓買賣 · 本週","cv.k1v":"0.00%","cv.k1s":"較前一週持平","cv.k2l":"首爾公寓買賣 · 本週","cv.k2v":"−0.11%","cv.k2s":"2023年4月以來最大單週跌幅","cv.k3l":"全國公寓買賣 · 年初至今","cv.k3v":"+3.46%","cv.k3s":"首爾 +8.64% · 京畿 +7.51%","cv.k4l":"全國未售屋 · 10月底","cv.k4v":"67,412戶","cv.k4s":"竣工後未售 27,545戶 · 地方 74.5%","cv.scroll":"向下捲動閱讀","mp.eyebrow":"MODULE 01","mp.h2":"全國17個市·道公寓價格熱力圖","mp.lead":"韓國不動產院週度公寓買賣價格指數的變動率。播放四個時間影格，顏色會從一年的走勢 → 今年以來的累計 → 最近一個月 → 本週依次移動。","mp.tileNote":"市·道方塊地圖 — 近似真實地理位置的等面積卡托圖","mp.play":"播放延時動畫","mp.pause":"暫停","mp.f0":"2025年累計","mp.f1":"2026年年初至今","mp.f2":"最近4週","mp.f3":"本週（12.21）","mp.f0s":"截至2025年12月15日週的累計 · 較上年末","mp.f1s":"截至2026年12月21日週的累計 · 較上年末","mp.f2s":"截至2026年12月21日最近4週累計","mp.f3s":"2026年12月21日週度變動率","mp.nat":"全國","mp.cap":"首都圈","mp.noncap":"地方","mp.legend":"上漲","mp.legend0":"持平","mp.legendD":"下跌","mp.scaleNote":"顏色深淺依每格最大變動幅度做相對縮放","mp.topUp":"本週漲幅前五","mp.topDown":"本週跌幅前五","mp.up1":"京畿 軍浦市","mp.up2":"京畿 華城東灘區","mp.up3":"京畿 九里市","mp.up4":"京畿 南楊州市","mp.up5":"京畿 龍仁器興區","mp.dn1":"首爾 松坡區","mp.dn2":"首爾 江南區","mp.dn3":"京畿 利川市","mp.dn4":"首爾 瑞草區","mp.dn5":"京畿 富川梧亭區","mp.sel":"所選區域","mp.pick":"點擊方塊即可查看該區域四個時間影格的數值","mp.jeonT":"公寓全租 · 本週","mp.jeonV":"全國 +0.05% · 首爾 +0.03% · 首都圈 +0.09% · 地方 +0.03%","mp.jeonY":"年初至今 全國 +4.99% · 首爾 +10.03%","mp.note":"數值由韓國不動產院R-ONE週度公寓買賣價格指數計算，與公布數字可能在第二位小數上有差異。2026年7月光州·全南行政合併後，部分月度統計以「全南光州」合併發布。2025年累計為12月15日週基準。","reg.seoul":"首爾","reg.busan":"釜山","reg.daegu":"大邱","reg.incheon":"仁川","reg.gwangju":"光州","reg.daejeon":"大田","reg.ulsan":"蔚山","reg.sejong":"世宗","reg.gyeonggi":"京畿","reg.gangwon":"江原","reg.chungbuk":"忠北","reg.chungnam":"忠南","reg.jeonbuk":"全北","reg.jeonnam":"全南","reg.gyeongbuk":"慶北","reg.gyeongnam":"慶南","reg.jeju":"濟州","th.eyebrow":"MODULE 02","th.h2":"四大市場溫度計","th.lead":"公寓買賣與全租、套房與商業用、未售屋。組成當下韓國住宅市場的四支溫度計，用同一只時鐘來讀。","th.c1t":"公寓買賣","th.c1k1":"全國 · 週度","th.c1k2":"首爾 · 週度","th.c1k3":"全國 · 年初至今","th.c1k4":"首爾 · 年初至今","th.c1note":"最近7週週度變動率走勢（%）。首爾的轉折十分明顯：單週下跌 −0.11%，是2023年4月第二週以來約三年八個月的最大跌幅。","th.c2t":"公寓全租","th.c2k1":"全國 · 本週","th.c2k2":"首爾 · 本週","th.c2k3":"全國 · 年初至今","th.c2k4":"首爾 · 年初至今","th.c2note":"買賣停住了，全租卻在上漲——首爾全租年初以來漲逾10%，快於買賣（+8.64%）。","th.c2bar":"年初至今全租價格指數變動率（%）","th.c3t":"套房 · 商業用","th.c3k1":"首爾套房買賣（3Q）","th.c3k2":"全國套房買賣（3Q）","th.c3k3":"首爾辦公室租金（3Q）","th.c3k4":"全國辦公室空置率（3Q）","th.c3k5":"首爾套房月租（3Q）","th.c3k6":"一般店面空置率（3Q）","th.c3note":"首爾辦公室租金連續19季上漲，而全國套房買賣價格已連續3季下跌。","th.c4t":"未售屋","th.c4k1":"全國未售（10月底）","th.c4k2":"竣工後未售","th.c4k3":"地方占比","th.c4k4":"首都圈未售","th.c4note":"2026年1~10月未售屋與竣工後未售屋走勢（軸刻度：萬戶）。地方未售屋再次突破5萬戶，占全國的74.5%。","th.monthFmt":"{m}月","th.unsoldTotal":"未售","th.unsoldDone":"竣工後","th.unitHo":"戶","th.chartSale":"週度變動率（%）","th.chartUnsold":"未售屋走勢（戶）","th.subMoM":"月增率","th.subYoY":"年增率","cl.eyebrow":"MODULE 03","cl.h2":"我的年薪·利率·DSR·全租率壓力計算器","cl.lead":"拖動年收入、現金、購入價、利率與期限，壓力DSR上限、月付金、收入負擔（PIR·DSR）與全租率情境會即時更新。","cl.income":"年收入（稅前）","cl.cash":"持有現金","cl.price":"購入價","cl.rate":"銀行房貸平均利率（2026.10）","cl.adj":"利率變動滑桿","cl.term":"期限","cl.zone":"區域類型","cl.jeon":"全租率假設","cl.unitMan":"萬韓元","cl.unitEok":"億韓元","cl.unitPct":"%","cl.unitYr":"年","cl.zReg":"首都圈 管制區域","cl.zCap":"首都圈 非管制","cl.zLocal":"地方","cl.zRegS":"LTV 40% · 壓力 +3.0%p · 依價格上限 6/4/2億","cl.zCapS":"LTV 70% · 壓力 +1.5%p · 上限 6億","cl.zLocalS":"LTV 70% · 壓力 +0.75%p","cl.r1":"DSR上限（依壓力利率）","cl.r2":"可貸金額","cl.r3":"所需自有資金","cl.r4":"月付金（實際利率）","cl.r5":"DSR（實際利率）","cl.r6":"壓力DSR","cl.r7":"PIR（房價 ÷ 收入）","cl.r8":"全租率情境差額","cl.r9":"月付金 ÷ 月收入","cl.limitLtv":"LTV上限","cl.limitDsr":"DSR上限","cl.limitCap":"價格級距上限","cl.limitNeed":"所需貸款","cl.badgeOver":"超過DSR 40% — 已依上限調整","cl.badgeOk":"DSR 40%以內","cl.badgeShort":"持有現金不足","cl.shortS":"現金還差 {x}","cl.termsFmt":"{r}% · {t}年 · {z}","cl.jeonGapFmt":"全租 {j} 假設時差額 {g} · 現金覆蓋 {e}%","cl.note":"本計算器是把2026年12月現行制度（壓力DSR第3階段、10·15對策的LTV·壓力利率·依價格級距上限）簡化的純算術模型。實際銀行審核會因信用分數、既有負債、卡貸、預售價格、抵押評估等而不同。它不推薦購買任何區域或社區，也不預測房價。","cl.baseNote":"基準利率 4.98% = 銀行新承作房貸加權平均利率（2026年10月，韓國銀行）。滑桿範圍 −1.0%p ~ +2.0%p。","cl.assum":"假設：本息平均攤還、DSR 40%（銀行）、壓力利率 = 適用利率 + 地區加碼、無信用貸款或其他負債、不含契稅與仲介費。","cl.reset":"重設","ca.eyebrow":"MODULE 04-A","ca.h2":"認購Home 預售日曆","ca.lead":"依韓國不動產院認購Home公開公告。12月截止社區的1順位競爭率，以及12月28日至1月20日的申請日程。","ca.s1":"12月1順位截止社區","ca.s2":"供應戶數","ca.s3":"申請件數","ca.s4":"合計競爭率","ca.s5":"最高競爭率 — 南楊州 旺宿 韓新The Hue Centum（公共預售）","ca.s6":"本週（12.21~27）","ca.s7":"下週（12.28~1.3）","ca.v1":"34個社區","ca.v2":"12,715戶","ca.v3":"26,817件","ca.v4":"2.11 : 1","ca.v5":"77.84 : 1","ca.v6":"12個社區 · 4,155戶","ca.v7":"9個社區 · 3,423戶","ca.fAll":"全部","ca.fNext":"12.28申請","ca.fLater":"1月申請","ca.thName":"社區","ca.thRegion":"地區","ca.thType":"類別","ca.thHh":"戶數","ca.thFrom":"申請","ca.thAnn":"中籤公布","ca.typeApt":"民營","ca.typePublic":"公共預售","ca.typeNo":"無順位","ca.typeEtc":"其他","ca.note":"社區名稱依認購Home公告原樣標示。申請期為特別供應至2順位的全部日程，資格與日程須以入住者招募公告最終確認。預售價格與競爭率並非投資建議。","ca.more":"在認購Home查看全部公告","tl.eyebrow":"MODULE 04-B","tl.h2":"歷屆政府不動產政策年表","tl.lead":"從盧武鉉政府到2026年現政府。每當政策轉向，全國公寓買賣價格的年度變動率如何移動？","tl.chartT":"全國公寓買賣價格指數年度變動率（%）","tl.chartNote":"韓國不動產院週度公寓買賣價格指數，年度＝較上年最後一週。2026年為12月21日基準。指數算法與現行一致的2013年起收錄。盧武鉉政府時期2006年首爾公寓年度漲幅依不動產院再加工統計為 +23.46%，為歷史最高。","tl.roh":"盧武鉉政府","tl.rohP":"2003–2008","tl.lee":"李明博政府","tl.leeP":"2008–2013","tl.park":"朴槿惠政府","tl.parkP":"2013–2017","tl.moon":"文在寅政府","tl.moonP":"2017–2022","tl.yoon":"尹錫悅政府","tl.yoonP":"2022–2025","tl.now":"現政府","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"2003.10.29 · 10·29對策 — 強化過熱地區·重建安全診斷·住宅交易申報","tl.roh.t2":"2005.8.31 · 8·31不動產制度改革 — 引入綜合不動產稅·實際交易價申報·預售上限制","tl.roh.t3":"2006.3.30 · 3·30對策 — 收回重建開發利益·強化安全診斷","tl.roh.t4":"2006.11.15 · 11·15對策 — 改組認購制度·強化預售價格管制","tl.lee.t1":"2008.9.1 · 9·1住宅市場穩定對策 — 放寬重建管制·引入DTI","tl.lee.t2":"2009.10.29 · 擴大Bogeumjari住宅供應 — 保障平民居住","tl.lee.t3":"2011.3.22 · 3·22對策 — 支持全租資金·調整Bogeumjari地區","tl.lee.t4":"2011.8.18 · 8·18對策 — 放寬DTI管制","tl.park.t1":"2013.8.28 · 8·28對策 — 減免契稅·放寬LTV·DTI","tl.park.t2":"2014.7.24 · 7·24對策 — 放寬重建·再開發管制","tl.park.t3":"2014.9.1 · 9·1對策 — 擴大LTV·DTI·暫緩重建超額利益回收","tl.park.t4":"2016.11.3 · 11·3對策 — 限制預售權轉賣·強化1順位認購","tl.moon.t1":"2017.8.2 · 8·2對策 — 擴大調整對象地區·多屋者轉讓稅重課","tl.moon.t2":"2017.9.13 · 9·13對策 — 強化LTV·DTI·認購管制","tl.moon.t3":"2019.12.16 · 12·16對策 — 時價逾15億韓元高價屋禁止房貸","tl.moon.t4":"2020.6.17 · 6·17對策 — 限制全租貸款·強化LTV管制","tl.moon.t5":"2021.2.4 · 2·4對策 — 擴大公共再開發·公共重建","tl.yoon.t1":"2022.5.10 · 就任 — 解除管制地區·減稅基調","tl.yoon.t2":"2023.1.3 · 1·3對策 — 大幅解除管制地區（江南3區·龍山除外）","tl.yoon.t3":"2023.9.26 · 9·26對策 — 放寬重建安全診斷·活化供應","tl.yoon.t4":"2024.8.8 · 8·8對策 — 擴大新建·重建供應·稅制支持","tl.now.t1":"2025.6.27 · 6·27家庭負債管理強化方案 — 首都圈·管制地區房貸上限6億·禁止多屋者房貸","tl.now.t2":"2025.7.1 · 壓力DSR第3階段施行 — 壓力利率 1.5%p（地方 0.75%）","tl.now.t3":"2025.10.15 · 10·15住宅市場穩定化對策 — 首爾全域·京畿12處劃為管制地區，LTV 40%，壓力利率 3.0%p，依價格上限 6/4/2億","tl.now.t4":"2026.5.10 · 恢復多屋者轉讓稅重課 — 2022年起的限時緩徵結束","tl.now.t5":"2026.6.30 · 東灘·器興·九里追加劃為管制地區 — 7.1生效 · 7.5土地交易許可區域","tl.now.t6":"2026.8.3 → 12.2 · 發布並通過2026年稅制改革案 — 以實際居住為中心的綜合不動產稅·轉讓稅，2027年施行","nx.eyebrow":"COMING NEXT","nx.h2":"接下來開啟的三個房間","nx.lead":"這個頁面是活的。在同一套官方統計之上，下一個模組會依次加上。","nx.soon":"籌備中","nx.rivalT":"區域對手戰","nx.rivalD":"江南 vs 瑞草 vs 松坡 · 板橋 vs 東灘 · 麻龍城 vs 果川 · 海雲台 vs 壽城區 — 同一期間、同一條件下誰更快。","nx.redevT":"重建·新城30年延時動畫","nx.redevD":"從第一期新城到重建社區，三十年行情與供應的軌跡，按年展開。","nx.pirT":"全球PIR比較","nx.pirD":"首爾 vs 東京 vs 紐約 vs 倫敦 vs 新加坡 — 以各城市官方統計看房價所得比。","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"來源與原則","sr.lead":"本頁所有數值均依韓國不動產院·國土交通部·韓國銀行·金融委員會·認購Home公布的官方統計及其新聞稿。沒有估算、預測或創作數字。","sr.srcT":"官方來源","sr.ruleT":"製作原則","sr.r1":"只用官方公布數字 — 創作0，估算0","sr.r2":"買賣號召、目標價格、特定社區勸誘 0","sr.r3":"外部圖片·腳本·追蹤代碼 0 — 所有圖形均為自製SVG","sr.r4":"8種語言同時提供 — 韓語·英語·日語·中文（簡體·繁體）·泰語·印尼語·西班牙語","sr.discT":"免責聲明","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · 韓國不動產情報 (realestate/) · 基準 2026-12-26","sr.backTop":"回到頂端","cl.pirUnit":"倍","cl.rJeonse":"全租價（情境）"},"th":{"meta.title":"ข้อมูลอสังหาริมทรัพย์เกาหลี — อุณหภูมิของราคาบ้าน | CBC INTELLIGENCE","meta.desc":"แผนที่ความร้อนราคาอพาร์ตเมนต์ 17 เมืองและจังหวัด เทอร์โมมิเตอร์ตลาด 4 ตัว เครื่องคิดเลข stress DSR และ PIR ปฏิทินจองสิทธิ์ซื้อ และลำดับเวลานโยบายที่อยู่อาศัย อ่านจากสถิติทางการเท่านั้น","nav.map":"แผนที่ความร้อน","nav.therm":"เทอร์โมมิเตอร์ตลาด","nav.calc":"เครื่องคิดเลข DSR","nav.cal":"ปฏิทินจองสิทธิ์","nav.tl":"ลำดับเวลานโยบาย","nav.src":"แหล่งข้อมูล","ui.langAria":"เลือกภาษา","ui.lang":"ภาษา","ui.live":"LIVE","ui.top":"กลับขึ้นด้านบน","ui.prev":"ก่อนหน้า","ui.next":"ถัดไป","cv.eyebrow":"เสาที่ 4 · ข้อมูลอสังหาริมทรัพย์เกาหลี","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"อุณหภูมิราคาบ้านเกาหลี","cv.h1b":"บนแผนที่เดียว","cv.lead":"ณ วันที่ 21 ธันวาคม 2026 ราคาอพาร์ตเมนต์ในโซลเย็นลงเร็วที่สุดในรอบ 3 ปี 8 เดือน ขณะที่บ้านค้างขายต่างจังหวัดกลับทะลุ 50,000 ยูนิตอีกครั้ง สินทรัพย์ที่ใหญ่ที่สุดของประชาชนกำลังไปทางไหน อ่านจากสถิติทางการเท่านั้น","cv.badge":"สถิติทางการสด","cv.asofLabel":"ประกาศล่าสุด","cv.asofVal":"24 ธ.ค. 2026 14:00 KST · Korea Real Estate Board แนวโน้มราคาอพาร์ตเมนต์รายสัปดาห์ (สัปดาห์ 21 ธ.ค.)","cv.k1l":"ราคาอพาร์ตเมนต์ทั้งประเทศ · สัปดาห์นี้","cv.k1v":"0.00%","cv.k1s":"ทรงตัวจากสัปดาห์ก่อน","cv.k2l":"ราคาอพาร์ตเมนต์โซล · สัปดาห์นี้","cv.k2v":"−0.11%","cv.k2s":"ลดมากที่สุดนับจากเมษายน 2023","cv.k3l":"ราคาอพาร์ตเมนต์ทั้งประเทศ · ต้นปีถึงปัจจุบัน","cv.k3v":"+3.46%","cv.k3s":"โซล +8.64% · คยองกี +7.51%","cv.k4l":"บ้านค้างขายทั้งประเทศ · สิ้นเดือนตุลาคม","cv.k4v":"67,412 ยูนิต","cv.k4s":"สร้างเสร็จแล้วค้างขาย 27,545 · ต่างจังหวัด 74.5%","cv.scroll":"เลื่อนลงเพื่ออ่าน","mp.eyebrow":"MODULE 01","mp.h2":"แผนที่ความร้อนราคาอพาร์ตเมนต์ 17 เมืองและจังหวัด","mp.lead":"อัตราการเปลี่ยนแปลงของดัชนีราคาซื้อขายอพาร์ตเมนต์รายสัปดาห์ของ Korea Real Estate Board เมื่อเล่นสี่ช่วงเวลา สีจะเคลื่อนจากแนวโน้มหนึ่งปี → สะสมจากต้นปี → เดือนล่าสุด → สัปดาห์นี้","mp.tileNote":"แผนที่แบบช่องเมืองและจังหวัด — แผนที่เชิงพื้นที่เท่าเทียมที่ประมาณตำแหน่งจริง","mp.play":"เล่นไทม์แลปส์","mp.pause":"หยุดชั่วคราว","mp.f0":"สะสมปี 2025","mp.f1":"ต้นปีถึงปัจจุบัน 2026","mp.f2":"4 สัปดาห์ล่าสุด","mp.f3":"สัปดาห์นี้ (21 ธ.ค.)","mp.f0s":"สะสมถึงสัปดาห์ 15 ธ.ค. 2025 · เทียบสิ้นปี 2024","mp.f1s":"สะสมถึงสัปดาห์ 21 ธ.ค. 2026 · เทียบสิ้นปี 2025","mp.f2s":"สะสม 4 สัปดาห์ถึง 21 ธ.ค. 2026","mp.f3s":"เปลี่ยนแปลงรายสัปดาห์ สัปดาห์ 21 ธ.ค. 2026","mp.nat":"ทั้งประเทศ","mp.cap":"เขตเมืองหลวง","mp.noncap":"ต่างจังหวัด","mp.legend":"ขึ้น","mp.legend0":"ทรงตัว","mp.legendD":"ลง","mp.scaleNote":"ความเข้มสีปรับตามการเคลื่อนไหวสูงสุดของแต่ละช่วงเวลา","mp.topUp":"ขึ้นมากที่สุดรายสัปดาห์","mp.topDown":"ลงมากที่สุดรายสัปดาห์","mp.up1":"คุนโพ คยองกี","mp.up2":"ฮวาซอง ดงทัน-กู คยองกี","mp.up3":"คูรี คยองกี","mp.up4":"นัมยางจู คยองกี","mp.up5":"ยงอิน คีฮึง-กู คยองกี","mp.dn1":"ซงพา-กู โซล","mp.dn2":"คังนัม-กู โซล","mp.dn3":"อีชอน คยองกี","mp.dn4":"ซอโช-กู โซล","mp.dn5":"พูชอน โอจอง-กู คยองกี","mp.sel":"พื้นที่ที่เลือก","mp.pick":"แตะช่องเพื่อดูค่าของพื้นที่นั้นในทั้งสี่ช่วงเวลา","mp.jeonT":"ชอนเซอพาร์ตเมนต์ (มัดจำเช่า) · สัปดาห์นี้","mp.jeonV":"ทั้งประเทศ +0.05% · โซล +0.03% · เมืองหลวง +0.09% · ต่างจังหวัด +0.03%","mp.jeonY":"ต้นปีถึงปัจจุบัน ทั้งประเทศ +4.99% · โซล +10.03%","mp.note":"ตัวเลขคำนวณจากดัชนีราคาซื้อขายอพาร์ตเมนต์รายสัปดาห์ R-ONE ของ Korea Real Estate Board อาจต่างจากตัวเลขที่ประกาศในทศนิยมตำแหน่งที่สอง หลังการรวมเขต광주·전남 ทางปกครองเมื่อกรกฎาคม 2026 สถิติรายเดือนบางชุดจึงประกาศรวมเป็น '전남광주' ตัวเลขสะสมปี 2025 เป็นข้อมูลถึงสัปดาห์ 15 ธันวาคม","reg.seoul":"โซล","reg.busan":"ปูซาน","reg.daegu":"แดกู","reg.incheon":"อินชอน","reg.gwangju":"ควังจู","reg.daejeon":"แทจอน","reg.ulsan":"อุลซาน","reg.sejong":"เซจง","reg.gyeonggi":"คยองกี","reg.gangwon":"คังวอน","reg.chungbuk":"ชุงบุก","reg.chungnam":"ชุงนัม","reg.jeonbuk":"ชอนบุก","reg.jeonnam":"ชอนนัม","reg.gyeongbuk":"คยองบุก","reg.gyeongnam":"คยองนัม","reg.jeju":"เชจู","th.eyebrow":"MODULE 02","th.h2":"เทอร์โมมิเตอร์ตลาด 4 ตัว","th.lead":"อพาร์ตเมนต์ซื้อขายและชอนเซ ออฟฟิศเทลและอสังหาริมทรัพย์พาณิชย์ และบ้านค้างขาย สี่อุณหภูมิที่ประกอบเป็นตลาดที่อยู่อาศัยเกาหลี อ่านบนนาฬิกาเรือนเดียวกัน","th.c1t":"ราคาซื้อขายอพาร์ตเมนต์","th.c1k1":"ทั้งประเทศ · รายสัปดาห์","th.c1k2":"โซล · รายสัปดาห์","th.c1k3":"ทั้งประเทศ · ต้นปีถึงปัจจุบัน","th.c1k4":"โซล · ต้นปีถึงปัจจุบัน","th.c1note":"การเปลี่ยนแปลงรายสัปดาห์ 7 สัปดาห์ล่าสุด (%) จุดพลิกของโซลชัดเจน การลดลง −0.11% ต่อสัปดาห์มากที่สุดนับจากสัปดาห์ที่สองของเมษายน 2023 หรือราว 3 ปี 8 เดือน","th.c2t":"ชอนเซอพาร์ตเมนต์","th.c2k1":"ทั้งประเทศ · สัปดาห์นี้","th.c2k2":"โซล · สัปดาห์นี้","th.c2k3":"ทั้งประเทศ · ต้นปีถึงปัจจุบัน","th.c2k4":"โซล · ต้นปีถึงปัจจุบัน","th.c2note":"การซื้อขายหยุดนิ่ง แต่ชอนเซยังขึ้น — ชอนเซโซลขึ้นเกิน 10% จากต้นปี เร็วกว่าราคาซื้อขาย (+8.64%)","th.c2bar":"การเปลี่ยนแปลงดัชนีราคาชอนเซ ต้นปีถึงปัจจุบัน (%)","th.c3t":"ออฟฟิศเทล · พาณิชย์","th.c3k1":"ราคาซื้อขายออฟฟิศเทลโซล (Q3)","th.c3k2":"ราคาซื้อขายออฟฟิศเทลทั้งประเทศ (Q3)","th.c3k3":"ค่าเช่าสำนักงานโซล (Q3)","th.c3k4":"อัตราว่างสำนักงานทั้งประเทศ (Q3)","th.c3k5":"ค่าเช่ารายเดือนออฟฟิศเทลโซล (Q3)","th.c3k6":"อัตราว่างร้านค้าทั่วไป (Q3)","th.c3note":"ค่าเช่าสำนักงานโซลขึ้นต่อเนื่อง 19 ไตรมาส แต่ราคาซื้อขายออฟฟิศเทลทั้งประเทศลดลงต่อเนื่องเป็นไตรมาสที่สาม","th.c4t":"บ้านค้างขาย","th.c4k1":"บ้านค้างขายทั้งประเทศ (สิ้น ต.ค.)","th.c4k2":"สร้างเสร็จแล้วค้างขาย","th.c4k3":"สัดส่วนต่างจังหวัด","th.c4k4":"ค้างขายในเขตเมืองหลวง","th.c4note":"บ้านค้างขายและสร้างเสร็จแล้วค้างขาย ม.ค.–ต.ค. 2026 (แกน: หมื่นยูนิต) บ้านค้างขายต่างจังหวัดทะลุ 50,000 อีกครั้ง คิดเป็น 74.5% ของทั้งประเทศ","th.monthFmt":"{m}","th.unsoldTotal":"ค้างขาย","th.unsoldDone":"สร้างเสร็จ·ค้างขาย","th.unitHo":"ยูนิต","th.chartSale":"เปลี่ยนแปลงรายสัปดาห์ (%)","th.chartUnsold":"บ้านค้างขาย (ยูนิต)","th.subMoM":"เทียบเดือนก่อน","th.subYoY":"เทียบปีก่อน","cl.eyebrow":"MODULE 03","cl.h2":"เครื่องคิดเลขความเครียด เงินเดือน·ดอกเบี้ย·DSR·สัดส่วนชอนเซ","cl.lead":"เลื่อนรายได้ เงินสด ราคาซื้อ ดอกเบี้ย และระยะเวลา แล้ววงเงิน stress DSR ค่างวดต่อเดือน ภาระเทียบรายได้ (PIR·DSR) และสถานการณ์สัดส่วนชอนเซจะเปลี่ยนทันที","cl.income":"รายได้ต่อปี (ก่อนภาษี)","cl.cash":"เงินสดที่มี","cl.price":"ราคาซื้อ","cl.rate":"ดอกเบี้ยสินเชื่อบ้านเฉลี่ยธนาคาร (ต.ค. 2026)","cl.adj":"แถบเลื่อนดอกเบี้ย","cl.term":"ระยะเวลา","cl.zone":"ประเภทพื้นที่","cl.jeon":"สมมติสัดส่วนชอนเซ","cl.unitMan":"หมื่นวอน","cl.unitEok":"100 ล้านวอน","cl.unitPct":"%","cl.unitYr":"ปี","cl.zReg":"เมืองหลวง พื้นที่ควบคุม","cl.zCap":"เมืองหลวง ไม่ควบคุม","cl.zLocal":"ต่างจังหวัด","cl.zRegS":"LTV 40% · stress +3.0pp · วงเงินตามราคา 6/4/2 ร้อยล้านวอน","cl.zCapS":"LTV 70% · stress +1.5pp · วงเงิน 600 ล้านวอน","cl.zLocalS":"LTV 70% · stress +0.75pp","cl.r1":"วงเงิน DSR (คิดดอกเบี้ย stress)","cl.r2":"วงเงินกู้ที่ได้","cl.r3":"เงินทุนตัวเองที่ต้องใช้","cl.r4":"ค่างวดต่อเดือน (ดอกเบี้ยจริง)","cl.r5":"DSR (ดอกเบี้ยจริง)","cl.r6":"Stress DSR","cl.r7":"PIR (ราคาบ้าน ÷ รายได้)","cl.r8":"ช่องว่างสถานการณ์สัดส่วนชอนเซ","cl.r9":"ค่างวด ÷ รายได้รายเดือน","cl.limitLtv":"วงเงิน LTV","cl.limitDsr":"วงเงิน DSR","cl.limitCap":"วงเงินตามช่วงราคา","cl.limitNeed":"เงินกู้ที่ต้องการ","cl.badgeOver":"เกิน DSR 40% — ปรับให้อยู่ในวงเงิน","cl.badgeOk":"อยู่ใน DSR 40%","cl.badgeShort":"เงินสดไม่พอ","cl.shortS":"เงินสดขาดอีก {x}","cl.termsFmt":"{r}% · {t} ปี · {z}","cl.jeonGapFmt":"ชอนเซ {j} → ช่องว่าง {g} · เงินสดครอบคลุม {e}%","cl.note":"เครื่องคิดเลขนี้เป็นแบบจำลองทางคณิตศาสตร์ล้วนที่ลดรูปกฎเกณฑ์ ณ ธันวาคม 2026 (stress DSR ระยะที่ 3, LTV, ดอกเบี้ย stress และวงเงินตามช่วงราคาของมาตรการ 15 ต.ค. 2025) การอนุมัติจริงของธนาคารขึ้นกับคะแนนเครดิต หนี้เดิม บัตรกู้ ราคาขายก่อนสร้าง และการประเมินหลักประกัน เครื่องมือนี้ไม่ได้แนะนำให้ซื้อพื้นที่หรือโครงการใด และไม่ได้พยากรณ์ราคา","cl.baseNote":"ดอกเบี้ยฐาน 4.98% = ดอกเบี้ยเฉลี่ยถ่วงน้ำหนักของสินเชื่อบ้านใหม่ของธนาคาร (ตุลาคม 2026, ธนาคารกลางเกาหลี) แถบเลื่อนครอบคลุม −1.0pp ถึง +2.0pp","cl.assum":"สมมติฐาน: ผ่อนเท่ากันทุกงวด, DSR 40% (ธนาคาร), ดอกเบี้ย stress = ดอกเบี้ยที่ใช้ + ส่วนเพิ่มตามพื้นที่, ไม่มีสินเชื่อส่วนบุคคลหรือหนี้อื่น, ไม่รวมภาษีโอนและค่านายหน้า","cl.reset":"รีเซ็ต","ca.eyebrow":"MODULE 04-A","ca.h2":"ปฏิทินการจองสิทธิ์ซื้อ (청약)","ca.lead":"อ้างอิงประกาศสาธารณะบน Subscription Home ของ Korea Real Estate Board อัตราการแข่งขันลำดับที่ 1 ของโครงการที่ปิดรับในเดือนธันวาคม และกำหนดการยื่นขอตั้งแต่ 28 ธันวาคม ถึง 20 มกราคม","ca.s1":"โครงการปิดรับลำดับที่ 1 ใน ธ.ค.","ca.s2":"จำนวนยูนิตที่เสนอขาย","ca.s3":"จำนวนใบสมัคร","ca.s4":"อัตรารวม","ca.s5":"อัตราสูงสุด — Wangsuk HanShin The Hue Centum นัมยางจู (ขายสาธารณะ)","ca.s6":"สัปดาห์นี้ (21–27 ธ.ค.)","ca.s7":"สัปดาห์หน้า (28 ธ.ค.–3 ม.ค.)","ca.v1":"34 โครงการ","ca.v2":"12,715 ยูนิต","ca.v3":"26,817 ใบสมัคร","ca.v4":"2.11 : 1","ca.v5":"77.84 : 1","ca.v6":"12 โครงการ · 4,155 ยูนิต","ca.v7":"9 โครงการ · 3,423 ยูนิต","ca.fAll":"ทั้งหมด","ca.fNext":"ยื่น 28 ธ.ค.","ca.fLater":"ยื่นมกราคม","ca.thName":"โครงการ","ca.thRegion":"พื้นที่","ca.thType":"ประเภท","ca.thHh":"ยูนิต","ca.thFrom":"ยื่นขอ","ca.thAnn":"ประกาศผู้ได้สิทธิ์","ca.typeApt":"เอกชน","ca.typePublic":"ขายสาธารณะ","ca.typeNo":"ไม่เรียงลำดับ","ca.typeEtc":"อื่น ๆ","ca.note":"ชื่อโครงการแสดงตามประกาศบน Subscription Home ระยะเวลายื่นขอครอบคลุมตั้งแต่โควตาพิเศษถึงลำดับที่ 2 คุณสมบัติและวันที่ต้องตรวจสอบในประกาศรับสมัครอย่างเป็นทางการ ราคาและอัตราการแข่งขันไม่ใช่คำแนะนำการลงทุน","ca.more":"ดูประกาศทั้งหมดบน Subscription Home","tl.eyebrow":"MODULE 04-B","tl.h2":"ลำดับเวลานโยบายที่อยู่อาศัยของแต่ละรัฐบาล","tl.lead":"จากรัฐบาลโน มู-ฮย็อน ถึงรัฐบาลปัจจุบันในปี 2026 ทุกครั้งที่นโยบายเปลี่ยนทิศ การเปลี่ยนแปลงรายปีของราคาอพาร์ตเมนต์ทั้งประเทศเคลื่อนอย่างไร","tl.chartT":"การเปลี่ยนแปลงรายปีของดัชนีราคาซื้อขายอพาร์ตเมนต์ทั้งประเทศ (%)","tl.chartNote":"ดัชนีราคาซื้อขายอพาร์ตเมนต์รายสัปดาห์ของ Korea Real Estate Board รายปี = เทียบสัปดาห์สุดท้ายของปีก่อน ปี 2026 ณ วันที่ 21 ธันวาคม แผนภูมิเริ่มปี 2013 ที่วิธีคำนวณดัชนีเหมือนปัจจุบัน ปี 2006 ในสมัยโน มู-ฮย็อน ราคาอพาร์ตเมนต์โซลขึ้น +23.46% ต่อปีตามชุดข้อมูลที่ปรับใหม่ของ REB สูงสุดเป็นประวัติการณ์","tl.roh":"รัฐบาลโน มู-ฮย็อน","tl.rohP":"2003–2008","tl.lee":"รัฐบาลอี มย็อง-บัก","tl.leeP":"2008–2013","tl.park":"รัฐบาลพัก กึน-ฮเย","tl.parkP":"2013–2017","tl.moon":"รัฐบาลมุน แจ-อิน","tl.moonP":"2017–2022","tl.yoon":"รัฐบาลยุน ซ็อก-ยอล","tl.yoonP":"2022–2025","tl.now":"รัฐบาลปัจจุบัน","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"29 ต.ค. 2003 · มาตรการ 10·29 — เข้มงวดเขต overheating · ตรวจความปลอดภัยการสร้างใหม่ · รายงานการซื้อขายบ้าน","tl.roh.t2":"31 ส.ค. 2005 · ปฏิรูป 8·31 — ภาษีถือครองอสังหาริมทรัพย์รวม · รายงานราคาซื้อขายจริง · เพดานราคาขายใหม่","tl.roh.t3":"30 มี.ค. 2006 · มาตรการ 3·30 — เรียกคืนกำไรจากการสร้างใหม่ · เข้มการตรวจความปลอดภัย","tl.roh.t4":"15 พ.ย. 2006 · มาตรการ 11·15 — ปรับระบบจองสิทธิ์ซื้อ · เข้มกฎราคาขาย","tl.lee.t1":"1 ก.ย. 2008 · มาตรการ 9·1 — ผ่อนกฎการสร้างใหม่ · เริ่มใช้ DTI","tl.lee.t2":"29 ต.ค. 2009 · ขยายบ้าน Bogeumjari — ที่อยู่ราคาถูก","tl.lee.t3":"22 มี.ค. 2011 · มาตรการ 3·22 — สินเชื่อชอนเซ · ปรับเขต Bogeumjari","tl.lee.t4":"18 ส.ค. 2011 · มาตรการ 8·18 — ผ่อนกฎ DTI","tl.park.t1":"28 ส.ค. 2013 · มาตรการ 8·28 — ลดภาษีโอน · ผ่อน LTV และ DTI","tl.park.t2":"24 ก.ค. 2014 · มาตรการ 7·24 — ผ่อนกฎสร้างใหม่และพัฒนาใหม่","tl.park.t3":"1 ก.ย. 2014 · มาตรการ 9·1 — ขยาย LTV และ DTI · เลื่อนการเก็บกำไรส่วนเกินการสร้างใหม่","tl.park.t4":"3 พ.ย. 2016 · มาตรการ 11·3 — จำกัดการขายสิทธิ์จองซื้อต่อ · เข้มลำดับที่ 1","tl.moon.t1":"2 ส.ค. 2017 · มาตรการ 8·2 — ขยายเขตปรับปรุง · ภาษีกำไรผู้ถือหลายบ้านหนักขึ้น","tl.moon.t2":"13 ก.ย. 2017 · มาตรการ 9·13 — เข้ม LTV DTI และการจองสิทธิ์","tl.moon.t3":"16 ธ.ค. 2019 · มาตรการ 12·16 — ห้ามสินเชื่อบ้านราคาเกิน 1.5 พันล้านวอน","tl.moon.t4":"17 มิ.ย. 2020 · มาตรการ 6·17 — จำกัดสินเชื่อชอนเซ · เข้ม LTV","tl.moon.t5":"4 ก.พ. 2021 · มาตรการ 2·4 — ขยายการพัฒนาใหม่และการสร้างใหม่สาธารณะ","tl.yoon.t1":"10 พ.ค. 2022 · เข้ารับตำแหน่ง — แนวทางผ่อนกฎเขตควบคุมและลดภาษี","tl.yoon.t2":"3 ม.ค. 2023 · มาตรการ 1·3 — ยกเลิกเขตควบคุมจำนวนมาก (ยกเว้น 3 เขตคังนัมและยงซาน)","tl.yoon.t3":"26 ก.ย. 2023 · มาตรการ 9·26 — ผ่อนการตรวจความปลอดภัยสร้างใหม่ · ฟื้นการขาย","tl.yoon.t4":"8 ส.ค. 2024 · มาตรการ 8·8 — เพิ่มการขายบ้านสร้างใหม่และสร้างใหม่ · หนุนภาษี","tl.now.t1":"27 มิ.ย. 2025 · แผนเข้มหนี้ครัวเรือน 6·27 — สินเชื่อบ้านเขตเมืองหลวงและเขตควบคุมจำกัด 600 ล้านวอน · ห้ามกู้ผู้ถือหลายบ้าน","tl.now.t2":"1 ก.ค. 2025 · เริ่ม stress DSR ระยะที่ 3 — ดอกเบี้ย stress 1.5pp (ต่างจังหวัด 0.75pp)","tl.now.t3":"15 ต.ค. 2025 · มาตรการที่อยู่อาศัย 10·15 — โซลทั้งเมืองและ 12 พื้นที่คยองกีเป็นเขตควบคุม LTV 40% ดอกเบี้ย stress 3.0pp วงเงินตามราคา 6/4/2 ร้อยล้านวอน","tl.now.t4":"10 พ.ค. 2026 · กลับมาเก็บภาษีกำไรหนักสำหรับผู้ถือหลายบ้าน — สิ้นสุดการผ่อนปรนชั่วคราวตั้งแต่ปี 2022","tl.now.t5":"30 มิ.ย. 2026 · เพิ่มดงทัน กีฮึง คูรี เป็นเขตควบคุม — มีผล 1 ก.ค. · เขตต้องขออนุญาตซื้อขายที่ดิน 5 ก.ค.","tl.now.t6":"3 ส.ค. → 2 ธ.ค. 2026 · ประกาศและผ่านรัฐสภาแผนปฏิรูปภาษี 2026 — ภาษีถือครองและกำไร 중심การอยู่อาศัยจริง เริ่มปี 2027","nx.eyebrow":"COMING NEXT","nx.h2":"สามห้องที่จะเปิดถัดไป","nx.lead":"หน้านี้ยังมีชีวิต โมดูลถัดไปจะต่อยอดบนสถิติทางการชุดเดียวกัน","nx.soon":"อยู่ระหว่างทำ","nx.rivalT":"ศึกคู่แข่งรายพื้นที่","nx.rivalD":"คังนัม vs ซอโช vs ซงพา · พันกโย vs ดงทัน · มา-ยง-ซอง vs ควาชอน · แฮอุนแด vs ซูซอง — ช่วงเวลาเดียวกัน เงื่อนไขเดียวกัน ใครเร็วกว่า","nx.redevT":"ไทม์แลปส์ 30 ปีสร้างใหม่และเมืองใหม่","nx.redevD":"จากเมืองใหม่รุ่นแรกถึงโครงการสร้างใหม่ เส้นทาง 30 ปีของราคาและการขายรายปี","nx.pirT":"เทียบ PIR ระดับโลก","nx.pirD":"โซล vs โตเกียว vs นิวยอร์ก vs ลอนดอน vs สิงคโปร์ — ราคาบ้านเทียบรายได้จากสถิติทางการของแต่ละเมือง","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"แหล่งข้อมูลและหลักการ","sr.lead":"ทุกตัวเลขในหน้านี้อ้างอิงสถิติทางการและข่าวประชาสัมพันธ์ของ Korea Real Estate Board กระทรวงที่ดิน โครงสร้างพื้นฐานและการขนส่ง ธนาคารกลางเกาหลี คณะกรรมการกำกับดูแลการเงิน และ Subscription Home ไม่มีตัวเลขประมาณ การคาดการณ์ หรือตัวเลขที่สร้างขึ้น","sr.srcT":"แหล่งข้อมูลทางการ","sr.ruleT":"หลักการจัดทำ","sr.r1":"ใช้เฉพาะตัวเลขที่ประกาศทางการ — สร้าง 0 ประมาณ 0","sr.r2":"ไม่ชักชวนซื้อขาย ไม่ตั้งระดับเป้าหมาย ไม่ชักชวนโครงการใด 0","sr.r3":"ไม่มีภาพ สคริปต์ หรือตัวติดตามภายนอก 0 — กราฟิกทุกชิ้นทำเป็น SVG เอง","sr.r4":"ให้บริการ 8 ภาษา — เกาหลี อังกฤษ ญี่ปุ่น จีน (ตัวย่อ·ตัวเต็ม) ไทย อินโดนีเซีย สเปน","sr.discT":"ข้อจำกัดความรับผิด","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · ข้อมูลอสังหาริมทรัพย์เกาหลี (realestate/) · ข้อมูล ณ 26 ธ.ค. 2026","sr.backTop":"กลับขึ้นด้านบน","cl.pirUnit":"เท่า","cl.rJeonse":"ราคาชอนเซ (สถานการณ์)"},"id":{"meta.title":"Intelijen Properti Korea — Suhu Harga Rumah | CBC INTELLIGENCE","meta.desc":"Peta panas harga apartemen 17 kota dan provinsi, empat termometer pasar, kalkulator stress DSR dan PIR, kalender pendaftaran pembelian, dan linimasa kebijakan perumahan — dibaca hanya dari statistik resmi.","nav.map":"Peta panas wilayah","nav.therm":"Termometer pasar","nav.calc":"Kalkulator DSR","nav.cal":"Kalender pendaftaran","nav.tl":"Linimasa kebijakan","nav.src":"Sumber","ui.langAria":"Pilih bahasa","ui.lang":"Bahasa","ui.live":"LIVE","ui.top":"Kembali ke atas","ui.prev":"Sebelumnya","ui.next":"Berikutnya","cv.eyebrow":"PILAR IV · INTELIJEN PROPERTI KOREA","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"Suhu harga rumah Korea,","cv.h1b":"di atas satu peta","cv.lead":"Per 21 Desember 2026. Harga apartemen Seoul mendingin tercepat dalam tiga tahun delapan bulan, sementara rumah tak terjual di luar ibu kota kembali melewati 50.000 unit. Ke mana aset terbesar bangsa ini bergerak — dibaca hanya dari statistik resmi.","cv.badge":"STATISTIK RESMI, LANGSUNG","cv.asofLabel":"Rilis terbaru","cv.asofVal":"24 Des 2026, 14:00 KST · Tren harga apartemen mingguan Korea Real Estate Board (pekan 21 Des)","cv.k1l":"Harga apartemen nasional · pekan ini","cv.k1v":"0.00%","cv.k1s":"Tidak berubah dari pekan lalu","cv.k2l":"Harga apartemen Seoul · pekan ini","cv.k2v":"−0.11%","cv.k2s":"Penurunan mingguan terbesar sejak April 2023","cv.k3l":"Harga apartemen nasional · awal tahun hingga kini","cv.k3v":"+3.46%","cv.k3s":"Seoul +8.64% · Gyeonggi +7.51%","cv.k4l":"Rumah tak terjual · akhir Oktober","cv.k4v":"67.412 unit","cv.k4s":"Selesai tapi tak terjual 27.545 · 74,5% di luar ibu kota","cv.scroll":"Gulir untuk membaca","mp.eyebrow":"MODULE 01","mp.h2":"Peta panas harga apartemen 17 wilayah Korea","mp.lead":"Perubahan mingguan indeks harga jual apartemen Korea Real Estate Board. Putar empat bingkai waktu dan warnanya bergerak dari laju setahun → akumulasi tahun ini → bulan terakhir → pekan ini.","mp.tileNote":"Peta ubin provinsi dan kota — kartogram sama luas yang mendekati geografi nyata","mp.play":"Putar selang waktu","mp.pause":"Jeda","mp.f0":"Akumulasi 2025","mp.f1":"2026 awal tahun hingga kini","mp.f2":"4 pekan terakhir","mp.f3":"Pekan ini (21 Des)","mp.f0s":"Akumulasi hingga pekan 15 Des 2025 · vs akhir 2024","mp.f1s":"Akumulasi hingga pekan 21 Des 2026 · vs akhir 2025","mp.f2s":"Akumulasi empat pekan hingga 21 Des 2026","mp.f3s":"Perubahan mingguan, pekan 21 Des 2026","mp.nat":"Nasional","mp.cap":"Wilayah ibu kota","mp.noncap":"Luar ibu kota","mp.legend":"Naik","mp.legend0":"Datar","mp.legendD":"Turun","mp.scaleNote":"Kedalaman warna diskalakan ke pergerakan terbesar tiap bingkai","mp.topUp":"Kenaikan mingguan terbesar","mp.topDown":"Penurunan mingguan terbesar","mp.up1":"Gunpo, Gyeonggi","mp.up2":"Hwaseong Dongtan-gu, Gyeonggi","mp.up3":"Guri, Gyeonggi","mp.up4":"Namyangju, Gyeonggi","mp.up5":"Yongin Giheung-gu, Gyeonggi","mp.dn1":"Songpa-gu, Seoul","mp.dn2":"Gangnam-gu, Seoul","mp.dn3":"Icheon, Gyeonggi","mp.dn4":"Seocho-gu, Seoul","mp.dn5":"Bucheon Ojeong-gu, Gyeonggi","mp.sel":"Wilayah terpilih","mp.pick":"Ketuk ubin untuk melihat nilai wilayah itu di keempat bingkai","mp.jeonT":"Jeonse apartemen (sewa deposito) · pekan ini","mp.jeonV":"Nasional +0.05% · Seoul +0.03% · Ibu kota +0.09% · Luar ibu kota +0.03%","mp.jeonY":"Awal tahun hingga kini: nasional +4.99% · Seoul +10.03%","mp.note":"Perubahan dihitung dari indeks harga jual apartemen mingguan R-ONE Korea Real Estate Board dan bisa berbeda dari angka resmi pada desimal kedua. Sejak penggabungan administratif Gwangju–Jeonnam Juli 2026, sebagian seri bulanan diterbitkan sebagai angka gabungan 'Jeonnam-Gwangju'. Angka akumulasi 2025 per pekan 15 Desember.","reg.seoul":"Seoul","reg.busan":"Busan","reg.daegu":"Daegu","reg.incheon":"Incheon","reg.gwangju":"Gwangju","reg.daejeon":"Daejeon","reg.ulsan":"Ulsan","reg.sejong":"Sejong","reg.gyeonggi":"Gyeonggi","reg.gangwon":"Gangwon","reg.chungbuk":"Chungbuk","reg.chungnam":"Chungnam","reg.jeonbuk":"Jeonbuk","reg.jeonnam":"Jeonnam","reg.gyeongbuk":"Gyeongbuk","reg.gyeongnam":"Gyeongnam","reg.jeju":"Jeju","th.eyebrow":"MODULE 02","th.h2":"Empat termometer pasar","th.lead":"Apartemen jual-beli dan jeonse, ofisel dan properti komersial, serta rumah tak terjual. Empat suhu yang menyusun pasar perumahan Korea, dibaca pada satu jam.","th.c1t":"Harga jual apartemen","th.c1k1":"Nasional · mingguan","th.c1k2":"Seoul · mingguan","th.c1k3":"Nasional · awal tahun","th.c1k4":"Seoul · awal tahun","th.c1note":"Perubahan mingguan tujuh pekan terakhir (%). Titik balik Seoul jelas: penurunan −0.11% adalah yang terbesar sejak pekan kedua April 2023, sekitar tiga tahun delapan bulan lalu.","th.c2t":"Jeonse apartemen","th.c2k1":"Nasional · pekan ini","th.c2k2":"Seoul · pekan ini","th.c2k3":"Nasional · awal tahun","th.c2k4":"Seoul · awal tahun","th.c2note":"Jual-beli berhenti, deposito terus naik. Jeonse Seoul naik lebih dari 10% sejak awal tahun — lebih cepat dari harga jual (+8.64%).","th.c2bar":"Perubahan indeks harga jeonse, awal tahun hingga kini (%)","th.c3t":"Ofisel · Komersial","th.c3k1":"Harga jual ofisel Seoul (Q3)","th.c3k2":"Harga jual ofisel nasional (Q3)","th.c3k3":"Sewa kantor Seoul (Q3)","th.c3k4":"Kekosongan kantor nasional (Q3)","th.c3k5":"Sewa bulanan ofisel Seoul (Q3)","th.c3k6":"Kekosongan ritel umum (Q3)","th.c3note":"Sewa kantor Seoul naik 19 kuartal berturut-turut, sementara harga jual ofisel nasional turun tiga kuartal berturut-turut.","th.c4t":"Rumah tak terjual","th.c4k1":"Tak terjual nasional (akhir Okt)","th.c4k2":"Selesai tapi tak terjual","th.c4k3":"Porsi luar ibu kota","th.c4k4":"Tak terjual di ibu kota","th.c4note":"Rumah tak terjual dan selesai tapi tak terjual, Jan–Okt 2026 (sumbu: 10 ribu unit). Rumah tak terjual di luar ibu kota kembali melewati 50.000, 74,5% dari total nasional.","th.monthFmt":"{m}","th.unsoldTotal":"Tak terjual","th.unsoldDone":"Selesai · tak terjual","th.unitHo":"unit","th.chartSale":"Perubahan mingguan (%)","th.chartUnsold":"Rumah tak terjual (unit)","th.subMoM":"MoM","th.subYoY":"YoY","cl.eyebrow":"MODULE 03","cl.h2":"Kalkulator stres gaji, bunga, DSR, dan rasio jeonse Anda","cl.lead":"Geser pendapatan, uang tunai, harga beli, bunga, dan tenor untuk melihat batas stress DSR, cicilan bulanan, beban terhadap pendapatan (PIR·DSR), dan skenario rasio jeonse berubah langsung.","cl.income":"Pendapatan tahunan (sebelum pajak)","cl.cash":"Uang tunai dimiliki","cl.price":"Harga beli","cl.rate":"Rata-rata bunga KPR bank (Okt 2026)","cl.adj":"Penggeser penyesuaian bunga","cl.term":"Tenor","cl.zone":"Jenis wilayah","cl.jeon":"Asumsi rasio jeonse","cl.unitMan":"10 rb KRW","cl.unitEok":"100 jt KRW","cl.unitPct":"%","cl.unitYr":"thn","cl.zReg":"Ibu kota, teregulasi","cl.zCap":"Ibu kota, tak teregulasi","cl.zLocal":"Luar ibu kota","cl.zRegS":"LTV 40% · stres +3,0pp · batas bertingkat 600/400/200 jt KRW","cl.zCapS":"LTV 70% · stres +1,5pp · batas 600 jt KRW","cl.zLocalS":"LTV 70% · stres +0,75pp","cl.r1":"Batas DSR (pada suku bunga stres)","cl.r2":"Pinjaman yang tersedia","cl.r3":"Ekuitas yang dibutuhkan","cl.r4":"Cicilan bulanan (bunga aktual)","cl.r5":"DSR (bunga aktual)","cl.r6":"Stress DSR","cl.r7":"PIR (harga ÷ pendapatan)","cl.r8":"Selisih skenario rasio jeonse","cl.r9":"Cicilan bulanan ÷ pendapatan bulanan","cl.limitLtv":"Batas LTV","cl.limitDsr":"Batas DSR","cl.limitCap":"Batas kelas harga","cl.limitNeed":"Pinjaman dibutuhkan","cl.badgeOver":"Di atas DSR 40% — disesuaikan ke batas","cl.badgeOk":"Dalam DSR 40%","cl.badgeShort":"Uang tunai kurang","cl.shortS":"Tunai kurang {x}","cl.termsFmt":"{r}% · {t} thn · {z}","cl.jeonGapFmt":"Jeonse {j} → selisih {g} · tunai menutup {e}%","cl.note":"Kalkulator ini adalah model aritmetika murni yang menyederhanakan aturan per Desember 2026 (stress DSR tahap 3; LTV, suku bunga stres, dan batas per kelas harga dari paket 15 Okt 2025). Penilaian bank sebenarnya bergantung pada skor kredit, utang yang ada, pinjaman kartu, harga pra-jual, dan penilaian agunan. Ini tidak merekomendasikan pembelian wilayah atau kompleks mana pun, dan tidak meramalkan harga.","cl.baseNote":"Bunga dasar 4,98% = rata-rata tertimbang bunga KPR bank baru (Oktober 2026, Bank of Korea). Penggeser mencakup −1,0pp hingga +2,0pp.","cl.assum":"Asumsi: angsuran sama tiap bulan; DSR 40% (bank); suku bunga stres = bunga yang berlaku + tambahan wilayah; tanpa kredit tanpa agunan atau utang lain; tanpa pajak perolehan dan komisi broker.","cl.reset":"Atur ulang","ca.eyebrow":"MODULE 04-A","ca.h2":"Kalender penawaran perumahan (cheongyak)","ca.lead":"Berdasarkan pengumuman publik di Subscription Home Korea Real Estate Board. Kompetisi prioritas 1 untuk kompleks yang ditutup Desember, dan jadwal pendaftaran 28 Desember hingga 20 Januari.","ca.s1":"Kompleks prioritas 1 ditutup Des","ca.s2":"Unit ditawarkan","ca.s3":"Pendaftaran diterima","ca.s4":"Rasio gabungan","ca.s5":"Rasio tertinggi — Wangsuk HanShin The Hue Centum, Namyangju (penjualan publik)","ca.s6":"Pekan ini (21–27 Des)","ca.s7":"Pekan depan (28 Des–3 Jan)","ca.v1":"34 kompleks","ca.v2":"12.715 unit","ca.v3":"26.817 pendaftaran","ca.v4":"2,11 : 1","ca.v5":"77,84 : 1","ca.v6":"12 kompleks · 4.155 unit","ca.v7":"9 kompleks · 3.423 unit","ca.fAll":"Semua","ca.fNext":"Daftar 28 Des","ca.fLater":"Daftar Januari","ca.thName":"Kompleks","ca.thRegion":"Wilayah","ca.thType":"Jenis","ca.thHh":"Unit","ca.thFrom":"Daftar","ca.thAnn":"Pemenang","ca.typeApt":"Swasta","ca.typePublic":"Penjualan publik","ca.typeNo":"Tanpa peringkat","ca.typeEtc":"Lainnya","ca.note":"Nama kompleks tampil seperti diumumkan di Subscription Home. Jendela pendaftaran mencakup pasokan khusus hingga prioritas 2; kelayakan dan tanggal harus dikonfirmasi dalam pengumuman resmi. Harga dan rasio kompetisi bukan nasihat investasi.","ca.more":"Lihat semua pengumuman di Subscription Home","tl.eyebrow":"MODULE 04-B","tl.h2":"Linimasa kebijakan perumahan Korea, dari pemerintahan ke pemerintahan","tl.lead":"Dari pemerintahan Roh Moo-hyun hingga pemerintahan saat ini pada 2026: bagaimana perubahan tahunan harga apartemen nasional bergerak setiap kali kebijakan berbalik?","tl.chartT":"Perubahan tahunan indeks harga jual apartemen nasional (%)","tl.chartNote":"Indeks harga jual apartemen mingguan Korea Real Estate Board; tiap tahun diukur terhadap pekan terakhir tahun sebelumnya. 2026 per 21 Desember. Grafik dimulai 2013, saat metode indeks sama dengan kini. Pada 2006, di era Roh, harga apartemen Seoul naik 23,46% setahun pada seri yang diolah ulang REB — tertinggi sepanjang catatan.","tl.roh":"Pemerintahan Roh Moo-hyun","tl.rohP":"2003–2008","tl.lee":"Pemerintahan Lee Myung-bak","tl.leeP":"2008–2013","tl.park":"Pemerintahan Park Geun-hye","tl.parkP":"2013–2017","tl.moon":"Pemerintahan Moon Jae-in","tl.moonP":"2017–2022","tl.yoon":"Pemerintahan Yoon Suk-yeol","tl.yoonP":"2022–2025","tl.now":"Pemerintahan saat ini","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"29 Okt 2003 · Paket 10·29 — distrik panas, cek keselamatan rekonstruksi, pelaporan transaksi","tl.roh.t2":"31 Agu 2005 · Reformasi 8·31 — pajak kepemilikan properti komprehensif, laporan harga aktual, batas harga penjualan baru","tl.roh.t3":"30 Mar 2006 · Paket 3·30 — penarikan kembali laba rekonstruksi, tinjauan keselamatan lebih ketat","tl.roh.t4":"15 Nov 2006 · Paket 11·15 — aturan pendaftaran dirombak, regulasi harga jual lebih ketat","tl.lee.t1":"1 Sep 2008 · Paket 9·1 — aturan rekonstruksi dilonggarkan, DTI diperkenalkan","tl.lee.t2":"29 Okt 2009 · Perumahan Bogeumjari diperluas — rumah terjangkau","tl.lee.t3":"22 Mar 2011 · Paket 3·22 — pinjaman jeonse, distrik Bogeumjari disesuaikan","tl.lee.t4":"18 Agu 2011 · Paket 8·18 — aturan DTI dilonggarkan","tl.park.t1":"28 Agu 2013 · Paket 8·28 — potongan pajak perolehan, LTV dan DTI dilonggarkan","tl.park.t2":"24 Jul 2014 · Paket 7·24 — aturan rekonstruksi dan pengembangan dilonggarkan","tl.park.t3":"1 Sep 2014 · Paket 9·1 — LTV dan DTI diperlebar, pungutan rekonstruksi ditunda","tl.park.t4":"3 Nov 2016 · Paket 11·3 — penjualan hak pra-jual dibatasi, prioritas 1 diperketat","tl.moon.t1":"2 Agu 2017 · Paket 8·2 — zona penyesuaian diperluas, pajak keuntungan lebih berat bagi pemilik banyak rumah","tl.moon.t2":"13 Sep 2017 · Paket 9·13 — LTV, DTI, dan pendaftaran diperketat","tl.moon.t3":"16 Des 2019 · Paket 12·16 — KPR di atas KRW 1,5 miliar dilarang","tl.moon.t4":"17 Jun 2020 · Paket 6·17 — pinjaman jeonse dibatasi, LTV diperketat","tl.moon.t5":"4 Feb 2021 · Paket 2·4 — pengembangan dan rekonstruksi publik diperluas","tl.yoon.t1":"10 Mei 2022 · Pelantikan — arah deregulasi dan keringanan pajak","tl.yoon.t2":"3 Jan 2023 · Paket 1·3 — sebagian besar zona teregulasi dicabut (kecuali 3 distrik Gangnam dan Yongsan)","tl.yoon.t3":"26 Sep 2023 · Paket 9·26 — cek keselamatan dilonggarkan, pasokan dihidupkan","tl.yoon.t4":"8 Agu 2024 · Paket 8·8 — pasokan rumah baru dan rekonstruksi ditambah, dukungan pajak","tl.now.t1":"27 Jun 2025 · Rencana utang rumah tangga 6·27 — batas KPR KRW 600 jt di ibu kota, KPR multi-rumah dilarang","tl.now.t2":"1 Jul 2025 · Stress DSR tahap 3 — suku bunga stres 1,5pp (0,75pp luar ibu kota)","tl.now.t3":"15 Okt 2025 · Paket perumahan 10·15 — seluruh Seoul dan 12 distrik Gyeonggi teregulasi; LTV 40%; suku bunga stres 3,0pp; batas 600/400/200 jt KRW menurut harga","tl.now.t4":"10 Mei 2026 · Pajak keuntungan tambahan pemilik banyak rumah kembali — keringanan dua tahun berakhir","tl.now.t5":"30 Jun 2026 · Dongtan, Giheung, dan Guri ditambahkan sebagai zona teregulasi — berlaku 1 Jul; zona izin tanah mulai 5 Jul","tl.now.t6":"3 Agu → 2 Des 2026 · Reformasi pajak 2026 diumumkan dan disahkan DPR — pajak kepemilikan dan keuntungan berbasis hunian, mulai 2027","nx.eyebrow":"COMING NEXT","nx.h2":"Tiga ruang yang akan segera dibuka","nx.lead":"Halaman ini hidup. Modul berikutnya menempel pada statistik resmi yang sama.","nx.soon":"SEDANG DISIAPKAN","nx.rivalT":"Duel wilayah","nx.rivalD":"Gangnam vs Seocho vs Songpa · Pangyo vs Dongtan · Ma–Yong–Seong vs Gwacheon · Haeundae vs Suseong — siapa lebih cepat, pada jam dan syarat yang sama.","nx.redevT":"Selang waktu 30 tahun rekonstruksi dan kota baru","nx.redevD":"Dari kota baru generasi pertama hingga kompleks rekonstruksi: tiga puluh tahun harga dan pasokan, tahun demi tahun.","nx.pirT":"Perbandingan PIR global","nx.pirD":"Seoul vs Tokyo vs New York vs London vs Singapura — rasio harga terhadap pendapatan dari statistik resmi tiap kota.","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"Sumber dan prinsip","sr.lead":"Setiap angka di halaman ini bersandar pada statistik resmi dan siaran pers dari Korea Real Estate Board, Kementerian Pertanahan, Infrastruktur dan Transportasi, Bank of Korea, Komisi Jasa Keuangan, dan Subscription Home. Tidak ada estimasi, ramalan, atau angka karangan.","sr.srcT":"Sumber resmi","sr.ruleT":"Prinsip penyusunan","sr.r1":"Hanya angka resmi yang diumumkan — tanpa estimasi, tanpa karangan","sr.r2":"Tanpa seruan beli atau jual, tanpa level target, tanpa promosi kompleks tertentu","sr.r3":"Tanpa gambar, skrip, atau pelacak eksternal — semua grafik SVG buatan sendiri","sr.r4":"Delapan bahasa sekaligus — Korea, Inggris, Jepang, Mandarin (Sederhana · Tradisional), Thai, Indonesia, Spanyol","sr.discT":"Penafian","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · Intelijen Properti Korea (realestate/) · per 26 Des 2026","sr.backTop":"Kembali ke atas","cl.pirUnit":"kali","cl.rJeonse":"Deposito jeonse (skenario)"},"es":{"meta.title":"Inteligencia Inmobiliaria de Corea — La temperatura de la vivienda | CBC INTELLIGENCE","meta.desc":"Mapa de calor del precio de los apartamentos en las 17 regiones, cuatro termómetros de mercado, calculadora de stress DSR y PIR, calendario de suscripciones y una cronología de la política de vivienda — leídos solo con estadísticas oficiales.","nav.map":"Mapa de calor","nav.therm":"Termómetros","nav.calc":"Calculadora DSR","nav.cal":"Calendario","nav.tl":"Cronología política","nav.src":"Fuentes","ui.langAria":"Elegir idioma","ui.lang":"Idioma","ui.live":"LIVE","ui.top":"Volver arriba","ui.prev":"Anterior","ui.next":"Siguiente","cv.eyebrow":"PILAR IV · INTELIGENCIA INMOBILIARIA DE COREA","cv.kicker":"THE TEMPERATURE OF HOME","cv.h1a":"La temperatura del precio de la vivienda en Corea,","cv.h1b":"sobre un solo mapa","cv.lead":"A 21 de diciembre de 2026. El precio de los apartamentos en Seúl se enfría al ritmo semanal más rápido en tres años y ocho meses, mientras las viviendas sin vender fuera de la capital vuelven a superar las 50.000. Hacia dónde va el mayor activo del país — contado solo con estadísticas oficiales.","cv.badge":"ESTADÍSTICAS OFICIALES, EN VIVO","cv.asofLabel":"Última publicación","cv.asofVal":"24 dic 2026, 14:00 KST · Tendencia semanal de precios de apartamentos del Korea Real Estate Board (semana del 21 dic)","cv.k1l":"Precio de apartamentos nacional · esta semana","cv.k1v":"0.00%","cv.k1s":"Sin cambios frente a la semana anterior","cv.k2l":"Precio de apartamentos en Seúl · esta semana","cv.k2v":"−0.11%","cv.k2s":"Mayor caída semanal desde abril de 2023","cv.k3l":"Precio de apartamentos nacional · en lo que va de año","cv.k3v":"+3.46%","cv.k3s":"Seúl +8.64% · Gyeonggi +7.51%","cv.k4l":"Viviendas sin vender · fin de octubre","cv.k4v":"67.412 unidades","cv.k4s":"Terminadas sin vender 27.545 · 74,5% fuera de la capital","cv.scroll":"Desplázate para leer","mp.eyebrow":"MODULE 01","mp.h2":"Mapa de calor del precio de apartamentos en las 17 regiones","mp.lead":"Variación semanal del índice de precios de venta de apartamentos del Korea Real Estate Board. Reproduce los cuatro marcos temporales y el color viaja del recorrido del año → la acumulación de este año → el último mes → esta semana.","mp.tileNote":"Mapa de fichas de provincias y ciudades — cartograma de área igual que aproxima la geografía real","mp.play":"Reproducir lapso de tiempo","mp.pause":"Pausa","mp.f0":"Acumulado 2025","mp.f1":"2026 en lo que va de año","mp.f2":"Últimas 4 semanas","mp.f3":"Esta semana (21 dic)","mp.f0s":"Acumulado hasta la semana del 15 dic 2025 · frente a fin de 2024","mp.f1s":"Acumulado hasta la semana del 21 dic 2026 · frente a fin de 2025","mp.f2s":"Variación acumulada de cuatro semanas hasta el 21 dic 2026","mp.f3s":"Variación semanal, semana del 21 dic 2026","mp.nat":"Nacional","mp.cap":"Área capital","mp.noncap":"Fuera de la capital","mp.legend":"Sube","mp.legend0":"Estable","mp.legendD":"Baja","mp.scaleNote":"La intensidad del color se escala al mayor movimiento de cada marco","mp.topUp":"Mayores subidas semanales","mp.topDown":"Mayores caídas semanales","mp.up1":"Gunpo, Gyeonggi","mp.up2":"Hwaseong Dongtan-gu, Gyeonggi","mp.up3":"Guri, Gyeonggi","mp.up4":"Namyangju, Gyeonggi","mp.up5":"Yongin Giheung-gu, Gyeonggi","mp.dn1":"Songpa-gu, Seúl","mp.dn2":"Gangnam-gu, Seúl","mp.dn3":"Icheon, Gyeonggi","mp.dn4":"Seocho-gu, Seúl","mp.dn5":"Bucheon Ojeong-gu, Gyeonggi","mp.sel":"Región seleccionada","mp.pick":"Toca una ficha para ver el valor de esa región en los cuatro marcos","mp.jeonT":"Jeonse de apartamento (alquiler con depósito) · esta semana","mp.jeonV":"Nacional +0.05% · Seúl +0.03% · Área capital +0.09% · Fuera de la capital +0.03%","mp.jeonY":"En lo que va de año: nacional +4.99% · Seúl +10.03%","mp.note":"Las variaciones se calculan con el índice semanal de precios de venta de apartamentos R-ONE del Korea Real Estate Board y pueden diferir de las cifras publicadas en el segundo decimal. Desde la fusión administrativa Gwangju–Jeonnam de julio de 2026, algunas series mensuales se publican como cifra combinada 'Jeonnam-Gwangju'. El dato acumulado de 2025 corresponde a la semana del 15 de diciembre.","reg.seoul":"Seúl","reg.busan":"Busán","reg.daegu":"Daegu","reg.incheon":"Incheon","reg.gwangju":"Gwangju","reg.daejeon":"Daejeon","reg.ulsan":"Ulsan","reg.sejong":"Sejong","reg.gyeonggi":"Gyeonggi","reg.gangwon":"Gangwon","reg.chungbuk":"Chungbuk","reg.chungnam":"Chungnam","reg.jeonbuk":"Jeonbuk","reg.jeonnam":"Jeonnam","reg.gyeongbuk":"Gyeongbuk","reg.gyeongnam":"Gyeongnam","reg.jeju":"Jeju","th.eyebrow":"MODULE 02","th.h2":"Cuatro termómetros de mercado","th.lead":"Apartamentos en venta y en jeonse, oficinas y locales comerciales, y viviendas sin vender. Cuatro temperaturas que forman el mercado de la vivienda coreano, leídas en un mismo reloj.","th.c1t":"Precio de venta de apartamentos","th.c1k1":"Nacional · semanal","th.c1k2":"Seúl · semanal","th.c1k3":"Nacional · año en curso","th.c1k4":"Seúl · año en curso","th.c1note":"Variación semanal de las últimas siete semanas (%). El giro de Seúl es inconfundible: una caída semanal de −0.11% es la mayor desde la segunda semana de abril de 2023, hace unos tres años y ocho meses.","th.c2t":"Jeonse de apartamento","th.c2k1":"Nacional · esta semana","th.c2k2":"Seúl · esta semana","th.c2k3":"Nacional · año en curso","th.c2k4":"Seúl · año en curso","th.c2note":"La venta se detuvo; el depósito sigue subiendo. El jeonse de Seúl sube más del 10% en el año — más rápido que el precio de venta (+8.64%).","th.c2bar":"Variación del índice de precios de jeonse, año en curso (%)","th.c3t":"Oficinas · Comercial","th.c3k1":"Precio de venta de oficinas en Seúl (Q3)","th.c3k2":"Precio de venta de oficinas nacional (Q3)","th.c3k3":"Alquiler de oficinas en Seúl (Q3)","th.c3k4":"Vacancia de oficinas nacional (Q3)","th.c3k5":"Alquiler mensual de oficinas en Seúl (Q3)","th.c3k6":"Vacancia de comercio general (Q3)","th.c3note":"El alquiler de oficinas en Seúl sube por 19 trimestres consecutivos, mientras el precio de venta de oficinas cayó por tercer trimestre seguido a nivel nacional.","th.c4t":"Viviendas sin vender","th.c4k1":"Sin vender nacional (fin de oct)","th.c4k2":"Terminadas sin vender","th.c4k3":"Proporción fuera de la capital","th.c4k4":"Sin vender en el área capital","th.c4note":"Viviendas sin vender y terminadas sin vender, ene–oct 2026 (eje: 10 mil unidades). Las viviendas sin vender fuera de la capital vuelven a superar las 50.000, el 74,5% del total nacional.","th.monthFmt":"{m}","th.unsoldTotal":"Sin vender","th.unsoldDone":"Terminadas · sin vender","th.unitHo":"unid.","th.chartSale":"Variación semanal (%)","th.chartUnsold":"Viviendas sin vender (unidades)","th.subMoM":"Intermensual","th.subYoY":"Interanual","cl.eyebrow":"MODULE 03","cl.h2":"Calculadora de estrés: salario, tasa, DSR y ratio de jeonse","cl.lead":"Mueve ingresos, efectivo, precio de compra, tasa y plazo para ver en tiempo real el límite de stress DSR, la cuota mensual, la carga sobre la renta (PIR·DSR) y un escenario de ratio de jeonse.","cl.income":"Ingreso anual (bruto)","cl.cash":"Efectivo disponible","cl.price":"Precio de compra","cl.rate":"Tasa hipotecaria media bancaria (oct 2026)","cl.adj":"Deslizador de ajuste de tasa","cl.term":"Plazo","cl.zone":"Tipo de región","cl.jeon":"Ratio de jeonse supuesto","cl.unitMan":"10 mil KRW","cl.unitEok":"100 M KRW","cl.unitPct":"%","cl.unitYr":"años","cl.zReg":"Área capital, regulada","cl.zCap":"Área capital, no regulada","cl.zLocal":"Fuera de la capital","cl.zRegS":"LTV 40% · estrés +3,0pp · tope por tramo 600/400/200 M KRW","cl.zCapS":"LTV 70% · estrés +1,5pp · tope 600 M KRW","cl.zLocalS":"LTV 70% · estrés +0,75pp","cl.r1":"Límite DSR (a la tasa de estrés)","cl.r2":"Financiación disponible","cl.r3":"Capital propio necesario","cl.r4":"Cuota mensual (tasa real)","cl.r5":"DSR (tasa real)","cl.r6":"Stress DSR","cl.r7":"PIR (precio ÷ ingreso)","cl.r8":"Brecha del escenario de ratio de jeonse","cl.r9":"Cuota mensual ÷ ingreso mensual","cl.limitLtv":"Límite LTV","cl.limitDsr":"Límite DSR","cl.limitCap":"Tope por tramo de precio","cl.limitNeed":"Préstamo necesario","cl.badgeOver":"Supera el DSR del 40% — ajustado al límite","cl.badgeOk":"Dentro del DSR del 40%","cl.badgeShort":"Falta efectivo","cl.shortS":"Faltan {x} en efectivo","cl.termsFmt":"{r}% · {t} años · {z}","cl.jeonGapFmt":"Jeonse {j} → brecha {g} · el efectivo cubre {e}%","cl.note":"Esta calculadora es un modelo puramente aritmético que simplifica las normas vigentes en diciembre de 2026 (stress DSR etapa 3; LTV, tasa de estrés y topes por tramo del paquete del 15 de octubre de 2025). La evaluación real del banco depende de la puntuación crediticia, la deuda existente, los préstamos de tarjeta, el precio de preventa y la tasación de la garantía. No recomienda comprar ninguna región ni complejo, ni pronostica precios.","cl.baseNote":"Tasa base 4,98% = tipo medio ponderado de las nuevas hipotecas bancarias (octubre de 2026, Banco de Corea). El deslizador va de −1,0pp a +2,0pp.","cl.assum":"Supuestos: cuotas constantes; DSR 40% (bancos); tasa de estrés = tasa aplicada + recargo regional; sin préstamos personales ni otras deudas; sin impuesto de adquisición ni comisión de corretaje.","cl.reset":"Restablecer","ca.eyebrow":"MODULE 04-A","ca.h2":"Calendario de suscripciones (cheongyak)","ca.lead":"Según los anuncios públicos de Subscription Home del Korea Real Estate Board. Competencia de primera prioridad de los complejos cerrados en diciembre, y el calendario de solicitudes del 28 de diciembre al 20 de enero.","ca.s1":"Complejos de 1.ª prioridad cerrados en dic","ca.s2":"Viviendas ofrecidas","ca.s3":"Solicitudes recibidas","ca.s4":"Ratio combinado","ca.s5":"Ratio máximo — Wangsuk HanShin The Hue Centum, Namyangju (venta pública)","ca.s6":"Esta semana (21–27 dic)","ca.s7":"Próxima semana (28 dic–3 ene)","ca.v1":"34 complejos","ca.v2":"12.715 viviendas","ca.v3":"26.817 solicitudes","ca.v4":"2,11 : 1","ca.v5":"77,84 : 1","ca.v6":"12 complejos · 4.155 viviendas","ca.v7":"9 complejos · 3.423 viviendas","ca.fAll":"Todos","ca.fNext":"Solicitud 28 dic","ca.fLater":"Solicitud en enero","ca.thName":"Complejo","ca.thRegion":"Región","ca.thType":"Tipo","ca.thHh":"Viviendas","ca.thFrom":"Solicitud","ca.thAnn":"Ganadores","ca.typeApt":"Privada","ca.typePublic":"Venta pública","ca.typeNo":"Sin orden","ca.typeEtc":"Otros","ca.note":"Los nombres de los complejos aparecen tal como se publican en Subscription Home. Los plazos abarcan desde la oferta especial hasta la 2.ª prioridad; la elegibilidad y las fechas deben confirmarse en el anuncio oficial. Los precios y las ratios de competencia no son asesoramiento de inversión.","ca.more":"Ver todos los anuncios en Subscription Home","tl.eyebrow":"MODULE 04-B","tl.h2":"Cronología de la política de vivienda de Corea, gobierno por gobierno","tl.lead":"Desde el gobierno de Roh Moo-hyun hasta el gobierno actual en 2026: ¿cómo se movió la variación anual del precio de los apartamentos nacionales cada vez que cambió la política?","tl.chartT":"Variación anual del índice nacional de precios de venta de apartamentos (%)","tl.chartNote":"Índice semanal de precios de venta de apartamentos del Korea Real Estate Board; cada año se mide frente a la última semana del año anterior. 2026 a 21 de diciembre. El gráfico comienza en 2013, cuando el método del índice coincide con el actual. En 2006, bajo el gobierno de Roh, el precio de los apartamentos en Seúl subió un +23,46% anual en la serie reelaborada del REB — la cifra más alta registrada.","tl.roh":"Gobierno de Roh Moo-hyun","tl.rohP":"2003–2008","tl.lee":"Gobierno de Lee Myung-bak","tl.leeP":"2008–2013","tl.park":"Gobierno de Park Geun-hye","tl.parkP":"2013–2017","tl.moon":"Gobierno de Moon Jae-in","tl.moonP":"2017–2022","tl.yoon":"Gobierno de Yoon Suk-yeol","tl.yoonP":"2022–2025","tl.now":"Gobierno actual","tl.nowP":"2025.6–2026.12","tl.y2013":"2013","tl.y2014":"2014","tl.y2015":"2015","tl.y2016":"2016","tl.y2017":"2017","tl.y2018":"2018","tl.y2019":"2019","tl.y2020":"2020","tl.y2021":"2021","tl.y2022":"2022","tl.y2023":"2023","tl.y2024":"2024","tl.y2025":"2025","tl.y2026":"2026","tl.roh.t1":"29 oct 2003 · Paquete 10·29 — distritos sobrecalentados, controles de seguridad de reconstrucción, declaración de transacciones","tl.roh.t2":"31 ago 2005 · Reforma 8·31 — impuesto integral sobre la propiedad, declaración de precios reales, topes de precio de venta nueva","tl.roh.t3":"30 mar 2006 · Paquete 3·30 — recuperación de plusvalías de reconstrucción, revisión de seguridad más estricta","tl.roh.t4":"15 nov 2006 · Paquete 11·15 — reglas de suscripción renovadas, regulación de precios más estricta","tl.lee.t1":"1 sep 2008 · Paquete 9·1 — normas de reconstrucción flexibilizadas, se introduce el DTI","tl.lee.t2":"29 oct 2009 · Se amplía la vivienda Bogeumjari — hogares asequibles","tl.lee.t3":"22 mar 2011 · Paquete 3·22 — préstamos de jeonse, distritos Bogeumjari ajustados","tl.lee.t4":"18 ago 2011 · Paquete 8·18 — normas de DTI flexibilizadas","tl.park.t1":"28 ago 2013 · Paquete 8·28 — rebajas del impuesto de adquisición, LTV y DTI flexibilizados","tl.park.t2":"24 jul 2014 · Paquete 7·24 — normas de reconstrucción y redesarrollo flexibilizadas","tl.park.t3":"1 sep 2014 · Paquete 9·1 — LTV y DTI ampliados, gravamen de reconstrucción aplazado","tl.park.t4":"3 nov 2016 · Paquete 11·3 — reventa de derechos de preventa restringida, 1.ª prioridad endurecida","tl.moon.t1":"2 ago 2017 · Paquete 8·2 — más zonas de ajuste, mayor impuesto a la plusvalía para multipropietarios","tl.moon.t2":"13 sep 2017 · Paquete 9·13 — LTV, DTI y suscripción endurecidos","tl.moon.t3":"16 dic 2019 · Paquete 12·16 — hipotecas prohibidas por encima de KRW 1.500 millones","tl.moon.t4":"17 jun 2020 · Paquete 6·17 — préstamos de jeonse restringidos, LTV endurecido","tl.moon.t5":"4 feb 2021 · Paquete 2·4 — redesarrollo y reconstrucción públicos ampliados","tl.yoon.t1":"10 may 2022 · Investidura — línea de desregulación y alivio fiscal","tl.yoon.t2":"3 ene 2023 · Paquete 1·3 — se levantan la mayoría de zonas reguladas (salvo los 3 distritos de Gangnam y Yongsan)","tl.yoon.t3":"26 sep 2023 · Paquete 9·26 — revisión de seguridad flexibilizada, oferta reactivada","tl.yoon.t4":"8 ago 2024 · Paquete 8·8 — más oferta nueva y de reconstrucción, apoyo fiscal","tl.now.t1":"27 jun 2025 · Plan de deuda de los hogares 6·27 — tope hipotecario de KRW 600 M en la capital, hipotecas para multipropietarios prohibidas","tl.now.t2":"1 jul 2025 · Stress DSR etapa 3 — tasa de estrés 1,5pp (0,75pp fuera de la capital)","tl.now.t3":"15 oct 2025 · Paquete de vivienda 10·15 — toda Seúl y 12 distritos de Gyeonggi regulados; LTV 40%; tasa de estrés 3,0pp; topes 600/400/200 M KRW según precio","tl.now.t4":"10 may 2026 · Vuelve el recargo de plusvalía para multipropietarios — termina el alivio temporal de dos años","tl.now.t5":"30 jun 2026 · Dongtan, Giheung y Guri añadidos como zonas reguladas — en vigor el 1 jul; zonas de permiso de suelo desde el 5 jul","tl.now.t6":"3 ago → 2 dic 2026 · Reforma fiscal 2026 anunciada y aprobada por la Asamblea Nacional — impuestos de tenencia y plusvalía basados en la residencia, desde 2027","nx.eyebrow":"COMING NEXT","nx.h2":"Tres salas que abrirán después","nx.lead":"Esta página está viva. Los siguientes módulos se suman a las mismas estadísticas oficiales.","nx.soon":"EN PREPARACIÓN","nx.rivalT":"Duelos regionales","nx.rivalD":"Gangnam vs Seocho vs Songpa · Pangyo vs Dongtan · Ma–Yong–Seong vs Gwacheon · Haeundae vs Suseong — quién se movió más rápido, con el mismo reloj y las mismas condiciones.","nx.redevT":"Lapso de 30 años de reconstrucción y nuevas ciudades","nx.redevD":"De las nuevas ciudades de primera generación a los complejos de reconstrucción: treinta años de precios y oferta, año a año.","nx.pirT":"Comparación global de PIR","nx.pirD":"Seúl vs Tokio vs Nueva York vs Londres vs Singapur — relación precio-ingreso con las estadísticas oficiales de cada ciudad.","sr.eyebrow":"SOURCES & DISCLAIMER","sr.h2":"Fuentes y principios","sr.lead":"Cada cifra de esta página se apoya en estadísticas oficiales y notas de prensa publicadas por el Korea Real Estate Board, el Ministerio de Tierra, Infraestructura y Transporte, el Banco de Corea, la Comisión de Servicios Financieros y Subscription Home. No hay estimaciones, pronósticos ni cifras inventadas.","sr.srcT":"Fuentes oficiales","sr.ruleT":"Principios editoriales","sr.r1":"Solo cifras oficiales publicadas — sin estimaciones ni cifras inventadas","sr.r2":"Sin llamados a comprar o vender, sin niveles objetivo, sin promoción de ningún complejo","sr.r3":"Sin imágenes, scripts ni rastreadores externos — todos los gráficos son SVG hechos a mano","sr.r4":"Ocho idiomas a la vez — coreano, inglés, japonés, chino (simplificado · tradicional), tailandés, indonesio y español","sr.discT":"Aviso legal","sr.discKo":"이 페이지는 부동산 시장 정보 제공을 목적으로 하며, 투자·매수 자문이 아닙니다. 게재된 지표는 공표 시점의 과거·현재 통계일 뿐 미래 가격을 예측하거나 보장하지 않습니다. 개별 단지의 계약·대출·세금은 해당 기관과 전문가에게 확인하십시오.","sr.discEn":"This page is published for informational purposes about the Korean housing market and does not constitute investment or purchase advice. All indicators are published statistics as of the dates shown; they do not forecast or guarantee future prices. For any specific transaction, loan or tax matter, consult the relevant institution or a qualified professional.","sr.credit":"CBC INTELLIGENCE · Inteligencia Inmobiliaria de Corea (realestate/) · a 26 dic 2026","sr.backTop":"Volver arriba","cl.pirUnit":"×","cl.rJeonse":"Depósito jeonse (escenario)"}}</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var I18N = JSON.parse(document.getElementById('i18n').textContent);
+  var LANGS = ['ko','en','ja','zh-CN','zh-TW','th','id','es'];
+  var LBL = {ko:'KO',en:'EN',ja:'JP','zh-CN':'SC','zh-TW':'TC',th:'TH',id:'ID',es:'ES'};
+  var LANG = 'ko';
+  function t(k){ var d=I18N[LANG]||I18N.ko; return (d[k]!=null?d[k]:(I18N.ko[k]!=null?I18N.ko[k]:k)); }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var MINUS = '\u2212';
+  function fmtPct(v, d){ d = (d==null?2:d); var a=Math.abs(v).toFixed(d); if(v>0.0001) return '+'+a+'%'; if(v<-0.0001) return MINUS+a+'%'; return '0.'+Array(d+1).join('0')+'%'; }
+  function fmtNum(v){ return Number(v).toLocaleString('en-US'); }
+  function cls(v){ return v>0.0001?'pos':(v<-0.0001?'neg':'zero'); }
+  function SVG(tag, attrs, text){
+    var e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    if(attrs){ for(var k in attrs){ e.setAttribute(k, attrs[k]); } }
+    if(text!=null) e.textContent=text;
+    return e;
+  }
+  function money(v){
+    if(v>=10000) return (v/10000).toFixed(2)+t('cl.unitEok');
+    return fmtNum(Math.round(v))+t('cl.unitMan');
+  }
+
+  /* ---------- language ---------- */
+  function buildLangButtons(){
+    var desk=$('langDesk'), menu=$('langMenu');
+    desk.innerHTML=''; menu.innerHTML='';
+    LANGS.forEach(function(code,i){
+      var b=document.createElement('button'); b.type='button'; b.className='lang-btn'+(code===LANG?' is-on':''); b.textContent=LBL[code];
+      b.setAttribute('data-lang', code); b.setAttribute('aria-label', LBL[code]);
+      b.addEventListener('click', function(){ setLang(code); });
+      desk.appendChild(b);
+      if(i%2===0){ var sep=document.createElement('span'); sep.className='lang-sep'; desk.appendChild(sep); }
+      var b2=document.createElement('button'); b2.type='button'; b2.className='lang-btn'+(code===LANG?' is-on':''); b2.textContent=LBL[code]; b2.setAttribute('data-lang', code);
+      b2.addEventListener('click', function(){ setLang(code); $('langMenu').hidden=true; $('langToggle').setAttribute('aria-expanded','false'); });
+      menu.appendChild(b2);
+    });
+    $('langCur').textContent=LBL[LANG];
+  }
+  function applyStatic(){
+    var els=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<els.length;i++){ els[i].textContent = t(els[i].getAttribute('data-i18n')); }
+    var ars=document.querySelectorAll('[data-i18n-aria]');
+    for(var j=0;j<ars.length;j++){ ars[j].setAttribute('aria-label', t(ars[j].getAttribute('data-i18n-aria'))); }
+    document.title = t('meta.title');
+    var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content', t('meta.desc'));
+    document.documentElement.lang = LANG;
+  }
+  function setLang(code){
+    LANG = code; applyStatic(); buildLangButtons();
+    renderAll();
+  }
+
+  /* ---------- map ---------- */
+  var mapState={frame:3, sel:null, timer:null};
+  var TILE_W=148, TILE_H=104, COL=156, ROW=116, OX=16, OY=12;
+  var MIX0=[30,38,48];
+  function mix(a,b,t){ return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')'; }
+  function frameMax(fr){ var m=0; for(var k in fr.values){ m=Math.max(m, Math.abs(fr.values[k])); } return m||1; }
+  function buildMap(){
+    var svg=$('mapSvg'); svg.innerHTML='';
+    DATA.map.regions.forEach(function(r){
+      var g=SVG('g', {class:'tile', 'data-region':r.id, tabindex:'0', role:'button'});
+      g.setAttribute('transform','translate('+(OX+r.c*COL)+','+(OY+r.r*ROW)+')');
+      g.appendChild(SVG('rect', {width:TILE_W, height:TILE_H, rx:14, fill:'#1A222D', stroke:'rgba(230,199,117,.14)', 'stroke-width':1}));
+      var tn=SVG('text', {class:'tn', x:TILE_W/2, y:44, 'text-anchor':'middle'}); tn.setAttribute('data-role','tn');
+      var tv=SVG('text', {class:'tv', x:TILE_W/2, y:78, 'text-anchor':'middle'}); tv.setAttribute('data-role','tv');
+      g.appendChild(tn); g.appendChild(tv);
+      g.addEventListener('click', function(){ mapState.sel=r.id; paintMap(); });
+      g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); mapState.sel=r.id; paintMap(); } });
+      svg.appendChild(g);
+    });
+    var btns=document.querySelectorAll('.fbtn');
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click', function(){ stopPlay(); mapState.frame=parseInt(this.getAttribute('data-frame'),10); paintMap(); }); }
+    $('mapPlay').addEventListener('click', function(){ if(mapState.timer){ stopPlay(); } else { startPlay(); } });
+    $('mapPlayTxt').textContent = t('mp.play');
+  }
+  function startPlay(){
+    mapState.frame=0; paintMap();
+    $('mapPlay').setAttribute('aria-pressed','true');
+    $('mapPlayTxt').textContent = t('mp.pause');
+    $('mapPlayTxt').setAttribute('data-i18n','mp.pause');
+    mapState.timer=setInterval(function(){
+      mapState.frame=(mapState.frame+1)%DATA.map.frames.length; paintMap();
+    }, 1600);
+  }
+  function stopPlay(){
+    if(mapState.timer){ clearInterval(mapState.timer); mapState.timer=null; }
+    $('mapPlay').setAttribute('aria-pressed','false');
+    var pt=$('mapPlayTxt'); pt.textContent=t('mp.play'); pt.setAttribute('data-i18n','mp.play');
+  }
+  function paintMap(){
+    var fr=DATA.map.frames[mapState.frame];
+    var mx=frameMax(fr);
+    var tiles=document.querySelectorAll('#mapSvg .tile');
+    for(var i=0;i<tiles.length;i++){
+      var g=tiles[i], id=g.getAttribute('data-region'), v=fr.values[id];
+      var inten=Math.sqrt(Math.abs(v)/mx);
+      var col='#1A222D';
+      if(v>0.0001) col=mix(MIX0,[232,114,97], inten);
+      else if(v<-0.0001) col=mix(MIX0,[46,156,214], inten);
+      var rect=g.querySelector('rect'); rect.setAttribute('fill', col);
+      var tn=g.querySelector('[data-role=tn]'), tv=g.querySelector('[data-role=tv]');
+      tn.textContent = t('reg.'+id);
+      tn.setAttribute('fill', Math.abs(v)>0.5*mx ? '#FFF6E2' : '#D9E1EC');
+      tv.textContent = fmtPct(v);
+      tv.setAttribute('fill', v>0.0001?'#FFD9D0':(v<-0.0001?'#CDEFFA':'#C9D3E3'));
+      g.classList.toggle('is-sel', mapState.sel===id);
+    }
+    var fb=document.querySelectorAll('.fbtn');
+    for(var b=0;b<fb.length;b++){ fb[b].classList.toggle('is-on', parseInt(fb[b].getAttribute('data-frame'),10)===mapState.frame);
+      fb[b].textContent = t('mp.f'+fb[b].getAttribute('data-frame')); }
+    $('mapDesc').textContent = t('mp.f'+mapState.frame+'s');
+    var aggs=$('mapAggs'); aggs.innerHTML='';
+    [['nat','mp.nat'],['cap','mp.cap'],['noncap','mp.noncap']].forEach(function(pair){
+      var d=document.createElement('div'); d.className='agg';
+      var k=document.createElement('div'); k.className='ak'; k.textContent=t(pair[1]);
+      var v=document.createElement('div'); v.className='av '+cls(fr.agg[pair[0]]); v.textContent=fmtPct(fr.agg[pair[0]]);
+      d.appendChild(k); d.appendChild(v); aggs.appendChild(d);
+    });
+    // top lists
+    var up=$('topUp'), dn=$('topDown'); up.innerHTML=''; dn.innerHTML='';
+    for(var u=0;u<5;u++){
+      var li=document.createElement('li'); var s=document.createElement('span'); s.textContent=t('mp.up'+(u+1));
+      var bv=document.createElement('b'); bv.className='pos'; bv.textContent=fmtPct(DATA.map.top.up[u].v);
+      li.appendChild(s); li.appendChild(bv); up.appendChild(li);
+      var li2=document.createElement('li'); var s2=document.createElement('span'); s2.textContent=t('mp.dn'+(u+1));
+      var bv2=document.createElement('b'); bv2.className='neg'; bv2.textContent=fmtPct(DATA.map.top.down[u].v);
+      li2.appendChild(s2); li2.appendChild(bv2); dn.appendChild(li2);
+    }
+    // selection
+    var rows=$('selRows');
+    if(mapState.sel){
+      $('selName').textContent = t('reg.'+mapState.sel);
+      $('selHead').textContent = t('mp.sel');
+      rows.innerHTML='';
+      DATA.map.frames.forEach(function(f2,idx){
+        var v=f2.values[mapState.sel];
+        var d=document.createElement('div'); d.className='sel-row';
+        var k=document.createElement('span'); k.className='k'; k.textContent=t('mp.f'+idx);
+        var vv=document.createElement('span'); vv.className='v '+cls(v); vv.textContent=fmtPct(v);
+        d.appendChild(k); d.appendChild(vv); rows.appendChild(d);
+      });
+    } else {
+      $('selName').textContent='—'; $('selHead').textContent=t('mp.pick'); rows.innerHTML='';
+    }
+  }
+
+  /* ---------- thermometer charts ---------- */
+  function lineChart(svg, series, weeks, opts){
+    svg.innerHTML='';
+    var W=560,H=opts.h, PL=48, PR=16, PT=18, PB=30;
+    var all=[]; series.forEach(function(s){ all=all.concat(s.values); });
+    var mn=Math.min.apply(null, all), mx=Math.max.apply(null, all);
+    if(opts.zero){ mn=Math.min(mn,0); mx=Math.max(mx,0); }
+    var pad=(mx-mn)*(opts.pad==null?0.15:opts.pad)||0.05; mn-=pad; mx+=pad;
+    var yFmt=opts.yFmt||function(v){ return v.toFixed(2); };
+    var xStep=opts.xStep||1;
+    var X=function(i){ return PL + (W-PL-PR) * (i/(weeks.length-1)); };
+    var Y=function(v){ return PT + (H-PT-PB) * (1-(v-mn)/(mx-mn)); };
+    // grid + zero
+    for(var g=0;g<=2;g++){
+      var gv=mn+(mx-mn)*g/2, gy=Y(gv);
+      svg.appendChild(SVG('line',{x1:PL,x2:W-PR,y1:gy,y2:gy,stroke:'rgba(141,153,173,.14)','stroke-width':1}));
+      svg.appendChild(SVG('text',{x:PL-8,y:gy+4,'text-anchor':'end','font-size':10,fill:'#6C788B'}, yFmt(gv)));
+    }
+    if(opts.zero && mn<0 && mx>0){ svg.appendChild(SVG('line',{x1:PL,x2:W-PR,y1:Y(0),y2:Y(0),stroke:'rgba(230,199,117,.35)','stroke-width':1})); }
+    series.forEach(function(s){
+      var pts=s.values.map(function(v,i){ return X(i).toFixed(1)+','+Y(v).toFixed(1); }).join(' ');
+      svg.appendChild(SVG('polyline',{points:pts,fill:'none',stroke:s.color,'stroke-width':2.4,'stroke-linejoin':'round','stroke-linecap':'round'}));
+      s.values.forEach(function(v,i){ svg.appendChild(SVG('circle',{cx:X(i),cy:Y(v),r:3,fill:s.color})); });
+      var lx=X(s.values.length-1), ly=Y(s.values[s.values.length-1]);
+      svg.appendChild(SVG('circle',{cx:lx,cy:ly,r:5,fill:'none',stroke:s.color,'stroke-width':1.5}));
+    });
+    weeks.forEach(function(w,i){
+      if(i%xStep) return;
+      svg.appendChild(SVG('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':10,fill:'#7F8DA2'}, w));
+    });
+  }
+  function barRows(svg, rows, opts){
+    svg.innerHTML='';
+    var W=560, rowH=opts.rowH||36, PL=opts.pl||90, PR=60, top=8;
+    var mx=Math.max.apply(null, rows.map(function(r){ return Math.abs(r.v); }))||1;
+    rows.forEach(function(r,i){
+      var y=top+i*rowH;
+      svg.appendChild(SVG('text',{x:PL-8,y:y+rowH/2+4,'text-anchor':'end','font-size':11.5,fill:'#93A2B8'}, r.label));
+      var bw=(W-PL-PR)*Math.abs(r.v)/mx;
+      svg.appendChild(SVG('rect',{x:PL,y:y+rowH/2-7,width:Math.max(bw,1.5),height:14,rx:4,fill:r.v>=0?'#E87261':'#5CC6E8'}));
+      svg.appendChild(SVG('text',{x:PL+bw+7,y:y+rowH/2+4,'font-size':11.5,fill:'#D9E1EC','font-family':'Georgia,serif','font-weight':600}, fmtPct(r.v)));
+    });
+  }
+  function renderTherm(){
+    var th=DATA.therm;
+    $('th1a').textContent=fmtPct(th.saleNat[6]); $('th1a').className='tv '+cls(th.saleNat[6]);
+    $('th1b').textContent=fmtPct(th.saleSeoul[6]); $('th1b').className='tv '+cls(th.saleSeoul[6]);
+    $('th1c').textContent=fmtPct(DATA.map.frames[1].agg.nat); $('th1c').className='tv '+cls(DATA.map.frames[1].agg.nat);
+    $('th1d').textContent=fmtPct(DATA.map.frames[1].values.seoul); $('th1d').className='tv '+cls(DATA.map.frames[1].values.seoul);
+    lineChart($('ch1'), [{values:th.saleSeoul,color:'#E87261'},{values:th.saleNat,color:'#5CC6E8'}], th.weeks, {h:210, zero:true});
+
+    $('th2a').textContent=fmtPct(DATA.map.jeonseWeek.nat); $('th2a').className='tv '+cls(DATA.map.jeonseWeek.nat);
+    $('th2b').textContent=fmtPct(DATA.map.jeonseWeek.seoul); $('th2b').className='tv '+cls(DATA.map.jeonseWeek.seoul);
+    $('th2c').textContent=fmtPct(DATA.map.jeonseYtd.nat); $('th2c').className='tv '+cls(DATA.map.jeonseYtd.nat);
+    $('th2d').textContent=fmtPct(DATA.map.jeonseYtd.seoul); $('th2d').className='tv '+cls(DATA.map.jeonseYtd.seoul);
+    barRows($('ch2'), [
+      {label:t('mp.nat'), v:DATA.map.jeonseYtd.nat},
+      {label:t('mp.cap'), v:DATA.map.jeonseYtd.cap},
+      {label:t('reg.seoul'), v:DATA.map.jeonseYtd.seoul},
+      {label:t('mp.noncap'), v:DATA.map.jeonseYtd.noncap}
+    ], {rowH:36, pl:90});
+
+    var o=th.officetel, of=th.office;
+    var rows3=[
+      [t('th.c3k1'), fmtPct(o.seoulSale), cls(o.seoulSale)],
+      [t('th.c3k2'), fmtPct(o.natSale), cls(o.natSale)],
+      [t('th.c3k3'), fmtPct(of.rentSeoul), cls(of.rentSeoul)],
+      [t('th.c3k4'), of.vacNat.toFixed(1)+'%', ''],
+      [t('th.c3k5'), fmtPct(o.seoulWolse), cls(o.seoulWolse)],
+      [t('th.c3k6'), of.retailVac.toFixed(1)+'%', '']
+    ];
+    var c3=$('th3rows'); c3.innerHTML='';
+    rows3.forEach(function(r){ var d=document.createElement('div'); d.className='row'; var s=document.createElement('span'); s.textContent=r[0]; var b=document.createElement('b'); b.className=r[2]; b.textContent=r[1]; d.appendChild(s); d.appendChild(b); c3.appendChild(d); });
+    barRows($('ch3'), [
+      {label:t('reg.seoul')+' · Q3', v:o.seoulSale},
+      {label:t('reg.seoul')+' · Q2', v:o.seoulSalePrev},
+      {label:t('mp.nat')+' · Q3', v:o.natSale}
+    ], {rowH:34, pl:150});
+
+    var u=th.unsold;
+    $('th4a').innerHTML = fmtNum(u.total) + '<span style="font-size:.5em;font-weight:400;margin-left:4px">'+esc(t('th.unitHo'))+'</span>';
+    $('th4as').textContent = t('th.subMoM')+' +'+u.momPct+'% · '+t('th.subYoY')+' '+MINUS+Math.abs(u.yoyPct)+'%';
+    $('th4b').textContent = fmtNum(u.done)+t('th.unitHo');
+    $('th4bs').textContent = fmtPct(u.doneShare,1).replace('+','')+' ('+t('mp.nat')+')';
+    $('th4c').textContent = u.noncapShare+'%';
+    $('th4cs').textContent = fmtNum(u.noncap)+t('th.unitHo');
+    $('th4d').textContent = fmtNum(u.cap)+t('th.unitHo');
+    $('th4ds').textContent = t('reg.seoul')+' '+fmtNum(u.seoul)+' · '+t('reg.gyeonggi')+' '+fmtNum(u.gyeonggi);
+    lineChart($('ch4'), [{values:th.unsoldTotal,color:'#E6C775'},{values:th.unsoldDone,color:'#E87261'}], th.unsoldMonths.map(function(m){ return t('th.monthFmt').replace('{m}', m); }), {h:220, yFmt:function(v){ return (v/10000).toFixed(1); }, pad:0.12, xStep:1});
+  }
+
+  /* ---------- calculator ---------- */
+  var C = DATA.calc;
+  function annuityPayment(P, annualRate, years){
+    if(P<=0) return 0;
+    var r=annualRate/100/12, n=years*12;
+    if(r<=0) return P/n;
+    return P*r/(1-Math.pow(1+r,-n));
+  }
+  function annuityPrincipal(monthly, annualRate, years){
+    var r=annualRate/100/12, n=years*12;
+    if(r<=0) return monthly*n;
+    return monthly*(1-Math.pow(1+r,-n))/r;
+  }
+  function zoneCap(zone, price){
+    if(zone==='reg'){
+      var tiers=C.priceTiers;
+      for(var i=0;i<tiers.length;i++){ if(tiers[i].upTo==null || price<=tiers[i].upTo) return tiers[i].cap; }
+    }
+    var z=C.zones[zone]; return z.cap==null?Infinity:z.cap;
+  }
+  function calcCompute(){
+    var income=Math.max(0, Number($('inIncome').value)||0);
+    var cash=Math.max(0, Number($('inCash').value)||0);
+    var price=Math.max(0, Number($('inPrice').value)||0);
+    var adj=Number($('inAdj').value)||0;
+    var term=Number($('inTerm').value)||30;
+    var zone=$('inZone').value;
+    var jr=Number($('inJeonse').value)||55;
+    var z=C.zones[zone];
+    var rate=C.base.rate+adj;
+    var stressRate=rate+z.stress;
+    var dsrLimit=C.dsrLimit;
+    var need=Math.max(0, price-cash);
+    var ltvLim=price*z.ltv/100;
+    var monthlyAllow=income*dsrLimit/100/12;
+    var dsrLim=annuityPrincipal(monthlyAllow, stressRate, term);
+    var cap=zoneCap(zone, price);
+    var approved=Math.min(need, ltvLim, dsrLim, cap);
+    if(!isFinite(approved)) approved=need;
+    approved=Math.max(0, approved);
+    var equity=price-approved;
+    var shortfall=Math.max(0, equity-cash);
+    var pay=annuityPayment(approved, rate, term);
+    var payStress=annuityPayment(approved, stressRate, term);
+    var dsr=income>0?pay*12/income*100:0;
+    var sdsr=income>0?payStress*12/income*100:0;
+    var pir=income>0?price/income:0;
+    var burden=income>0?pay/(income/12)*100:0;
+    var jeonse=price*jr/100;
+    var gap=price-jeonse;
+    var cover=gap>0?Math.min(999, cash/gap*100):0;
+    return {income:income,cash:cash,price:price,adj:adj,term:term,zone:zone,jr:jr,rate:rate,stressRate:stressRate,
+      need:need,ltvLim:ltvLim,dsrLim:dsrLim,cap:cap,approved:approved,equity:equity,shortfall:shortfall,
+      pay:pay,payStress:payStress,dsr:dsr,sdsr:sdsr,pir:pir,burden:burden,jeonse:jeonse,gap:gap,cover:cover};
+  }
+  function renderCalc(){
+    var r=calcCompute();
+    $('oIncome').textContent = money(r.income);
+    $('oCash').textContent = money(r.cash);
+    $('oPrice').textContent = money(r.price);
+    $('oAdj').textContent = (r.adj>0?'+':'')+r.adj.toFixed(1)+'%p → '+r.rate.toFixed(2)+'%';
+    $('hintRate').textContent = t('cl.rate')+': '+C.base.rate.toFixed(2)+'%';
+    $('oTerm').textContent = r.term+t('cl.unitYr');
+    $('oJeonse').textContent = r.jr+'%';
+    var z=C.zones[r.zone];
+    $('zoneSpec').textContent = r.zone==='reg'?t('cl.zRegS'):(r.zone==='cap'?t('cl.zCapS'):t('cl.zLocalS'));
+    $('vLoan').textContent = money(r.approved);
+    $('sLoan').textContent = t('cl.limitNeed')+' '+money(r.need);
+    $('vPay').textContent = money(r.pay);
+    $('sPay').textContent = r.rate.toFixed(2)+'% · '+r.term+t('cl.unitYr');
+    $('vSdsr').textContent = r.sdsr.toFixed(1)+'%';
+    $('sSdsr').textContent = r.stressRate.toFixed(2)+'% ('+t('cl.r6')+')';
+    $('vPir').textContent = r.pir.toFixed(1)+' '+t('cl.pirUnit');
+    $('sPir').textContent = (r.price>=10000?money(r.price):'') ;
+    $('vDsrLim').textContent = money(r.dsrLim);
+    $('vEquity').textContent = money(r.equity);
+    $('vDsr').textContent = r.dsr.toFixed(1)+'%';
+    $('vBurden').textContent = r.burden.toFixed(1)+'%';
+    $('vGap').textContent = money(r.gap);
+    $('vEquity2').textContent = money(r.jeonse);
+    $('jeonLine').textContent = t('cl.jeonGapFmt').replace('{j}', money(r.jeonse)).replace('{g}', money(r.gap)).replace('{e}', Math.round(r.cover));
+    $('cNeed').textContent = money(r.need);
+    $('cLtv').textContent = money(r.ltvLim);
+    $('cDsr').textContent = money(r.dsrLim);
+    $('cCap').textContent = isFinite(r.cap)?money(r.cap):'—';
+    var badge=$('calcBadge'), txt;
+    if(r.shortfall>0.5){ badge.className='badge short'; txt=t('cl.badgeShort')+' — '+t('cl.shortS').replace('{x}', money(r.shortfall)); }
+    else if(r.dsr>40.5){ badge.className='badge over'; txt=t('cl.badgeOver'); }
+    else { badge.className='badge ok'; txt=t('cl.badgeOk'); }
+    badge.textContent = txt;
+  }
+  function bindCalc(){
+    ['inIncome','inCash','inPrice','inAdj','inTerm','inZone','inJeonse'].forEach(function(id){
+      var el=$(id);
+      el.addEventListener('input', renderCalc); el.addEventListener('change', renderCalc);
+    });
+    $('calcReset').addEventListener('click', function(){
+      var b=C.base;
+      $('inIncome').value=b.income; $('inCash').value=b.cash; $('inPrice').value=b.price;
+      $('inAdj').value=b.adj; $('inTerm').value=b.term; $('inZone').value=b.zone; $('inJeonse').value=b.jeonse;
+      renderCalc();
+    });
+    $('inIncome').value=C.base.income; $('inCash').value=C.base.cash; $('inPrice').value=C.base.price;
+    $('inAdj').value=C.base.adj; $('inTerm').value=C.base.term; $('inZone').value=C.base.zone; $('inJeonse').value=C.base.jeonse;
+  }
+
+  /* ---------- calendar ---------- */
+  var calFilter='all';
+  function renderCal(){
+    var s=DATA.calendar.stats;
+    var cs=$('calStats');
+    cs.innerHTML='';
+    var stats=[
+      [t('ca.s1'), t('ca.v1'), ''],
+      [t('ca.s2'), t('ca.v2'), ''],
+      [t('ca.s3'), t('ca.v3'), ''],
+      [t('ca.s4'), t('ca.v4'), ''],
+      [t('ca.s5'), t('ca.v5'), 'wide'],
+      [t('ca.s6'), t('ca.v6'), ''],
+      [t('ca.s7'), t('ca.v7'), '']
+    ];
+    stats.forEach(function(st){
+      var d=document.createElement('div'); d.className='cs'+(st[2]?' '+st[2]:'');
+      var k=document.createElement('div'); k.className='k'; k.textContent=st[0];
+      var v=document.createElement('div'); v.className='v'; v.textContent=st[1];
+      d.appendChild(k); d.appendChild(v); cs.appendChild(d);
+    });
+    var rows=$('calRows'); rows.innerHTML='';
+    DATA.calendar.items.filter(function(it){ return calFilter==='all'||it.w===calFilter; }).forEach(function(it){
+      var d=document.createElement('div'); d.className='cal-row';
+      var nm=document.createElement('span'); nm.className='nm'; nm.textContent=it.name;
+      var rg=document.createElement('span'); rg.className='rg'; rg.textContent=t('reg.'+it.region);
+      var ty=document.createElement('span'); var tyb=document.createElement('span'); ty.className='ty '+it.type; tyb.textContent=t(({apt:'ca.typeApt',public:'ca.typePublic',noorder:'ca.typeNo',etc:'ca.typeEtc'})[it.type]||'ca.typeEtc'); ty.appendChild(tyb);
+      var hh=document.createElement('span'); hh.className='hh'; hh.textContent=fmtNum(it.hh)+' '+t('ca.thHh');
+      var tm=document.createElement('span'); tm.className='tm'; tm.textContent=it.from+' ~ '+it.to;
+      var an=document.createElement('span'); an.className='ann'; an.textContent=t('ca.thAnn')+' '+it.ann;
+      d.appendChild(nm); d.appendChild(rg); d.appendChild(ty); d.appendChild(hh); d.appendChild(tm); d.appendChild(an);
+      rows.appendChild(d);
+    });
+    var fb=document.querySelectorAll('.cfbtn');
+    for(var i=0;i<fb.length;i++){ fb[i].classList.toggle('is-on', fb[i].getAttribute('data-cf')===calFilter); }
+  }
+
+  /* ---------- timeline ---------- */
+  var eraSel='now';
+  var ERA_KEYS={roh:'tl.roh',lee:'tl.lee',park:'tl.park',moon:'tl.moon',yoon:'tl.yoon',now:'tl.now'};
+  var ERA_P={roh:'tl.rohP',lee:'tl.leeP',park:'tl.parkP',moon:'tl.moonP',yoon:'tl.yoonP',now:'tl.nowP'};
+  function renderTimeline(){
+    var tabs=$('eraTabs'); tabs.innerHTML='';
+    DATA.timeline.eras.forEach(function(e){
+      var b=document.createElement('button'); b.type='button'; b.className='era-btn'+(e.id===eraSel?' is-on':'');
+      var nm=document.createElement('span'); nm.textContent=t(ERA_KEYS[e.id]);
+      var sm=document.createElement('small'); sm.textContent=t(ERA_P[e.id]);
+      b.appendChild(nm); b.appendChild(sm);
+      b.addEventListener('click', function(){ eraSel=e.id; renderTimeline(); });
+      tabs.appendChild(b);
+    });
+    var era=null; DATA.timeline.eras.forEach(function(e){ if(e.id===eraSel) era=e; });
+    $('eraTitle').firstChild.textContent = t(ERA_KEYS[eraSel]);
+    $('eraPeriod').textContent = t(ERA_P[eraSel]);
+    var list=$('eraList'); list.innerHTML='';
+    era.events.forEach(function(ek){
+      var s=t('tl.'+era.id+'.'+ek);
+      var li=document.createElement('li');
+      var idx=s.indexOf(' · ');
+      var b=document.createElement('b'); var rest=s;
+      if(idx>0){ b.textContent=s.slice(0,idx); rest=s.slice(idx+3); }
+      li.appendChild(b); li.appendChild(document.createTextNode(rest));
+      list.appendChild(li);
+    });
+    drawTimelineChart(era);
+  }
+  function drawTimelineChart(era){
+    var svg=$('tlChart'); svg.innerHTML='';
+    var yrs=DATA.timeline.annualYears, vals=DATA.timeline.annualVals;
+    var W=620, H=330, L=44, R=14, T=24, B=44;
+    var mx=Math.max.apply(null, vals.map(Math.abs));
+    var step=(W-L-R)/yrs.length;
+    var bw=Math.min(26, step*0.56);
+    var Y=function(v){ return T + (H-T-B)*(1-(v+mx)/(2*mx)); };
+    for(var g=-1;g<=1;g++){
+      var gv=mx*g, gy=Y(gv);
+      svg.appendChild(SVG('line',{x1:L,x2:W-R,y1:gy,y2:gy,stroke:g===0?'rgba(230,199,117,.4)':'rgba(141,153,173,.14)','stroke-width':1}));
+      svg.appendChild(SVG('text',{x:L-7,y:gy+4,'text-anchor':'end','font-size':10,fill:'#6C788B'}, (gv>0?'+':'')+gv.toFixed(0)+'%'));
+    }
+    yrs.forEach(function(y,i){
+      var v=vals[i], x=L+step*i+(step-bw)/2, y0=Y(0), y1=Y(v);
+      var inEra = era.years.indexOf(y)>=0;
+      var fill = v>=0 ? '#E87261' : '#5CC6E8';
+      var op = era.years.length===0 ? 0.3 : (inEra?1:0.22);
+      var rect=SVG('rect',{x:x,y:Math.min(y0,y1),width:bw,height:Math.max(Math.abs(y1-y0),1.5),rx:3,fill:fill,'fill-opacity':op});
+      if(y===2026){ rect.setAttribute('stroke','#E6C775'); rect.setAttribute('stroke-dasharray','3 2'); rect.setAttribute('stroke-width',1.2); }
+      svg.appendChild(rect);
+      svg.appendChild(SVG('text',{x:x+bw/2,y:v>=0?y1-5:y1+13,'text-anchor':'middle','font-size':9.5,fill:inEra?'#E8E3D5':'#6C788B','font-family':'Georgia,serif'}, (v>0?'+':'')+v.toFixed(2)));
+      svg.appendChild(SVG('text',{x:x+bw/2,y:H-B+18,'text-anchor':'middle','font-size':10,fill:inEra?'#E6C775':'#6C788B'}, String(y).slice(2)));
+      if(i===0 || i===yrs.length-1 || inEra && (yrs.indexOf(y)===era.years[0] || yrs.indexOf(y)===era.years[era.years.length-1])){
+        svg.appendChild(SVG('text',{x:x+bw/2,y:H-B+32,'text-anchor':'middle','font-size':9.5,fill:'#8C99AC'}, t('tl.y'+y)));
+      }
+    });
+  }
+
+  /* ---------- sources ---------- */
+  function renderSources(){
+    var ol=$('srcList'); ol.innerHTML='';
+    DATA.sources.forEach(function(s){
+      var li=document.createElement('li');
+      var a=document.createElement('a'); a.href=s.u; a.target='_blank'; a.rel='noopener'; a.textContent=s.n;
+      var d=document.createElement('span'); d.className='sd'; d.textContent=s.d;
+      li.appendChild(a); li.appendChild(d); ol.appendChild(li);
+    });
+  }
+
+  function renderAll(){
+    buildMap(); paintMap();
+    renderTherm(); renderCalc(); renderCal(); renderTimeline(); renderSources();
+    if(mapState.timer){ var pt=$('mapPlayTxt'); pt.textContent=t('mp.pause'); }
+  }
+
+  /* ---------- header / misc ---------- */
+  function initChrome(){
+    var hdr=$('hdr'), prog=$('progress');
+    function onScroll(){
+      hdr.classList.toggle('is-scrolled', window.scrollY>24);
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      prog.style.width = (h>0? Math.min(100, window.scrollY/h*100):0)+'%';
+    }
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+    $('langToggle').addEventListener('click', function(e){
+      e.stopPropagation();
+      var m=$('langMenu'); var open=m.hidden; m.hidden=!open; this.setAttribute('aria-expanded', open?'true':'false');
+    });
+    document.addEventListener('click', function(e){
+      var m=$('langMenu'); if(!m.hidden && !m.contains(e.target) && e.target!==$('langToggle')){ m.hidden=true; $('langToggle').setAttribute('aria-expanded','false'); }
+    });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ $('langMenu').hidden=true; $('langToggle').setAttribute('aria-expanded','false'); } });
+    var cfs=document.querySelectorAll('.cfbtn');
+    for(var i=0;i<cfs.length;i++){ cfs[i].addEventListener('click', function(){ calFilter=this.getAttribute('data-cf'); renderCal(); }); }
+  }
+
+  bindCalc();
+  initChrome();
+  applyStatic();
+  buildLangButtons();
+  renderAll();
+})();
+</script>
+</body>
+</html>
