@@ -1164,12 +1164,50 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 }
 
 </style>
+<style id="ci-ux-1227">
+/* ============================================================================
+   CBC INTELLIGENCE · Aha 극장 하단 ✕ 닫기 · 뒤로 가기(pushState/popstate) · 2026-12-27 KST
+   ❤️BOSS 확정 ① 골드 링 다크: 원형 다크 #1E1C16 + 골드 링 2px solid #E8C25D + 선 아이콘 X #F5D376
+   모바일 360/390px: ◀ ⏸ ▶ 0.25x ✕ 5버튼 한 줄 · 겹침/넘침 0 (overflowX 0)
+   ============================================================================ */
+.lg-th-ctrl .lg-th-btn-x{min-width:48px;width:48px;height:48px;padding:0;border-radius:50%;background:#1E1C16;border:2px solid #E8C25D;color:#F5D376;box-shadow:0 2px 10px rgba(0,0,0,.42),inset 0 0 0 1px rgba(232,194,93,.16);-webkit-tap-highlight-color:transparent}
+.lg-th-ctrl .lg-th-btn-x svg{display:block;width:19px;height:19px;pointer-events:none}
+.lg-th-ctrl .lg-th-btn-x:hover,.lg-th-ctrl .lg-th-btn-x:active{background:#2B271C;border-color:#F5D376;color:#FFE49C}
+.lg-th-ctrl .lg-th-btn-x:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-width:420px){
+  .lg-th-ctrl{gap:8px}
+  .lg-th-ctrl .lg-th-btn{padding:0 10px}
+  .lg-th-ctrl .lg-th-btn.is-main{min-width:60px}
+  .lg-th-ctrl .lg-th-btn.is-speed{min-width:56px}
+}
+@media(max-width:350px){
+  .lg-th-ctrl{gap:6px}
+  .lg-th-ctrl .lg-th-btn{min-width:44px;height:46px;padding:0 8px;font-size:13.5px}
+  .lg-th-ctrl .lg-th-btn.is-main{min-width:56px}
+  .lg-th-ctrl .lg-th-btn.is-speed{min-width:52px}
+  .lg-th-ctrl .lg-th-btn-x{width:46px;min-width:46px;height:46px}
+}
+
+/* chairmen/02 헤더 .brand C-과녁 터널 엠블럼 (다른 8편과 동일 규격) */
+.brand{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.brand>.ci-bn{min-width:0}
+.brand .ci-em{width:24px;height:24px;flex:0 0 auto;display:block}
+@media (max-width:720px){
+  .brand{gap:5px}
+  .brand .ci-em{width:17px;height:17px}
+}
+</style>
 </head>
 <body>
 <a class="skiplink" href="#prologue" style="position:absolute;left:-9999px">skip</a>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="https://cbcintelligence.com/" aria-label="CBC INTELLIGENCE">CBC INTELLIGENCE</a>
+  <a class="brand" href="https://cbcintelligence.com/" aria-label="CBC INTELLIGENCE"><svg class="ci-em" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="ciEmG" x1="5" y1="4" x2="43" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F9E8B4"/><stop offset=".5" stop-color="#D8B061"/><stop offset="1" stop-color="#9B7A39"/></linearGradient><radialGradient id="ciEmC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4CC" stop-opacity=".95"/><stop offset=".45" stop-color="#F0CE7A" stop-opacity=".55"/><stop offset="1" stop-color="#E6C775" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#ciEmG)" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/>
+  <path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/>
+  <path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/>
+  <path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/>
+  <path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/>
+  <path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="url(#ciEmC)"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><path d="M24 20.1V27.9M20.6 24H27.4" stroke="#C69A45" stroke-width=".55" fill="none"/></svg><span class="ci-bn">CBC INTELLIGENCE</span></a>
   <div class="tb-mid">회장 대 회장 &middot; 02 <span>&nbsp;LEE JAE-YONG vs CHEY TAE-WON</span></div>
   <nav class="lang" id="langNav" aria-label="Language">
     <button type="button" data-lang="ko" class="is-on" aria-pressed="true">KO</button>
@@ -3670,6 +3708,8 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
        버튼을 누를 때마다 0.25x → 0.5x → 1x → 0.15x → 0.25x 순환 (1.5x 없음) */
     var SPEEDS = [0.15, 0.25, 0.5, 1];
     var DEF_SP = 1;
+    /* 2026-12-27 ❤️BOSS 확정: 하단 ✕(골드 링 다크) + 뒤로 가기(popstate) 인터셉트 · 직접 닫기 시 쌓인 히스토리 정리 */
+    var histPushed = false, swallowPop = false;
     function speedLabel(v) { return v + 'x'; }
     function speedAria(v) { return '재생 속도 ' + v + '배 · 누르면 ' + SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length] + '배'; }
 
@@ -3698,6 +3738,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
             '<button type="button" class="lg-th-btn is-main" data-th-toggle aria-label="일시정지">⏸</button>' +
             '<button type="button" class="lg-th-btn" data-th-next aria-label="다음 화면">▶</button>' +
             '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="0.25" aria-label="재생 속도 0.25배 · 누르면 0.5배">0.25x</button>' +
+            '<button type="button" class="lg-th-btn lg-th-btn-x" data-th-close-x aria-label="닫기 · 뒤로 가기로도 닫힘" title="닫기"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
           '</div>' +
         '</div>';
       D.body.appendChild(el);
@@ -3706,9 +3747,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       r.num = $('[data-th-num]', el); r.b = $('[data-th-b]', el); r.s = $('[data-th-s]', el);
       r.cap = $('[data-th-cap]', el); r.bar = $('[data-th-bar]', el);
       r.prev = $('[data-th-prev]', el); r.next = $('[data-th-next]', el);
-      r.toggle = $('[data-th-toggle]', el); r.speed = $('[data-th-speed]', el);
+      r.toggle = $('[data-th-toggle]', el); r.speed = $('[data-th-speed]', el); r.closeX = $('[data-th-close-x]', el);
 
-      on(r.close, 'click', close);
+      on(r.close, 'click', function () { close(); });
+      on(r.closeX, 'click', function () { close(); });
       on(r.prev, 'click', function () { go(-1); });
       on(r.next, 'click', function () { go(1); });
       on(r.toggle, 'click', toggle);
@@ -3782,16 +3824,40 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       render();
       el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); D.body.classList.add('lg-lock'); D.body.classList.add('aha-lock');
       st.open = true; st.playing = true;
+      st.scrollY = W.pageYOffset || D.documentElement.scrollTop || 0;
+      if (!histPushed) { try { W.history.pushState({ ahaOpen: true }, ''); histPushed = true; } catch (e) {} }
       st.raf = W.requestAnimationFrame(loop);
       W.setTimeout(function () { try { r.toggle.focus({ preventScroll: true }); } catch (e) { r.toggle.focus(); } }, 60);
     }
 
-    function close() {
+    function restoreScroll() {
+      if (st.scrollY == null) return;
+      var cur = W.pageYOffset || D.documentElement.scrollTop || 0;
+      if (Math.abs(cur - st.scrollY) < 2) return;
+      var de = D.documentElement, prevSB = de.style.scrollBehavior;
+      de.style.scrollBehavior = 'auto';
+      try { W.scrollTo(0, st.scrollY); } catch (e) {}
+      de.style.scrollBehavior = prevSB;
+    }
+
+    /* fromPop === true: 뒤로 가기(popstate)가 이미 히스토리를 되돌렸으므로 history.back()을 다시 부르지 않는다 */
+    function close(fromPop) {
       if (!st.open) return;
       st.open = false; st.playing = false; W.cancelAnimationFrame(st.raf);
       el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); D.body.classList.remove('lg-lock'); D.body.classList.remove('aha-lock');
+      restoreScroll();
+      if (histPushed) {
+        histPushed = false;
+        if (fromPop !== true) { swallowPop = true; try { W.history.back(); } catch (e) { swallowPop = false; } }
+      }
       if (st.opener && st.opener.focus) { try { st.opener.focus({ preventScroll: true }); } catch (e) { st.opener.focus(); } }
     }
+
+    /* 휴대폰 뒤로 가기/스와이프: 사이트 밖으로 튕기지 않고 Aha 극장만 닫고 읽던 본문 자리로 복귀 */
+    W.addEventListener('popstate', function () {
+      if (swallowPop) { swallowPop = false; if (st.open) { try { W.history.pushState({ ahaOpen: true }, ''); histPushed = true; } catch (e) {} } return; }
+      if (st.open) close(true);
+    });
 
     function key(e) {
       if (!st.open) return;
