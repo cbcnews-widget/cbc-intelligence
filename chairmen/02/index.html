@@ -916,6 +916,7 @@ body.ci-lm-open .livewrap{visibility:hidden}
   .fin-stage,.score-stage{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .fin-stage svg,.score-stage svg{min-width:720px}
 }
+.ds-corr{flex:1 1 100%;margin:10px 0 0;font-size:11.5px;color:#8C97A8;line-height:1.6}
 
 </style>
 </head>
@@ -2328,6 +2329,7 @@ body.ci-lm-open .livewrap{visibility:hidden}
       scPartial: '2026 9M (누계 · 점선)', scUnit: '지수 (취임 연도 = 100)',
       scOutHead: '마지막 확인 값', scOutNote: '가로축 = 취임 후 연차. 점 = 해당 연도 지수.',
       scNa: 'SK하이닉스 R&D는 공시가 확인되는 첫 해 FY2021 = 100이다(삼성전자 FY2022 = 100).',
+      dsCorr: '정정·반론 창구 — 이 문서의 오류나 반론은 CBC INTELLIGENCE 편집실로 제보해 주세요. 1차 출처와 대조해 확인되면 같은 날 이 문서와 UPDATE LOG에 정정 날짜를 기록합니다.',
       stFrom: '삼성·SK가 건넨 것', stTo: '파트너', stStatus: '현재 상태', stFacts: '날짜별 기록'
     },
     en: {
@@ -2354,6 +2356,7 @@ body.ci-lm-open .livewrap{visibility:hidden}
       scPartial: '2026 9M (cumulative · dashed)', scUnit: 'Index (inauguration year = 100)',
       scOutHead: 'Latest confirmed value', scOutNote: 'Horizontal axis = years since inauguration. Dot = that year&rsquo;s index.',
       scNa: 'SK hynix R&D: base FY2021 = 100, the first year disclosed here (Samsung FY2022 = 100).',
+      dsCorr: 'Corrections and responses — report errors or responses to the CBC INTELLIGENCE desk. Errors confirmed against primary sources are corrected in this document and the UPDATE LOG the same day.',
       stFrom: 'What Samsung and SK handed over', stTo: 'Partner', stStatus: 'Current status', stFacts: 'Record by date'
     }
   };
@@ -2710,7 +2713,8 @@ body.ci-lm-open .livewrap{visibility:hidden}
     d.tasks.forEach(function (t) { h += '<li>' + esc(P(t)) + '</li>'; });
     h += '</ul></div>';
     h += '<div class="ds-foot"><button type="button" class="btn ds-score-btn" data-go-score="' + esc(d.key) + '">' + esc(T0.dsGoScore) + '</button>' +
-      '<button type="button" class="btn ds-back" id="dsBack">' + esc(T0.dsBack) + '</button></div>';
+      '<button type="button" class="btn ds-back" id="dsBack">' + esc(T0.dsBack) + '</button>' +
+      '<p class="ds-corr">' + esc(T0.dsCorr) + '</p></div>';
     h += '</div>';
     frame.innerHTML = h;
     panel.hidden = false;
