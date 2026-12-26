@@ -769,6 +769,20 @@ h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 .ds-foot .btn{font-size:12.5px}
 .ds-back{opacity:.85}
 
+/* ---------- 2-Track 인물 화풍 금형 (2026-12-27) ---------- */
+.ds-col{display:flex;flex-direction:column;min-width:0}
+.ds-col .ds-card{flex:1 1 auto}
+.ds-portrait{margin:0 0 10px;border:1px solid rgba(230,199,117,.32);border-radius:12px;overflow:hidden;background:#0B1120;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ds-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ds-portrait figcaption{margin:0;padding:7px 10px 8px;border-top:1px solid rgba(230,199,117,.16);font-family:var(--sans);font-size:10.5px;line-height:1.5;color:var(--dim);letter-spacing:.01em;text-align:left}
+.ci-illus{margin:clamp(26px,4vw,46px) auto 0;max-width:520px;padding:12px 12px 0;border-radius:16px;background:linear-gradient(180deg,#F7F0E0,#EFE5CF);border:1px solid rgba(230,199,117,.45);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.ci-illus.wide{max-width:720px}
+.ci-illus img{display:block;width:100%;height:auto;border-radius:8px}
+.ci-illus figcaption{margin:0;padding:10px 2px 12px;font-family:var(--sans);font-size:11.5px;line-height:1.6;color:#4B4334;text-align:left;word-break:keep-all}
+.ci-illus figcaption b{color:#2A2418;font-weight:700}
+@media (max-width:420px){.ds-portrait figcaption{font-size:10px;padding:6px 8px 7px}.ci-illus{padding:8px 8px 0;border-radius:13px}.ci-illus figcaption{font-size:11px;padding:8px 1px 10px}}
+
+
 /* ---------- score (취임일=100) ---------- */
 .score-stage{position:relative;margin-top:6px}
 #scoreSvg{width:100%;height:auto;display:block;background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
@@ -1258,7 +1272,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     <i class="pulse" aria-hidden="true"></i><span class="lb-t">LIVING</span>
   </button>
   <div class="livepop" id="livePop" role="dialog" aria-label="LIVING SNOW FALL" hidden>
-    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING SNOW FALL <span class="lp-v">v2.1</span></div>
+    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING SNOW FALL <span class="lp-v">v2.2</span></div>
     <dl class="lp-dl">
       <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd>2026-12-27</dd></div>
       <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cycle</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated when new primary filings, quarterly results or rulings are released</span></dd></div>
@@ -1371,7 +1385,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>두 회장의 숫자를 나란히 놓을 때 반드시 기억해야 할 것이 있다. 현대차그룹 측 비교는 &lsquo;현대차+기아 합산&rsquo;이고, 삼성전자는 단독이다. 2026년 3분기 영업이익 107.44조 원과 4.50조 원을 같은 줄에 놓으면 마치 두 회사의 체급이 그만큼 다르다고 보이지만, 한쪽은 반도체 한 부문에서 나온 이익이고 다른 쪽은 완성차 727만 대 위에서 나온 이익이다. 같은 산업이 아니라 같은 나라의 다른 문법이었고, 이 리포트는 그 차이를 지우지 않는다.</p>
       <p>이 리포트의 기준일은 2026년 12월 26일이다. 숫자는 2026년 3분기 실적발표(10월 29일)와 2025 회계연도 사업보고서, 2026년 12월 24일 코스피 종가, 그리고 2026년 11월 13일의 지분 공시를 표준으로 삼았다. 새 공시가 나오면 이 페이지는 같은 자리에서 바뀐다. 상단의 LIVING SNOW FALL 배지와 하단의 UPDATE LOG가 그 약속을 기록한다.</p>
       <p>이 페이지의 모든 숫자에는 출처가 붙어 있다. 111건의 1차 출처 목록은 실적발표와 사업보고서, 분기보고서, DART 공시, 법원 판결문, 공정거래위원회 기록, 시장 통계, 그리고 각 사 공식 발표다. 본문에서 궁금한 숫자를 보면 그 숫자가 어느 문서의 몇 월 며칠 자인지 목록에서 되짚을 수 있다.</p>
-      <p>이 리포트는 두 사람의 공적 기록을 사상 최초로 [인물 호적초본]이라는 같은 형식에 담았다. 출생과 학력, 취임 이력, 지분 구조, 확정 판결, 주요 경영 과제를 1차 공시·판결문·공식 발표로만 적었고, 얼굴 사진은 쓰지 않았다. 대신 그 시절의 결정적 사건과 공장, 제품을 일러스트레이션으로 곁들였다. 두 사람을 나란히 놓는 방식은 하나다. 같은 잣대, 같은 날짜, 같은 출처.</p>
+      <p>이 리포트는 두 사람의 공적 기록을 사상 최초로 [인물 호적초본]이라는 같은 형식에 담았다. 출생과 학력, 취임 이력, 지분 구조, 확정 판결, 주요 경영 과제를 1차 공시·판결문·공식 발표로만 적었고, 언론사 보도사진·가짜 실사 AI 합성은 한 장도 쓰지 않았다. 사진 초상 대신 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상과, 그 시절의 결정적 사건과 공장·제품을 담은 일러스트레이션을 곁들였다. 두 사람을 나란히 놓는 방식은 하나다. 같은 잣대, 같은 날짜, 같은 출처.</p>
     </div>
 
     <div class="narr l-en" lang="en">
@@ -1382,7 +1396,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>In the third quarter of 2026 Samsung Electronics reported consolidated revenue of KRW 195.3tn and operating profit of KRW 107.4tn — the first quarter above KRW 100tn for a global technology company. Hyundai earned KRW 2.68tn and Kia KRW 1.82tn, KRW 4.50tn combined. On 24 December 2026 market value was KRW 1,074.0tn for Samsung Electronics and KRW 109.9tn for Hyundai plus Kia. On size alone the gap looks too wide to compare.</p>
       <p>This report is not about size. It sets each chairman's inauguration as 100 and asks which way the numbers moved. Lee runs from KRW 43.38tn of operating profit in 2022 to KRW 254.17tn in the first nine months of 2026; Chung from KRW 4.85tn combined in 2020 to a KRW 26.91tn peak in 2024 and KRW 20.55tn in 2025. Same industry, same period, opposite curves.</p>
       <p>The curves also need a caveat. On the Hyundai side the figures are Hyundai and Kia combined; on the Samsung side Samsung Electronics alone. Putting KRW 107.44tn in a Q3 2026 quarter beside KRW 4.50tn makes the two look further apart than they are in kind: one is profit from chips, the other from 7.27 million vehicles a year. They were never the same industry — they were two different grammars of the same country, and this report does not erase the difference.</p>
-      <p>The public record of both men is set out for the first time in a [Personal Dossier]: birth, education, career, shareholding, final rulings and management tasks, from primary filings, court rulings and official releases only. No photographs of faces; original illustrations of the decisive factories and products instead. One measure, one calendar, one set of sources.</p>
+      <p>The public record of both men is set out for the first time in a [Personal Dossier]: birth, education, career, shareholding, final rulings and management tasks, from primary filings, court rulings and official releases only. No press photographs and no photorealistic AI composites; editorial engraving portraits drawn from verified official sources (CC, PD, KOGL), and original illustrations of the decisive factories and products, instead. One measure, one calendar, one set of sources.</p>
     </div>
 
     <figure class="hero-fig bleed reveal" data-parallax>
@@ -1400,8 +1414,8 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <div class="stat" role="listitem"><b>107.44조</b><span class="l-ko">삼성전자 2026년 3분기 영업이익 — 분기 사상 최초 100조 돌파</span><span class="l-en">Samsung Q3 2026 operating profit — first quarter above KRW 100tn</span></div>
       <div class="stat" role="listitem"><b>4.50조</b><span class="l-ko">현대차+기아 2026년 3분기 합산 영업이익</span><span class="l-en">Hyundai+Kia Q3 2026 operating profit</span></div>
     </div>
-    <p class="smallnote l-ko">모든 수치는 각 사 실적발표·사업보고서·DART 공시·대법원 판결문과 시장 데이터(기준일 명시)에 근거합니다. 현대차그룹 대표사 비교는 &lsquo;현대차+기아 합산&rsquo;임을 별도로 표기합니다. 통화 단위는 조 원이며 반올림 차이는 원문을 따릅니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 실존 인물의 초상이나 외부 언론 사진을 사용하지 않았습니다.</p>
-    <p class="smallnote l-en">All figures rest on each company&rsquo;s earnings releases, annual reports and DART disclosures, Supreme Court rulings and market data with as-of dates stated. Comparisons on the Hyundai side are marked as Hyundai+Kia combined. Amounts are in KRW trillion and rounding follows the source. Every image is an original CBC INTELLIGENCE illustration; no real person&rsquo;s likeness or third-party press photograph is used.</p>
+    <p class="smallnote l-ko">모든 수치는 각 사 실적발표·사업보고서·DART 공시·대법원 판결문과 시장 데이터(기준일 명시)에 근거합니다. 현대차그룹 대표사 비교는 &lsquo;현대차+기아 합산&rsquo;임을 별도로 표기합니다. 통화 단위는 조 원이며 반올림 차이는 원문을 따릅니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며, 인물 일러스트는 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상·스토리 만평이고 언론사 보도사진·가짜 실사 AI 합성은 사용하지 않았습니다.</p>
+    <p class="smallnote l-en">All figures rest on each company&rsquo;s earnings releases, annual reports and DART disclosures, Supreme Court rulings and market data with as-of dates stated. Comparisons on the Hyundai side are marked as Hyundai+Kia combined. Amounts are in KRW trillion and rounding follows the source. Every image is an original CBC INTELLIGENCE illustration; the portrait illustrations are editorial engraving portraits and story caricatures newly drawn from verified official sources (CC, PD, KOGL), with no press photograph and no photorealistic AI composite.</p>
   </div>
 </section>
 
@@ -1852,6 +1866,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>이 숫자를 읽을 때 조심할 것은 두 가지다. 첫째, 2024년 말 삼성전자의 시가총액은 317.59조 원이었다. 불과 1년 만에 세 배 가까이 된 뒤, 2026년 12월에는 다시 3.4배가 됐다. 주가는 실적보다 먼저 움직이고, 실적은 주가를 뒤늦게 따라간다. 둘째, 이 숫자는 보통주 기준이다. 우선주까지 합친 S&amp;P 글로벌 집계로는 같은 날 삼성전자가 1,176.5조 원이고, 현대차도 우선주를 더하면 75.9조 원이다. 기준을 밝히지 않은 시가총액 비교는 비교가 아니다.</p>
     </div>
       <p>그러면 시가총액이란 무엇인가. 그것은 회사의 가격이 아니라 시장이 그 회사의 미래 현금흐름에 붙인 현재의 추측이다. 2026년 12월 24일의 1,074.0조 원은 2026년 9개월 누계 영업이익 254.17조 원에 시장이 붙인 가격표이고, 같은 날의 109.9조 원은 2025년 합산 영업이익 20.55조 원과 2026년 9개월 누계 14.69조 원에 붙인 가격표다. 두 가격표는 서로 다른 산업의 서로 다른 미래를 말하고 있다.</p>
+    <figure class="ci-illus reveal">
+      <img src="assets/illust_ljy_track2.webp" alt="이재용 삼성전자 회장 — 황금 실리콘 웨이퍼와 반도체 회로 지구본을 안고 걷는 잉크 펜·색연필 스토리 만평(원자료: KOREA.NET 전한, CC BY-SA 2.0)" width="640" height="853" loading="lazy">
+      <figcaption><span class="l-ko"><b>CBC INTELLIGENCE 에디토리얼 일러스트</b> · 원자료: KOREA.NET 전한(CC BY-SA 2.0) · 잉크 펜·색연필 스토리 만평(2차 변형)</span><span class="l-en"><b>CBC INTELLIGENCE editorial illustration</b> · Source: KOREA.NET (Jeon Han, CC BY-SA 2.0) · ink-and-coloured-pencil story caricature</span></figcaption>
+    </figure>
     <div class="narr l-en" lang="en">
       <p class="lead">On 24 December 2026 Samsung Electronics was worth KRW 1,074.0tn, KRW 364tn more than a year earlier. Hyundai plus Kia were worth KRW 109.9tn, up KRW 1.6tn from KRW 108.3tn.</p>
       <p>Two cautions. At end-2024 Samsung was worth KRW 317.59tn: almost three times that in a year, then 3.4 times that by December 2026. Share prices move before earnings and earnings follow late. Second, these are ordinary shares. Including preferred shares, S&amp;P Global puts Samsung at KRW 1,176.5tn on the same day and Hyundai at KRW 75.9tn. A market-value comparison without its basis is not a comparison.</p>
@@ -1872,13 +1890,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     <div class="narr l-ko">
       <p class="lead">호적초본은 원래 한 사람의 신분을 증명하는 문서다. 이 리포트는 그 형식을 빌려 <b>[인물 호적초본]</b>이라는 이름의 새 표준을 만들었다. 주민등록번호도, 가족관계도, 사생활도 넣지 않는다. 대신 그 사람이 공적으로 남긴 것만 한 장에 담는다 &mdash; 태어난 날과 다닌 학교, 회사에 들어온 날과 자리에 오른 날, 들고 있는 주식과 그것이 이어지는 사슬, 판결문에 적힌 날짜와 주문, 그리고 지금 책임지고 있는 과제.</p>
       <p>이 문서에는 정부나 법원의 관인을 흉내 낸 인장이 없다. 대신 <b>CBC INTELLIGENCE</b>가 직접 설계한 기하학 엠블럼과 고정폭 일련번호를 넣는다. 이재용은 <b>DOSSIER NO. C01-A</b>, 정의선은 <b>DOSSIER NO. C01-B</b>. 같은 시리즈의 두 부(副)다.</p>
-      <p>초상 사진은 쓰지 않는다. 두 사람의 얼굴을 한 장도 쓰지 않았다. 대신 그 시절의 결정적 사건과 공장, 제품을 일러스트레이션으로 배치했다. 이재용의 호적초본에는 1983년의 웨이퍼가, 정의선의 호적초본에는 1976년의 조립 라인이 실린다. 법적 기록은 양쪽을 같은 잣대로 적었다. 한쪽에는 실형 확정과 무죄 확정이 있고, 다른 쪽에는 2026년 12월 기준 공개된 형사 확정 판결이 없다는 사실이 적혀 있다. 없는 기록을 대칭으로 채우지 않는다.</p>
+      <p>초상 사진은 쓰지 않는다. 언론사 보도사진·가짜 실사 AI 합성 대신, 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상 두 점을 두 카드의 첫 자리에 두었다. 그리고 그 시절의 결정적 사건과 공장, 제품을 일러스트레이션으로 배치했다. 이재용의 호적초본에는 1983년의 웨이퍼가, 정의선의 호적초본에는 1976년의 조립 라인이 실린다. 법적 기록은 양쪽을 같은 잣대로 적었다. 한쪽에는 실형 확정과 무죄 확정이 있고, 다른 쪽에는 2026년 12월 기준 공개된 형사 확정 판결이 없다는 사실이 적혀 있다. 없는 기록을 대칭으로 채우지 않는다.</p>
     </div>
 
     <div class="narr l-en" lang="en">
       <p class="lead">A family register exists to prove who a person is. This report borrows the form and makes a new standard called the <b>[Personal Dossier]</b>. No resident number, no family history, no private life. Only what a person has left in public: the day they were born and the schools they attended, the day they joined a company and the day they rose to the chair, the shares they hold and the chain those shares run through, the dates and orders written in rulings, and the tasks they are responsible for now.</p>
       <p>There is no official seal imitating a government or court stamp. Instead it carries a geometric emblem designed by <b>CBC INTELLIGENCE</b> and a fixed-width serial: <b>DOSSIER NO. C01-A</b> for Lee Jae-yong, <b>DOSSIER NO. C01-B</b> for Chung Eui-sun.</p>
-      <p>No portraits. Not one photograph of either face is used. Instead each dossier carries an illustration of the decisive factory or product: a wafer from 1983 in Lee&rsquo;s, an assembly line from 1976 in Chung&rsquo;s. The legal records are written on the same scale: one side has a final prison term and a final acquittal; the other states that no criminal conviction appears in public records as of December 2026. A missing record is not filled in for symmetry.</p>
+      <p>No photographs of faces — no press photograph and no photorealistic AI composite. Instead each dossier card opens with an editorial engraving portrait drawn from a verified official source (CC, PD, KOGL), and each dossier carries an illustration of the decisive factory or product: a wafer from 1983 in Lee&rsquo;s, an assembly line from 1976 in Chung&rsquo;s. The legal records are written on the same scale: one side has a final prison term and a final acquittal; the other states that no criminal conviction appears in public records as of December 2026. A missing record is not filled in for symmetry.</p>
     </div>
 
     <!-- ===== INTERACTIVE 07 · [인물 호적초본] DOSSIER ===== -->
@@ -1891,7 +1909,12 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       </div>
 
       <div class="ds-duel" id="dsDuel" role="group" aria-label="대결판 — 인물 선택">
-        <button type="button" class="ds-card s" id="dsBtnS" data-ds="s" aria-pressed="false" aria-controls="dsPanel">
+        <div class="ds-col">
+          <figure class="ds-portrait">
+            <img src="assets/portrait_ljy_track1.webp" alt="이재용 삼성전자 회장 — 에디토리얼 동판화(WSJ Hedcut 화풍) 호적초본 초상 · 원자료: KOREA.NET 전한(CC BY-SA 2.0)" width="720" height="720" loading="lazy">
+            <figcaption><span class="l-ko">에디토리얼 동판화 · 원자료: KOREA.NET 전한 · CC BY-SA 2.0</span><span class="l-en">Editorial engraving · Source: KOREA.NET (Jeon Han) · CC BY-SA 2.0</span></figcaption>
+          </figure>
+          <button type="button" class="ds-card s" id="dsBtnS" data-ds="s" aria-pressed="false" aria-controls="dsPanel">
           <span class="ds-top"><span class="ds-no">DOSSIER NO. C01-A</span><span class="ds-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" width="30" height="30"><polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/><circle cx="32" cy="32" r="5.5" fill="currentColor"/></svg></span></span>
           <span class="ds-name">이재용</span>
           <span class="ds-role l-ko">삼성전자 회장 · 삼성그룹 제3대 총수</span>
@@ -1899,7 +1922,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
           <span class="ds-facts"><b>1968</b> 출생 · <b>1991</b> 입사 · <b>2022.10.27</b> 취임</span>
           <span class="ds-open"><span class="l-ko">[인물 호적초본] 열기</span><span class="l-en">Open the dossier</span> <i aria-hidden="true">▸</i></span>
         </button>
-        <button type="button" class="ds-card h" id="dsBtnH" data-ds="h" aria-pressed="false" aria-controls="dsPanel">
+        </div>
+        <div class="ds-col">
+          <figure class="ds-portrait">
+            <img src="assets/portrait_ces_track1.webp" alt="정의선 현대자동차그룹 회장 — 에디토리얼 동판화(WSJ Hedcut 화풍) 호적초본 초상 · 원자료: 백악관(PD-USGov)" width="720" height="720" loading="lazy">
+            <figcaption><span class="l-ko">에디토리얼 동판화 · 원자료: The White House · PD-USGov</span><span class="l-en">Editorial engraving · Source: The White House · PD-USGov</span></figcaption>
+          </figure>
+          <button type="button" class="ds-card h" id="dsBtnH" data-ds="h" aria-pressed="false" aria-controls="dsPanel">
           <span class="ds-top"><span class="ds-no">DOSSIER NO. C01-B</span><span class="ds-emblem" aria-hidden="true"><svg viewBox="0 0 64 64" width="30" height="30"><polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/><circle cx="32" cy="32" r="5.5" fill="currentColor"/></svg></span></span>
           <span class="ds-name">정의선</span>
           <span class="ds-role l-ko">현대차그룹 회장 · 현대차·기아·현대모비스 대표이사</span>
@@ -1907,19 +1936,20 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
           <span class="ds-facts"><b>1970</b> 출생 · <b>1994</b> 입사 · <b>2020.10.14</b> 취임</span>
           <span class="ds-open"><span class="l-ko">[인물 호적초본] 열기</span><span class="l-en">Open the dossier</span> <i aria-hidden="true">▸</i></span>
         </button>
+        </div>
       </div>
 
       <div class="ds-panel" id="dsPanel" hidden>
         <div class="ds-frame" id="dsFrame"></div>
       </div>
 
-      <p class="viz-note l-ko">수록 원칙: 1차 공시(사업보고서&middot;분기보고서&middot;DART)&middot;법원 판결문&middot;공정거래위원회 기록&middot;기업 공식 발표&middot;공식 프로필만. 추측&middot;사생활&middot;평가 0%. 얼굴 사진&middot;캐리커처 0장(대신 자체 제작 일러스트레이션). 인장은 정부&middot;법원 관인을 모방하지 않은 CBC INTELLIGENCE 자체 기하학 엠블럼.</p>
-      <p class="viz-note l-en">Rule: primary filings (annual, quarterly, DART), court rulings, FTC records, official company statements and official profiles only. No speculation, private life or judgement. No face photos or caricatures (original illustrations instead). The emblem is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal.</p>
+      <p class="viz-note l-ko">수록 원칙: 1차 공시(사업보고서&middot;분기보고서&middot;DART)&middot;법원 판결문&middot;공정거래위원회 기록&middot;기업 공식 발표&middot;공식 프로필만. 추측&middot;사생활&middot;평가 0%. 언론사 보도사진&middot;가짜 실사 AI 합성 0장(대신 공식 검증 원본 CC&middot;PD&middot;KOGL 기반 자체 제작 에디토리얼 동판화 초상&middot;스토리 만평). 인장은 정부&middot;법원 관인을 모방하지 않은 CBC INTELLIGENCE 자체 기하학 엠블럼.</p>
+      <p class="viz-note l-en">Rule: primary filings (annual, quarterly, DART), court rulings, FTC records, official company statements and official profiles only. No speculation, private life or judgement. No press photographs and no photorealistic AI composites — original editorial engraving portraits and story illustrations drawn from verified official sources (CC, PD, KOGL) instead. The emblem is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal.</p>
     </section>
 
     <div class="narr l-ko">
       <p>호적초본에 넣을 수 있는 것과 넣을 수 없는 것을 먼저 밝혀 둔다. 공개된 공시와 판결문이 있는 것은 그것을 적고, 없는 것은 없다고 적는다. 이재용 회장의 법적 기록은 2017년 2월 구속에서 2025년 7월 17일 대법원 무죄 확정까지 여덟 개의 날짜로 정리되지만, 정의선 회장의 형사 기록에는 적을 날짜가 하나도 없다. 그것이 사실이고, 이 문서는 그 사실을 그대로 적는다.</p>
-      <p>얼굴을 쓰지 않은 이유도 같다. 초상은 사람을 설명하지 않고 사람에 대한 이미지만 남긴다. 이 문서가 보여 주려는 것은 얼굴이 아니라 결정이다. 1983년의 웨이퍼, 1976년의 조립 라인, 2020년의 전지 셀, 2026년의 메모리 모듈. 그 물건들이 두 회장이 자리에 있는 동안 무엇을 만들었는지를 더 정확하게 말해 준다.</p>
+      <p>얼굴 사진을 쓰지 않은 이유도 같다. 사진 초상은 사람을 설명하지 않고 사람에 대한 이미지만 남긴다. 이 문서가 먼저 보여 주려는 것은 얼굴이 아니라 결정이다. 다만 독자가 두 사람을 바로 알아보도록, 카드 첫 자리에 공식 검증 원본(CC·PD·KOGL)을 바탕으로 새로 그린 에디토리얼 동판화 초상만 두었다. 1983년의 웨이퍼, 1976년의 조립 라인, 2020년의 전지 셀, 2026년의 메모리 모듈. 그 물건들이 두 회장이 자리에 있는 동안 무엇을 만들었는지를 더 정확하게 말해 준다.</p>
       <p>호적초본은 다섯 칸이다. 첫째 칸은 기본&middot;학력&middot;취임 이력, 둘째 칸은 지분 구조와 지배 사슬, 셋째 칸은 핵심 공적 연표, 넷째 칸은 확정 판결과 법적 기록, 다섯째 칸은 주요 경영 과제다. 다섯 칸은 두 사람에게 같은 순서와 같은 너비로 배정됐고, 칸이 비어 있으면 비어 있다고 적었다.</p>
       <p>문서 위의 고정폭 일련번호 C01-A와 C01-B는 &lsquo;회장 대 회장 제1호의 첫 번째 인물, 두 번째 인물&rsquo;이라는 뜻이다. 뒤에 붙은 CBC INTELLIGENCE ORIGINAL RECORD는 이 문서가 외부 기관의 공식 증명서가 아니라 이 리포트가 자체 제작한 편집물이라는 표시다. 엠블럼은 정육각형 두 겹과 중앙의 원으로 이뤄진 기하학 도형이며, 어떤 정부나 법원의 관인도 닮지 않게 설계했다.</p>
       <h3>두 호적초본을 나란히 놓으면</h3>
@@ -1930,7 +1960,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 
     <div class="narr l-en" lang="en">
       <p>What can and cannot go into a dossier is stated up front. Where a filing or a ruling exists, it is written; where none exists, that is written too. Lee&rsquo;s legal record runs through eight dates from his arrest in February 2017 to the Supreme Court&rsquo;s final acquittal on 17 July 2025. Chung&rsquo;s criminal record has no date to enter. That is the fact, and this document states it as it is.</p>
-      <p>No faces for the same reason: a portrait does not explain a person, it leaves an image. What this document shows is decisions — the wafer of 1983, the assembly line of 1976, the battery cell of 2020, the memory module of 2026. Those objects say more accurately what the two built while they held the chair.</p>
+      <p>No photographic portraits, for the same reason: a photograph does not explain a person, it leaves an image. What this document shows is decisions — the wafer of 1983, the assembly line of 1976, the battery cell of 2020, the memory module of 2026. Those objects say more accurately what the two built while they held the chair &mdash; and each dossier card opens with one editorial engraving portrait, drawn from a verified official source (CC, PD, KOGL), only as a signpost.</p>
       <h3>Two dossiers side by side</h3>
       <p>Lee Jae-yong&rsquo;s dossier starts on 23 June 1968 and runs through joining Samsung Electronics in 1991, vice chairman in 2012 and chairman on 27 October 2022. The legal record lists 18 January 2021 (2 years 6 months final), 13 August 2021 (parole), 12 August 2022 (special reinstatement), 5 February 2024 (first-instance acquittal), 3 February 2025 (appeal acquittal) and 17 July 2025 (Supreme Court acquittal final). His shares are 22.01% of Samsung C&T and 1.99% of Samsung Electronics, on a C&T→Samsung Life→Samsung Electronics chain with no circular holdings.</p>
       <p>Chung Eui-sun&rsquo;s dossier starts on 18 October 1970: Hyundai Precision in 1994, CEO of Kia in 2005, group chairman on 14 October 2020. Its legal record states that no criminal conviction appears in public records as of December 2026, and lists the FTC change of controlling person in April 2021, registration as CEO of Hyundai, Kia and Hyundai Mobis in March 2023 and the May 2026 shareholding disclosure. His stakes are Hyundai 2.73%, Hyundai Mobis 0.33% and Hyundai Glovis 20.00%, with the Hyundai→Kia→Hyundai Mobis→Hyundai loop in place.</p>
@@ -2125,6 +2155,10 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>이재용 회장과 정의선 회장은 이날 &lsquo;원팀&rsquo;이라는 단어를 함께 내놓았다. 2020년 5월 13일 천안 삼성SDI 공장에서 전고체 배터리를 놓고 처음 마주 앉은 지 6년 반 만이다. 로봇과 에너지 협력 가능성도 언급됐다. 다만 그날 공개된 것은 전시와 발언이었고, 계약 금액은 아니었다.</p>
     </div>
       <p>이날 행사의 이름이 &lsquo;감사의 날&rsquo;이었다는 점도 읽어 둘 만하다. 현대차그룹은 삼성의 부품을 사는 고객이고, 삼성은 그 고객의 변함없는 구매에 감사한다. 그러나 같은 전시장에 전고체 배터리와 SDV 솔루션이 나란히 놓였다는 사실은, 이 관계가 단순한 납품을 넘어 공동 개발의 문턱에 와 있다는 뜻이다. 2020년 천안에서 시작한 질문에 2026년 11월 9일, 두 회장은 &lsquo;원팀&rsquo;이라는 한 단어로 답했다.</p>
+    <figure class="ci-illus reveal">
+      <img src="assets/illust_ces_track2.webp" alt="정의선 현대자동차그룹 회장 — 미래형 전기차·휴머노이드 로봇 모형과 서류가방을 들고 모빌리티 회로 지구본을 걷는 잉크 펜·색연필 스토리 만평(원자료: 백악관, PD-USGov)" width="640" height="853" loading="lazy">
+      <figcaption><span class="l-ko"><b>CBC INTELLIGENCE 에디토리얼 일러스트</b> · 원자료: The White House(Joyce N. Boghosian · PD-USGov) · 잉크 펜·색연필 스토리 만평(2차 변형)</span><span class="l-en"><b>CBC INTELLIGENCE editorial illustration</b> · Source: The White House (Joyce N. Boghosian, PD-USGov) · ink-and-coloured-pencil story caricature</span></figcaption>
+    </figure>
     <div class="narr l-en" lang="en">
       <p class="lead">On 9 November 2026 Hyundai Motor Group&rsquo;s executives were invited to Samsung&rsquo;s Seocheon training centre for an &lsquo;HMG Appreciation Day&rsquo;. Four things were on show: Samsung&rsquo;s advanced automotive chips, Samsung SDI solid-state batteries, Samsung Electro-Mechanics cameras and MLCCs, and Samsung Display and Harman SDV solutions.</p>
       <p>Chairmen Lee and Chung used one word together that day: &lsquo;one team&rsquo;. It was six and a half years after they first sat down over solid-state batteries at Samsung SDI in Cheonan on 13 May 2020. Robots and energy were mentioned. What was published that day was the exhibition and the words — not contract values.</p>
@@ -2374,6 +2408,14 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <li>
         <span class="ul-d">2026-12-27</span>
         <div class="ul-body">
+          <b><span class="l-ko">v2.2 &middot; 2-Track 인물 화풍 금형 — [인물 호적초본] 동판화 초상 2점 &middot; 본문 크림지 스토리 만평 2점</span><span class="l-en">v2.2 &middot; 2-Track portrait mould &mdash; two engraving portraits in the [Personal Dossier] &middot; two cream-paper story illustrations</span></b>
+          <p class="l-ko">[인물 호적초본] 대결판의 두 회장 카드 상단에 공식 검증 원본(이재용 KOREA.NET 전한 CC BY-SA 2.0 &middot; 정의선 백악관 PD-USGov)을 기반으로 한 <b>에디토리얼 동판화(WSJ Hedcut 화풍)</b> 초상을 넣고, 본문 인터루드 「1,074조 원의 무게」&middot;「&lsquo;원팀&rsquo;이라는 단어가 처음 놓인 날」에 <b>잉크 펜&middot;색연필 스토리 만평</b>을 크림지 프레임으로 배치했습니다. 모든 일러스트 우하단에 C-과녁 터널 엠블럼 &middot; CBC INTELLIGENCE 워터마크를 각인했습니다. 본문&middot;그래픽&middot;출처&middot;AHA INDEX&middot;하단 닫기 단추는 그대로입니다.</p>
+          <p class="l-en">Added two <b>editorial engraving portraits</b> (WSJ Hedcut style) to the top of the two dossier cards in the [Personal Dossier], drawn from verified official sources (Lee: KOREA.NET, Jeon Han, CC BY-SA 2.0; Chung: The White House, PD-USGov), and two <b>ink-and-coloured-pencil story illustrations</b> in cream-paper frames inside the interludes &ldquo;The weight of KRW 1,074tn&rdquo; and &ldquo;The day the word one team was first put down&rdquo;. Every illustration carries the C-target-tunnel emblem and CBC INTELLIGENCE watermark at bottom right. Body text, graphics, sources, the AHA INDEX and the bottom close button are unchanged.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ul-d">2026-12-27</span>
+        <div class="ul-body">
           <b><span class="l-ko">v2.1 &middot; [ Easy | ▶ aha ] 표준 금형 탑재</span><span class="l-en">v2.1 &middot; [ Easy | ▶ aha ] standard mould applied</span></b>
           <p class="l-ko">표지 정중앙 [ Easy | ▶ aha ] 캡슐과 모바일 3단 대칭 VS, 챕터 경계 캡슐 7개, Aha 시네마 극장(기어 0.15x~1x · 기본 0.25x), 본문 핵심 용어 14개 주석과 AHA INDEX를 표준 금형으로 적용했습니다. 본문·그래픽·출처·[인물 호적초본]은 그대로입니다.</p>
           <p class="l-en">Applied the standard mould: a centred cover capsule and three-tier mobile VS cover, seven chapter-boundary capsules, the Aha cinema theatre (0.15x&ndash;1x gears, 0.25x default) and 14 annotated terms with an AHA INDEX. Body text, graphics, sources and the [Personal Dossier] are unchanged.</p>
@@ -2538,8 +2580,8 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <div class="disc-k">GLOBAL STANDARD DISCLAIMER</div>
       <p class="disc-ko" lang="ko">본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p class="disc-en" lang="en">This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security.</p>
-      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 실존 인물의 초상&middot;캐리커처&middot;외부 언론 사진&middot;타사 자산&middot;실제 기업 로고를 사용하지 않았습니다. [인물 호적초본]의 엠블럼은 CBC INTELLIGENCE가 자체 설계한 기하학 도형이며 정부&middot;법원의 관인을 모방하지 않았습니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장 데이터에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 종목의 매수&middot;매도를 권하지 않습니다.</p>
-      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; no real person&rsquo;s likeness, caricature, third-party press photograph, outside asset or actual company logo is used. The emblem in the [Personal Dossier] is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal. All figures come from company filings, official releases and market data; estimates are labelled. This report recommends no purchase or sale of any security.</p>
+      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 인물 초상 일러스트(에디토리얼 동판화 초상&middot;스토리 만평)는 공개 라이선스 공식 검증 원본(CC&middot;PD&middot;KOGL)을 바탕으로 새로 그렸으며, 외부 언론 보도사진&middot;가짜 실사 AI 합성&middot;타사 자산&middot;실제 기업 로고를 사용하지 않았습니다. [인물 호적초본]의 엠블럼은 CBC INTELLIGENCE가 자체 설계한 기하학 도형이며 정부&middot;법원의 관인을 모방하지 않았습니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장 데이터에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 종목의 매수&middot;매도를 권하지 않습니다.</p>
+      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; the portrait illustrations (editorial engraving portraits and story caricatures) are newly drawn from publicly licensed official sources (CC, PD, KOGL); no third-party press photograph, photorealistic AI composite, outside asset or actual company logo is used. The emblem in the [Personal Dossier] is CBC INTELLIGENCE&rsquo;s own geometry and imitates no government or court seal. All figures come from company filings, official releases and market data; estimates are labelled. This report recommends no purchase or sale of any security.</p>
     </div>
   </div>
   <footer class="foot">
