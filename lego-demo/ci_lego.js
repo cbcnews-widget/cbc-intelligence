@@ -15,7 +15,11 @@
 
   /* ================= ①+② 극장(시네마 오버레이) ================= */
   var TH = (function () {
-    var el = null, r = {}, st = { items: [], i: 0, speed: 1, dur: 2500, playing: false, elapsed: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
+    var el = null, r = {}, st = { items: [], i: 0, speed: 1, sp: 0, dur: 2500, playing: false, elapsed: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
+    /* 배속 순환: 1x(2.5초) → 0.5x(5초) → 0.25x(10초) → 1x · 느리게·여유롭게 보기 중심 */
+    var SPEEDS = [1, 0.5, 0.25];
+    function speedLabel(v) { return v + 'x'; }
+    function speedAria(v) { return '재생 속도 ' + v + '배 · 누르면 ' + SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length] + '배'; }
 
     function build() {
       el = D.createElement('div');
@@ -41,7 +45,7 @@
             '<button type="button" class="lg-th-btn" data-th-prev aria-label="이전 화면">◀</button>' +
             '<button type="button" class="lg-th-btn is-main" data-th-toggle aria-label="일시정지">⏸</button>' +
             '<button type="button" class="lg-th-btn" data-th-next aria-label="다음 화면">▶</button>' +
-            '<button type="button" class="lg-th-btn is-speed" data-th-speed aria-label="재생 속도 1배 또는 1.5배">1x</button>' +
+            '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="1" aria-label="재생 속도 1배 · 누르면 0.5배">1x</button>' +
           '</div>' +
         '</div>';
       D.body.appendChild(el);
@@ -57,9 +61,11 @@
       on(r.next, 'click', function () { go(1); });
       on(r.toggle, 'click', toggle);
       on(r.speed, 'click', function () {
-        st.speed = st.speed === 1 ? 1.5 : 1;
-        r.speed.textContent = st.speed === 1 ? '1x' : '1.5x';
-        r.speed.setAttribute('aria-pressed', st.speed === 1.5 ? 'true' : 'false');
+        st.sp = (st.sp + 1) % SPEEDS.length;
+        st.speed = SPEEDS[st.sp];
+        r.speed.textContent = speedLabel(st.speed);
+        r.speed.setAttribute('data-speed', String(st.speed));
+        r.speed.setAttribute('aria-label', speedAria(st.speed));
       });
       on(el, 'keydown', function (e) { // 간단한 포커스 트랩
         if (e.key !== 'Tab') return;
@@ -115,9 +121,9 @@
       if (!el) build();
       opts = opts || {};
       if (!items || !items.length) return;
-      st.items = items; st.i = 0; st.speed = 1; st.dur = opts.dur || 2500; st.elapsed = 0; st.finished = false; st.last = 0;
+      st.items = items; st.i = 0; st.speed = 1; st.sp = 0; st.dur = opts.dur || 2500; st.elapsed = 0; st.finished = false; st.last = 0;
       r.kind.textContent = opts.kind || '▶ 15초 아하!';
-      r.speed.textContent = '1x'; r.speed.setAttribute('aria-pressed', 'false');
+      r.speed.textContent = '1x'; r.speed.setAttribute('data-speed', '1'); r.speed.setAttribute('aria-label', speedAria(1));
       r.toggle.textContent = '⏸'; r.toggle.setAttribute('aria-label', '일시정지');
       st.opener = D.activeElement;
       render();
@@ -142,7 +148,7 @@
       else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
     }
 
-    return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; } };
+    return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; }, dur: function () { return st.dur; } };
   })();
 
   /* ================= ③ 📖 DEPTH FOLD ================= */

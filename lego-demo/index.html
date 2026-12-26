@@ -11,7 +11,7 @@
 <script>/* 표지 VS 오프닝 — 첫 진입 딱 1회(약 1.2초)만 · prefers-reduced-motion 존중 · 무한 반복 없음 */
 (function(){try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('vs-play');setTimeout(function(){document.documentElement.classList.remove('vs-play');},1200);}}catch(e){}})();
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090F'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23E6C775' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23E6C775'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306090F'/%3E%3Cg fill='none' stroke='%23E7C775' stroke-linecap='round'%3E %3Cpath d='M23.91 23.64A11 11 0 1 1 26.05 11.53' stroke-width='2.5' stroke-opacity='1'/%3E %3Cpath d='M23.05 18.85A7.6 7.6 0 1 1 19.57 9.29' stroke-width='2' stroke-opacity='0.95'/%3E %3Cpath d='M20.40 16.00A4.4 4.4 0 1 1 15.24 11.67' stroke-width='1.5' stroke-opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23F3D57F' fill-opacity='.45'/%3E%3Cpath d='M16 13.5 18.2 16 16 18.6 13.8 16Z' fill='%23FFEFB8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="ci_lego.css">
 <style>
 /* ---------- 데모 페이지 전용 (LEGO 공용 CSS는 ci_lego.css) ---------- */
@@ -72,7 +72,8 @@ button{font-family:inherit}
 .vs-beam-r{background:linear-gradient(90deg,rgba(230,199,117,0) 0%,rgba(230,199,117,.9) 32%,#FFF6D8 54%,rgba(230,199,117,.9) 76%,rgba(230,199,117,0) 100%);box-shadow:0 0 26px rgba(230,199,117,.85)}
 @media(max-width:700px){
   .vs-title{flex-direction:column;align-items:flex-start;row-gap:0}
-  .vs-c{align-self:center;margin:-.05em 0}
+  .vs-c{align-self:flex-start;justify-content:flex-start;align-items:center;margin:.2em 0 .16em;padding:0}
+  .vs-c::after{content:"";position:absolute;left:100%;top:50%;width:2.1em;height:1px;margin:-.5px 0 0 .55em;border-radius:1px;background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,.5) 50%,rgba(230,199,117,0));pointer-events:none}
 }
 @keyframes vsTypeL{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 @keyframes vsTypeR{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
@@ -147,15 +148,12 @@ html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
 
 <!-- ============ 상단 1줄 헤더 ============ -->
 <header class="top" id="topbar">
-  <svg class="emb" viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="lgEm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF0C8"/><stop offset="48%" stop-color="#D9B45F"/><stop offset="100%" stop-color="#8F6B28"/></linearGradient></defs>
-    <path d="M96 36 A44 44 0 1 0 96 84" fill="none" stroke="url(#lgEm)" stroke-width="6" stroke-linecap="round"/>
-    <path d="M81 44 A26 26 0 1 0 81 76" fill="none" stroke="url(#lgEm)" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
-    <line x1="88" y1="60" x2="112" y2="60" stroke="url(#lgEm)" stroke-width="2.8" stroke-linecap="round"/>
-    <line x1="60" y1="6" x2="60" y2="19" stroke="url(#lgEm)" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
-    <line x1="60" y1="101" x2="60" y2="114" stroke="url(#lgEm)" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
-    <polygon points="60,48 72,60 60,72 48,60" fill="url(#lgEm)"/>
-  </svg>
+  <svg class="emb" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="ciEmG" x1="5" y1="4" x2="43" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F9E8B4"/><stop offset=".5" stop-color="#D8B061"/><stop offset="1" stop-color="#9B7A39"/></linearGradient><radialGradient id="ciEmC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4CC" stop-opacity=".95"/><stop offset=".45" stop-color="#F0CE7A" stop-opacity=".55"/><stop offset="1" stop-color="#E6C775" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#ciEmG)" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/>
+  <path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/>
+  <path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/>
+  <path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/>
+  <path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/>
+  <path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="url(#ciEmC)"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><path d="M24 20.1V27.9M20.6 24H27.4" stroke="#C69A45" stroke-width=".55" fill="none"/></svg>
   <a class="brand" href="#top">CBC INTELLIGENCE</a>
   <div class="mid">기업 라이벌전 · 01 <b>&nbsp;SAMSUNG ELECTRONICS vs SK hynix</b></div>
   <div class="rt">
@@ -239,7 +237,7 @@ html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
   <div class="wrap">
     <div class="sec-k"><span class="num">1</span>▶ 15초 아하! · RECAP PLAY</div>
     <h2 class="sec-h">1분이면 끝, 43년 전쟁</h2>
-    <p class="sec-d">어려운 말은 잠시 내려놓습니다. <b>사진 한 장 + 핵심 문장 한 줄 + 숫자 하나</b>가 2.5초마다 <b>착·착·착</b> 넘어갑니다. 멈추고 싶으면 일시정지, 더 빠르게 보려면 1.5배속.</p>
+    <p class="sec-d">어려운 말은 잠시 내려놓습니다. <b>사진 한 장 + 핵심 문장 한 줄 + 숫자 하나</b>가 2.5초마다 <b>착·착·착</b> 넘어갑니다. 멈추고 싶으면 일시정지, 천천히 보고 싶으면 0.5배속·0.25배속.</p>
 
     <div class="story">
       <p class="lead">1983년 2월 8일 아침, 도쿄의 오쿠라호텔 객실에서 이병철 삼성그룹 창업회장이 서울로 국제전화를 걸었습니다. “누가 뭐래도 삼성은 반도체 사업을 할 것이니 이 사실을 내외에 공표해 주시오.” 그해 10월, 현대그룹도 이천 벌판에 반도체 공장을 짓기 시작했습니다.</p>
