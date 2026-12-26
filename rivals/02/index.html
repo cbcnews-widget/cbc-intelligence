@@ -427,6 +427,110 @@ input[type=range]{width:100%;accent-color:#E9A63C;height:24px;cursor:pointer}
   .sim-out{grid-template-columns:1fr 1fr}
   .hdr{padding:0 16px}
 }
+
+/* ==========================================================================
+   LIVING / LIVE EDITION — shared module (top-right pill, popover, update log)
+   Added 2026-12-26 · CBC INTELLIGENCE Snow Fall+ common Lego module
+   ========================================================================== */
+.ci-lv{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;z-index:95}
+.ci-lv-btn{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(105,201,238,.34);background:linear-gradient(180deg,rgba(14,30,50,.82),rgba(7,14,26,.80));
+  color:#BFE9FF;font-family:var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:9.5px;font-weight:700;
+  letter-spacing:.16em;line-height:1;text-transform:uppercase;white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  transition:border-color .2s,color .2s,background .2s}
+.ci-lv-btn:hover{border-color:rgba(126,214,245,.62);color:#E8F7FF;background:linear-gradient(180deg,rgba(20,44,70,.92),rgba(10,20,34,.86))}
+.ci-lv-btn:focus-visible{outline:2px solid #7FD6F5;outline-offset:2px}
+.ci-lv-btn[aria-expanded="true"]{border-color:rgba(126,214,245,.72);color:#EFFAFF;background:linear-gradient(180deg,rgba(24,52,80,.95),rgba(12,24,40,.92))}
+.ci-lv-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5CC6E8;flex:0 0 auto;
+  box-shadow:0 0 0 0 rgba(92,198,232,.55),0 0 8px rgba(92,198,232,.7);animation:ciLvPulse 2.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes ciLvPulse{0%{box-shadow:0 0 0 0 rgba(92,198,232,.5),0 0 8px rgba(92,198,232,.7)}70%{box-shadow:0 0 0 7px rgba(92,198,232,0),0 0 11px rgba(92,198,232,.5)}100%{box-shadow:0 0 0 0 rgba(92,198,232,0),0 0 8px rgba(92,198,232,.7)}}
+@media (prefers-reduced-motion:reduce){ .ci-lv-dot{animation:none} }
+
+.ci-lv-pop{position:absolute;top:calc(100% + 11px);right:0;z-index:96;width:min(316px,calc(100vw - 24px));padding:14px 14px 12px;border-radius:14px;
+  border:1px solid rgba(120,200,235,.30);background:linear-gradient(180deg,rgba(12,23,40,.985),rgba(7,13,24,.985));
+  box-shadow:0 26px 64px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.05);color:#E9E4D6;text-align:left;
+  font-family:var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-weight:400;letter-spacing:0}
+.ci-lv-pop[hidden]{display:none!important}
+.ci-lv-pop::before{content:"";position:absolute;top:-6px;right:18px;width:10px;height:10px;transform:rotate(45deg);
+  background:rgba(12,23,40,.985);border-left:1px solid rgba(120,200,235,.30);border-top:1px solid rgba(120,200,235,.30)}
+.ci-lv-head{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}
+.ci-lv-k{display:inline-flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.22em;color:#7FD6F5;text-transform:uppercase}
+.ci-lv-k .ci-lv-dot{width:5px;height:5px}
+.ci-lv-ed{font-family:var(--serif,'Noto Serif KR',Georgia,serif);font-size:15.5px;font-weight:700;line-height:1.35;color:#F5EFE0}
+.ci-lv-dl{margin:0;padding:0}
+.ci-lv-dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ci-lv-dl dt{font-size:10px;line-height:1.5;letter-spacing:.05em;color:#8D99AD;word-break:keep-all}
+.ci-lv-dl dd{margin:0;font-size:11.5px;line-height:1.55;color:#D9E2EE;word-break:keep-all}
+.ci-lv-dl dd.ci-lv-date{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11.5px;letter-spacing:.02em;color:#F4E6BB}
+.ci-lv-ver{display:inline-block;margin-left:6px;padding:1px 6px;border:1px solid rgba(92,198,232,.32);border-radius:999px;font-size:9px;line-height:1.5;letter-spacing:.05em;color:#7FD6F5;vertical-align:1px}
+.ci-lv-note{margin:9px 0 11px;padding:8px 10px;border-radius:9px;border:1px solid rgba(92,198,232,.16);background:rgba(92,198,232,.07);
+  font-size:10.5px;line-height:1.6;color:#A9C6DA;word-break:keep-all}
+.ci-lv-copy{display:flex;align-items:center;justify-content:center;width:100%;height:34px;padding:0 10px;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(230,199,117,.42);background:rgba(230,199,117,.10);color:#F4E6BB;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  transition:background .2s,border-color .2s,color .2s}
+.ci-lv-copy:hover{background:rgba(230,199,117,.19);border-color:rgba(230,199,117,.62);color:#FFF7DC}
+.ci-lv-copy:focus-visible{outline:2px solid #7FD6F5;outline-offset:2px}
+.ci-lv-copy .ci-cp-idle,.ci-lv-copy .ci-cp-done{display:inline-flex;align-items:center;gap:6px}
+.ci-lv-copy .ci-cp-done{display:none}
+.ci-lv-copy.is-copied{border-color:rgba(92,198,232,.58);background:rgba(92,198,232,.14);color:#D5F3FF}
+.ci-lv-copy.is-copied .ci-cp-idle{display:none}
+.ci-lv-copy.is-copied .ci-cp-done{display:inline-flex}
+.ci-lv-star{font-size:12px;line-height:1;color:#E6C775}
+.ci-lv-copy.is-copied .ci-lv-star{color:#7FD6F5}
+.ci-lv-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header placement: inline on wide screens, floating chip below the bar on narrow ones */
+.hdr-live .ci-hd-tag{display:inline-block}
+@media (max-width:720px){ .topbar > .ci-lv{position:absolute;top:calc(100% + 6px);right:10px} }
+@media (max-width:1150px){ .hdr > .ci-lv{position:absolute;top:calc(100% + 6px);right:10px} }
+@media (max-width:560px){ .hdr-live .ci-hd-tag{display:none} }
+/* bilingual pages (rivals 01/03): in the six non-KO/EN language modes show Korean only */
+html:not([lang="ko"]):not([lang="en"]) .ci-lv .l-en,
+html:not([lang="ko"]):not([lang="en"]) .ci-log .l-en{display:none!important}
+
+/* ---------- UPDATE LOG box (just above the sources section) ---------- */
+.ci-log{position:relative;padding:0 var(--pad,24px) clamp(10px,2vw,22px)}
+.ci-log-box{max-width:880px;margin:0 auto;padding:clamp(20px,2.6vw,30px) clamp(18px,2.6vw,32px);border-radius:14px;
+  border:1px solid var(--line,rgba(230,199,117,.18));background:linear-gradient(180deg,rgba(12,21,36,.78),rgba(8,14,24,.72))}
+.ci-log-k{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:10.5px;letter-spacing:.22em;font-weight:700;color:var(--gold,#E6C775);text-transform:uppercase}
+.ci-log-k i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5CC6E8;box-shadow:0 0 8px rgba(92,198,232,.7);flex:0 0 auto}
+.ci-log-h{margin:0 0 14px;font-family:var(--serif,'Noto Serif KR',Georgia,serif);font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.35;color:var(--ink2,#F5F1E6)}
+.ci-log-list{margin:0;padding:0;list-style:none}
+.ci-log-list li{display:grid;grid-template-columns:96px 50px minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(255,255,255,.08);margin:0}
+.ci-log-list li:first-child{border-top:0;padding-top:0}
+.ci-log-date{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11px;letter-spacing:.02em;color:#F4E6BB;white-space:nowrap}
+.ci-log-ver{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:10px;color:#7FD6F5;border:1px solid rgba(92,198,232,.30);border-radius:999px;padding:2px 6px;text-align:center;white-space:nowrap;justify-self:start}
+.ci-log-x{font-size:12.5px;line-height:1.7;color:#C3CDDC;word-break:keep-all}
+.ci-log-list li.ci-log-next{grid-template-columns:96px minmax(0,1fr)}
+.ci-log-tag{font-family:var(--sans,system-ui,-apple-system,'Segoe UI',sans-serif);font-size:10.5px;letter-spacing:.04em;color:#7FD6F5;font-weight:700}
+@media (max-width:620px){
+  .ci-log-list li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+  .ci-log-x{grid-column:1 / -1}
+  .ci-log-list li.ci-log-next{grid-template-columns:minmax(0,1fr)}
+  .ci-log-ver{justify-self:end}
+}
+
+/* ==========================================================================
+   2026-12-26 mobile readability patch — ❤️BOSS 19:25 실측 영상 반영
+   ① 표지 스탯 카드 ≤560px 1열(잘림 0) ② 모바일 언어 드롭다운(≤720px)
+   ③ word-break:keep-all + 제목 균형 줄바꿈 ④ 본문 17px·line-height 1.78~1.8
+   ========================================================================== */
+h1,h2,h3,h4,p,li,figcaption,blockquote{word-break:keep-all}
+h1,h2,h3,.ch-h,.ch-title{text-wrap:balance}
+@media (max-width:560px){
+  .narr p{font-size:17px;line-height:1.8}
+  .narr p.lead{font-size:18.5px;line-height:1.8}
+  .prose{font-size:17px;line-height:1.78}
+}
+/* while a language menu is open, keep the floating pill out of its way */
+body.ci-lm-open .hdr > .ci-lv,
+body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
+
+
+/* fix 2026-12-26: the popover sits inside .hdr-live (white-space:nowrap) — reset inherited typography */
+.ci-lv-pop{white-space:normal;text-transform:none;letter-spacing:0}
+.ci-lv-pop *{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -444,7 +548,28 @@ input[type=range]{width:100%;accent-color:#E9A63C;height:24px;cursor:pointer}
     <a href="#ch8">8 다음 라운드</a>
     <a href="#sources">출처</a>
   </nav>
-  <div class="hdr-live"><i class="dot"></i>THE RIVALRIES <span class="t">● LIVE</span></div>
+  <div class="hdr-live"><span class="ci-hd-tag">THE RIVALRIES</span><div class="ci-lv" id="ciLv">
+  <button type="button" class="ci-lv-btn" id="ciLvBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ciLvPop" aria-label="업데이트 안내">
+    <span class="ci-lv-dot" aria-hidden="true"></span><span>LIVING</span>
+  </button>
+  <div class="ci-lv-pop" id="ciLvPop" role="dialog" aria-label="업데이트 안내" hidden>
+    <div class="ci-lv-head">
+      <span class="ci-lv-k"><span class="ci-lv-dot" aria-hidden="true"></span>LIVING EDITION</span>
+      <span class="ci-lv-ed">현대차 vs 테슬라</span>
+    </div>
+    <dl class="ci-lv-dl">
+      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-26<span class="ci-lv-ver">v2.0</span></dd></div>
+      <div><dt>업데이트 주기</dt><dd>새 1차 공시·분기 실적·판결문 발표 시 업데이트</dd></div>
+      <div><dt>다음 점검 예정</dt><dd>2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</dd></div>
+    </dl>
+    <p class="ci-lv-note">확인된 1차 자료만 반영합니다. 새 공시·판결·통계가 나오면 계속 업데이트됩니다.</p>
+    <button type="button" class="ci-lv-copy" id="ciLvCopy">
+      <span class="ci-cp-idle"><span class="ci-lv-star" aria-hidden="true">★</span> 주소 복사 (즐겨찾기)</span>
+      <span class="ci-cp-done"><span class="ci-lv-star" aria-hidden="true">✓</span> 복사됨</span>
+    </button>
+    <span class="ci-lv-sr" id="ciLvFb" role="status" aria-live="polite"></span>
+  </div>
+</div></div>
 </header>
 
 <!-- ================= HERO ================= -->
@@ -965,7 +1090,7 @@ input[type=range]{width:100%;accent-color:#E9A63C;height:24px;cursor:pointer}
         <div>
           <span class="w-id">INTERACTIVE 10</span>
           <h3 class="w-title">글로벌 공장 지도 — 현대차 9개 거점 vs 테슬라 6개 거점</h3>
-          <p class="w-sub">지도 위의 점을 누르면 그 공장의 역할과 2026년 12월 현재의 숫자가 열립니다. 청록색이 현대차, 시안색이 테슬라입니다.</p>
+          <p class="w-sub">지도 위의 점을 누르면 그 공장의 역할과 2026년 12월 현재의 숫자가 열립니다. 주황·골드색이 현대차, 시안색이 테슬라입니다.</p>
         </div>
         <div class="mp-toggle">
           <button type="button" class="tab is-on" data-mp="all">전체</button>
@@ -1230,6 +1355,25 @@ input[type=range]{width:100%;accent-color:#E9A63C;height:24px;cursor:pointer}
       <div class="tl-card" id="tlCard"></div>
     </div>
   </section>
+</section>
+
+<!-- ============ UPDATE LOG ============ -->
+<section class="ci-log" id="update-log" aria-labelledby="ciLogH">
+  <div class="ci-log-box">
+    <p class="ci-log-k"><i aria-hidden="true"></i>UPDATE LOG · 업데이트 기록</p>
+    <h2 class="ci-log-h" id="ciLogH">이 리포트는 계속 자랍니다</h2>
+    <ol class="ci-log-list">
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-26">2026-12-26</time></span>
+        <span class="ci-log-ver">v2.0</span>
+        <span class="ci-log-x">Snow Fall+ 전면 재건축 — 1차 출처 109건·자체 제작 비주얼 12장·인터랙티브 그래픽 16개 검증 완료</span>
+      </li>
+      <li class="ci-log-next">
+        <span class="ci-log-date ci-log-tag">다음 갱신</span>
+        <span class="ci-log-x">2026 Q4 실적·사업보고서 발표 후 — 새 공시·판결문이 나오면 같은 날 반영합니다.</span>
+      </li>
+    </ol>
+  </div>
 </section>
 
 <!-- ================= SOURCES ================= -->
@@ -2192,6 +2336,66 @@ function initScroll(){
 /* ============ boot ============ */
 function boot(){ initReveal(); initScroll(); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+
+/* ===== LIVING / LIVE EDITION · pill popover + bookmark link copy (2026-12-26) ===== */
+(function(){
+  var root = document.getElementById('ciLv');
+  if (!root) return;
+  var btn = document.getElementById('ciLvBtn');
+  var pop = document.getElementById('ciLvPop');
+  var copy = document.getElementById('ciLvCopy');
+  var fb = document.getElementById('ciLvFb');
+  if (!btn || !pop) return;
+  var timer = null;
+  function setOpen(open){
+    pop.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(pop.hidden);
+  });
+  document.addEventListener('click', function(e){
+    if (pop.hidden) return;
+    if (root.contains(e.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if ((e.key === 'Escape' || e.key === 'Esc') && !pop.hidden){ setOpen(false); if (btn.focus) btn.focus(); }
+  });
+  function cleanUrl(){
+    return location.origin + location.pathname;
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function markCopied(ok){
+    if (copy) copy.classList.toggle('is-copied', !!ok);
+    if (fb) fb.textContent = ok ? (document.documentElement.lang === 'en' ? 'Copied' : '복사됨') : '';
+    if (timer) clearTimeout(timer);
+    if (ok) timer = setTimeout(function(){
+      if (copy) copy.classList.remove('is-copied');
+      if (fb) fb.textContent = '';
+    }, 2600);
+  }
+  if (copy) copy.addEventListener('click', function(e){
+    e.stopPropagation();
+    var url = cleanUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ markCopied(true); }, function(){ markCopied(legacyCopy(url)); });
+    } else {
+      markCopied(legacyCopy(url));
+    }
+  });
 })();
 </script>
 </body>
