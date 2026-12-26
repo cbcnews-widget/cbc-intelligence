@@ -150,7 +150,7 @@
   }
   .live .dot{width:7px;height:7px;border-radius:50%;background:#7DE0A3;box-shadow:0 0 0 0 rgba(125,224,163,.7);animation:pulse 2.2s ease-out infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,224,163,.6)}70%{box-shadow:0 0 0 9px rgba(125,224,163,0)}100%{box-shadow:0 0 0 0 rgba(125,224,163,0)}}
-  .live .live-date{color:rgba(230,199,117,.72);letter-spacing:.06em}
+  .live .live-date{color:rgba(230,199,117,.72);letter-spacing:.06em;white-space:nowrap}
   .live .live-car{font-size:9px;opacity:.7}
   .chapter{
     margin:clamp(12px,2vh,20px) 0 clamp(10px,1.8vh,18px);color:#9FB0C6;font-size:clamp(10.5px,.9vw,12.5px);letter-spacing:.42em;text-indent:.42em;
@@ -564,7 +564,7 @@
     .ey-line{width:16px}
     .chapter{letter-spacing:.28em;text-indent:.28em;font-size:9.5px}
     .lead{font-size:12px}
-    .live{font-size:10px;padding:6px 11px;gap:6px}
+    .live{font-size:10px;padding:6px 11px;gap:6px;flex-wrap:wrap;justify-content:center;row-gap:2px}
     .duel{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     .dcard{padding:11px 11px 9px;border-radius:13px}
     .dl{min-height:3.1em;letter-spacing:.06em}
