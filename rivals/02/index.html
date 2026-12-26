@@ -8,6 +8,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#04070C">
 <meta name="color-scheme" content="dark">
+<script>/* 표지 VS 오프닝 — 첫 진입 딱 1회(약 1.2초)만 · prefers-reduced-motion 존중 · 무한 반복 없음 */
+(function(){try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('vs-play');setTimeout(function(){document.documentElement.classList.remove('vs-play');},1200);}}catch(e){}})();
+</script>
 <meta property="og:title" content="현대차 vs 테슬라 — 미래차 패권 전쟁 | CBC INTELLIGENCE">
 <meta property="og:description" content="판매는 현대차가 두 배 반, 시가총액은 테슬라가 서른두 배. 두 회사의 숫자와 공식을 모두 따라간 장문 인터랙티브 리포트.">
 <meta property="og:type" content="article">
@@ -557,6 +560,210 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
 }
 
 </style>
+<style id="ci-gold-1227">
+/* ==========================================================================
+   CBC INTELLIGENCE · rivals/02 최종 황금 패키지 (2026-12-27 KST)
+   rivals/01 표준 금형(MASTER_MOLD_STANDARD) 100% 동일 규격 — ① 표지 VS ② [ Easy | ▶ aha ]
+   ③ Aha 시네마 극장(기어 0.15/0.25/0.5/1 · 기본 0.25x) ④ Aha 용어 주석 ⑤ 경계 캡슐 ⑥ AHA INDEX
+   ========================================================================== */
+:root{--gold:#E6C775;--gold2:#F4E6BB;--cyan:#7FD6F5}
+
+/* ---------- ① 표지 VS ---------- */
+.hero h1.vs-h1{font-size:clamp(40px,7vw,88px);line-height:1.04}
+.vs-title{position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;column-gap:.28em;row-gap:0;white-space:nowrap}
+.vs-word{position:relative;display:inline-block;flex:0 0 auto;white-space:nowrap}
+.vs-c{position:relative;display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;padding:0;font-style:italic;font-weight:700;font-size:.62em;line-height:1;letter-spacing:0;color:var(--gold);text-shadow:0 0 22px rgba(230,199,117,.45)}
+.vs-word-vs{position:relative;z-index:2;display:inline-block}
+.vs-spark{position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,rgba(255,255,255,.92) 20%,rgba(244,230,187,.5) 44%,rgba(230,199,117,0) 70%);opacity:0;pointer-events:none;z-index:1}
+.vs-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vs-beam{position:absolute;left:0;top:50%;width:56%;height:.14em;margin-top:-.07em;border-radius:99px;opacity:0;filter:blur(1.5px)}
+.vs-beam-l{background:linear-gradient(90deg,rgba(233,166,60,0) 0%,rgba(233,166,60,.9) 32%,#FFF6D8 54%,rgba(233,166,60,.9) 76%,rgba(233,166,60,0) 100%);box-shadow:0 0 26px rgba(233,166,60,.85)}
+.vs-beam-r{background:linear-gradient(90deg,rgba(70,185,238,0) 0%,rgba(70,185,238,.9) 32%,#FFFFFF 54%,rgba(70,185,238,.9) 76%,rgba(70,185,238,0) 100%);box-shadow:0 0 26px rgba(70,185,238,.85)}
+@keyframes vsTypeL{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vsTypeR{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vsBeamL{0%{opacity:0;transform:translateX(-128%) rotate(-7deg)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateX(102%) rotate(-7deg)}}
+@keyframes vsBeamR{0%{opacity:0;transform:translateX(102%) rotate(7deg)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateX(-128%) rotate(7deg)}}
+@keyframes vsImpact{0%{opacity:0;transform:scale(2.6) rotate(-7deg);filter:brightness(4) drop-shadow(0 0 18px #FFFFFF)}28%{opacity:1;transform:scale(.86) rotate(0deg);filter:brightness(2.6) drop-shadow(0 0 22px rgba(255,255,255,.9))}52%{transform:scale(1.12)}74%{transform:scale(.97)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes vsSpark{0%{opacity:0;transform:scale(.2)}14%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+html.vs-play .vs-l .vs-t{animation:vsTypeL .34s steps(4,end) .08s both}
+html.vs-play .vs-r .vs-t{animation:vsTypeR .40s steps(6,end) .12s both}
+html.vs-play .vs-beam-l{animation:vsBeamL .48s cubic-bezier(.5,0,.3,1) both}
+html.vs-play .vs-beam-r{animation:vsBeamR .48s cubic-bezier(.5,0,.3,1) both}
+html.vs-play .vs-c .vs-word-vs{animation:vsImpact .62s cubic-bezier(.16,1,.3,1) .42s both}
+html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
+@media (prefers-reduced-motion:reduce){
+  html.vs-play .vs-l .vs-t,html.vs-play .vs-r .vs-t,html.vs-play .vs-beam-l,html.vs-play .vs-beam-r,html.vs-play .vs-c .vs-word-vs,html.vs-play .vs-spark{animation:none}
+  .vs-beam,.vs-spark{display:none}
+}
+
+/* 모바일(≤700px): 이름 길이와 무관하게 왕글씨 정중앙 3단 대칭 — 삼성전자 / ── VS ── / SK하이닉스 */
+@media (max-width:700px){
+  .hero h1.vs-h1{font-size:clamp(38px,11.5vw,56px);line-height:1.06;letter-spacing:-.01em}
+  .hero h1 .vs-title{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;column-gap:0;row-gap:0;white-space:normal;width:100%}
+  .hero h1 .vs-word{display:block;text-align:center}
+  .hero h1 .vs-c{align-self:center;justify-content:center;align-items:center;gap:.62em;margin:.2em 0 .18em;padding:0;font-size:.56em;line-height:1}
+  .hero h1 .vs-c::before,.hero h1 .vs-c::after{content:"";display:block;flex:0 0 auto;width:2.2em;height:1px;border-radius:1px;pointer-events:none}
+  .hero h1 .vs-c::before{background:linear-gradient(90deg,rgba(230,199,117,0),rgba(230,199,117,.95))}
+  .hero h1 .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
+}
+
+/* 긴 이름용 폴백(.vs-long) — body 또는 .vs-title 에 클래스 하나로 정중앙 3단 대칭 */
+.vs-title.vs-long, body.vs-long .vs-title{flex-direction:column !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:center !important;text-align:center !important;column-gap:0 !important;row-gap:0 !important;white-space:normal !important}
+.hero h1 .vs-title.vs-long{font-size:clamp(28px,5vw,64px) !important;line-height:1.1 !important;letter-spacing:-.01em !important}
+.vs-title.vs-long .vs-word{display:block;text-align:center}
+.vs-title.vs-long .vs-c{align-self:center !important;justify-content:center !important;align-items:center !important;gap:.62em;margin:.22em 0 .2em !important;padding:0 !important;font-size:.56em;line-height:1}
+.vs-title.vs-long .vs-c::before,.vs-title.vs-long .vs-c::after{content:"";display:block;flex:0 0 auto;width:2.2em;height:1px;border-radius:1px;pointer-events:none}
+.vs-title.vs-long .vs-c::before{background:linear-gradient(90deg,rgba(230,199,117,0),rgba(230,199,117,.95))}
+.vs-title.vs-long .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
+
+
+
+/* ---------- rivals/02 표지 색 — 현대차(주황) vs 테슬라(하늘) ---------- */
+.hero h1.vs-h1 .vs-l .vs-t{color:var(--hy)}
+.hero h1.vs-h1 .vs-r .vs-t{color:var(--ts)}
+
+/* 2026-12-27 ❤️BOSS — 표지 [ Easy | ▶ aha ] 도 경계 캡슐과 같은 ──── [ Easy | ▶ aha ] ──── 정중앙(모바일·PC 공통) */
+.cover-cta{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:clamp(16px,2.6vh,26px)}
+.cover-cta-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
+/* ---------- ③ [ Easy | ▶ aha ] 3D 입체 화이트 슬림 가로 캡슐 (2026-12-26 23:44 ❤️BOSS 최종 합격 · 모바일·PC 100% 동일 1종) + 극장 ---------- */
+/* 148×34px 내외 · border-radius 999px · #343a48 1.5px 테두리 · 흰 그라디언트 · 하단 3D 베벨 · :active translateY(2px) */
+.aha-easy{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
+  height:34px;padding:0 20px 0 21px;border-radius:999px;cursor:pointer;
+  border:1.5px solid #343a48;background:linear-gradient(180deg,#ffffff 0%,#eef1f6 100%);color:#12141a;
+  font-family:var(--sans);line-height:1;letter-spacing:0;
+  box-shadow:0 3px 0 #a2aab8,0 4px 0 #343a48,0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,box-shadow .1s ease}
+.aha-easy:hover{background:linear-gradient(180deg,#ffffff 0%,#f4f6fa 100%)}
+.aha-easy:active{transform:translateY(2px);box-shadow:0 1px 0 #a2aab8,0 2px 0 #343a48,0 3px 6px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.9)}
+.aha-easy:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.aha-easy .aha-easy-l{font-size:13.5px;font-weight:500;color:#444c5c;letter-spacing:.01em;line-height:1}
+.aha-easy .aha-easy-sep{flex:0 0 auto;width:1px;height:16px;background:#ccd2de;margin:0 2px}
+.aha-easy .aha-easy-play{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff5a5f 0%,#ee343a 42%,#b0141c 100%);color:#FFFFFF;font-size:7px;line-height:1;padding-left:1px;
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.3)}
+.aha-easy .aha-easy-w{font-size:17.5px;font-weight:800;color:#12141a;letter-spacing:.01em;line-height:.86}
+
+.lg-th{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(4,6,11,.975);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease}
+.lg-th.is-open{opacity:1;visibility:visible}
+.lg-th-in{display:flex;flex-direction:column;width:100%;height:100%;max-width:1120px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 14px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.lg-th-top{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:42px}
+.lg-th-kind{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-th-count{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-th-x{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+.lg-th-x:hover{background:rgba(230,199,117,.16)}
+.lg-th-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:2px 0 8px;overflow:hidden}
+.lg-th-fig{position:relative;margin:0;width:100%;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#0B1220;border:1px solid rgba(255,255,255,.07);aspect-ratio:16/10}
+.lg-th-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.lg-th-txt{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;overflow:hidden}
+.lg-th-yr{align-self:flex-start;display:inline-flex;align-items:center;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#0A0F18;background:linear-gradient(90deg,#F4E6BB,#D9B45F);padding:5px 11px;border-radius:999px}
+.lg-th-line{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(18.5px,4.9vw,27px);line-height:1.46;color:var(--ink2);word-break:keep-all;overflow-wrap:break-word}
+.lg-th-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lg-th-num b{font-family:var(--serif);font-size:clamp(33px,8.2vw,50px);line-height:1.05;color:var(--gold);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lg-th-num span{font-size:13px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.lg-th-num.is-term b{font-size:clamp(27px,6.4vw,44px);line-height:1.14;letter-spacing:-.01em}
+.lg-th-cap{margin:0;font-size:14.5px;line-height:1.68;color:#C9D1DF;word-break:keep-all}
+.lg-th-hint{margin:2px 0 0;font-size:10.5px;letter-spacing:.04em;color:var(--dim)}
+/* 키보드 단축키 안내는 PC에서만 — 모바일(좁은 화면·터치)에서는 완전 숨김 */
+@media(max-width:720px),(hover:none) and (pointer:coarse){.lg-th-hint{display:none}}
+.lg-th-prog{flex:0 0 auto;height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.lg-th-prog i{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold2),var(--gold));will-change:transform}
+.lg-th-ctrl{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding-top:12px}
+.lg-th-btn{min-width:48px;height:48px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.lg-th-btn:hover{background:rgba(230,199,117,.15)}
+.lg-th-btn.is-main{min-width:66px;border-color:transparent;background:var(--gold);color:#0A0F18}
+.lg-th-btn.is-speed{min-width:58px;font-variant-numeric:tabular-nums}
+.lg-th-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(min-width:760px){
+  .lg-th-in{padding:16px 28px 18px}
+  .lg-th-top{height:46px}
+  .lg-th-stage{flex-direction:row;align-items:center;justify-content:center;gap:30px}
+  .lg-th-fig{flex:1.28;aspect-ratio:16/9}
+  .lg-th-txt{flex:1;gap:11px}
+  .lg-th-line{font-size:clamp(22px,2.2vw,29px)}
+}
+@media(max-height:640px) and (max-width:759px){
+  .lg-th-fig{aspect-ratio:16/9;max-height:36vh}
+  .lg-th-line{font-size:clamp(17px,4.4vw,22px)}
+  .lg-th-num b{font-size:clamp(28px,7vw,40px)}
+}
+
+/* ---------- ④ 아하 용어 주석 ---------- */
+.aha-t{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;
+  cursor:pointer;text-decoration:underline dotted rgba(230,199,117,.72);text-decoration-thickness:1.5px;text-underline-offset:.26em;text-decoration-skip-ink:none;
+  border-radius:3px;-webkit-tap-highlight-color:transparent}
+.aha-t:hover{color:var(--gold2);text-decoration-color:var(--gold2)}
+.aha-t:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.aha-t.is-open{background:rgba(230,199,117,.16);color:var(--gold2)}
+.aha-back{position:fixed;inset:0;z-index:1190;background:rgba(3,5,10,.55);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.aha-back.is-open{opacity:1;visibility:visible}
+.aha-pop{position:fixed;z-index:1200;width:min(366px,calc(100vw - 24px));padding:13px 15px 15px;border-radius:14px;
+  border:1px solid rgba(230,199,117,.48);
+  background:linear-gradient(180deg,rgba(19,30,52,.99),rgba(9,15,28,.99));
+  box-shadow:0 22px 60px rgba(0,0,0,.62),inset 0 0 0 1px rgba(230,199,117,.07),0 0 26px rgba(230,199,117,.10);
+  color:var(--ink);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease;outline:none}
+.aha-pop.is-open{opacity:1;visibility:visible;transform:none}
+.aha-pop-top{display:flex;align-items:center;gap:9px}
+.aha-pop-k{margin:0;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--gold);line-height:1.2}
+.aha-pop-term{font-size:11.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(230,199,117,.35);border-radius:999px;padding:2px 8px;letter-spacing:.02em;white-space:nowrap}
+.aha-pop-x{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+.aha-pop-x:hover{background:rgba(230,199,117,.16)}
+.aha-pop-x:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.aha-pop-d{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:#DDE3EC;word-break:keep-all;overflow-wrap:break-word}
+.aha-pop-go{margin:11px 0 0;width:100%;height:40px;border-radius:10px;border:1px solid rgba(230,199,117,.5);background:rgba(230,199,117,.14);color:var(--gold2);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer}
+.aha-pop-go:hover{background:rgba(230,199,117,.24)}
+.aha-pop-go:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+body.aha-lock{overflow:hidden}
+body.lg-lock{overflow:hidden}
+/* 모바일·터치: 하단 슬림 시트 */
+@media (max-width:720px),(hover:none) and (pointer:coarse){
+  body.aha-lock{overflow:hidden}
+  .aha-pop{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;max-width:none;
+    border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;
+    padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 16px);
+    transform:translateY(102%);opacity:1;visibility:hidden;transition:transform .26s cubic-bezier(.2,.7,.2,1),visibility .26s ease}
+  .aha-pop.is-open{transform:none;visibility:visible}
+  .aha-pop::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:rgba(230,199,117,.35);margin:0 auto 10px}
+}
+
+/* 각 장(챕터) 경계 정중앙 — ──── [ Easy | ▶ aha ] ──── (2026-12-26 23:44 ❤️BOSS 최종 종결: 세로 책갈피·PC 우측 레일 완전 제거 · 모바일·PC 동일) */
+.aha-bd{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:1180px;margin:0 auto;
+  padding:clamp(6px,1.2vw,14px) clamp(22px,4vw,48px);box-sizing:border-box}
+.aha-bd-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
+body.lang-other .aha-bd,body.aha-ko-off .aha-bd{display:none !important}
+
+/* ---------- ⑥ [ Easy | ▶ aha ] 총정리 모아보기 (AHA INDEX) — 2026-12-27 ❤️BOSS 최종 봉인 ---------- */
+html[lang="en"] .aha-idx{display:none !important}
+.aha-idx .wrap{padding-left:clamp(10px,2.5vw,48px);padding-right:clamp(10px,2.5vw,48px)}
+.aha-idx-in{position:relative;max-width:880px;margin:0 auto;padding:clamp(22px,2.6vw,30px) clamp(10px,2.4vw,26px) clamp(22px,2.8vw,32px);border-radius:22px;border:1px solid #222D44;background:linear-gradient(180deg,#101724 0%,#0B1220 100%);box-shadow:0 30px 80px rgba(0,0,0,.42)}
+.aha-idx-h{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.aha-idx .aha-bd{padding:0;max-width:none}
+.aha-idx-sub{margin:clamp(12px,1.5vw,16px) 0 0;text-align:center;font-size:clamp(12px,1vw,13px);line-height:1.5;letter-spacing:.01em;color:#98A8C2}
+.aha-idx-sub b{font-weight:600;letter-spacing:.18em;color:#C9D3E4}
+.aha-idx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:clamp(16px,2.2vw,24px) 0 0;padding:0;list-style:none}
+.aha-idx-li{min-width:0;display:flex}
+.aha-idx-it{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);width:100%;padding:clamp(10px,1.1vw,14px) clamp(14px,1.5vw,20px) clamp(10px,1.1vw,14px) clamp(13px,1.4vw,18px);border-radius:12px;border:1px solid #2B3649;background:#161F30;color:inherit;text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.aha-idx-it:hover{border-color:rgba(230,199,117,.55);background:#1B263C}
+.aha-idx-it:active{transform:translateY(1px)}
+.aha-idx-it:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.aha-idx-no{flex:0 0 auto;min-width:29px;font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.35vw,19px);line-height:1;letter-spacing:.02em;color:#D9B45F;font-variant-numeric:tabular-nums}
+.aha-idx-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.aha-idx-t{font-size:clamp(15.5px,1.3vw,17.5px);font-weight:700;line-height:1.3;letter-spacing:-.005em;color:#F2F6FC;word-break:keep-all}
+.aha-idx-d{font-size:clamp(12px,.98vw,13.5px);line-height:1.45;color:#98A8C2;word-break:keep-all}
+.aha-idx-p{flex:0 0 auto;font-size:clamp(13px,1.05vw,15px);line-height:1;color:#E8373C}
+.aha-idx-it:hover .aha-idx-p{color:#FF5257}
+.aha-idx-foot{display:flex;justify-content:center;margin-top:clamp(18px,2.2vw,26px)}
+.aha-idx-all{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:clamp(42px,3.4vw,46px);padding:0 clamp(20px,2.4vw,30px);border-radius:999px;border:1px solid rgba(217,180,95,.85);background:rgba(230,199,117,.07);color:#EAD08E;font-family:var(--sans);font-size:clamp(13.5px,1.05vw,14.5px);font-weight:700;letter-spacing:.02em;line-height:1;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.aha-idx-all:hover{background:rgba(230,199,117,.15);border-color:var(--gold);color:var(--gold2)}
+.aha-idx-all:active{transform:translateY(1px)}
+.aha-idx-all:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.aha-idx-all i{font-style:normal;font-size:.78em;color:#E6C775}
+@media (max-width:700px){
+  .aha-idx-list{grid-template-columns:1fr;gap:8px}
+  .aha-idx-in{border-radius:18px}
+}
+
+
+</style>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -588,7 +795,7 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
       <span class="ci-lv-ed">현대차 vs 테슬라</span>
     </div>
     <dl class="ci-lv-dl">
-      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-26<span class="ci-lv-ver">v2.0</span></dd></div>
+      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.1</span></dd></div>
       <div><dt>업데이트 주기</dt><dd>새 1차 공시·분기 실적·판결문 발표 시 업데이트</dd></div>
       <div><dt>다음 점검 예정</dt><dd>2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</dd></div>
     </dl>
@@ -609,13 +816,22 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
   </div>
   <div class="hero-in">
     <p class="hero-eyebrow"><span class="rule"></span>THE RIVALRIES · NO. 02 · CBC INTELLIGENCE<span class="rule" style="transform:scaleX(-1)"></span></p>
-    <h1><span class="h-a">현대차</span> <span class="h-vs">vs</span> <span class="h-b">테슬라</span></h1>
+    <h1 class="hero-h1 vs-h1">
+      <span class="vs-title">
+        <span class="vs-word vs-l"><span class="vs-t">현대차</span></span>
+        <span class="vs-c"><span class="vs-spark" aria-hidden="true"></span><span class="vs-word-vs">VS</span></span>
+        <span class="vs-word vs-r"><span class="vs-t">테슬라</span></span>
+        <span class="vs-fx" aria-hidden="true"><i class="vs-beam vs-beam-l"></i><i class="vs-beam vs-beam-r"></i></span>
+      </span>
+    </h1>
     <p class="hero-sub">전기차·자율주행·로봇, 미래차 패권 전쟁</p>
     <p class="hero-lead">한쪽은 1967년 엔진 한 대 없이 출발해 2025년 413만 대를 판 완성차 회사다. 다른 쪽은 2003년 전기차만 만들겠다고 선언해 시가총액 2,100조 원대에 오른 회사다. 판매량은 현대차가 두 배 반, 시가총액은 테슬라가 서른두 배다. 이 리포트는 1차 공시와 공식 발표, 규제기관의 기록만으로 두 회사의 갈림길을 처음부터 끝까지 따라간다.</p>
-    <div class="hero-meta">
-      <span class="hero-chip">● LIVE · 기준 <b>2026-12-26 18:00 KST</b></span>
-      <span>장문 인터랙티브 리포트</span>
-      <span>챕터 8 · 인터랙티브 16 · 1차 출처 109 · 자체 비주얼 12</span>
+    <!-- 2026-12-27 ❤️BOSS 표준 금형: 표지 중복 안내 줄(● LIVE · 기준 …) 삭제 — 상단 헤더 ● LIVING 배지로 일원화.
+         첫 단추는 모바일·PC 정중앙 오차 0px — ──── [ Easy | ▶ aha ] ──── (rivals/01 표준과 100% 동일) -->
+    <div class="cover-cta">
+      <i class="cover-cta-l" aria-hidden="true"></i>
+      <button type="button" class="aha-easy aha-easy--cover" data-lg-recap="gold06" aria-haspopup="dialog" aria-label="Aha — 6막 핵심 요약 재생"><span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span></button>
+      <i class="cover-cta-l" aria-hidden="true"></i>
     </div>
   </div>
   <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
@@ -1345,6 +1561,68 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
     <figcaption><span>새벽 고속도로 휴게소의 충전기 줄과 한 대의 SUV. 충전 인프라의 밀도가 전기차 시장의 다음 한 칸을 가른다.</span><b>CBC INTELLIGENCE 자체 제작 일러스트레이션</b></figcaption>
   </div>
 
+<!-- ============ AHA INDEX · [ Easy | ▶ aha ] 총정리 모아보기 (2026-12-27 ❤️BOSS 최종 봉인) ============ -->
+<section class="ch aha-idx" id="ahaIndex" aria-labelledby="ahaIdxH">
+  <div class="wrap">
+    <div class="aha-idx-in">
+      <h2 class="aha-idx-h" id="ahaIdxH">Easy | ▶ aha 총정리 모아보기 &mdash; 전 장 핵심 용어 14개</h2>
+      <div class="aha-bd aha-idx-bd">
+        <i class="aha-bd-l" aria-hidden="true"></i>
+        <button type="button" class="aha-easy" id="ahaIdxTop" aria-haspopup="dialog" aria-expanded="false" aria-label="Aha — 총정리 모아보기 · 핵심 용어 14개 연속 극장 열기" title="Aha · 총정리 14개 연속 보기"><span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span></button>
+        <i class="aha-bd-l" aria-hidden="true"></i>
+      </div>
+      <p class="aha-idx-sub"><b>ALL CHAPTERS</b> · 핵심 용어 한 방에 다시 보기</p>
+      <ol class="aha-idx-list" id="ahaIdxList">
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="op" aria-haspopup="dialog" aria-label="01 영업이익 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">01</span><span class="aha-idx-tx"><span class="aha-idx-t">영업이익</span><span class="aha-idx-d">본업으로 벌어 남긴 몫, 회사의 체력표</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="mcap" aria-haspopup="dialog" aria-label="02 시가총액 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">02</span><span class="aha-idx-tx"><span class="aha-idx-t">시가총액</span><span class="aha-idx-d">주식시장이 매긴 회사 전체의 가격표</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="robotaxi" aria-haspopup="dialog" aria-label="03 로보택시 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">03</span><span class="aha-idx-tx"><span class="aha-idx-t">로보택시</span><span class="aha-idx-d">운전자 없이 승객을 태워 요금을 받는 차</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="humanoid" aria-haspopup="dialog" aria-label="04 휴머노이드 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">04</span><span class="aha-idx-tx"><span class="aha-idx-t">휴머노이드</span><span class="aha-idx-d">사람의 몸을 본뜬 공장 일꾼 로봇</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="egmp" aria-haspopup="dialog" aria-label="05 E-GMP — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">05</span><span class="aha-idx-tx"><span class="aha-idx-t">E-GMP</span><span class="aha-idx-d">배터리·모터를 바닥에 깐 전용 뼈대</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="v800" aria-haspopup="dialog" aria-label="06 800V — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">06</span><span class="aha-idx-tx"><span class="aha-idx-t">800V</span><span class="aha-idx-d">전압을 두 배로 올려 충전을 빠르게</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="hybrid" aria-haspopup="dialog" aria-label="07 하이브리드 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">07</span><span class="aha-idx-tx"><span class="aha-idx-t">하이브리드</span><span class="aha-idx-d">엔진과 모터를 함께 쓰는 절충형 구동계</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="sdv" aria-haspopup="dialog" aria-label="08 SDV — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">08</span><span class="aha-idx-tx"><span class="aha-idx-t">SDV</span><span class="aha-idx-d">소프트웨어가 차를 정의하는 자동차</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="b4680" aria-haspopup="dialog" aria-label="09 4680 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">09</span><span class="aha-idx-tx"><span class="aha-idx-t">4680</span><span class="aha-idx-d">지름 46mm·높이 80mm의 원통형 셀</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="structpack" aria-haspopup="dialog" aria-label="10 구조적 팩 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">10</span><span class="aha-idx-tx"><span class="aha-idx-t">구조적 팩</span><span class="aha-idx-d">팩을 그대로 차의 바닥으로 쓰는 설계</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="lfp" aria-haspopup="dialog" aria-label="11 LFP — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">11</span><span class="aha-idx-tx"><span class="aha-idx-t">LFP</span><span class="aha-idx-d">값이 싸고 안전한 리튬·인산·철 배터리</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="fsd" aria-haspopup="dialog" aria-label="12 FSD — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">12</span><span class="aha-idx-tx"><span class="aha-idx-t">FSD</span><span class="aha-idx-d">감독이 필요한 테슬라의 2단계 보조장치</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="tariff" aria-haspopup="dialog" aria-label="13 관세 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">13</span><span class="aha-idx-tx"><span class="aha-idx-t">관세</span><span class="aha-idx-d">국경을 넘는 차에 붙는 세금, 원가의 변수</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="taxcredit" aria-haspopup="dialog" aria-label="14 세액공제 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">14</span><span class="aha-idx-tx"><span class="aha-idx-t">세액공제</span><span class="aha-idx-d">미국 전기차 구매자를 위한 7,500달러 혜택</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+      </ol>
+      <div class="aha-idx-foot">
+        <button type="button" class="aha-idx-all" id="ahaIdxAll" aria-haspopup="dialog"><i aria-hidden="true">▶</i> 1번부터 14번까지 연속 보기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
   <!-- INTERACTIVE 14 : checklist -->
   <section class="widget reveal" id="check">
     <div class="w-card">
@@ -1393,6 +1671,11 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
     <p class="ci-log-k"><i aria-hidden="true"></i>UPDATE LOG · 업데이트 기록</p>
     <h2 class="ci-log-h" id="ciLogH">이 리포트는 계속 자랍니다</h2>
     <ol class="ci-log-list">
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
+        <span class="ci-log-ver">v2.1</span>
+        <span class="ci-log-x">[ Easy | ▶ aha ] 표준 금형 적용 — 표지 정중앙 캡슐 · 챕터 경계 캡슐 6개 · Aha 시네마 극장(기어 0.15~1x) · AHA INDEX 핵심 용어 14개 · 표지 VS 모바일 3단 대칭</span>
+      </li>
       <li>
         <span class="ci-log-date"><time datetime="2026-12-26">2026-12-26</time></span>
         <span class="ci-log-ver">v2.0</span>
@@ -2427,6 +2710,559 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     }
   });
 })();
+</script>
+<script type="application/json" data-lg-recap-data="gold06">
+[
+ {
+  "yr": "1967",
+  "line": "1967년 12월 29일 울산. 엔진도, 도면도 없이 현대자동차가 설립등기를 마쳤다.",
+  "num": "1967",
+  "lab": "현대자동차 설립 · 울산",
+  "img": "assets/ulsan_1967.jpg",
+  "alt": "울산의 첫 공장을 떠올리게 하는 장면 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2003",
+  "line": "2003년 7월 캘리포니아 샌카를로스. ‘내연기관 차는 만들지 않는다’는 전제로 테슬라 모터스가 출발했다.",
+  "num": "2003",
+  "lab": "테슬라 모터스 설립 · 샌카를로스",
+  "img": "assets/garage_2003.jpg",
+  "alt": "실리콘밸리 차고의 2003년 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2020.12",
+  "line": "2020년 12월 현대차가 전기차 전용 플랫폼 E-GMP를 공개하고, 이듬해 2월 아이오닉 5를 내보냈다.",
+  "num": "800V",
+  "lab": "E-GMP 공개 · 10%→80% 18분",
+  "img": "assets/pack_macro.jpg",
+  "alt": "원통형 셀과 파우치형 셀, 구리 부스바와 냉각 리본 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2022",
+  "line": "2022년 테슬라 영업이익은 환산 19.1조 원. 현대차(9.82조 원)를 처음으로 넘어섰다.",
+  "num": "19.1조",
+  "lab": "테슬라 2022년 영업이익 (현대차 9.82조 원)",
+  "img": "assets/assembly_line.jpg",
+  "alt": "차체 프레임을 용접하는 로봇 팔들 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2026.09",
+  "line": "2026년 9월 3일 오스틴. 운전대와 페달이 없는 사이버캡이 테슬라 로보택시에 투입됐다.",
+  "num": "200만 마일",
+  "lab": "무인 로보택시 누적 주행 (2026년 3분기)",
+  "img": "assets/robotaxi_night.jpg",
+  "alt": "밤의 강변 고가도로를 달리는 자율주행 차체 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2026.12",
+  "line": "2026년 12월 24일 종가. 현대차 66.4조 원, 테슬라 2,177.7조 원 — 시가총액 격차는 32.8배다.",
+  "num": "32.8배",
+  "lab": "시가총액 격차 · 66.4조 vs 2,177.7조",
+  "img": "assets/hero_road.jpg",
+  "alt": "고속도로 위를 달리는 자동차 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ }
+]
+</script>
+<script type="application/json" id="ciAhaData">
+{
+ "terms": [
+  {
+   "k": "op",
+   "t": "영업이익",
+   "re": "영업이익",
+   "d": "매출에서 원가와 판매비·관리비를 빼고 회사에 실제로 남는 몫입니다. 같은 매출이라도 무엇을 얼마에 팔았는지에 따라 남는 돈이 달라지므로, 기업의 체력은 매출 규모보다 이 숫자에서 드러납니다. 2025 회계연도 영업이익은 현대차 11.47조 원, 테슬라 $43.55억(환산 6.10조 원)이었고, 2026년 3분기에는 현대차 2.68조 원(+5.5%), 테슬라 $7.18억(−56%)로 갈렸습니다."
+  },
+  {
+   "k": "mcap",
+   "t": "시가총액",
+   "re": "시가총액",
+   "d": "주식 수에 그날의 주가를 곱한 값으로, 시장이 매긴 회사 전체의 몸값입니다. 이익이 아니라 앞으로의 기대를 먼저 반영하기 때문에 이익의 판과 몸값의 판이 어긋날 수 있습니다. 2026년 12월 24일 종가 기준 현대차 66.4조 원, 테슬라 2,177.7조 원으로 격차는 32.8배입니다."
+  },
+  {
+   "k": "robotaxi",
+   "t": "로보택시",
+   "re": "로보택시",
+   "d": "운전대를 잡은 사람 없이 승객을 실어 나르고 요금을 받는 자율주행 운송 서비스입니다. 차를 파는 사업과 달리 승차 한 건마다 매출이 쌓이는 구조여서, 소프트웨어와 규제 기록이 함께 성적표가 됩니다. 테슬라는 2025년 6월 22일 오스틴에서 시작해 2026년 9월 3일 사이버캡을 투입했고 8개 도시에서 운행 중이며, 웨이모는 15개 도시에서 차량 7,000대 이상을 운행하고, 모셔널은 2026년 12월 2일 라스베이거스에서 우버 호출 무인 운행을 시작했습니다."
+  },
+  {
+   "k": "humanoid",
+   "t": "휴머노이드",
+   "re": "휴머노이드",
+   "d": "사람의 몸을 본떠 만든 로봇으로, 공장의 반복 작업부터 사람의 자리를 대신하도록 설계됩니다. 첫 일터는 작업 순서와 환경이 통제된 자동차 공장이며, 작업 완료율과 사람의 개입률이 상용화의 잣대가 됩니다. 보스턴 다이내믹스 아틀라스는 2026년 12월 16일 실증에서 부품 배열 완료율 98%·개입률 9.5%를 기록했고, 테슬라는 2026년 10월 프리몬트에서 옵티머스 첫 생산 품질 로봇을 만들기 시작해 2027년 4분기 대량생산을 목표로 제시했습니다."
+  },
+  {
+   "k": "egmp",
+   "t": "E-GMP",
+   "re": "E-GMP",
+   "d": "바닥에 배터리를 평평하게 깔고 그 위에 차체를 얹는 전기차 전용 플랫폼입니다. 한 번 만든 뼈대 위에 소형부터 대형 SUV까지 올려 개발 비용을 나누는 것이 핵심이며, 800V 초고압 충전이 기본입니다. 현대차는 2020년 12월 E-GMP를 공개하고 이듬해 2월 아이오닉 5를 내보냈고, 10%에서 80%까지 18분이면 채웁니다. 다음 세대는 80개 이상의 공통 모듈을 표준화한 IMA입니다."
+  },
+  {
+   "k": "v800",
+   "t": "800V",
+   "re": "800V",
+   "d": "전압을 두 배로 올리면 같은 전력에서 전류가 절반으로 줄어, 케이블이 덜 달아오르고 충전을 더 빠르게 할 수 있습니다. 다만 800V를 감당할 전력 반도체와 모터, 충전기 인프라가 함께 갖춰져야 양산이 됩니다. 현대차는 E-GMP에 800V를 먼저 넣어 10%에서 80%까지 18분에 채웠고, 테슬라는 400V 기반의 오랜 설계를 중심으로 가면서 신형 제품에서 전기 구조를 다시 설계해 왔습니다."
+  },
+  {
+   "k": "hybrid",
+   "t": "하이브리드",
+   "re": "하이브리드",
+   "d": "엔진과 모터를 함께 써서 배터리를 덜 쓰면서도 연비를 끌어올리는 차입니다. 전기차 전환이 길어질수록 판매 구성에서 이 비중이 곧 이익률을 떠받치는 버팀목이 됩니다. 2026년 3분기 현대차의 하이브리드 판매 비중은 18.2%로 올라, 판매량이 11.3% 줄었는데도 영업이익은 5.5% 늘었습니다."
+  },
+  {
+   "k": "sdv",
+   "t": "SDV",
+   "re": "SDV",
+   "d": "Software Defined Vehicle, 즉 소프트웨어가 차의 기능과 성능을 정의하는 자동차입니다. 하드웨어를 판 뒤에도 무선 업데이트(OTA)로 기능을 갱신하고, 필요하면 구독료로 파는 사업 모델이 됩니다. 현대차는 2026년부터 안드로이드 오토모티브 기반 Pleos Connect와 ccNC, 무선 업데이트로 갱신되는 HDA2를 올렸고, 테슬라는 FSD 활성 구독자 110만 명(2025년 말)을 확보했습니다."
+  },
+  {
+   "k": "b4680",
+   "t": "4680",
+   "re": "4680",
+   "d": "지름 46mm, 높이 80mm로 셀 하나를 키운 원통형 배터리입니다. 셀을 키우면 같은 에너지를 담는 셀 개수와 배선·용접점이 줄어 원가를 낮출 수 있습니다. 테슬라는 2020년 배터리 데이에서 4680을 공개했고, 2026년 3분기 기준 텍사스 4680 라인은 연 40GWh 이상이며 베를린 라인은 건설 단계입니다."
+  },
+  {
+   "k": "structpack",
+   "t": "구조적 팩",
+   "re": "구조적 팩",
+   "d": "배터리 팩을 별도 부품으로 얹지 않고, 셀을 채운 팩 자체를 바닥 시트로 쓰는 구조입니다. 팩이 곧 차대가 되면서 부품 수가 줄고 충돌 안전 설계의 무게가 달라집니다. 테슬라는 4680 셀에 구조적 팩을 더해 셀·팩·차체를 하나로 합치는 길을 택했습니다."
+  },
+  {
+   "k": "lfp",
+   "t": "LFP",
+   "re": "LFP",
+   "d": "양극재에 리튬·인산·철을 쓰는 배터리로, 에너지 밀도는 낮지만 값이 싸고 화재 위험이 작습니다. 에너지 저장 장치와 보급형 전기차에 맞고, 니켈·코발트·망간(NCM)은 장거리 주행에 유리하지만 원재료 가격에 민감합니다. 테슬라는 모델 3·Y 일부 사양에 CATL LFP를 쓴 데 이어 2026년 네바다에서 만든 LFP 셀로 첫 메가팩을 출하했고, 네바다 LFP 생산능력은 7GWh입니다."
+  },
+  {
+   "k": "fsd",
+   "t": "FSD",
+   "re": "FSD",
+   "d": "카메라 영상으로 차를 제어하되 운전자가 계속 감독해야 하는 2단계 보조주행 소프트웨어입니다. 선불이나 월 구독으로 팔리고 무선 업데이트로 성능이 바뀌어, 차를 다시 팔지 않아도 반복 매출이 생깁니다. 활성 구독자는 2024년 말 80만 명에서 2025년 말 110만 명으로 38% 늘었고, 미 도로교통안전국(NHTSA)은 예비평가 PE24031을 2026년 3월 공학분석 EA26002로 격상했습니다."
+  },
+  {
+   "k": "tariff",
+   "t": "관세",
+   "re": "관세",
+   "d": "다른 나라에서 만든 물건이 국경을 넘을 때 부과되는 세금입니다. 같은 차라도 어디서 만들어 미국에 들여오느냐에 따라 원가가 달라져, 공장 입지와 판매 가격이 함께 흔들립니다. 2025년 봄 미국은 수입차에 25%의 추가 관세를 부과했고, 10월 29일 한미 정상회담에서 15%로 낮추기로 합의해 11월 1일자로 소급 적용됐습니다. 현대차는 2025년 2분기 8,280억 원, 3분기 1조 8,000억 원의 미국 관세 비용을 썼습니다.",
+   "scope": "#ch6 .narr"
+  },
+  {
+   "k": "taxcredit",
+   "t": "세액공제",
+   "re": "세액공제",
+   "d": "전기차를 사면 세금에서 빼 주던 미국의 구매 보조 제도로, 신차 기준 최대 7,500달러였습니다. 이 혜택이 끝나면 소비자가 체감하는 실구매가가 올라 전기차 수요가 흔들립니다. 2025년 9월 30일 제도가 끝난 첫 달인 10월, 미국 순수전기차(BEV) 판매 비중은 9월의 11.3%에서 5.9%로 떨어졌고 판매량은 전달보다 46.7% 줄었습니다."
+  }
+ ]
+}
+</script>
+<script>
+/* ============================================================================
+   CBC INTELLIGENCE · rivals/02 표준 금형 (2026-12-27 KST)
+   ③ ▶ Aha 시그니처 극장(기어 0.15/0.25/0.5/1 · 기본 0.25x)
+   ④ Aha 용어 주석(골드 점선 밑줄 → 다크 골드 팝오버 / 모바일 하단 슬림 시트)
+   ⑥ [ Easy | ▶ aha ] 경계 캡슐 + AHA INDEX 총정리 모아보기
+   외부 요청 0 · 의존성 0
+   ============================================================================ */
+(function () {
+  'use strict';
+  var D = document, W = window;
+  function $(s, c) { return (c || D).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  function parse(txt) { try { return JSON.parse(txt); } catch (e) { return null; } }
+
+  /* ---------- ③ ▶ Aha 극장 (순수 HTML/CSS/JS) ---------- */
+  var TH = (function () {
+    var el = null, r = {}, st = { items: [], i: 0, speed: 0.25, sp: 1, dur: 2500, playing: false, elapsed: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
+    /* 기어: 오름차순 [0.15, 0.25, 0.5, 1] · 기본 시작 = 0.25x(약 10초/컷)
+       버튼을 누를 때마다 0.25x → 0.5x → 1x → 0.15x → 0.25x 순환 (1.5x 없음) */
+    var SPEEDS = [0.15, 0.25, 0.5, 1];
+    var DEF_SP = 1;
+    function speedLabel(v) { return v + 'x'; }
+    function speedAria(v) { return '재생 속도 ' + v + '배 · 누르면 ' + SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length] + '배'; }
+
+    function build() {
+      el = D.createElement('div');
+      el.className = 'lg-th';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-hidden', 'true'); el.setAttribute('aria-label', '▶ Aha · 핵심 요약 재생기');
+      el.innerHTML =
+        '<div class="lg-th-in">' +
+          '<div class="lg-th-top"><span class="lg-th-kind" data-th-kind>▶ Aha</span><span class="lg-th-count" data-th-count></span>' +
+            '<button type="button" class="lg-th-x" data-th-close aria-label="닫기 (Esc)">✕</button></div>' +
+          '<div class="lg-th-stage">' +
+            '<figure class="lg-th-fig"><img data-th-img alt="" width="1344" height="756"></figure>' +
+            '<div class="lg-th-txt">' +
+              '<span class="lg-th-yr" data-th-yr></span>' +
+              '<p class="lg-th-line" data-th-line></p>' +
+              '<div class="lg-th-num" data-th-num><b data-th-b></b><span data-th-s></span></div>' +
+              '<p class="lg-th-cap" data-th-cap></p>' +
+              '<p class="lg-th-hint">← → 이동 · Space 일시정지 · Esc 닫기</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lg-th-prog"><i data-th-bar></i></div>' +
+          '<div class="lg-th-ctrl">' +
+            '<button type="button" class="lg-th-btn" data-th-prev aria-label="이전 화면">◀</button>' +
+            '<button type="button" class="lg-th-btn is-main" data-th-toggle aria-label="일시정지">⏸</button>' +
+            '<button type="button" class="lg-th-btn" data-th-next aria-label="다음 화면">▶</button>' +
+            '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="0.25" aria-label="재생 속도 0.25배 · 누르면 0.5배">0.25x</button>' +
+          '</div>' +
+        '</div>';
+      D.body.appendChild(el);
+      r.kind = $('[data-th-kind]', el); r.cnt = $('[data-th-count]', el); r.close = $('[data-th-close]', el);
+      r.img = $('[data-th-img]', el); r.yr = $('[data-th-yr]', el); r.line = $('[data-th-line]', el);
+      r.num = $('[data-th-num]', el); r.b = $('[data-th-b]', el); r.s = $('[data-th-s]', el);
+      r.cap = $('[data-th-cap]', el); r.bar = $('[data-th-bar]', el);
+      r.prev = $('[data-th-prev]', el); r.next = $('[data-th-next]', el);
+      r.toggle = $('[data-th-toggle]', el); r.speed = $('[data-th-speed]', el);
+
+      on(r.close, 'click', close);
+      on(r.prev, 'click', function () { go(-1); });
+      on(r.next, 'click', function () { go(1); });
+      on(r.toggle, 'click', toggle);
+      on(r.speed, 'click', function () {
+        st.sp = (st.sp + 1) % SPEEDS.length;
+        st.speed = SPEEDS[st.sp];
+        r.speed.textContent = speedLabel(st.speed);
+        r.speed.setAttribute('data-speed', String(st.speed));
+        r.speed.setAttribute('aria-label', speedAria(st.speed));
+      });
+      on(el, 'keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var f = $$('button', el), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && D.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && D.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+
+    function render() {
+      var it = st.items[st.i] || {};
+      r.img.src = it.img || ''; r.img.alt = it.alt || it.line || '';
+      r.yr.textContent = it.yr || ''; r.yr.hidden = !it.yr;
+      r.line.textContent = it.line || ''; r.line.hidden = !it.line;
+      if (it.num) { r.num.hidden = false; r.b.textContent = it.num; r.s.textContent = it.lab || ''; r.s.hidden = !it.lab; }
+      else r.num.hidden = true;
+      r.cap.textContent = it.cap || ''; r.cap.hidden = !it.cap;
+      r.cnt.textContent = (st.i + 1) + ' / ' + st.items.length;
+      r.bar.style.transform = 'scaleX(0)';
+    }
+
+    function loop(ts) {
+      if (!st.playing) return;
+      if (!st.last) st.last = ts;
+      st.elapsed += (ts - st.last) * st.speed; st.last = ts;
+      var p = st.elapsed / st.dur;
+      if (p >= 1) {
+        if (st.i < st.items.length - 1) { st.i++; st.elapsed = 0; st.last = ts; render(); }
+        else { st.elapsed = st.dur; r.bar.style.transform = 'scaleX(1)'; st.playing = false; st.finished = true; r.toggle.textContent = '↻'; r.toggle.setAttribute('aria-label', '처음부터 다시 보기'); return; }
+      } else r.bar.style.transform = 'scaleX(' + p + ')';
+      st.raf = W.requestAnimationFrame(loop);
+    }
+
+    function toggle() {
+      if (st.playing) {
+        st.playing = false; W.cancelAnimationFrame(st.raf);
+        r.toggle.textContent = '▶'; r.toggle.setAttribute('aria-label', '재생');
+      } else {
+        if (st.finished) { st.i = 0; st.elapsed = 0; st.finished = false; render(); }
+        st.playing = true; st.last = 0;
+        r.toggle.textContent = '⏸'; r.toggle.setAttribute('aria-label', '일시정지');
+        st.raf = W.requestAnimationFrame(loop);
+      }
+    }
+
+    function go(d) {
+      var n = st.items.length; if (!n) return;
+      st.i = (st.i + d + n) % n; st.elapsed = 0; st.finished = false; render();
+      if (st.playing) st.last = 0; else { r.toggle.textContent = '▶'; r.toggle.setAttribute('aria-label', '재생'); }
+    }
+
+    function open(items, opts) {
+      if (!el) build();
+      opts = opts || {};
+      if (!items || !items.length) return;
+      st.items = items; st.i = Math.min(Math.max(0, opts.start || 0), items.length - 1); st.sp = DEF_SP; st.speed = SPEEDS[DEF_SP]; st.dur = opts.dur || 2500; st.elapsed = 0; st.finished = false; st.last = 0;
+      r.kind.textContent = opts.kind || '▶ Aha';
+      r.num.classList.toggle('is-term', !!opts.term);
+      r.speed.textContent = speedLabel(st.speed); r.speed.setAttribute('data-speed', String(st.speed)); r.speed.setAttribute('aria-label', speedAria(st.speed));
+      r.toggle.textContent = '⏸'; r.toggle.setAttribute('aria-label', '일시정지');
+      st.opener = D.activeElement;
+      render();
+      el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); D.body.classList.add('lg-lock'); D.body.classList.add('aha-lock');
+      st.open = true; st.playing = true;
+      st.raf = W.requestAnimationFrame(loop);
+      W.setTimeout(function () { try { r.toggle.focus({ preventScroll: true }); } catch (e) { r.toggle.focus(); } }, 60);
+    }
+
+    function close() {
+      if (!st.open) return;
+      st.open = false; st.playing = false; W.cancelAnimationFrame(st.raf);
+      el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); D.body.classList.remove('lg-lock'); D.body.classList.remove('aha-lock');
+      if (st.opener && st.opener.focus) { try { st.opener.focus({ preventScroll: true }); } catch (e) { st.opener.focus(); } }
+    }
+
+    function key(e) {
+      if (!st.open) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+    }
+
+    return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; }, dur: function () { return st.dur; } };
+  })();
+
+  $$('[data-lg-recap]').forEach(function (b) {
+    on(b, 'click', function () {
+      var s = $('script[data-lg-recap-data="' + b.getAttribute('data-lg-recap') + '"]');
+      var items = s ? parse(s.textContent) : null;
+      if (items) TH.open(items, { dur: 2500 });
+    });
+  });
+  D.addEventListener('keydown', function (e) { TH.key(e); });
+
+
+  /* ---------- ④ Aha 용어 주석 ---------- */
+  (function () {
+    var dataEl = D.getElementById('ciAhaData');
+    var DATA = dataEl ? parse(dataEl.textContent) : null;
+    if (!DATA || !DATA.terms || !DATA.terms.length) return;
+    var terms = DATA.terms, map = {};
+    terms.forEach(function (t) { map[t.k] = t; });
+
+    var back = D.createElement('div'); back.className = 'aha-back'; back.setAttribute('aria-hidden', 'true');
+    var pop = D.createElement('div'); pop.className = 'aha-pop'; pop.id = 'ahaPop';
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'false');
+    pop.setAttribute('aria-labelledby', 'ahaPopK'); pop.setAttribute('tabindex', '-1');
+    pop.innerHTML = '<div class="aha-pop-top"><h3 class="aha-pop-k" id="ahaPopK">Aha</h3><span class="aha-pop-term" data-aha-term></span><button type="button" class="aha-pop-x" aria-label="닫기">×</button></div><p class="aha-pop-d" data-aha-d></p><button type="button" class="aha-pop-go" data-aha-go hidden></button>';
+    D.body.appendChild(back); D.body.appendChild(pop);
+    var elTerm = $('[data-aha-term]', pop), elD = $('[data-aha-d]', pop), elX = $('.aha-pop-x', pop), elGo = $('[data-aha-go]', pop);
+    var openedKey = null, openedBtn = null, keyGroup = {};
+
+    function isSheet() { try { return W.matchMedia('(max-width:720px),(hover:none) and (pointer:coarse)').matches; } catch (e) { return false; } }
+
+    function place(btn) {
+      if (isSheet() || !btn) return;
+      var rc = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var vw = W.innerWidth, vh = W.innerHeight;
+      var l = rc.left + rc.width / 2 - pw / 2; if (l < 10) l = 10; if (l > vw - pw - 10) l = vw - pw - 10;
+      var t = rc.bottom + 10; if (t + ph > vh - 10) t = rc.top - ph - 10; if (t < 10) t = 10;
+      pop.style.left = Math.round(l) + 'px'; pop.style.top = Math.round(t) + 'px';
+    }
+
+    function clearOpenMarks() {
+      $$('.aha-t.is-open, .aha-easy.is-open').forEach(function (x) { x.classList.remove('is-open'); x.setAttribute('aria-expanded', 'false'); });
+    }
+
+    function open(key, btn) {
+      var t = map[key]; if (!t) return;
+      elTerm.textContent = t.t; elD.textContent = t.d;
+      var grp = keyGroup[key];
+      if (grp && grp.items.length > 1) { elGo.hidden = false; elGo.textContent = '▶ 이 장의 Aha ' + grp.items.length + '컷 극장으로 보기'; }
+      else elGo.hidden = true;
+      clearOpenMarks();
+      openedKey = key; openedBtn = btn || null;
+      var tb = D.getElementById('aha-t-' + key);
+      if (tb) { tb.classList.add('is-open'); tb.setAttribute('aria-expanded', 'true'); }
+      if (openedBtn) { openedBtn.classList.add('is-open'); openedBtn.setAttribute('aria-expanded', 'true'); }
+      back.classList.add('is-open'); pop.classList.add('is-open'); D.body.classList.add('aha-lock');
+      place(openedBtn);
+      try { pop.focus({ preventScroll: true }); } catch (e) { try { pop.focus(); } catch (e2) {} }
+    }
+
+    function close() {
+      if (!pop.classList.contains('is-open')) return;
+      pop.classList.remove('is-open'); back.classList.remove('is-open'); D.body.classList.remove('aha-lock');
+      clearOpenMarks();
+      if (openedBtn) { try { openedBtn.focus({ preventScroll: true }); } catch (e) {} }
+      openedKey = null; openedBtn = null;
+    }
+
+    on(elX, 'click', close);
+    on(back, 'click', close);
+    on(elGo, 'click', function () {
+      var g = openedKey ? keyGroup[openedKey] : null; if (!g) return;
+      var idx = 0; g.items.forEach(function (it, i) { if (it.key === openedKey) idx = i; });
+      close();
+      openTheater(g, idx);
+    });
+    D.addEventListener('pointerdown', function (e) {
+      if (!pop.classList.contains('is-open')) return;
+      if (pop.contains(e.target)) return;
+      if (e.target && e.target.closest && e.target.closest('.aha-t')) return;
+      close();
+    });
+    D.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (D.querySelector('.lg-th.is-open')) return;
+      close();
+    });
+    W.addEventListener('resize', function () { if (pop.classList.contains('is-open')) place(openedBtn); });
+
+    function isBlocked(node) {
+      var p = node.parentNode; if (!p) return true;
+      var nm = p.nodeName; if (nm === 'SCRIPT' || nm === 'STYLE' || nm === 'BUTTON' || nm === 'A' || nm === 'NOSCRIPT' || nm === 'TEXTAREA') return true;
+      if (p.closest && p.closest('.aha-t')) return true;
+      if (p.closest && p.closest('.l-en')) return true;
+      return false;
+    }
+
+    function wrapFirst(root, t) {
+      var re; try { re = new RegExp(t.re); } catch (e) { return false; }
+      var w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+      while ((n = w.nextNode())) {
+        if (isBlocked(n)) continue;
+        var s = n.nodeValue; if (!s) continue;
+        re.lastIndex = 0; var m = re.exec(s); if (!m) continue;
+        var btn = D.createElement('button');
+        btn.type = 'button'; btn.className = 'aha-t'; btn.id = 'aha-t-' + t.k;
+        btn.setAttribute('data-aha', t.k); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = m[0];
+        var frag = D.createDocumentFragment();
+        if (m.index > 0) frag.appendChild(D.createTextNode(s.slice(0, m.index)));
+        frag.appendChild(btn);
+        if (m.index + m[0].length < s.length) frag.appendChild(D.createTextNode(s.slice(m.index + m[0].length)));
+        n.parentNode.replaceChild(frag, n);
+        on(btn, 'click', function () { open(t.k, btn); });
+        return true;
+      }
+      return false;
+    }
+
+    terms.forEach(function (t) {
+      var scope = t.scope ? $$(t.scope) : $$('.narr');
+      for (var i = 0; i < scope.length; i++) { if (wrapFirst(scope[i], t)) break; }
+    });
+
+    /* ---------- [ Easy | ▶ aha ] 경계 캡슐 — 각 장(챕터) 경계 정중앙 1개씩 (모바일·PC 100% 동일) ----------
+       2026-12-26 23:44 ❤️BOSS 최종 종결: 세로 책갈피·PC 우측 레일 완전 제거. 경계마다 ──── [ Easy | ▶ aha ] ──── 1개.
+       누르면 '그 장의 Aha' 카드 묶음이 촥촥 넘어가는 움직이는 Aha 극장(TH)이 바로 열린다. */
+    var groups = [];
+    terms.forEach(function (t) {
+      var tb = D.getElementById('aha-t-' + t.k); if (!tb || !tb.closest) return;
+      var sec = tb.closest('section.ch'); if (!sec) return;
+      var g = null;
+      for (var i = 0; i < groups.length; i++) { if (groups[i].sec === sec) { g = groups[i]; break; } }
+      if (!g) { g = { sec: sec, items: [] }; groups.push(g); }
+      g.items.push({ key: t.k, t: t, term: tb });
+    });
+    if (!groups.length) return;
+    groups.sort(function (a, b) { return (a.sec.compareDocumentPosition(b.sec) & 4) ? -1 : 1; });
+    groups.forEach(function (g) {
+      g.items.sort(function (a, b) { return (a.term.compareDocumentPosition(b.term) & 4) ? -1 : 1; });
+      g.items.forEach(function (it) { keyGroup[it.key] = g; });
+    });
+
+    /* 이 장의 '쉬운 한 줄' — AHA INDEX 카드(.aha-idx-d)의 한 줄 비유를 그대로 쓴다 */
+    var shortMap = {};
+    $$('#ahaIdxList .aha-idx-it').forEach(function (c) {
+      var d = c.querySelector('.aha-idx-d');
+      if (d) shortMap[c.getAttribute('data-aha-idx')] = d.textContent.replace(/\s+/g, ' ').trim();
+    });
+
+    /* 장 메타: 킥커 · 대표 그림(그림 없는 장은 앞 장 그림을 이어받고, 첫 장은 표지 그림) */
+    var lastImg = { src: '', alt: '' };
+    (function () { var h = D.querySelector('.hero-bg img'); if (h) lastImg = { src: h.getAttribute('src') || '', alt: h.getAttribute('alt') || '' }; })();
+    function shortKick(k) { var p = k.split('·'); return (p.length > 1 ? p[p.length - 1] : k).trim(); }
+    $$('section.ch').forEach(function (sec) {
+      if (sec.classList.contains('aha-idx')) return;
+      var kk = sec.querySelector('.ch-head .kicker') || sec.querySelector('.ch-num');
+      sec._ahaKick = kk ? kk.textContent.replace(/\s+/g, ' ').trim() : '';
+      sec._ahaShort = shortKick(sec._ahaKick) || sec.id || '';
+      var figs = $$('img', sec);
+      if (figs.length) lastImg = { src: figs[0].getAttribute('src') || '', alt: figs[0].getAttribute('alt') || '' };
+      sec._ahaImg = { src: lastImg.src, alt: lastImg.alt };
+    });
+
+    function chapterItems(g) {
+      var sec = g.sec, im = sec._ahaImg || { src: '', alt: '' }, n = g.items.length;
+      return g.items.map(function (it, i) {
+        var t = it.t;
+        return {
+          yr: sec._ahaKick || '',
+          line: shortMap[it.key] || t.t,
+          num: t.t,
+          lab: n > 1 ? ('Aha 용어 ' + (i + 1) + ' / ' + n) : 'Aha 용어',
+          cap: t.d,
+          img: im.src, alt: im.alt || t.t
+        };
+      });
+    }
+
+    function openTheater(g, start) {
+      var items = chapterItems(g);
+      if (!items.length) return;
+      TH.open(items, { dur: 3000, start: start || 0, term: true });
+    }
+
+    /* [ Easy | ▶ aha ] 3D 화이트 슬림 캡슐 버튼 1개 — 모바일·PC 100% 동일 1종 */
+    function makeEasy(g) {
+      var b = D.createElement('button');
+      b.type = 'button'; b.className = 'aha-easy';
+      b.setAttribute('data-aha-ch', g.sec.id || '');
+      b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', 'Aha — ' + (g.sec._ahaShort || '') + ' · 용어 ' + g.items.length + '개 극장 열기');
+      b.title = 'Aha · ' + g.items.map(function (x) { return x.t.t; }).join(' · ');
+      b.innerHTML = '<span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span>';
+      on(b, 'click', function () { openTheater(g, 0); });
+      return b;
+    }
+
+    /* 각 장(챕터) 경계 정중앙 — 양쪽 얇은 수평 구분선과 함께 ──── [ Easy | ▶ aha ] ──── 1개씩 (모바일·PC 동일) */
+    groups.forEach(function (g) {
+      var bd = D.createElement('div');
+      bd.className = 'aha-bd'; bd.setAttribute('data-ch', g.sec.id || '');
+      var l1 = D.createElement('i'); l1.className = 'aha-bd-l'; l1.setAttribute('aria-hidden', 'true');
+      var l2 = D.createElement('i'); l2.className = 'aha-bd-l'; l2.setAttribute('aria-hidden', 'true');
+      bd.appendChild(l1); bd.appendChild(makeEasy(g)); bd.appendChild(l2);
+      if (g.sec.parentNode) g.sec.parentNode.insertBefore(bd, g.sec.nextSibling);
+    });
+
+    /* ---------- ⑥ [ Easy | ▶ aha ] 총정리 모아보기 (AHA INDEX) — 2026-12-27 ❤️BOSS 최종 봉인 ----------
+       상단 ──── [ Easy | ▶ aha ] ──── 1개 + 번호 목차 01~14 + ▶ 1번부터 14번까지 연속 보기.
+       번호 카드를 누르면 그 용어 카드가 즉시 열리고, 연속 보기는 1번부터 14개를 극장으로 차례로 넘긴다. */
+    var idxList = D.getElementById('ahaIdxList');
+    if (idxList) {
+      var idxBtns = $$('.aha-idx-it', idxList).filter(function (b) { return !!map[b.getAttribute('data-aha-idx')]; });
+      var idxKeys = idxBtns.map(function (b) { return b.getAttribute('data-aha-idx'); });
+      var idxItems = function () {
+        return idxKeys.map(function (k, i) {
+          var b = idxBtns[i], t = map[k];
+          var tb = D.getElementById('aha-t-' + k), sec = (tb && tb.closest) ? tb.closest('section.ch') : null;
+          var im = (sec && sec._ahaImg) ? sec._ahaImg : { src: '', alt: '' };
+          var dd = b.querySelector('.aha-idx-d');
+          return {
+            yr: (sec && sec._ahaKick) ? sec._ahaKick : '',
+            line: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : (shortMap[k] || t.t),
+            num: t.t,
+            lab: 'Aha 용어 ' + (i + 1) + ' / ' + idxKeys.length,
+            cap: t.d,
+            img: im.src, alt: im.alt || t.t
+          };
+        });
+      };
+      var openIndex = function (start) {
+        var items = idxItems();
+        if (!items.length) return;
+        TH.open(items, { dur: 3000, start: start || 0, term: true, kind: '▶ Aha · ALL CHAPTERS' });
+      };
+      idxBtns.forEach(function (b, i) { on(b, 'click', function () { openIndex(i); }); });
+      on(D.getElementById('ahaIdxAll'), 'click', function () { openIndex(0); });
+      on(D.getElementById('ahaIdxTop'), 'click', function () { openIndex(0); });
+    }
+
+    /* 한국어 본문이 보일 때만 책갈피 노출(EN·다국어 에디션에서는 숨김) */
+    function syncKo() {
+      var n = D.querySelector('.narr');
+      var vis = !!(n && n.getClientRects().length);
+      D.body.classList.toggle('aha-ko-off', !vis);
+    }
+    syncKo(); setTimeout(syncKo, 400);
+    $$('#langNav button[data-lang], #ciLangmMenu button[data-lang]').forEach(function (b) { on(b, 'click', function () { setTimeout(syncKo, 380); }); });
+    W.addEventListener('resize', syncKo);
+
+  })();
+})();
+
 </script>
 </body>
 </html>
