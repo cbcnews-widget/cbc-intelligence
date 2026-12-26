@@ -484,6 +484,249 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
 .ci-lv-pop *{max-width:100%}
 
 </style>
+
+<style id="ci-gold-1227">
+:root{--gold2:#F5E8BE;--cyan:#5CC6E8}
+/* ==========================================================================
+   CBC INTELLIGENCE · war/01 최종 황금 패키지 (2026-12-27 KST) — 「세계 4대 화약고」 단독 주제형
+   ① 표지 VS 오프닝(1회 1.2초) · 모바일(≤700) 왕글씨 정중앙 3단 대칭 /
+      PC(>700) 왕글씨 가로 1줄 대결 + 긴 이름용 .vs-long 폴백
+   ② [가- / 가 / 가+] 글자 크기 (15·17·19px · localStorage)
+   ③ ▶ 아하 시그니처 버튼 + 순수 HTML/CSS/JS 극장(6컷 · 기어 0.15/0.25/0.5/1 · 기본 0.25x)
+   ④ 아하 용어 주석(골드 점선 밑줄) + 다크 골드 팝오버 / 모바일 하단 슬림 시트
+   ⑤ 아하 모아 보기 카드 그리드
+   ========================================================================== */
+
+/* ---------- ① 표지 VS ---------- */
+.cover-h1.vs-h1{font-size:clamp(40px,7vw,88px);line-height:1.04}
+.vs-title{position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;column-gap:.28em;row-gap:0;white-space:nowrap}
+.vs-word{position:relative;display:inline-block;flex:0 0 auto;white-space:nowrap}
+.vs-c{position:relative;display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;padding:0;font-style:italic;font-weight:700;font-size:.62em;line-height:1;letter-spacing:0;color:var(--gold);text-shadow:0 0 22px rgba(230,199,117,.45)}
+.vs-word-vs{position:relative;z-index:2;display:inline-block}
+.vs-spark{position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,rgba(255,255,255,.92) 20%,rgba(244,230,187,.5) 44%,rgba(230,199,117,0) 70%);opacity:0;pointer-events:none;z-index:1}
+.vs-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.vs-beam{position:absolute;left:0;top:50%;width:56%;height:.14em;margin-top:-.07em;border-radius:99px;opacity:0;filter:blur(1.5px)}
+.vs-beam-l{background:linear-gradient(90deg,rgba(92,198,232,0) 0%,rgba(92,198,232,.9) 32%,#FFFFFF 54%,rgba(92,198,232,.9) 76%,rgba(92,198,232,0) 100%);box-shadow:0 0 26px rgba(92,198,232,.85)}
+.vs-beam-r{background:linear-gradient(90deg,rgba(230,199,117,0) 0%,rgba(230,199,117,.9) 32%,#FFF6D8 54%,rgba(230,199,117,.9) 76%,rgba(230,199,117,0) 100%);box-shadow:0 0 26px rgba(230,199,117,.85)}
+@keyframes vsTypeL{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vsTypeR{0%{clip-path:inset(0 0 0 100%)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes vsBeamL{0%{opacity:0;transform:translateX(-128%) rotate(-7deg)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateX(102%) rotate(-7deg)}}
+@keyframes vsBeamR{0%{opacity:0;transform:translateX(102%) rotate(7deg)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateX(-128%) rotate(7deg)}}
+@keyframes vsImpact{0%{opacity:0;transform:scale(2.6) rotate(-7deg);filter:brightness(4) drop-shadow(0 0 18px #FFFFFF)}28%{opacity:1;transform:scale(.86) rotate(0deg);filter:brightness(2.6) drop-shadow(0 0 22px rgba(255,255,255,.9))}52%{transform:scale(1.12)}74%{transform:scale(.97)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes vsSpark{0%{opacity:0;transform:scale(.2)}14%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+html.vs-play .vs-l .vs-t{animation:vsTypeL .34s steps(4,end) .08s both}
+html.vs-play .vs-r .vs-t{animation:vsTypeR .40s steps(6,end) .12s both}
+html.vs-play .vs-beam-l{animation:vsBeamL .48s cubic-bezier(.5,0,.3,1) both}
+html.vs-play .vs-beam-r{animation:vsBeamR .48s cubic-bezier(.5,0,.3,1) both}
+html.vs-play .vs-c .vs-word-vs{animation:vsImpact .62s cubic-bezier(.16,1,.3,1) .42s both}
+html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
+@media (prefers-reduced-motion:reduce){
+  html.vs-play .vs-l .vs-t,html.vs-play .vs-r .vs-t,html.vs-play .vs-beam-l,html.vs-play .vs-beam-r,html.vs-play .vs-c .vs-word-vs,html.vs-play .vs-spark{animation:none}
+  .vs-beam,.vs-spark{display:none}
+}
+
+/* 모바일(≤700px): 이름 길이와 무관하게 왕글씨 정중앙 3단 대칭 — 삼성전자 / ── VS ── / SK하이닉스 */
+@media (max-width:700px){
+  .cover-h1.vs-h1{font-size:clamp(38px,11.5vw,56px);line-height:1.06;letter-spacing:-.01em}
+  .cover-h1 .vs-title{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;column-gap:0;row-gap:0;white-space:normal;width:100%}
+  .cover-h1 .vs-word{display:block;text-align:center}
+  .cover-h1 .vs-c{align-self:center;justify-content:center;align-items:center;gap:.62em;margin:.2em 0 .18em;padding:0;font-size:.56em;line-height:1}
+  .cover-h1 .vs-c::before,.cover-h1 .vs-c::after{content:"";display:block;flex:0 0 auto;width:2.2em;height:1px;border-radius:1px;pointer-events:none}
+  .cover-h1 .vs-c::before{background:linear-gradient(90deg,rgba(230,199,117,0),rgba(230,199,117,.95))}
+  .cover-h1 .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
+}
+
+/* 긴 이름용 폴백(.vs-long) — body 또는 .vs-title 에 클래스 하나로 정중앙 3단 대칭 */
+.vs-title.vs-long, body.vs-long .vs-title{flex-direction:column !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:center !important;text-align:center !important;column-gap:0 !important;row-gap:0 !important;white-space:normal !important}
+.cover-h1 .vs-title.vs-long{font-size:clamp(28px,5vw,64px) !important;line-height:1.1 !important;letter-spacing:-.01em !important}
+.vs-title.vs-long .vs-word{display:block;text-align:center}
+.vs-title.vs-long .vs-c{align-self:center !important;justify-content:center !important;align-items:center !important;gap:.62em;margin:.22em 0 .2em !important;padding:0 !important;font-size:.56em;line-height:1}
+.vs-title.vs-long .vs-c::before,.vs-title.vs-long .vs-c::after{content:"";display:block;flex:0 0 auto;width:2.2em;height:1px;border-radius:1px;pointer-events:none}
+.vs-title.vs-long .vs-c::before{background:linear-gradient(90deg,rgba(230,199,117,0),rgba(230,199,117,.95))}
+.vs-title.vs-long .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
+
+/* ---------- ② [가- / 가 / 가+] ---------- */
+.ci-fs{display:inline-flex;align-items:center;flex:0 0 auto;border:1px solid rgba(230,199,117,.30);border-radius:999px;overflow:hidden;background:rgba(10,18,32,.62)}
+.ci-fs button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--serif);font-size:11.5px;font-weight:700;line-height:1;padding:0 7px;min-height:26px;cursor:pointer;letter-spacing:0}
+.ci-fs button[aria-pressed="true"]{background:var(--gold);color:#0A0F18}
+.ci-fs button:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+@media (max-width:720px){
+  .topbar>.ci-fs{margin-left:0}
+  .ci-fs button{font-size:10.5px;padding:0 5px;min-height:22px}
+}
+@media (max-width:420px){
+  .topbar>.brand{font-size:10.5px;letter-spacing:.05em}
+  .topbar .ci-fs button{font-size:10px;padding:0 4px;min-height:22px}
+}
+@media (max-width:340px){
+  .topbar{gap:5px;padding:0 9px}
+  .topbar>.brand{font-size:9.6px;letter-spacing:.02em}
+  .topbar .ci-fs button{font-size:9px;padding:0 3px;min-height:21px}
+  .topbar .ci-lv-btn{padding:0 6px 0 5px;font-size:8.5px;letter-spacing:.08em;gap:4px}
+  .topbar .ci-langm-btn{padding:0 5px;font-size:9.5px}
+}
+
+html[data-ci-fs="1"]{--ci-fs:15px;--ci-fs-lead:17px}
+html[data-ci-fs="2"]{--ci-fs:17px;--ci-fs-lead:19.5px}
+html[data-ci-fs="3"]{--ci-fs:19px;--ci-fs-lead:21.5px}
+html[data-ci-fs] .narr{font-size:var(--ci-fs)}
+html[data-ci-fs] .narr p, html[data-ci-fs] .narr li{font-size:var(--ci-fs);line-height:1.82}
+html[data-ci-fs] .narr p.lead{font-size:var(--ci-fs-lead);line-height:1.8}
+html[data-ci-fs] .ch-dek, html[data-ci-fs] .cover-lead{font-size:var(--ci-fs);line-height:1.8}
+
+/* ---------- ③ 3D 입체 화이트 aha 키캡 (2026-12-26 22:36 ❤️BOSS 최종 합격 · 표지 가로형 ▶ aha) + 극장 ---------- */
+/* 2026-12-27 ❤️BOSS — 표지 [ Easy | ▶ aha ] 도 경계 캡슐과 같은 ──── [ Easy | ▶ aha ] ──── 정중앙(모바일·PC 공통) */
+.cover-cta{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:clamp(16px,2.6vh,26px)}
+.cover-cta-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
+/* ---------- ③ [ Easy | ▶ aha ] 3D 입체 화이트 슬림 가로 캡슐 (2026-12-26 23:44 ❤️BOSS 최종 합격 · 모바일·PC 100% 동일 1종) + 극장 ---------- */
+/* 148×34px 내외 · border-radius 999px · #343a48 1.5px 테두리 · 흰 그라디언트 · 하단 3D 베벨 · :active translateY(2px) */
+.aha-easy{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
+  height:34px;padding:0 20px 0 21px;border-radius:999px;cursor:pointer;
+  border:1.5px solid #343a48;background:linear-gradient(180deg,#ffffff 0%,#eef1f6 100%);color:#12141a;
+  font-family:var(--sans);line-height:1;letter-spacing:0;
+  box-shadow:0 3px 0 #a2aab8,0 4px 0 #343a48,0 6px 12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-tap-highlight-color:transparent;transition:transform .1s ease,box-shadow .1s ease}
+.aha-easy:hover{background:linear-gradient(180deg,#ffffff 0%,#f4f6fa 100%)}
+.aha-easy:active{transform:translateY(2px);box-shadow:0 1px 0 #a2aab8,0 2px 0 #343a48,0 3px 6px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.9)}
+.aha-easy:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.aha-easy .aha-easy-l{font-size:13.5px;font-weight:500;color:#444c5c;letter-spacing:.01em;line-height:1}
+.aha-easy .aha-easy-sep{flex:0 0 auto;width:1px;height:16px;background:#ccd2de;margin:0 2px}
+.aha-easy .aha-easy-play{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff5a5f 0%,#ee343a 42%,#b0141c 100%);color:#FFFFFF;font-size:7px;line-height:1;padding-left:1px;
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.25),0 1px 2px rgba(0,0,0,.3)}
+.aha-easy .aha-easy-w{font-size:17.5px;font-weight:800;color:#12141a;letter-spacing:.01em;line-height:.86}
+
+.lg-th{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:rgba(4,6,11,.975);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease}
+.lg-th.is-open{opacity:1;visibility:visible}
+.lg-th-in{display:flex;flex-direction:column;width:100%;height:100%;max-width:1120px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 14px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.lg-th-top{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:42px}
+.lg-th-kind{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-th-count{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-th-x{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+.lg-th-x:hover{background:rgba(230,199,117,.16)}
+.lg-th-stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:2px 0 8px;overflow:hidden}
+.lg-th-fig{position:relative;margin:0;width:100%;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#0B1220;border:1px solid rgba(255,255,255,.07);aspect-ratio:16/10}
+.lg-th-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.lg-th-txt{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;overflow:hidden}
+.lg-th-yr{align-self:flex-start;display:inline-flex;align-items:center;font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#0A0F18;background:linear-gradient(90deg,#F4E6BB,#D9B45F);padding:5px 11px;border-radius:999px}
+.lg-th-line{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(18.5px,4.9vw,27px);line-height:1.46;color:var(--ink2);word-break:keep-all;overflow-wrap:break-word}
+.lg-th-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lg-th-num b{font-family:var(--serif);font-size:clamp(33px,8.2vw,50px);line-height:1.05;color:var(--gold);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lg-th-num span{font-size:13px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.lg-th-num.is-term b{font-size:clamp(27px,6.4vw,44px);line-height:1.14;letter-spacing:-.01em}
+.lg-th-cap{margin:0;font-size:14.5px;line-height:1.68;color:#C9D1DF;word-break:keep-all}
+.lg-th-hint{margin:2px 0 0;font-size:10.5px;letter-spacing:.04em;color:var(--dim)}
+/* 키보드 단축키 안내는 PC에서만 — 모바일(좁은 화면·터치)에서는 완전 숨김 */
+@media(max-width:720px),(hover:none) and (pointer:coarse){.lg-th-hint{display:none}}
+.lg-th-prog{flex:0 0 auto;height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.lg-th-prog i{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold2),var(--gold));will-change:transform}
+.lg-th-ctrl{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding-top:12px}
+.lg-th-btn{min-width:48px;height:48px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.lg-th-btn:hover{background:rgba(230,199,117,.15)}
+.lg-th-btn.is-main{min-width:66px;border-color:transparent;background:var(--gold);color:#0A0F18}
+.lg-th-btn.is-speed{min-width:58px;font-variant-numeric:tabular-nums}
+.lg-th-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(min-width:760px){
+  .lg-th-in{padding:16px 28px 18px}
+  .lg-th-top{height:46px}
+  .lg-th-stage{flex-direction:row;align-items:center;justify-content:center;gap:30px}
+  .lg-th-fig{flex:1.28;aspect-ratio:16/9}
+  .lg-th-txt{flex:1;gap:11px}
+  .lg-th-line{font-size:clamp(22px,2.2vw,29px)}
+}
+@media(max-height:640px) and (max-width:759px){
+  .lg-th-fig{aspect-ratio:16/9;max-height:36vh}
+  .lg-th-line{font-size:clamp(17px,4.4vw,22px)}
+  .lg-th-num b{font-size:clamp(28px,7vw,40px)}
+}
+
+/* ---------- ④ 아하 용어 주석 ---------- */
+.aha-t{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;
+  cursor:pointer;text-decoration:underline dotted rgba(230,199,117,.72);text-decoration-thickness:1.5px;text-underline-offset:.26em;text-decoration-skip-ink:none;
+  border-radius:3px;-webkit-tap-highlight-color:transparent}
+.aha-t:hover{color:var(--gold2);text-decoration-color:var(--gold2)}
+.aha-t:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.aha-t.is-open{background:rgba(230,199,117,.16);color:var(--gold2)}
+.aha-back{position:fixed;inset:0;z-index:1190;background:rgba(3,5,10,.55);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.aha-back.is-open{opacity:1;visibility:visible}
+.aha-pop{position:fixed;z-index:1200;width:min(366px,calc(100vw - 24px));padding:13px 15px 15px;border-radius:14px;
+  border:1px solid rgba(230,199,117,.48);
+  background:linear-gradient(180deg,rgba(19,30,52,.99),rgba(9,15,28,.99));
+  box-shadow:0 22px 60px rgba(0,0,0,.62),inset 0 0 0 1px rgba(230,199,117,.07),0 0 26px rgba(230,199,117,.10);
+  color:var(--ink);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease;outline:none}
+.aha-pop.is-open{opacity:1;visibility:visible;transform:none}
+.aha-pop-top{display:flex;align-items:center;gap:9px}
+.aha-pop-k{margin:0;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--gold);line-height:1.2}
+.aha-pop-term{font-size:11.5px;font-weight:700;color:var(--gold2);border:1px solid rgba(230,199,117,.35);border-radius:999px;padding:2px 8px;letter-spacing:.02em;white-space:nowrap}
+.aha-pop-x{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+.aha-pop-x:hover{background:rgba(230,199,117,.16)}
+.aha-pop-x:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.aha-pop-d{margin:9px 0 0;font-size:14.5px;line-height:1.72;color:#DDE3EC;word-break:keep-all;overflow-wrap:break-word}
+.aha-pop-go{margin:11px 0 0;width:100%;height:40px;border-radius:10px;border:1px solid rgba(230,199,117,.5);background:rgba(230,199,117,.14);color:var(--gold2);font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer}
+.aha-pop-go:hover{background:rgba(230,199,117,.24)}
+.aha-pop-go:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+body.aha-lock{overflow:hidden}
+body.lg-lock{overflow:hidden}
+/* 모바일·터치: 하단 슬림 시트 */
+@media (max-width:720px),(hover:none) and (pointer:coarse){
+  body.aha-lock{overflow:hidden}
+  .aha-pop{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;max-width:none;
+    border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;
+    padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 16px);
+    transform:translateY(102%);opacity:1;visibility:hidden;transition:transform .26s cubic-bezier(.2,.7,.2,1),visibility .26s ease}
+  .aha-pop.is-open{transform:none;visibility:visible}
+  .aha-pop::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:rgba(230,199,117,.35);margin:0 auto 10px}
+}
+
+/* 각 장(챕터) 경계 정중앙 — ──── [ Easy | ▶ aha ] ──── (2026-12-26 23:44 ❤️BOSS 최종 종결: 세로 책갈피·PC 우측 레일 완전 제거 · 모바일·PC 동일) */
+.aha-bd{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:1180px;margin:0 auto;
+  padding:clamp(6px,1.2vw,14px) clamp(22px,4vw,48px);box-sizing:border-box}
+.aha-bd-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
+body.lang-other .aha-bd,body.aha-ko-off .aha-bd{display:none !important}
+
+/* ---------- ⑤ 아하 모아 보기 ---------- */
+.aha-all{background:linear-gradient(180deg,rgba(10,18,32,0),rgba(10,18,32,.55) 14%,rgba(10,18,32,.55) 86%,rgba(10,18,32,0))}
+.aha-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:clamp(18px,3vw,30px) 0 0;padding:0;list-style:none}
+@media (max-width:900px){.aha-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.aha-cards{grid-template-columns:1fr;gap:8px}}
+.aha-card{display:flex;flex-direction:column;gap:5px;padding:13px 14px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(10,18,32,.66);min-width:0}
+.aha-card-t{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.01em;color:var(--gold2);line-height:1.25}
+.aha-card-d{font-size:13.5px;line-height:1.65;color:#CFD6E4;word-break:keep-all}
+.aha-card-a{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--gold);text-decoration:none;letter-spacing:.03em}
+.aha-card-a:hover{color:var(--gold2);text-decoration:underline}
+
+/* ---------- ⑥ [ Easy | ▶ aha ] 총정리 모아보기 (AHA INDEX) — 2026-12-27 ❤️BOSS 최종 봉인 ---------- */
+html:not([lang="ko"]) .aha-idx{display:none !important}
+.aha-idx .wrap{padding-left:clamp(10px,2.5vw,48px);padding-right:clamp(10px,2.5vw,48px)}
+.aha-idx-in{position:relative;max-width:880px;margin:0 auto;padding:clamp(22px,2.6vw,30px) clamp(10px,2.4vw,26px) clamp(22px,2.8vw,32px);border-radius:22px;border:1px solid #222D44;background:linear-gradient(180deg,#101724 0%,#0B1220 100%);box-shadow:0 30px 80px rgba(0,0,0,.42)}
+.aha-idx-h{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.aha-idx .aha-bd{padding:0;max-width:none}
+.aha-idx-sub{margin:clamp(12px,1.5vw,16px) 0 0;text-align:center;font-size:clamp(12px,1vw,13px);line-height:1.5;letter-spacing:.01em;color:#98A8C2}
+.aha-idx-sub b{font-weight:600;letter-spacing:.18em;color:#C9D3E4}
+.aha-idx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:clamp(16px,2.2vw,24px) 0 0;padding:0;list-style:none}
+.aha-idx-li{min-width:0;display:flex}
+.aha-idx-it{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);width:100%;padding:clamp(10px,1.1vw,14px) clamp(14px,1.5vw,20px) clamp(10px,1.1vw,14px) clamp(13px,1.4vw,18px);border-radius:12px;border:1px solid #2B3649;background:#161F30;color:inherit;text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.aha-idx-it:hover{border-color:rgba(230,199,117,.55);background:#1B263C}
+.aha-idx-it:active{transform:translateY(1px)}
+.aha-idx-it:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.aha-idx-no{flex:0 0 auto;min-width:29px;font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.35vw,19px);line-height:1;letter-spacing:.02em;color:#D9B45F;font-variant-numeric:tabular-nums}
+.aha-idx-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.aha-idx-t{font-size:clamp(15.5px,1.3vw,17.5px);font-weight:700;line-height:1.3;letter-spacing:-.005em;color:#F2F6FC;word-break:keep-all}
+.aha-idx-d{font-size:clamp(12px,.98vw,13.5px);line-height:1.45;color:#98A8C2;word-break:keep-all}
+.aha-idx-p{flex:0 0 auto;font-size:clamp(13px,1.05vw,15px);line-height:1;color:#E8373C}
+.aha-idx-it:hover .aha-idx-p{color:#FF5257}
+.aha-idx-foot{display:flex;justify-content:center;margin-top:clamp(18px,2.2vw,26px)}
+.aha-idx-all{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:clamp(42px,3.4vw,46px);padding:0 clamp(20px,2.4vw,30px);border-radius:999px;border:1px solid rgba(217,180,95,.85);background:rgba(230,199,117,.07);color:#EAD08E;font-family:var(--sans);font-size:clamp(13.5px,1.05vw,14.5px);font-weight:700;letter-spacing:.02em;line-height:1;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.aha-idx-all:hover{background:rgba(230,199,117,.15);border-color:var(--gold);color:var(--gold2)}
+.aha-idx-all:active{transform:translateY(1px)}
+.aha-idx-all:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.aha-idx-all i{font-style:normal;font-size:.78em;color:#E6C775}
+@media (max-width:700px){
+  .aha-idx-list{grid-template-columns:1fr;gap:8px}
+  .aha-idx-in{border-radius:18px}
+}
+
+</style>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -514,7 +757,7 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
       <span class="ci-lv-ed">세계 4대 화약고 — 전운이 흔드는 글로벌 경제</span>
     </div>
     <dl class="ci-lv-dl">
-      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-26<span class="ci-lv-ver">v2.0</span></dd></div>
+      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.1</span></dd></div>
       <div><dt>업데이트 주기</dt><dd>공식 통계·지표 발표 시 업데이트</dd></div>
       <div><dt>다음 점검 예정</dt><dd>유가·환율·주요 외신 브리핑 확인 후</dd></div>
     </dl>
@@ -538,10 +781,12 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
     <h1>세계 4대<br><em>화약고</em></h1>
     <p class="hero-sub">전운이 흔드는 글로벌 경제</p>
     <p class="hero-lead">중동의 호르무즈, 동유럽의 전선, 대만 해협, 그리고 한반도. 이 리포트는 &ldquo;언제 전쟁이 난다&rdquo;고 말하지 않는다. 공식 통계와 국제기구 발표, 시장 가격, 그리고 50년의 기록만으로 네 개의 전선이 어떻게 하나의 회로로 이어지는지 따라간다.</p>
-    <div class="hero-meta">
-      <span class="hero-chip">● LIVE · 기준 <b>2026-12-26 15:00 KST</b></span>
-      <span>장문 인터랙티브 리포트</span>
-      <span>챕터 7 · 인터랙티브 14 · 1차 출처 100+</span>
+    <!-- 2026-12-27 ❤️BOSS 표준 금형: 표지 중복 안내 줄(● LIVE · 기준 2026-12-26 15:00 KST · 챕터 7 · 인터랙티브 14 · 1차 출처 100+) 삭제 — 상단 헤더 ● LIVE 배지로 일원화.
+         표지 첫 단추는 모바일·PC 정중앙 오차 0px — ──── [ Easy | ▶ aha ] ──── (rivals/01 표준과 100% 동일) -->
+    <div class="cover-cta">
+      <i class="cover-cta-l" aria-hidden="true"></i>
+      <button type="button" class="aha-easy aha-easy--cover" data-lg-recap="gold06" aria-haspopup="dialog" aria-label="Aha — 6막 핵심 요약 재생"><span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span></button>
+      <i class="cover-cta-l" aria-hidden="true"></i>
     </div>
   </div>
   <div class="hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
@@ -1255,7 +1500,67 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
     <p>이 열 가지 질문은 제목만 보고 판단하지 말라는 뜻이기도 하다. 2026년 호르무즈 사태 때 &ldquo;호르무즈 완전 봉쇄&rdquo;라는 제목은 해협 통항량이 0이 됐다는 뜻이 아니었다. 실제로는 68% 수준의 원유가 계속 흘렀고, 선박의 통과 숫자는 16% 수준으로 떨어졌다. 제목과 본문 사이의 이 간격을 읽는 것이 첫 번째 훈련이다.</p>
   </div>
 
-  <!-- INTERACTIVE 12 · CHECKLIST -->
+  <!-- ============ AHA INDEX · [ Easy | ▶ aha ] 총정리 모아보기 (2026-12-27 ❤️BOSS 최종 봉인) ============ -->
+<section class="widget aha-idx" id="ahaIndex" aria-labelledby="ahaIdxH">
+  <div class="aha-idx-in">
+    <h2 class="aha-idx-h" id="ahaIdxH">Easy | ▶ aha 총정리 모아보기 &mdash; 전 장 핵심 용어 14개</h2>
+    <div class="aha-bd aha-idx-bd">
+      <i class="aha-bd-l" aria-hidden="true"></i>
+      <button type="button" class="aha-easy" id="ahaIdxTop" aria-haspopup="dialog" aria-expanded="false" aria-label="Aha — 총정리 모아보기 · 핵심 용어 14개 연속 극장 열기" title="Aha · 총정리 14개 연속 보기"><span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span></button>
+      <i class="aha-bd-l" aria-hidden="true"></i>
+    </div>
+    <p class="aha-idx-sub"><b>ALL CHAPTERS</b> · 핵심 용어 한 방에 다시 보기</p>
+    <ol class="aha-idx-list" id="ahaIdxList">
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="brent" aria-haspopup="dialog" aria-label="01 브렌트유 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">01</span><span class="aha-idx-tx"><span class="aha-idx-t">브렌트유</span><span class="aha-idx-d">전 세계 원유값의 기준 자 — 북해산 원유 한 배럴의 가격</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="hormuz" aria-haspopup="dialog" aria-label="02 호르무즈 해협 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">02</span><span class="aha-idx-tx"><span class="aha-idx-t">호르무즈 해협</span><span class="aha-idx-d">세계 원유의 4분의 1이 지나는 39km의 좁은 문</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="riskprem" aria-haspopup="dialog" aria-label="03 국가 위험 프리미엄 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">03</span><span class="aha-idx-tx"><span class="aha-idx-t">국가 위험 프리미엄</span><span class="aha-idx-d">‘이 나라는 몇 % 더 싸게 사야 하나’ — 시장이 조용히 얹는 할인율</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="choke" aria-haspopup="dialog" aria-label="04 해상 초크포인트 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">04</span><span class="aha-idx-tx"><span class="aha-idx-t">해상 초크포인트</span><span class="aha-idx-d">배가 한 번에 한 줄로만 지날 수 있는 다섯 개의 병목</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="warrisk" aria-haspopup="dialog" aria-label="05 전쟁위험 보험료 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">05</span><span class="aha-idx-tx"><span class="aha-idx-t">전쟁위험 보험료</span><span class="aha-idx-d">전쟁터를 지나는 배에 붙는 ‘통행세’ — 선가의 7%</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="scfi" aria-haspopup="dialog" aria-label="06 상하이 컨테이너 운임지수 (SCFI) — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">06</span><span class="aha-idx-tx"><span class="aha-idx-t">상하이 컨테이너 운임지수 (SCFI)</span><span class="aha-idx-d">상하이에서 출발하는 컨테이너선 운임의 바로미터</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="sipri" aria-haspopup="dialog" aria-label="07 SIPRI (스웨덴 국제평화연구소) — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">07</span><span class="aha-idx-tx"><span class="aha-idx-t">SIPRI (스웨덴 국제평화연구소)</span><span class="aha-idx-d">세계 군사비를 매년 4월에 집계하는 스웨덴의 저울</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="lng" aria-haspopup="dialog" aria-label="08 LNG (액화천연가스) — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">08</span><span class="aha-idx-tx"><span class="aha-idx-t">LNG (액화천연가스)</span><span class="aha-idx-d">파이프라인 대신 배로 실어 나르는 천연가스 — 유럽이 러시아산 가스의 자리를 채운 것</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="foundry" aria-haspopup="dialog" aria-label="09 파운드리 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">09</span><span class="aha-idx-tx"><span class="aha-idx-t">파운드리</span><span class="aha-idx-d">남의 설계를 대신 찍어 주는 반도체 공장 — 대만이 매출의 60%를 쥐다</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="cable" aria-haspopup="dialog" aria-label="10 해저 케이블 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">10</span><span class="aha-idx-tx"><span class="aha-idx-t">해저 케이블</span><span class="aha-idx-d">바다 밑 정원 호스 굵기의 유리섬유 다발 — 인터넷의 진짜 길</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="dmz" aria-haspopup="dialog" aria-label="11 비무장지대 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">11</span><span class="aha-idx-tx"><span class="aha-idx-t">비무장지대</span><span class="aha-idx-d">248km의 군사분계선 양쪽 2km씩 — 평화조약이 아닌 ‘잠시 멈춤’의 선</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="kdiscount" aria-haspopup="dialog" aria-label="12 코리아 디스카운트 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">12</span><span class="aha-idx-tx"><span class="aha-idx-t">코리아 디스카운트</span><span class="aha-idx-d">한국 주식에 늘 붙어 다니는 ‘조용한 할인율’</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="oapec" aria-haspopup="dialog" aria-label="13 아랍 석유수출국기구 (OAPEC) — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">13</span><span class="aha-idx-tx"><span class="aha-idx-t">아랍 석유수출국기구 (OAPEC)</span><span class="aha-idx-d">1973년 10월 19일, 미국에 원유 수출을 끊은 산유국 그룹</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+        <li class="aha-idx-li">
+          <button type="button" class="aha-idx-it" data-aha-idx="primary" aria-haspopup="dialog" aria-label="14 1차 자료 — Aha 극장에서 바로 보기"><span class="aha-idx-no" aria-hidden="true">14</span><span class="aha-idx-tx"><span class="aha-idx-t">1차 자료</span><span class="aha-idx-d">정부 부처·국제기구·거래소·기업 공시가 낸 원문 — 재인용과 구분하는 첫 질문</span></span><span class="aha-idx-p" aria-hidden="true">▶</span></button>
+        </li>
+    </ol>
+    <div class="aha-idx-foot">
+      <button type="button" class="aha-idx-all" id="ahaIdxAll" aria-haspopup="dialog"><i aria-hidden="true">▶</i> 1번부터 14번까지 연속 보기</button>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE 12 · CHECKLIST -->
   <section class="widget reveal" id="checklist" aria-labelledby="ckH">
     <div class="w-card">
       <div class="w-top">
@@ -1328,6 +1633,11 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
     <p class="ci-log-k"><i aria-hidden="true"></i>UPDATE LOG · 업데이트 기록</p>
     <h2 class="ci-log-h" id="ciLogH">이 리포트는 계속 자랍니다</h2>
     <ol class="ci-log-list">
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
+        <span class="ci-log-ver">v2.1</span>
+        <span class="ci-log-x">Easy | ▶ aha 표준 금형 탑재 — 표지 정중앙 캡슐·챕터 경계 캡슐 8개·Aha 시네마 극장·핵심 용어 14개 주석·AHA INDEX</span>
+      </li>
       <li>
         <span class="ci-log-date"><time datetime="2026-12-26">2026-12-26</time></span>
         <span class="ci-log-ver">v2.0</span>
@@ -2352,6 +2662,566 @@ if($('wlGrid')) paintWL();
       markCopied(legacyCopy(url));
     }
   });
+})();
+
+</script>
+<script type="application/json" data-lg-recap-data="gold06">
+[
+ {
+  "yr": "2026.02.28",
+  "line": "2026년 2월 28일, 미국과 이스라엘의 이란 공습으로 전쟁이 시작됐다. 12월 호르무즈를 지나는 원유는 하루 1,180만 배럴로, 전쟁 전의 68%까지 줄었다.",
+  "num": "68%",
+  "lab": "호르무즈 원유 통과량 · 2026년 12월",
+  "img": "assets/hero_hormuz.jpg",
+  "alt": "새벽 어스름의 좁은 해협을 줄지어 지나는 유조선들 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2026.04.07",
+  "line": "4월 7일 브렌트유는 배럴당 138.21달러로 2008년 7월 이후 가장 높은 수준을 찍었다. 1월 7일 61.08달러에서 126% 오른 값이다.",
+  "num": "138.21달러",
+  "lab": "브렌트유 고점 · 2026년 4월 7일",
+  "img": "assets/refinery.jpg",
+  "alt": "밤의 대형 정유·석유화학 단지, 반사되는 조명과 파이프라인 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2026.12.26",
+  "line": "10월 30일 TTF 가스는 메가와트시당 103.94유로로 정점을 찍었다. 12월 26일 EU 가스 저장고는 54.7%로, 2011년 기록 이후 같은 날짜 기준 최저다.",
+  "num": "54.7%",
+  "lab": "EU 가스 저장고 · 2026년 12월 26일",
+  "img": "assets/lng.jpg",
+  "alt": "눈 덮인 유럽 LNG 수입 터미널의 저장탱크와 파이프라인, 수증기가 피어오른다 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2026",
+  "line": "2026년 러시아군이 새로 점령한 우크라이나 영토는 1,050제곱킬로미터로, 2025년 같은 기간 3,900제곱킬로미터의 4분의 1에 그쳤다.",
+  "num": "1,050㎢",
+  "lab": "러시아군 신규 점령지 · 2026년",
+  "img": "assets/ukraine.jpg",
+  "alt": "눈 덮인 동부 우크라이나의 들판과 송전탑, 멀리 연기가 피어오른다 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2022",
+  "line": "2022년 대만 해협을 지난 상품은 약 2조 4,500억 달러로 세계 해상 무역의 20%를 넘었다. 대만은 세계 최첨단 반도체의 90% 이상을 만든다.",
+  "num": "2조 4,500억",
+  "lab": "대만 해협 통과 상품 · 2022년",
+  "img": "assets/taiwan.jpg",
+  "alt": "새벽의 대만 해협 항공 원경 — 긴 항적을 남기고 지나가는 컨테이너선 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ },
+ {
+  "yr": "2026.12.23",
+  "line": "코스피는 6월 22일 9,114.55로 사상 최고를 찍은 뒤 12월 23일 5,223.44로 마감했다. 외국인은 한 해 232조 원어치를 순매도했다.",
+  "num": "5,223.44",
+  "lab": "코스피 종가 · 2026년 12월 23일",
+  "img": "assets/seoul.jpg",
+  "alt": "새벽의 서울 금융가 — 빈 도로와 유리빌딩 사이로 첫 햇빛이 드는 풍경 — CBC INTELLIGENCE 자체 제작 일러스트레이션"
+ }
+]
+</script>
+<script type="application/json" id="ciAhaData">
+{
+ "terms": [
+  {
+   "k": "brent",
+   "t": "브렌트유",
+   "re": "브렌트유",
+   "d": "북해 브렌트 유전에서 나는 원유를 기준으로 매기는 국제 원유 가격입니다. 이 리포트에서 '유가'라고 할 때 대부분 이 값을 뜻합니다. 2026년 1월 7일 배럴당 61.08달러에서 4월 7일 138.21달러로 126% 올랐고, 12월 22일에는 93.05달러였습니다. 전쟁의 첫 충격은 유가로 먼저 번지고, 그 충격이 두세 달 뒤 소비자물가로 내려옵니다. 매수·매도 권유가 아니라 가격의 경로를 읽는 기준입니다."
+  },
+  {
+   "k": "hormuz",
+   "t": "호르무즈 해협",
+   "re": "호르무즈 해협",
+   "d": "페르시아만과 오만만을 잇는 좁은 해협입니다. 가장 좁은 곳이 약 39킬로미터에 불과하지만, 2025년 기준 세계 해상 원유의 25%와 액화천연가스(LNG)의 19%가 이곳을 지났습니다. 2026년 2월 28일 미국과 이스라엘의 이란 공습으로 전쟁이 시작된 뒤, 이 해협을 지나는 원유는 하루 1,710만 배럴에서 11월 1,180만 배럴(68%)로 줄었고, 유조선은 하루 50척에서 8척(16%)으로 떨어졌습니다. 지도 위의 39킬로미터가 세계의 가격표를 흔듭니다."
+  },
+  {
+   "k": "riskprem",
+   "t": "국가 위험 프리미엄",
+   "re": "국가 위험 프리미엄",
+   "d": "한 나라의 주식·채권을 사는 외국인이 안보 불안을 이유로 더 요구하는 추가 수익률입니다. 포탄이 날아오는 날의 급등락과 달리, 몇 해에 걸쳐 누적된 평가 배수의 할인으로 조용히 나타납니다. 2026년 외국인은 코스피에서 한 해 232조 원어치를 순매도했는데, 그중 87.7%가 반도체 대형주에 집중됐습니다. 한반도의 73년 된 정전선은 코스피 5,000선 위에서도 이 할인율로 계속 계산되고 있습니다."
+  },
+  {
+   "k": "choke",
+   "t": "해상 초크포인트",
+   "re": "해상 초크포인트",
+   "d": "전 세계 해운이 지나는 좁은 관문을 말합니다. 이 리포트는 호르무즈·바브엘만데브·수에즈·말라카·대만 해협 다섯 곳을 초크포인트로 다룹니다. 세계 원유의 4분의 1이 호르무즈를, 유럽과 아시아의 컨테이너 화물이 수에즈와 말라카를, 세계 컨테이너선의 절반이 대만 해협을 지납니다. 다섯 문 가운데 하나가 좁아지면 나머지 문에 배가 몰리고, 좁아진 문의 보험료가 전 세계 운임표를 다시 씁니다."
+  },
+  {
+   "k": "warrisk",
+   "t": "전쟁위험 보험료",
+   "re": "전쟁위험 보험료",
+   "d": "배가 분쟁 해역을 지날 때 선주가 드는 특별 보험료입니다. 호르무즈를 지나는 유조선은 2026년 12월 선가의 7%를 냈는데, 전쟁 전에는 0.25%였습니다. 1억 달러짜리 유조선이라면 한 번 통과하는 데 700만 달러(전쟁 전 25만 달러)가 더 들고, 한 달에 두 번 항해하면 연 1억 6,800만 달러가 보험료로 나갑니다. 선주는 그 돈을 운임에, 정유사는 기름값에, 가게는 가격표에 얹습니다. 2026년 미국 경유 가격이 1년 전보다 57.8% 오른 숫자가 이 사슬의 끝입니다.",
+   "scope": "#ch2 .narr"
+  },
+  {
+   "k": "scfi",
+   "t": "상하이 컨테이너 운임지수 (SCFI)",
+   "re": "상하이 컨테이너 운임지수",
+   "d": "상하이항발 컨테이너선 운임의 흐름을 재는 지수로, 해운 시장에서는 SCFI라고 부릅니다. 2026년 2월 말 1,333.11에서 12월 18일 3,812.91로 10개월 만에 186% 올라, 2024년 홍해 사태 때의 3,700선을 넘고 2022년 7월 이후 가장 높은 수준이 됐습니다. 같은 기간 상하이~로테르담 노선의 40피트 컨테이너 운임은 12월 17일 4,869달러로 한 주 만에 15% 뛰었습니다. 유가가 아니라 '배를 구하지 못하는 값'을 보여주는 숫자입니다."
+  },
+  {
+   "k": "sipri",
+   "t": "SIPRI (스웨덴 국제평화연구소)",
+   "re": "SIPRI",
+   "d": "스웨덴 국제평화연구소(SIPRI)가 매년 4월 발표하는 군사비 통계가 이 리포트 방산 부분의 기준입니다. 2026년 4월에 나온 2025년 세계 군사비는 2조 8,870억 달러로 11년 연속 증가해 역대 최고였고, 세계 국내총생산의 2.5%였습니다. 유럽은 14% 늘어 8,640억 달러로 사상 최고를 찍었고, NATO 32개국 중 23개국이 국내총생산의 2% 이상을 군사비로 썼습니다. 나라마다 기준이 달라 단순 합산하지 않는다는 점도 이 통계를 읽을 때의 규칙입니다."
+  },
+  {
+   "k": "lng",
+   "t": "LNG (액화천연가스)",
+   "re": "LNG",
+   "d": "천연가스를 액화해 배로 운반하는 형태입니다. 2021년 EU가 수입한 천연가스에서 LNG 비중은 20%였는데, 2025년에는 45%가 됐고 그중 미국산이 58%(2026년 1분기 63%)를 차지했습니다. 러시아산 비중은 2021년 44.7%에서 2025년 14.8%로 줄었고, 2027년 1월 1일부터는 장기 계약분까지 끊깁니다. 그런데 2026년 12월 26일 EU 가스 저장고는 54.7%로 2011년 기록 이후 같은 날짜 기준 최저입니다. 이 바꿔치기가 겨울 한가운데에 끝납니다.",
+   "scope": "#ch3 .narr"
+  },
+  {
+   "k": "foundry",
+   "t": "파운드리",
+   "re": "파운드리",
+   "d": "반도체 회사가 직접 설계한 칩을 다른 회사의 공장에서 대신 만들어 주는 위탁생산 사업입니다. 대만은 세계 최첨단 반도체 생산의 90% 이상과 세계 파운드리 매출의 60% 이상을 차지합니다. 2024년 대만 반도체 산업 매출은 1,650억 달러를 넘어 세계 반도체 가치사슬의 약 18%였고, 중국은 해마다 대만에서만 900억 달러어치의 반도체를 사들입니다. 대만 해협이 흔들리면 한국의 메모리, 일본의 소재·장비, 미국의 설계까지 같은 충격을 받습니다."
+  },
+  {
+   "k": "cable",
+   "t": "해저 케이블",
+   "re": "해저 케이블",
+   "d": "대륙과 대륙을 잇는 인터넷 트래픽의 99% 가까이를 나르는 바다 밑 케이블입니다. 세계에는 694개 시스템과 1,893개 착저국이 있고, 해마다 150~200건의 장애가 일어납니다. 대만을 세계 인터넷에 연결하는 케이블은 15개인데, 2022년부터 2025년까지 인위적 사고가 28건, 그중 3건은 고의 파손이 의심되거나 확인됐습니다. 2023년 2월 마쓰 열도의 케이블 두 개가 끊겨 주민들이 50일 넘게 인터넷 없이 지냈고, 위성 인터넷은 대역폭에서 이를 대신할 수 없다는 평가가 나왔습니다.",
+   "scope": "#ch4 .narr"
+  },
+  {
+   "k": "dmz",
+   "t": "비무장지대",
+   "re": "비무장지대",
+   "d": "1953년 7월 27일 정전협정이 그은 군사분계선(248킬로미터) 남북으로 각각 2킬로미터씩, 폭 4킬로미터의 완충 지대입니다. 이 선은 정전협정이 만든 것이고 73년 동안 평화조약이 확인한 적이 없습니다. 2018년의 9·19 군사합의는 2024년 효력을 잃었고, 2026년 12월 21일 북한 노동당 전원회의는 핵전력의 '무조건적 확대' 노선을 다시 확인했습니다. 1953년의 방정식은 정전선 위에서 아직 작동하고 있습니다."
+  },
+  {
+   "k": "kdiscount",
+   "t": "코리아 디스카운트",
+   "re": "코리아 디스카운트",
+   "d": "한반도의 지정학적 위험 때문에 한국 주식이 다른 나라 시장보다 낮게 평가되는 현상을 이릅니다. 뉴스가 터진 날의 짧고 거친 변동성과 달리, 몇 해에 걸쳐 누적된 할인으로 나타납니다. 2026년 코스피는 6월 22일 9,114.55로 사상 최고를 찍은 뒤 12월 23일 5,223.44로 마감했는데, 그 원인은 북한만이 아니라 반도체 사이클과 외국인 수급(한 해 232조 원 순매도), 미국 금리, 환율이었습니다. 그러나 시장은 한반도의 지정학 리스크를 이 '할인율'로 상시 계산합니다."
+  },
+  {
+   "k": "oapec",
+   "t": "아랍 석유수출국기구 (OAPEC)",
+   "re": "아랍 석유수출국기구",
+   "d": "아랍 석유수출국기구(OAPEC)는 1973년 10월 19일 미국에 대한 원유 금수를 선언했습니다. 4개월 만에 국제유가는 배럴당 2.90달러에서 11.65달러로 네 배가 됐고, S&P 500은 1973년 1월 11일 고점에서 1974년 10월 3일까지 21개월에 걸쳐 48.2% 빠졌습니다. 미국의 소비자물가는 1973년 1월 3.6%에서 1974년 12월 12.3%로 치솟았고, 연방기금금리는 1974년 7월 12.92%였습니다. 같은 기름 충격이 2026년에는 유가만 올리고 증시는 8.6% 올렸습니다 — 그 차이를 만든 것은 금리와 중앙은행의 반응이었습니다."
+  },
+  {
+   "k": "primary",
+   "t": "1차 자료",
+   "re": "1차 자료",
+   "d": "정부 부처, 국제기구, 거래소, 기업 공시가 직접 낸 원문입니다. 다른 매체가 그것을 다시 옮긴 글은 재인용인데, 재인용 자체가 나쁜 것은 아니지만 원문과 숫자가 같은지 확인하는 과정이 빠지면 오류가 그대로 복사됩니다. 이 리포트가 모든 수치 옆에 출처 번호를 단 이유가 여기에 있습니다. 리스크·오보를 가르는 열 가지 질문의 둘째가 '1차 자료인가, 재인용인가'입니다."
+  }
+ ]
+}
+</script>
+<script>
+/* ============================================================================
+   CBC INTELLIGENCE · war/01 표준 금형 (2026-12-27 KST) — 「세계 4대 화약고」
+   ③ ▶ Aha 시그니처 극장(기어 0.15/0.25/0.5/1 · 기본 0.25x)
+   ④ Aha 용어 주석(골드 점선 밑줄 → 다크 골드 팝오버 / 모바일 하단 슬림 시트)
+   ⑥ [ Easy | ▶ aha ] 경계 캡슐 8개 + AHA INDEX 총정리 모아보기 14개
+   외부 요청 0 · 의존성 0
+   ============================================================================ */
+(function () {
+  'use strict';
+  var D = document, W = window;
+  function $(s, c) { return (c || D).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  function parse(txt) { try { return JSON.parse(txt); } catch (e) { return null; } }
+
+  /* ---------- ③ ▶ Aha 극장 (순수 HTML/CSS/JS) ---------- */
+  var TH = (function () {
+    var el = null, r = {}, st = { items: [], i: 0, speed: 0.25, sp: 1, dur: 2500, playing: false, elapsed: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
+    /* 기어: 오름차순 [0.15, 0.25, 0.5, 1] · 기본 시작 = 0.25x(약 10초/컷)
+       버튼을 누를 때마다 0.25x → 0.5x → 1x → 0.15x → 0.25x 순환 (1.5x 없음) */
+    var SPEEDS = [0.15, 0.25, 0.5, 1];
+    var DEF_SP = 1;
+    function speedLabel(v) { return v + 'x'; }
+    function speedAria(v) { return '재생 속도 ' + v + '배 · 누르면 ' + SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length] + '배'; }
+
+    function build() {
+      el = D.createElement('div');
+      el.className = 'lg-th';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-hidden', 'true'); el.setAttribute('aria-label', '▶ Aha · 핵심 요약 재생기');
+      el.innerHTML =
+        '<div class="lg-th-in">' +
+          '<div class="lg-th-top"><span class="lg-th-kind" data-th-kind>▶ Aha</span><span class="lg-th-count" data-th-count></span>' +
+            '<button type="button" class="lg-th-x" data-th-close aria-label="닫기 (Esc)">✕</button></div>' +
+          '<div class="lg-th-stage">' +
+            '<figure class="lg-th-fig"><img data-th-img alt="" width="1344" height="756"></figure>' +
+            '<div class="lg-th-txt">' +
+              '<span class="lg-th-yr" data-th-yr></span>' +
+              '<p class="lg-th-line" data-th-line></p>' +
+              '<div class="lg-th-num" data-th-num><b data-th-b></b><span data-th-s></span></div>' +
+              '<p class="lg-th-cap" data-th-cap></p>' +
+              '<p class="lg-th-hint">← → 이동 · Space 일시정지 · Esc 닫기</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lg-th-prog"><i data-th-bar></i></div>' +
+          '<div class="lg-th-ctrl">' +
+            '<button type="button" class="lg-th-btn" data-th-prev aria-label="이전 화면">◀</button>' +
+            '<button type="button" class="lg-th-btn is-main" data-th-toggle aria-label="일시정지">⏸</button>' +
+            '<button type="button" class="lg-th-btn" data-th-next aria-label="다음 화면">▶</button>' +
+            '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="0.25" aria-label="재생 속도 0.25배 · 누르면 0.5배">0.25x</button>' +
+          '</div>' +
+        '</div>';
+      D.body.appendChild(el);
+      r.kind = $('[data-th-kind]', el); r.cnt = $('[data-th-count]', el); r.close = $('[data-th-close]', el);
+      r.img = $('[data-th-img]', el); r.yr = $('[data-th-yr]', el); r.line = $('[data-th-line]', el);
+      r.num = $('[data-th-num]', el); r.b = $('[data-th-b]', el); r.s = $('[data-th-s]', el);
+      r.cap = $('[data-th-cap]', el); r.bar = $('[data-th-bar]', el);
+      r.prev = $('[data-th-prev]', el); r.next = $('[data-th-next]', el);
+      r.toggle = $('[data-th-toggle]', el); r.speed = $('[data-th-speed]', el);
+
+      on(r.close, 'click', close);
+      on(r.prev, 'click', function () { go(-1); });
+      on(r.next, 'click', function () { go(1); });
+      on(r.toggle, 'click', toggle);
+      on(r.speed, 'click', function () {
+        st.sp = (st.sp + 1) % SPEEDS.length;
+        st.speed = SPEEDS[st.sp];
+        r.speed.textContent = speedLabel(st.speed);
+        r.speed.setAttribute('data-speed', String(st.speed));
+        r.speed.setAttribute('aria-label', speedAria(st.speed));
+      });
+      on(el, 'keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var f = $$('button', el), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && D.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && D.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+
+    function render() {
+      var it = st.items[st.i] || {};
+      r.img.src = it.img || ''; r.img.alt = it.alt || it.line || '';
+      r.yr.textContent = it.yr || ''; r.yr.hidden = !it.yr;
+      r.line.textContent = it.line || ''; r.line.hidden = !it.line;
+      if (it.num) { r.num.hidden = false; r.b.textContent = it.num; r.s.textContent = it.lab || ''; r.s.hidden = !it.lab; }
+      else r.num.hidden = true;
+      r.cap.textContent = it.cap || ''; r.cap.hidden = !it.cap;
+      r.cnt.textContent = (st.i + 1) + ' / ' + st.items.length;
+      r.bar.style.transform = 'scaleX(0)';
+    }
+
+    function loop(ts) {
+      if (!st.playing) return;
+      if (!st.last) st.last = ts;
+      st.elapsed += (ts - st.last) * st.speed; st.last = ts;
+      var p = st.elapsed / st.dur;
+      if (p >= 1) {
+        if (st.i < st.items.length - 1) { st.i++; st.elapsed = 0; st.last = ts; render(); }
+        else { st.elapsed = st.dur; r.bar.style.transform = 'scaleX(1)'; st.playing = false; st.finished = true; r.toggle.textContent = '↻'; r.toggle.setAttribute('aria-label', '처음부터 다시 보기'); return; }
+      } else r.bar.style.transform = 'scaleX(' + p + ')';
+      st.raf = W.requestAnimationFrame(loop);
+    }
+
+    function toggle() {
+      if (st.playing) {
+        st.playing = false; W.cancelAnimationFrame(st.raf);
+        r.toggle.textContent = '▶'; r.toggle.setAttribute('aria-label', '재생');
+      } else {
+        if (st.finished) { st.i = 0; st.elapsed = 0; st.finished = false; render(); }
+        st.playing = true; st.last = 0;
+        r.toggle.textContent = '⏸'; r.toggle.setAttribute('aria-label', '일시정지');
+        st.raf = W.requestAnimationFrame(loop);
+      }
+    }
+
+    function go(d) {
+      var n = st.items.length; if (!n) return;
+      st.i = (st.i + d + n) % n; st.elapsed = 0; st.finished = false; render();
+      if (st.playing) st.last = 0; else { r.toggle.textContent = '▶'; r.toggle.setAttribute('aria-label', '재생'); }
+    }
+
+    function open(items, opts) {
+      if (!el) build();
+      opts = opts || {};
+      if (!items || !items.length) return;
+      st.items = items; st.i = Math.min(Math.max(0, opts.start || 0), items.length - 1); st.sp = DEF_SP; st.speed = SPEEDS[DEF_SP]; st.dur = opts.dur || 2500; st.elapsed = 0; st.finished = false; st.last = 0;
+      r.kind.textContent = opts.kind || '▶ Aha';
+      r.num.classList.toggle('is-term', !!opts.term);
+      r.speed.textContent = speedLabel(st.speed); r.speed.setAttribute('data-speed', String(st.speed)); r.speed.setAttribute('aria-label', speedAria(st.speed));
+      r.toggle.textContent = '⏸'; r.toggle.setAttribute('aria-label', '일시정지');
+      st.opener = D.activeElement;
+      render();
+      el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); D.body.classList.add('lg-lock'); D.body.classList.add('aha-lock');
+      st.open = true; st.playing = true;
+      st.raf = W.requestAnimationFrame(loop);
+      W.setTimeout(function () { try { r.toggle.focus({ preventScroll: true }); } catch (e) { r.toggle.focus(); } }, 60);
+    }
+
+    function close() {
+      if (!st.open) return;
+      st.open = false; st.playing = false; W.cancelAnimationFrame(st.raf);
+      el.classList.remove('is-open'); el.setAttribute('aria-hidden', 'true'); D.body.classList.remove('lg-lock'); D.body.classList.remove('aha-lock');
+      if (st.opener && st.opener.focus) { try { st.opener.focus({ preventScroll: true }); } catch (e) { st.opener.focus(); } }
+    }
+
+    function key(e) {
+      if (!st.open) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+    }
+
+    return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; }, dur: function () { return st.dur; } };
+  })();
+
+  $$('[data-lg-recap]').forEach(function (b) {
+    on(b, 'click', function () {
+      var s = $('script[data-lg-recap-data="' + b.getAttribute('data-lg-recap') + '"]');
+      var items = s ? parse(s.textContent) : null;
+      if (items) TH.open(items, { dur: 2500 });
+    });
+  });
+  D.addEventListener('keydown', function (e) { TH.key(e); });
+
+
+  /* ---------- ④ Aha 용어 주석 ---------- */
+  (function () {
+    var dataEl = D.getElementById('ciAhaData');
+    var DATA = dataEl ? parse(dataEl.textContent) : null;
+    if (!DATA || !DATA.terms || !DATA.terms.length) return;
+    var terms = DATA.terms, map = {};
+    terms.forEach(function (t) { map[t.k] = t; });
+
+    var back = D.createElement('div'); back.className = 'aha-back'; back.setAttribute('aria-hidden', 'true');
+    var pop = D.createElement('div'); pop.className = 'aha-pop'; pop.id = 'ahaPop';
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'false');
+    pop.setAttribute('aria-labelledby', 'ahaPopK'); pop.setAttribute('tabindex', '-1');
+    pop.innerHTML = '<div class="aha-pop-top"><h3 class="aha-pop-k" id="ahaPopK">Aha</h3><span class="aha-pop-term" data-aha-term></span><button type="button" class="aha-pop-x" aria-label="닫기">×</button></div><p class="aha-pop-d" data-aha-d></p><button type="button" class="aha-pop-go" data-aha-go hidden></button>';
+    D.body.appendChild(back); D.body.appendChild(pop);
+    var elTerm = $('[data-aha-term]', pop), elD = $('[data-aha-d]', pop), elX = $('.aha-pop-x', pop), elGo = $('[data-aha-go]', pop);
+    var openedKey = null, openedBtn = null, keyGroup = {};
+
+    function isSheet() { try { return W.matchMedia('(max-width:720px),(hover:none) and (pointer:coarse)').matches; } catch (e) { return false; } }
+
+    function place(btn) {
+      if (isSheet() || !btn) return;
+      var rc = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var vw = W.innerWidth, vh = W.innerHeight;
+      var l = rc.left + rc.width / 2 - pw / 2; if (l < 10) l = 10; if (l > vw - pw - 10) l = vw - pw - 10;
+      var t = rc.bottom + 10; if (t + ph > vh - 10) t = rc.top - ph - 10; if (t < 10) t = 10;
+      pop.style.left = Math.round(l) + 'px'; pop.style.top = Math.round(t) + 'px';
+    }
+
+    function clearOpenMarks() {
+      $$('.aha-t.is-open, .aha-easy.is-open').forEach(function (x) { x.classList.remove('is-open'); x.setAttribute('aria-expanded', 'false'); });
+    }
+
+    function open(key, btn) {
+      var t = map[key]; if (!t) return;
+      elTerm.textContent = t.t; elD.textContent = t.d;
+      var grp = keyGroup[key];
+      if (grp && grp.items.length > 1) { elGo.hidden = false; elGo.textContent = '▶ 이 장의 Aha ' + grp.items.length + '컷 극장으로 보기'; }
+      else elGo.hidden = true;
+      clearOpenMarks();
+      openedKey = key; openedBtn = btn || null;
+      var tb = D.getElementById('aha-t-' + key);
+      if (tb) { tb.classList.add('is-open'); tb.setAttribute('aria-expanded', 'true'); }
+      if (openedBtn) { openedBtn.classList.add('is-open'); openedBtn.setAttribute('aria-expanded', 'true'); }
+      back.classList.add('is-open'); pop.classList.add('is-open'); D.body.classList.add('aha-lock');
+      place(openedBtn);
+      try { pop.focus({ preventScroll: true }); } catch (e) { try { pop.focus(); } catch (e2) {} }
+    }
+
+    function close() {
+      if (!pop.classList.contains('is-open')) return;
+      pop.classList.remove('is-open'); back.classList.remove('is-open'); D.body.classList.remove('aha-lock');
+      clearOpenMarks();
+      if (openedBtn) { try { openedBtn.focus({ preventScroll: true }); } catch (e) {} }
+      openedKey = null; openedBtn = null;
+    }
+
+    on(elX, 'click', close);
+    on(back, 'click', close);
+    on(elGo, 'click', function () {
+      var g = openedKey ? keyGroup[openedKey] : null; if (!g) return;
+      var idx = 0; g.items.forEach(function (it, i) { if (it.key === openedKey) idx = i; });
+      close();
+      openTheater(g, idx);
+    });
+    D.addEventListener('pointerdown', function (e) {
+      if (!pop.classList.contains('is-open')) return;
+      if (pop.contains(e.target)) return;
+      if (e.target && e.target.closest && e.target.closest('.aha-t')) return;
+      close();
+    });
+    D.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (D.querySelector('.lg-th.is-open')) return;
+      close();
+    });
+    W.addEventListener('resize', function () { if (pop.classList.contains('is-open')) place(openedBtn); });
+
+    function isBlocked(node) {
+      var p = node.parentNode; if (!p) return true;
+      var nm = p.nodeName; if (nm === 'SCRIPT' || nm === 'STYLE' || nm === 'BUTTON' || nm === 'A' || nm === 'NOSCRIPT' || nm === 'TEXTAREA') return true;
+      if (p.closest && p.closest('.aha-t')) return true;
+      if (p.closest && p.closest('.l-en')) return true;
+      return false;
+    }
+
+    function wrapFirst(root, t) {
+      var re; try { re = new RegExp(t.re); } catch (e) { return false; }
+      var w = D.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+      while ((n = w.nextNode())) {
+        if (isBlocked(n)) continue;
+        var s = n.nodeValue; if (!s) continue;
+        re.lastIndex = 0; var m = re.exec(s); if (!m) continue;
+        var btn = D.createElement('button');
+        btn.type = 'button'; btn.className = 'aha-t'; btn.id = 'aha-t-' + t.k;
+        btn.setAttribute('data-aha', t.k); btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = m[0];
+        var frag = D.createDocumentFragment();
+        if (m.index > 0) frag.appendChild(D.createTextNode(s.slice(0, m.index)));
+        frag.appendChild(btn);
+        if (m.index + m[0].length < s.length) frag.appendChild(D.createTextNode(s.slice(m.index + m[0].length)));
+        n.parentNode.replaceChild(frag, n);
+        on(btn, 'click', function () { open(t.k, btn); });
+        return true;
+      }
+      return false;
+    }
+
+    terms.forEach(function (t) {
+      var scope = t.scope ? $$(t.scope) : $$('.narr');
+      for (var i = 0; i < scope.length; i++) { if (wrapFirst(scope[i], t)) break; }
+    });
+
+    /* ---------- [ Easy | ▶ aha ] 경계 캡슐 — 각 장(챕터) 경계 정중앙 1개씩 (모바일·PC 100% 동일) ----------
+       2026-12-26 23:44 ❤️BOSS 최종 종결: 세로 책갈피·PC 우측 레일 완전 제거. 경계마다 ──── [ Easy | ▶ aha ] ──── 1개.
+       누르면 '그 장의 Aha' 카드 묶음이 촥촥 넘어가는 움직이는 Aha 극장(TH)이 바로 열린다. */
+    var groups = [];
+    terms.forEach(function (t) {
+      var tb = D.getElementById('aha-t-' + t.k); if (!tb || !tb.closest) return;
+      var sec = tb.closest('section.ch'); if (!sec) return;
+      var g = null;
+      for (var i = 0; i < groups.length; i++) { if (groups[i].sec === sec) { g = groups[i]; break; } }
+      if (!g) { g = { sec: sec, items: [] }; groups.push(g); }
+      g.items.push({ key: t.k, t: t, term: tb });
+    });
+    if (!groups.length) return;
+    groups.sort(function (a, b) { return (a.sec.compareDocumentPosition(b.sec) & 4) ? -1 : 1; });
+    groups.forEach(function (g) {
+      g.items.sort(function (a, b) { return (a.term.compareDocumentPosition(b.term) & 4) ? -1 : 1; });
+      g.items.forEach(function (it) { keyGroup[it.key] = g; });
+    });
+
+    /* 이 장의 '쉬운 한 줄' — AHA INDEX 카드(.aha-idx-d)의 한 줄 비유를 그대로 쓴다 */
+    var shortMap = {};
+    $$('#ahaIdxList .aha-idx-it').forEach(function (c) {
+      var d = c.querySelector('.aha-idx-d');
+      if (d) shortMap[c.getAttribute('data-aha-idx')] = d.textContent.replace(/\s+/g, ' ').trim();
+    });
+
+    /* 장 메타: 챕터 넘버·킥커(.ch-num · .kicker) · 대표 그림(그림 없는 장은 앞 장 그림을 이어받고, 첫 장은 표지 그림) */
+    var lastImg = { src: '', alt: '' };
+    (function () { var h = D.querySelector('.hero-bg img'); if (h) lastImg = { src: h.getAttribute('src') || '', alt: h.getAttribute('alt') || '' }; })();
+    function shortKick(k) { var p = k.split('·'); return (p.length > 1 ? p[p.length - 1] : k).trim(); }
+    $$('section.ch').forEach(function (sec) {
+      if (sec.classList.contains('aha-idx')) return;
+      var hd = sec.querySelector('.ch-head');
+      var num = hd ? hd.querySelector('.ch-num') : null;
+      var kk = hd ? hd.querySelector('.kicker') : null;
+      var np = num ? num.textContent.replace(/\s+/g, ' ').trim() : '';
+      var kp = kk ? kk.textContent.replace(/\s+/g, ' ').trim() : '';
+      sec._ahaKick = [np, kp].filter(function (x) { return x; }).join(' · ');
+      sec._ahaShort = kp || shortKick(sec._ahaKick) || sec.id || '';
+      var figs = $$('img', sec).filter(function (im) { return !im.closest('.aha-idx'); });
+      if (figs.length) lastImg = { src: figs[0].getAttribute('src') || '', alt: figs[0].getAttribute('alt') || '' };
+      sec._ahaImg = { src: lastImg.src, alt: lastImg.alt };
+    });
+
+    function chapterItems(g) {
+      var sec = g.sec, im = sec._ahaImg || { src: '', alt: '' }, n = g.items.length;
+      return g.items.map(function (it, i) {
+        var t = it.t;
+        return {
+          yr: sec._ahaKick || '',
+          line: shortMap[it.key] || t.t,
+          num: t.t,
+          lab: n > 1 ? ('Aha 용어 ' + (i + 1) + ' / ' + n) : 'Aha 용어',
+          cap: t.d,
+          img: im.src, alt: im.alt || t.t
+        };
+      });
+    }
+
+    function openTheater(g, start) {
+      var items = chapterItems(g);
+      if (!items.length) return;
+      TH.open(items, { dur: 3000, start: start || 0, term: true });
+    }
+
+    /* [ Easy | ▶ aha ] 3D 화이트 슬림 캡슐 버튼 1개 — 모바일·PC 100% 동일 1종 */
+    function makeEasy(g) {
+      var b = D.createElement('button');
+      b.type = 'button'; b.className = 'aha-easy';
+      b.setAttribute('data-aha-ch', g.sec.id || '');
+      b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-label', 'Aha — ' + (g.sec._ahaShort || '') + ' · 용어 ' + g.items.length + '개 극장 열기');
+      b.title = 'Aha · ' + g.items.map(function (x) { return x.t.t; }).join(' · ');
+      b.innerHTML = '<span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span>';
+      on(b, 'click', function () { openTheater(g, 0); });
+      return b;
+    }
+
+    /* 각 장(챕터) 경계 정중앙 — 양쪽 얇은 수평 구분선과 함께 ──── [ Easy | ▶ aha ] ──── 1개씩 (모바일·PC 동일) */
+    groups.forEach(function (g) {
+      var bd = D.createElement('div');
+      bd.className = 'aha-bd'; bd.setAttribute('data-ch', g.sec.id || '');
+      var l1 = D.createElement('i'); l1.className = 'aha-bd-l'; l1.setAttribute('aria-hidden', 'true');
+      var l2 = D.createElement('i'); l2.className = 'aha-bd-l'; l2.setAttribute('aria-hidden', 'true');
+      bd.appendChild(l1); bd.appendChild(makeEasy(g)); bd.appendChild(l2);
+      if (g.sec.parentNode) g.sec.parentNode.insertBefore(bd, g.sec.nextSibling);
+    });
+
+    /* ---------- ⑥ [ Easy | ▶ aha ] 총정리 모아보기 (AHA INDEX) — 2026-12-27 ❤️BOSS 최종 봉인 ----------
+       상단 ──── [ Easy | ▶ aha ] ──── 1개 + 번호 목차 01~14 + ▶ 1번부터 14번까지 연속 보기.
+       번호 카드를 누르면 그 용어 카드가 즉시 열리고, 연속 보기는 1번부터 14개를 극장으로 차례로 넘긴다. */
+    var idxList = D.getElementById('ahaIdxList');
+    if (idxList) {
+      var idxBtns = $$('.aha-idx-it', idxList).filter(function (b) { return !!map[b.getAttribute('data-aha-idx')]; });
+      var idxKeys = idxBtns.map(function (b) { return b.getAttribute('data-aha-idx'); });
+      var idxItems = function () {
+        return idxKeys.map(function (k, i) {
+          var b = idxBtns[i], t = map[k];
+          var tb = D.getElementById('aha-t-' + k), sec = (tb && tb.closest) ? tb.closest('section.ch') : null;
+          var im = (sec && sec._ahaImg) ? sec._ahaImg : { src: '', alt: '' };
+          var dd = b.querySelector('.aha-idx-d');
+          return {
+            yr: (sec && sec._ahaKick) ? sec._ahaKick : '',
+            line: dd ? dd.textContent.replace(/\s+/g, ' ').trim() : (shortMap[k] || t.t),
+            num: t.t,
+            lab: 'Aha 용어 ' + (i + 1) + ' / ' + idxKeys.length,
+            cap: t.d,
+            img: im.src, alt: im.alt || t.t
+          };
+        });
+      };
+      var openIndex = function (start) {
+        var items = idxItems();
+        if (!items.length) return;
+        TH.open(items, { dur: 3000, start: start || 0, term: true, kind: '▶ Aha · ALL CHAPTERS' });
+      };
+      idxBtns.forEach(function (b, i) { on(b, 'click', function () { openIndex(i); }); });
+      on(D.getElementById('ahaIdxAll'), 'click', function () { openIndex(0); });
+      on(D.getElementById('ahaIdxTop'), 'click', function () { openIndex(0); });
+    }
+
+    /* 한국어 모드(html[lang="ko"])일 때만 챕터 경계 캡슐·AHA INDEX 노출 — EN 등 외국어 모드에서는 숨김 */
+    function syncKo() {
+      var lg = (D.documentElement.lang || 'ko').toLowerCase();
+      D.body.classList.toggle('aha-ko-off', lg.indexOf('ko') !== 0);
+    }
+    syncKo(); setTimeout(syncKo, 400);
+    if (W.MutationObserver) {
+      new W.MutationObserver(function () { syncKo(); }).observe(D.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+    W.addEventListener('resize', syncKo);
+
+  })();
 })();
 
 </script>
