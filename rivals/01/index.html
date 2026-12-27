@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>삼성전자 vs SK하이닉스 — HBM 13년 전쟁 · 1983–2026 | CBC INTELLIGENCE</title>
-<meta name="description" content="CBC INTELLIGENCE 기업 라이벌전 제1호. 1983년 도쿄 선언에서 2026년 HBM4까지, 삼성전자와 SK하이닉스 43년의 기록을 1차 공시 107건과 열 장의 자체 제작 일러스트레이션, 12개의 인터랙티브 그래픽으로 추적한다.">
+<meta name="description" content="CBC INTELLIGENCE 기업 라이벌전 제1호. 1983년 도쿄 선언에서 2026년 HBM4까지, 삼성전자와 SK하이닉스 43년의 기록을 1차 공시 107건과 열두 장의 자체 제작 일러스트레이션, 12개의 인터랙티브 그래픽으로 추적한다.">
 <meta name="theme-color" content="#06090F">
 <meta name="color-scheme" content="dark">
 <script>/* 표지 VS 오프닝 — 첫 진입 딱 1회(약 1.2초)만 · prefers-reduced-motion 존중 · 무한 반복 없음 */
@@ -13,7 +13,7 @@
 (function(){try{var f=localStorage.getItem('ci_r01_fs');if(f==='1'||f==='2'||f==='3')document.documentElement.setAttribute('data-ci-fs',f);}catch(e){}})();
 </script>
 <meta property="og:title" content="삼성전자 vs SK하이닉스 — HBM 13년 전쟁 · 1983–2026 | CBC INTELLIGENCE">
-<meta property="og:description" content="1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 107건, 자체 제작 일러스트레이션 10장, 인터랙티브 그래픽 12개로 따라가는 두 회사의 43년.">
+<meta property="og:description" content="1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 107건, 자체 제작 일러스트레이션 12장, 인터랙티브 그래픽 12개로 따라가는 두 회사의 43년.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="CBC INTELLIGENCE">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306090F'/%3E%3Cg fill='none' stroke='%23E7C775' stroke-linecap='round'%3E %3Cpath d='M23.91 23.64A11 11 0 1 1 26.05 11.53' stroke-width='2.5' stroke-opacity='1'/%3E %3Cpath d='M23.05 18.85A7.6 7.6 0 1 1 19.57 9.29' stroke-width='2' stroke-opacity='0.95'/%3E %3Cpath d='M20.40 16.00A4.4 4.4 0 1 1 15.24 11.67' stroke-width='1.5' stroke-opacity='0.85'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23F3D57F' fill-opacity='.45'/%3E%3Cpath d='M16 13.5 18.2 16 16 18.6 13.8 16Z' fill='%23FFEFB8'/%3E%3C/svg%3E">
@@ -649,6 +649,35 @@ body.ci-lm-open .topbar > .ci-lv{visibility:hidden}
 .topbar>.tb-mid{flex:1 1 0;min-width:0}
 .topbar>.lang{flex:0 0 auto}
 
+/* ==========================================================================
+   2026-12-27 시즌 1 최종 마감 ① 표지 공식 단색 SVG 로고 실루엣 · ② ACT V 두 오너 동판화 초상
+   ========================================================================== */
+
+/* ① 표지 상단 밴드 — SAMSUNG(좌) · SK hynix(우) 공식 단색 SVG 로고(opacity .20).
+   .cover-in 의 첫 자식(흐름 안)이라 어떤 화면 높이에서도 한글 제목·키커와 겹침 0px. */
+.cover-art{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(16px,2.6vh,28px);
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.cover-art img{display:block;flex:0 0 auto;max-width:100%;height:auto;opacity:.20;
+  pointer-events:none;-webkit-user-select:none;user-select:none;border:0;border-radius:0;box-shadow:none;background:transparent}
+.cover-art .ca-samsung{width:clamp(120px,42vw,168px)}
+.cover-art .ca-skhynix{width:clamp(104px,29vw,132px)}
+@media (min-width:701px){
+  .cover-art .ca-samsung{width:clamp(240px,30vw,420px)}
+  .cover-art .ca-skhynix{width:clamp(140px,14vw,200px)}
+}
+
+/* ② ACT V · 법원과 공시가 남긴 두 사람 — Track 1 동판화 초상(검증 자산 재활용 · 1인 1카드) */
+.ow-duo{max-width:880px;margin:0 auto clamp(30px,4.4vw,54px)}
+.ow-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ow-duo-card{min-width:0;background:linear-gradient(180deg,#0C1424 0%,#080D18 100%);border:1px solid rgba(230,199,117,.26);border-radius:12px;overflow:hidden}
+.ow-duo-card img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ow-duo-cap{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;padding:11px 14px 12px;border-top:1px solid rgba(230,199,117,.42)}
+.ow-duo-cap b{font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.9vw,22px);line-height:1.2;color:var(--gold2);letter-spacing:.01em}
+.ow-duo-cap .ow-duo-role{font-size:clamp(10.5px,1vw,12px);line-height:1.45;color:var(--muted)}
+.ow-duo figcaption{margin:11px 2px 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:var(--dim)}
+.ow-duo figcaption b{color:var(--muted);font-weight:600;white-space:nowrap}
+@media (max-width:420px){ .ow-duo-cap{padding:9px 10px 10px} .ow-duo figcaption{font-size:10.5px} }
+
 </style>
 <style id="ci-gold-1226">
 /* ==========================================================================
@@ -965,7 +994,7 @@ html[lang="en"] .aha-idx{display:none !important}
       <span class="ci-lv-ed"><span class="l-ko">삼성전자 vs SK하이닉스</span><span class="l-en">Samsung Electronics vs SK hynix</span></span>
     </div>
     <dl class="ci-lv-dl">
-      <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd class="ci-lv-date">2026-12-26<span class="ci-lv-ver">v2.1</span></dd></div>
+      <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.2</span></dd></div>
       <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cadence</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated as new filings, quarterly results and court rulings are released</span></dd></div>
       <div><dt><span class="l-ko">다음 점검 예정</span><span class="l-en">Next check</span></dt><dd><span class="l-ko">2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</span><span class="l-en">After FY2026 Q4 results and annual reports (January 2027)</span></dd></div>
     </dl>
@@ -998,6 +1027,10 @@ html[lang="en"] .aha-idx{display:none !important}
   <img class="cover-bg" src="assets/hero_wafer.jpg" alt="클린룸에서 들고 있는 실리콘 웨이퍼 — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1344" height="756" fetchpriority="high">
   <div class="cover-shade" aria-hidden="true"></div>
   <div class="cover-in">
+    <div class="cover-art" aria-hidden="true">
+      <img class="ca-samsung" src="assets/cover_logo_samsung.svg" alt="" width="1200" height="184" decoding="async" draggable="false">
+      <img class="ca-skhynix" src="assets/cover_logo_skhynix.svg" alt="" width="1200" height="634" decoding="async" draggable="false">
+    </div>
     <div class="cover-kicker"><span>기업 라이벌전 · 제1호</span><i></i><span>THE RIVALRIES · NO. 01</span></div>
     <h1 class="cover-h1 vs-h1">
       <span class="l-ko vs-title">
@@ -1015,8 +1048,8 @@ html[lang="en"] .aha-idx{display:none !important}
     </h1>
     <p class="cover-sub l-ko">HBM 13년 전쟁 &mdash; AI 반도체, 왕좌는 어떻게 뒤집혔나</p>
     <p class="cover-sub l-en">Thirteen years of HBM &mdash; how the AI-era crown changed hands</p>
-    <p class="cover-lead l-ko">D램 40년의 왕좌는 두 회사 사이를 오갔다. 2013년 SK하이닉스가 HBM을 처음 만들었고, 2024년 그 칩이 회사를 뒤집었다. 2026년 삼성전자가 HBM4로 다시 앞섰다. 두 회사의 43년을 1차 공시와 공식 발표, 그리고 열 장의 자체 제작 일러스트레이션으로 따라간다.</p>
-    <p class="cover-lead l-en">For forty years the DRAM crown passed between two Korean companies. In 2013 SK hynix built the first HBM; in 2024 that chip turned the company upside down. In 2026 Samsung moved ahead again with HBM4. This is their forty-three years, told through primary filings, official statements and ten original illustrations.</p>
+    <p class="cover-lead l-ko">D램 40년의 왕좌는 두 회사 사이를 오갔다. 2013년 SK하이닉스가 HBM을 처음 만들었고, 2024년 그 칩이 회사를 뒤집었다. 2026년 삼성전자가 HBM4로 다시 앞섰다. 두 회사의 43년을 1차 공시와 공식 발표, 그리고 열두 장의 자체 제작 일러스트레이션으로 따라간다.</p>
+    <p class="cover-lead l-en">For forty years the DRAM crown passed between two Korean companies. In 2013 SK hynix built the first HBM; in 2024 that chip turned the company upside down. In 2026 Samsung moved ahead again with HBM4. This is their forty-three years, told through primary filings, official statements and twelve original illustrations.</p>
 
     <div class="duel" role="list" aria-label="핵심 승부 지표">
       <div class="duel-card" role="listitem">
@@ -1096,8 +1129,8 @@ html[lang="en"] .aha-idx{display:none !important}
       <div class="stat" role="listitem"><b>47.2조</b><span class="l-ko">SK하이닉스 2025년 영업이익 &mdash; 삼성전자(43.6조) 첫 연간 추월</span><span class="l-en">SK hynix FY2025 operating profit &mdash; first annual overtake of Samsung (43.6T)</span></div>
       <div class="stat" role="listitem"><b>107.4조</b><span class="l-ko">삼성전자 2026년 3분기 영업이익 &mdash; 글로벌 테크 기업 첫 100조 돌파</span><span class="l-en">Samsung 3Q26 operating profit &mdash; first global tech firm past 100T won</span></div>
     </div>
-    <p class="smallnote l-ko">모든 수치는 각 사 실적발표&middot;사업보고서&middot;DART 공시와 시장조사기관 발표(기준일 명시)에 근거합니다. 공시 원문의 반올림 값이 달라 합계&middot;비율은 0.1%p 수준의 차이가 날 수 있으며, 추정&middot;전망치는 본문에 그렇게 표시했습니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 실존 인물의 초상이나 외부 언론 사진을 사용하지 않았습니다.</p>
-    <p class="smallnote l-en">All figures come from company earnings releases, annual reports, DART filings and named market-research publications, with as-of dates stated. Rounding in source documents may cause differences of about 0.1%p. Estimates and forecasts are labelled as such. Every image on this page is an original CBC INTELLIGENCE illustration; no real person&rsquo;s likeness or third-party press photo is used.</p>
+    <p class="smallnote l-ko">모든 수치는 각 사 실적발표&middot;사업보고서&middot;DART 공시와 시장조사기관 발표(기준일 명시)에 근거합니다. 공시 원문의 반올림 값이 달라 합계&middot;비율은 0.1%p 수준의 차이가 날 수 있으며, 추정&middot;전망치는 본문에 그렇게 표시했습니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 외부 언론 사진은 사용하지 않았습니다. ACT V의 이재용·최태원 동판화 초상 2점은 공개 원자료를 바탕으로 CBC INTELLIGENCE가 새로 그린 에디토리얼 일러스트이고, 표지 배경의 SAMSUNG·SK hynix 단색 실루엣은 각 사 공식 로고(상표)입니다.</p>
+    <p class="smallnote l-en">All figures come from company earnings releases, annual reports, DART filings and named market-research publications, with as-of dates stated. Rounding in source documents may cause differences of about 0.1%p. Estimates and forecasts are labelled as such. Every image on this page is an original CBC INTELLIGENCE illustration, and no third-party press photograph is used. The two engraved portraits of Lee Jae-yong and Choi Tae-won in ACT V are original editorial illustrations drawn from openly licensed source photographs; the SAMSUNG and SK hynix monochrome silhouettes on the cover are the companies&rsquo; official marks.</p>
   </div>
 </section>
 
@@ -1705,6 +1738,20 @@ html[lang="en"] .aha-idx{display:none !important}
       <p class="ch-dek l-en">This section records only court rulings, filings and official statements, in date order, without adjectives. Both men are placed under the same measure; the reader judges.</p>
     </header>
 
+    <figure class="ow-duo reveal" aria-label="두 오너 동판화 초상 — 이재용 삼성전자 회장 · 최태원 SK(주) 대표이사 회장">
+      <div class="ow-duo-grid">
+        <div class="ow-duo-card">
+          <img src="assets/portrait_ljy_track1.webp" alt="이재용 삼성전자 회장 — CBC INTELLIGENCE 에디토리얼 동판화(WSJ Hedcut 화풍) 초상 · 원자료: KOREA.NET 전한(CC BY-SA 2.0)" width="720" height="720" loading="lazy">
+          <div class="ow-duo-cap"><b><span class="l-ko">이재용</span><span class="l-en">Lee Jae-yong</span></b><span class="ow-duo-role l-ko">삼성전자 회장</span><span class="ow-duo-role l-en">Chairman, Samsung Electronics</span></div>
+        </div>
+        <div class="ow-duo-card">
+          <img src="assets/portrait_ctw_track1.webp" alt="최태원 SK그룹 회장 — CBC INTELLIGENCE 에디토리얼 동판화(WSJ Hedcut 화풍) 초상 · 원자료: 대한민국 국회(공공누리 제1유형)" width="720" height="720" loading="lazy">
+          <div class="ow-duo-cap"><b><span class="l-ko">최태원</span><span class="l-en">Choi Tae-won</span></b><span class="ow-duo-role l-ko">SK(주) 대표이사 회장</span><span class="ow-duo-role l-en">Chairman &amp; CEO, SK Inc.</span></div>
+        </div>
+      </div>
+      <figcaption><span class="l-ko"><b>일러스트=CBC INTELLIGENCE 제공</b> · 에디토리얼 동판화(WSJ Hedcut 화풍) · 원자료: KOREA.NET 전한(CC BY-SA 2.0) · 대한민국 국회(공공누리 제1유형) · 공식 공개 사진을 바탕으로 새로 그린 자체 제작 초상</span><span class="l-en"><b>Illustration: CBC INTELLIGENCE</b> · editorial engraving (WSJ Hedcut style) · Sources: KOREA.NET (Jeon Han, CC BY-SA 2.0), National Assembly of the Republic of Korea (KOGL Type 1) — original portraits drawn from openly licensed official photographs</span></figcaption>
+    </figure>
+
     <div class="narr l-ko">
       <h3>1. 이재용 &mdash; 2026년에 끝난 두 개의 사건, 그리고 한 번의 증여</h3>
       <p>2026년 10월 29일, 서울중앙지방법원 민사30부는 옛 삼성물산 주주 26명이 낸 손해배상 청구를 기각했다. 2015년 삼성물산&middot;제일모직 합병 과정에서 일반 주주들이 손해를 봤다는 주장이었다. 재판부는 합병의 목적이 지배력 강화에만 있었다고 보기 어렵다고 판단했다. 그보다 석 달 앞선 7월 17일에는 대법원이 다른 사건을 끝냈다. 2020년 9월 기소된 자본시장법 위반 등의 혐의에 대해 1심과 2심의 무죄를 확정한 것이다(2025도2805).</p>
@@ -2070,6 +2117,11 @@ html[lang="en"] .aha-idx{display:none !important}
     <h2 class="ci-log-h" id="ciLogH"><span class="l-ko">이 리포트는 계속 자랍니다</span><span class="l-en">This report keeps growing</span></h2>
     <ol class="ci-log-list">
       <li>
+        <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
+        <span class="ci-log-ver">v2.2</span>
+        <span class="ci-log-x"><span class="l-ko">시즌 1 표준 금형 최종 마감 — 표지 공식 단색 SVG 로고 실루엣(SAMSUNG·SK hynix) · ACT V 두 오너 동판화 초상 2점 · 비주얼 12장</span><span class="l-en">Season 1 standard mould final pass — official monochrome SVG logo silhouettes (SAMSUNG · SK hynix) on the cover, two engraved owner portraits in ACT V, 12 original visuals</span></span>
+      </li>
+      <li>
         <span class="ci-log-date"><time datetime="2026-12-26">2026-12-26</time></span>
         <span class="ci-log-ver">v2.1</span>
         <span class="ci-log-x"><span class="l-ko">▶ Aha 시그니처 단추(0.15~1x) · Aha 용어 주석 14개 · VS 오프닝 · [가-/가/가+] 탑재</span><span class="l-en">▶ Aha signature button (0.15–1x), 14 Aha term notes, VS cover opening and [가-/가/가+] text-size control added</span></span>
@@ -2310,8 +2362,8 @@ html[lang="en"] .aha-idx{display:none !important}
       <div class="disc-k">GLOBAL STANDARD DISCLAIMER</div>
       <p class="disc-ko" lang="ko">본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p class="disc-en" lang="en">This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security.</p>
-      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 실존 인물의 초상&middot;외부 언론 사진&middot;타사 자산을 사용하지 않았습니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장조사기관 자료에 근거하며, 추정치는 본문에 표시했습니다.</p>
-      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; no real person&rsquo;s likeness, third-party press photograph or outside asset is used. All figures come from company filings, official releases and market-research sources; estimates are labelled.</p>
+      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 외부 언론 사진은 사용하지 않았습니다. ACT V의 이재용&middot;최태원 동판화 초상 2점은 공개 원자료(KOREA.NET 전한 CC BY-SA 2.0 &middot; 대한민국 국회 공공누리 제1유형)를 바탕으로 자체 제작한 에디토리얼 일러스트입니다. 표지 배경의 SAMSUNG&middot;SK hynix 단색 실루엣은 각 사의 공식 로고(단순 문자&middot;도형 로고 &middot; Wikimedia Commons PD-textlogo)를 단색으로 변형한 상표입니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장조사기관 자료에 근거하며, 추정치는 본문에 표시했습니다.</p>
+      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; no third-party press photograph is used. The two engraved portraits of Lee Jae-yong and Choi Tae-won in ACT V are original editorial illustrations made from openly licensed source photographs (KOREA.NET, Jeon Han, CC BY-SA 2.0; National Assembly of the Republic of Korea, KOGL Type 1). The monochrome SAMSUNG and SK hynix silhouettes on the cover are the companies&rsquo; official marks (simple text and geometric logos, PD-textlogo via Wikimedia Commons), rendered in a single tone. All figures come from company filings, official releases and market-research sources; estimates are labelled.</p>
     </div>
   </div>
   <footer class="foot">
