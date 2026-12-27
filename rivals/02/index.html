@@ -787,6 +787,40 @@ html[lang="en"] .aha-idx{display:none !important}
   .lg-th-ctrl .lg-th-btn.is-speed{min-width:52px}
   .lg-th-ctrl .lg-th-btn-x{width:46px;min-width:46px;height:46px}
 }
+/* ==========================================================================
+   2026-12-27 시즌 1 최종 마감 ① 표지 공식 단색 SVG 로고 실루엣 · ② 오너 동판화 초상 2점
+   ========================================================================== */
+
+/* ① 표지 상단 밴드 — HYUNDAI(좌) · TESLA(우) 공식 단색 SVG 로고(opacity .20).
+   .hero-in 의 첫 자식(흐름 안)이라 어떤 화면 높이에서도 한글 제목·키커와 겹침 0px. */
+.cover-art{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(16px,2.6vh,28px);
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.cover-art img{display:block;flex:0 0 auto;max-width:100%;height:auto;opacity:.20;
+  pointer-events:none;-webkit-user-select:none;user-select:none;border:0;border-radius:0;box-shadow:none;background:transparent}
+.cover-art .ca-hyundai{width:clamp(118px,40vw,168px)}
+.cover-art .ca-tesla{width:clamp(104px,34vw,136px)}
+@media (min-width:701px){
+  .cover-art .ca-hyundai{width:clamp(240px,29vw,420px)}
+  .cover-art .ca-tesla{width:clamp(196px,24vw,350px)}
+}
+@media (max-width:360px){
+  .cover-art{gap:10px}
+  .cover-art .ca-hyundai{width:clamp(104px,40vw,150px)}
+  .cover-art .ca-tesla{width:clamp(92px,33vw,120px)}
+}
+
+/* ② 오너·지배구조 — 정의선·일론 머스크 Track 1 동판화 초상(검증 자산 재활용 · 1인 1카드 일체형 골드 카드) */
+.ow-duo{max-width:760px;margin:0 auto clamp(22px,3vw,34px)}
+.ow-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ow-duo-card{min-width:0;background:linear-gradient(180deg,#0C1424 0%,#080D18 100%);border:1px solid rgba(230,199,117,.26);border-radius:12px;overflow:hidden}
+.ow-duo-card img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ow-duo-cap{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;padding:11px 14px 12px;border-top:1px solid rgba(230,199,117,.42)}
+.ow-duo-cap b{font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.9vw,22px);line-height:1.2;color:var(--gold2);letter-spacing:.01em}
+.ow-duo-cap .ow-duo-role{font-size:clamp(10.5px,1vw,12px);line-height:1.45;color:var(--muted)}
+.ow-duo figcaption{margin:11px 2px 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:var(--dim)}
+.ow-duo figcaption b{color:var(--muted);font-weight:600;white-space:nowrap}
+@media (max-width:420px){ .ow-duo-cap{padding:9px 10px 10px} .ow-duo figcaption{font-size:10.5px} }
+
 </style>
 </head>
 <body>
@@ -819,7 +853,7 @@ html[lang="en"] .aha-idx{display:none !important}
       <span class="ci-lv-ed">현대차 vs 테슬라</span>
     </div>
     <dl class="ci-lv-dl">
-      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.1</span></dd></div>
+      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.2</span></dd></div>
       <div><dt>업데이트 주기</dt><dd>새 1차 공시·분기 실적·판결문 발표 시 업데이트</dd></div>
       <div><dt>다음 점검 예정</dt><dd>2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</dd></div>
     </dl>
@@ -839,6 +873,10 @@ html[lang="en"] .aha-idx{display:none !important}
     <img src="assets/hero_road.jpg" alt="">
   </div>
   <div class="hero-in">
+    <div class="cover-art" aria-hidden="true">
+      <img class="ca-hyundai" src="assets/cover_logo_hyundai.svg" alt="" width="1200" height="154" decoding="async" draggable="false">
+      <img class="ca-tesla" src="assets/cover_logo_tesla.svg" alt="" width="1200" height="121" decoding="async" draggable="false">
+    </div>
     <p class="hero-eyebrow"><span class="rule"></span>THE RIVALRIES · NO. 02 · CBC INTELLIGENCE<span class="rule" style="transform:scaleX(-1)"></span></p>
     <h1 class="hero-h1 vs-h1">
       <span class="vs-title">
@@ -1522,6 +1560,21 @@ html[lang="en"] .aha-idx{display:none !important}
           <p class="w-sub">두 회사 최대주주의 경영·지배구조와 관련된 법원 판결, 공시, 공식 발표만 날짜 순으로 적었습니다. 평가나 형용사는 넣지 않았습니다.</p>
         </div>
       </div>
+
+      <figure class="ow-duo reveal" aria-label="두 오너 동판화 초상 — 정의선 현대차그룹 회장 · 일론 머스크 테슬라 CEO">
+        <div class="ow-duo-grid">
+          <div class="ow-duo-card">
+            <img src="assets/portrait_ces_track1.webp" alt="정의선 현대차그룹 회장 — CBC INTELLIGENCE 에디토리얼 동판화(WSJ Hedcut 화풍) 초상 · 원자료: The White House(PD-USGov)" width="720" height="720" loading="lazy">
+            <div class="ow-duo-cap"><b>정의선</b><span class="ow-duo-role">현대차그룹 회장</span></div>
+          </div>
+          <div class="ow-duo-card t">
+            <img src="assets/portrait_musk_track1.webp" alt="일론 머스크 테슬라 CEO — CBC INTELLIGENCE 에디토리얼 동판화(WSJ Hedcut 화풍) 초상 · 원자료: U.S. Northern Command / DVIDS(Public Domain)" width="720" height="720" loading="lazy">
+            <div class="ow-duo-cap"><b>일론 머스크</b><span class="ow-duo-role">테슬라 CEO</span></div>
+          </div>
+        </div>
+        <figcaption><b>일러스트=CBC INTELLIGENCE 제공</b> · 에디토리얼 동판화(WSJ Hedcut 화풍) · 원자료: The White House(PD-USGov) · U.S. Northern Command / DVIDS(Public Domain) · 공식 공개 사진을 바탕으로 새로 그린 자체 제작 초상</figcaption>
+      </figure>
+
       <div class="ow-grid">
         <div class="ow-col">
           <h4>현대차 · 정의선 회장</h4>
@@ -1697,6 +1750,11 @@ html[lang="en"] .aha-idx{display:none !important}
     <ol class="ci-log-list">
       <li>
         <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
+        <span class="ci-log-ver">v2.2</span>
+        <span class="ci-log-x">시즌 1 표준 금형 최종 마감 — 표지 공식 단색 SVG 로고 실루엣(HYUNDAI·TESLA) · 오너·지배구조 동판화 초상 2점(정의선·일론 머스크) · 자체 제작 비주얼 14장</span>
+      </li>
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
         <span class="ci-log-ver">v2.1</span>
         <span class="ci-log-x">[ Easy | ▶ aha ] 표준 금형 적용 — 표지 정중앙 캡슐 · 챕터 경계 캡슐 6개 · Aha 시네마 극장(기어 0.15~1x) · AHA INDEX 핵심 용어 14개 · 표지 VS 모바일 3단 대칭</span>
       </li>
@@ -1834,7 +1892,7 @@ html[lang="en"] .aha-idx{display:none !important}
       <p><b>투자 면책 (한국어).</b> 본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p class="en"><b>Disclaimer (English).</b> This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security.</p>
       <p><b>환산·반올림.</b> 테슬라의 달러 금액은 비교를 위해 1달러=1,400원으로 환산했습니다. 분기·연도 합계는 원문 반올림 값에 따라 0.1 수준의 차이가 날 수 있습니다. 2026년 연간 수치는 1~3분기 누계입니다.</p>
-      <p><b>일러스트레이션.</b> 본문의 모든 이미지는 CBC INTELLIGENCE가 자체 제작한 일러스트레이션이며, 실존 인물·실제 기업 로고·제품 사진을 포함하지 않습니다. 화면의 차량·로봇·공장은 실제 기종과 무관한 개념 이미지입니다.</p>
+      <p><b>일러스트레이션.</b> 본문의 모든 이미지는 CBC INTELLIGENCE가 자체 제작한 일러스트레이션이며, 외부 언론 사진은 사용하지 않았습니다. 오너·지배구조 섹션의 정의선·일론 머스크 동판화 초상 2점은 공개 원자료(The White House PD-USGov · U.S. Northern Command / DVIDS Public Domain)를 바탕으로 CBC INTELLIGENCE가 새로 그린 에디토리얼 일러스트입니다. 표지 배경의 HYUNDAI·TESLA 단색 실루엣은 각 사의 공식 로고(단순 문자·도형 로고 · Wikimedia Commons PD-textlogo)를 단색으로 변형한 상표입니다. 화면의 차량·로봇·공장은 실제 기종과 무관한 개념 이미지입니다.</p>
       <p><b>조사 상태 안내.</b> NHTSA의 조사(감사·결함신청·예비평가·공학분석)는 결함을 확정하거나 리콜을 명령하는 절차가 아니며, 개시 시점의 기록만 반영했습니다. 2026년 12월 26일 기준 공개된 문서를 기초로 했습니다.</p>
     </div>
     <div class="foot">
