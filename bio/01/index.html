@@ -1398,6 +1398,9 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
 @media (min-width:760px) and (max-height:820px){
   .cover{padding-bottom:21px}
 }
+/* bio/01 표지 가독성 — 세포 영상의 밝은 막이 chapter·h1gold 뒤를 지날 때를 위해 기존 .cover-in::before 암부를 넓히고 짙게 */
+.cover-in::before{top:44%;height:86%;width:min(128%,1400px);
+  background:radial-gradient(ellipse at center, rgba(6,10,19,.95) 0%, rgba(6,10,19,.87) 46%, rgba(6,10,19,.58) 68%, rgba(6,10,19,0) 86%)}
 </style>
 <style id="ci-breath-1227">
 /* ============================================================================
@@ -1419,7 +1422,7 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
 .ci-breath--end .ci-breath-poster{background-image:url("assets/b01_end_poster.jpg")}
 .ci-breath-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(6,9,15,.16) 0%,rgba(6,9,15,.02) 30%,rgba(6,9,15,.34) 48%,rgba(6,9,15,.78) 64%,rgba(6,9,15,.94) 100%),
+    linear-gradient(180deg,rgba(6,9,15,.18) 0%,rgba(6,9,15,.10) 26%,rgba(6,9,15,.60) 44%,rgba(6,9,15,.86) 58%,rgba(6,9,15,.94) 100%),
     radial-gradient(120% 70% at 0% 100%,rgba(6,9,15,.62) 0%,rgba(6,9,15,.24) 46%,rgba(6,9,15,0) 76%)}
 .ci-breath-in{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;
   padding:clamp(18px,3vh,30px) var(--pad) clamp(24px,4.2vh,46px)}
