@@ -4465,7 +4465,7 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
     function shortKick(k) { var p = k.split('·'); return (p.length > 1 ? p[p.length - 1] : k).trim(); }
     $$('section.ch').forEach(function (sec) {
       var kk = sec.querySelector('.ch-kicker');
-      sec._ahaKick = kk ? kk.textContent.replace(/\s+/g, ' ').trim() : '';
+      sec._ahaKick = kk ? (function (k) { var e = null; try { var a = k.querySelector('.l-ko'), b = k.querySelector('.l-en'); e = (a && a.getClientRects().length) ? a : ((b && b.getClientRects().length) ? b : null); } catch (x) {} return ((e || k).textContent || '').replace(/\s+/g, ' ').trim(); })(kk) : '';
       sec._ahaShort = shortKick(sec._ahaKick) || sec.id || '';
       var figs = $$('.wrap img', sec).filter(function (im) { return !im.closest('.aha-all'); });
       if (figs.length) lastImg = { src: figs[0].getAttribute('src') || '', alt: figs[0].getAttribute('alt') || '' };
