@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" role="img" aria-label="화성 궤도와 로켓, 아마존 택배 상자 라인아트">
+<g fill="none" stroke="#E8C25D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 114 H1040" stroke-opacity=".32" stroke-dasharray="1 8" stroke-width="1.6"/>
+<circle cx="166" cy="58" r="50" stroke-opacity=".24" stroke-width="1.3" stroke-dasharray="2 6"/>
+<circle cx="166" cy="58" r="27" stroke-opacity=".92" stroke-width="2.2"/>
+<path d="M145 50 C156 43 177 43 187 50" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M147 68 C158 73 176 73 186 67" stroke-opacity=".45" stroke-width="1.3"/>
+<path d="M166 31 V85" stroke-opacity=".22" stroke-width="1.1" stroke-dasharray="1.4 4"/>
+<circle cx="157" cy="60" r="3.4" stroke-opacity=".6" stroke-width="1.3"/>
+<circle cx="176" cy="54" r="2.4" stroke-opacity=".55" stroke-width="1.2"/>
+<circle cx="174" cy="68" r="1.8" fill="#E8C25D" stroke="none" fill-opacity=".7"/>
+<ellipse cx="166" cy="58" rx="58" ry="19" transform="rotate(-16 166 58)" stroke-opacity=".48" stroke-width="1.4" stroke-dasharray="2 5"/>
+<circle cx="118" cy="74" r="3" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<path d="M206 36 C232 18 258 16 278 24" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 5"/>
+<path d="M300 13 C313.7 23.9 319.0 37.3 319.0 45.3 L319.0 94.0 L281.0 94.0 L281.0 45.3 C281.0 37.3 286.3 23.9 300 13 Z" stroke-opacity="0.92" stroke-width="2"/>
+<path d="M300 20.0 V37.3" stroke-opacity=".45" stroke-width="1.4"/>
+<circle cx="300" cy="54.3" r="5.7" stroke-opacity=".8" stroke-width="1.5"/>
+<path d="M281.0 78.0 L268.0 98.0 L281.0 94.0 Z" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M319.0 78.0 L332.0 98.0 L319.0 94.0 Z" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M288.2 97.0 C290.5 104.0 297.0 106.0 300 109.0 M300 97.0 V111.0 M311.8 97.0 C309.5 104.0 303.0 106.0 300 109.0" stroke-opacity=".5" stroke-width="1.3"/>
+<path d="M238 49 V55 M235 52 H241" stroke-opacity=".4" stroke-width="1.1"/>
+<path d="M252 89 V95 M249 92 H255" stroke-opacity=".4" stroke-width="1.1"/>
+<path d="M352 31 V37 M349 34 H355" stroke-opacity=".4" stroke-width="1.1"/>
+<path d="M372 71 V77 M369 74 H375" stroke-opacity=".4" stroke-width="1.1"/>
+<path d="M300 104 H452" stroke-opacity="0" stroke-width="0"/>
+<path d="M352 30 H420 L438 46 H470" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M356 60 H470" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M352 92 H420 L438 74 H470" stroke-opacity=".3" stroke-width="1.2"/>
+<circle cx="420" cy="30" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="420" cy="92" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="438" cy="46" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="438" cy="74" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<path d="M470 46 L540 46 M470 60 H560 M470 74 L540 74" stroke-opacity=".26" stroke-width="1.15"/>
+<circle cx="600" cy="60" r="34" stroke-opacity=".24" stroke-width="1.4" stroke-dasharray="2 6"/>
+<ellipse cx="600" cy="60" rx="46" ry="11" transform="rotate(-16 600 60)" stroke-opacity=".32" stroke-width="1.3"/>
+<text x="600" y="73" text-anchor="middle" font-family="Georgia,times,serif" font-size="32" font-style="italic" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing="1">VS</text>
+<path d="M640 46 L680 46 M640 60 H712 M640 74 L680 74" stroke-opacity=".26" stroke-width="1.15"/>
+<path d="M680 46 H730 L746 30 H770" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M712 60 H770" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M680 74 H730 L746 92 H770" stroke-opacity=".3" stroke-width="1.2"/>
+<circle cx="746" cy="30" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="746" cy="92" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="770" cy="60" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="912" cy="58" r="50" stroke-opacity=".24" stroke-width="1.3" stroke-dasharray="2 6"/>
+<polygon points="798,44 838,26 878,44 838,62" stroke-opacity=".92" stroke-width="2"/>
+<polygon points="798,44 838,62 838,102 798,84" stroke-opacity=".8" stroke-width="1.7"/>
+<polygon points="878,44 838,62 838,102 878,84" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M818 35 L858 53" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M838 62 V102" stroke-opacity=".45" stroke-width="1.3"/>
+<polygon points="852,72 870,63 870,75 852,84" stroke-opacity=".6" stroke-width="1.2"/>
+<path d="M936 18 C947.5 28.0 952.0 40.2 952.0 48.2 L952.0 92.0 L920.0 92.0 L920.0 48.2 C920.0 40.2 924.5 28.0 936 18 Z" stroke-opacity="0.9" stroke-width="2"/>
+<path d="M936 25.0 V40.2" stroke-opacity=".45" stroke-width="1.4"/>
+<circle cx="936" cy="55.7" r="4.8" stroke-opacity=".8" stroke-width="1.5"/>
+<path d="M920.0 76.0 L907.0 96.0 L920.0 92.0 Z" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M952.0 76.0 L965.0 96.0 L952.0 92.0 Z" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M926.1 95.0 C928.0 102.0 933.0 104.0 936 107.0 M936 95.0 V109.0 M945.9 95.0 C944.0 102.0 939.0 104.0 936 107.0" stroke-opacity=".5" stroke-width="1.3"/>
+<path d="M952 36 C 976 40 1000 46 1018 60" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 5"/>
+<path d="M884 83 V89 M881 86 H887" stroke-opacity=".4" stroke-width="1.1"/>
+<path d="M968 25 V31 M965 28 H971" stroke-opacity=".4" stroke-width="1.1"/>
+<path d="M1004 79 V85 M1001 82 H1007" stroke-opacity=".4" stroke-width="1.1"/>
+</g>
+<g class="ci-wm" transform="translate(1064 84) scale(0.5)" opacity="0.6"><g fill="none" stroke="#F4E6BB" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/><path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/><path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/><path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/><path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/><path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="#FFEFB8"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><text x="56" y="31" font-family="Inter,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="1.6" fill="#F4E6BB">CBC INTELLIGENCE</text></g>
+</svg>
