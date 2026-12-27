@@ -1144,7 +1144,153 @@ html[lang="en"] .aha-idx{display:none !important}
 .aha-idx-p{color:#E8373C}
 .aha-idx-all{border:1px solid rgba(226,190,116,.85);background:rgba(226,190,116,.10);color:#F3DCA6}
 .aha-idx-all:hover{background:rgba(226,190,116,.18);border-color:#E2BE74;color:#FFE9B8}
+
+/* ── v0.6 Studio 0 풀옵션 이식 — 2026-12-27 ❤️BOSS `큐!` 확정 ──
+   ① 상단 흰색+빨간 [Easy | ▶ aha] 캡슐 = CBC INTELLIGENCE 홈 직통 링크
+   ② 상단 골드 페이드 티커 — 창간 정예 10편 (3.5s 세로 페이드 · 샴페인 골드 쉬머 3.8s · 숨쉬는 점 · 18px 마이크로 시네마 칩)
+   ③ 🔁 무한 반복 토글 — 6버튼 한 줄 (◀ ⏸ ▶ 0.25x 🔁 ✕)
+   ④ 카드 하단 링크 — '본문에서 이 대목 보기 →' (마지막 컷 = '더 많은 아하 보기 →' 홈 배너)
+   ⑤ SNS 공유 바 (X · Facebook · Threads · 링크 복사 · 공유)
+   backdrop-filter 0 · 외부 요청 0 */
+
+/* ── ① 상단 캡슐 = 홈 버튼 (Studio 0 eh-cap-home) ── */
+.lg-th-top .lg-th-brand{pointer-events:auto}
+.lg-th-brand.lg-th-home{position:relative;cursor:pointer;text-decoration:none;margin-right:-20px;border-radius:999px;
+  -webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s,filter .15s}
+.lg-th-home::after{content:'';position:absolute;inset:-5px;border-radius:999px}
+.lg-th-home:hover,.lg-th-home:focus-visible{border-color:#E8C25D;outline:none;
+  box-shadow:0 2px 0 #a2aab8,0 3px 0 #343a48,0 0 0 3px rgba(232,194,93,.32),0 0 16px rgba(232,194,93,.42)}
+.lg-th-home:active{filter:brightness(.95)}
+
+/* ── ② 상단 골드 페이드 티커 ── */
+.lg-th-screen .lg-th-top{padding-left:12px;padding-right:12px;gap:6px}
+.lg-th-ticker{flex:1 1 auto;min-width:0;display:flex;align-items:center;overflow:hidden;height:22px;margin:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5px,#000 calc(100% - 6px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 5px,#000 calc(100% - 6px),transparent 100%)}
+.lg-th-tk{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;text-decoration:none;white-space:nowrap;
+  opacity:1;transform:translateY(0);transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1);
+  -webkit-tap-highlight-color:transparent}
+.lg-th-tk.is-out{opacity:0;transform:translateY(-5px)}
+.lg-th-tk:focus-visible{outline:1px solid rgba(232,194,93,.7);outline-offset:2px;border-radius:4px}
+/* 18×18 원형 마이크로 시네마 칩 — 표지 35mm 서막 포스터(이미 로드된 같은 파일 = 추가 용량·요청 0) */
+.lg-th-tk-chip{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1px solid rgba(226,190,116,.78);
+  background:url("assets/rivals_prologue_poster.jpg") 50% 45%/cover no-repeat,radial-gradient(circle at 35% 30%,#3A2F1C 0%,#15110B 70%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 8px rgba(226,190,116,.30),inset 0 0 0 1px rgba(255,243,207,.14)}
+.lg-th-tk-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#FFF0BE 0%,#E2BE74 46%,#E87261 135%);
+  box-shadow:0 0 8px rgba(226,190,116,.7);animation:lgTkBreath 3.6s ease-in-out infinite}
+.lg-th-tk-t{display:block;min-width:0;flex:0 1 auto;font-family:var(--serif);font-weight:700;font-size:11px;line-height:1.3;letter-spacing:.04em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#E2BE74;
+  background:linear-gradient(100deg,#D9B56B 0%,#E2BE74 40%,#FFF3CF 50%,#E2BE74 60%,#D9B56B 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:lgTkShimmer 3.8s linear infinite}
+.lg-th-tk:hover .lg-th-tk-t,.lg-th-tk:focus-visible .lg-th-tk-t{color:#FFF3CF}
+@keyframes lgTkShimmer{0%{background-position:100% 0}44%{background-position:0% 0}100%{background-position:0% 0}}
+@keyframes lgTkBreath{0%,100%{opacity:.55;transform:scale(.86);box-shadow:0 0 4px rgba(226,190,116,.45)}
+  50%{opacity:1;transform:scale(1.08);box-shadow:0 0 10px rgba(232,114,97,.72)}}
+/* 우측 1 / N 카운터 — 컴팩트(11px · 티커 폭 최대 확보) */
+.lg-th-top .lg-th-count{margin-left:0;font-size:11px;letter-spacing:.04em;gap:2px;padding-bottom:2px;border-bottom-color:rgba(226,190,116,.28)}
+.lg-th-top .lg-th-count b{font-size:12.5px;letter-spacing:0}
+
+/* ── ③ 🔁 무한 반복 토글 (Studio 0 is-loop) ── */
+.lg-th-tray .lg-th-btn.is-loop{width:44px;min-width:44px;padding:0;color:#9C8E74}
+.lg-th-tray .lg-th-btn.is-loop:hover{color:#F3DCA6}
+.lg-th-tray .lg-th-btn.is-loop[aria-pressed="true"]{color:#FFF0C8;background:rgba(226,190,116,.18);
+  box-shadow:inset 0 0 0 1px rgba(226,190,116,.65),0 0 14px rgba(226,190,116,.35)}
+.lg-th-btn.is-loop .lg-th-ico{display:block;width:18px;height:18px;pointer-events:none}
+
+/* ── ④ 카드 하단 링크 (Studio 0 ehc-home) ── */
+.lg-th-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;padding:4px 10px;border-radius:12px;
+  border:1px solid rgba(232,194,93,.55);min-width:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,rgba(226,190,116,.10) 0%,rgba(29,25,19,.72) 60%,rgba(16,14,10,.86) 100%);
+  transition:border-color .15s,box-shadow .15s,filter .15s}
+.lg-th-link[hidden]{display:none}
+.lg-th-link:hover,.lg-th-link:focus-visible{border-color:#E8C25D;outline:none;box-shadow:0 0 0 3px rgba(232,194,93,.2),0 0 18px rgba(232,194,93,.28)}
+.lg-th-link:active{filter:brightness(.95)}
+.lg-th-link-tx{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.lg-th-link-l{font-size:13px;font-weight:800;line-height:1.3;color:#FFF3D4;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-th-link-s{font-size:9.5px;font-weight:600;line-height:1.32;color:#C8B586;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-th-link-ar{flex:0 0 auto;font-size:15px;line-height:1;color:#E2BE74}
+/* 키보드 힌트는 하단 링크 배너가 대신한다 (세로 여유 확보) */
+.lg-th-hint{display:none}
+/* 본문 착지 표시 */
+.lg-th-jump{outline:2px solid #F3DCA6 !important;outline-offset:3px;border-radius:5px;box-shadow:0 0 0 6px rgba(232,194,93,.22) !important}
+
+/* ── ⑤ SNS 공유 바 (Studio 0 ehs) ── */
+.lg-th-share{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px calc(env(safe-area-inset-bottom,0px) + 2px);min-width:0}
+.lg-th-screen .lg-th-ctrl{padding:5px 14px 1px}
+.lg-th-share .ehs-b{-webkit-appearance:none;appearance:none;position:relative;flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:999px;border:1px solid rgba(226,190,116,.24);background:rgba(226,190,116,.02);
+  color:#A89B82;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out,background .15s,color .15s,border-color .15s}
+.lg-th-share .ehs-b::after{content:'';position:absolute;inset:-7px;border-radius:999px}
+.lg-th-share .ehs-b:hover{background:rgba(226,190,116,.12);border-color:rgba(226,190,116,.5);color:#F3DCA6}
+.lg-th-share .ehs-b:active{transform:scale(.94)}
+.lg-th-share .ehs-b:focus-visible{outline:2px solid #F3DCA6;outline-offset:2px}
+.lg-th-share .ehs-i{display:block;width:14px;height:14px;pointer-events:none}
+.lg-th-share .ehs-b[data-sh="share"] .ehs-i,.lg-th-share .ehs-b[data-sh="th"] .ehs-i{width:15px;height:15px}
+.lg-th-toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,-16px);z-index:30;
+  background:#1A140C;border:1px solid rgba(226,190,116,.55);color:#FFF3D0;font-family:var(--sans);font-size:13px;font-weight:600;
+  padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100% - 32px);text-align:center;white-space:nowrap}
+.lg-th-toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 세로 여유 — 하단 링크·공유 바·6버튼 트레이가 들어와도 20컷 × 6뷰포트 세로 넘침 0 */
+.lg-th-foot{margin-top:10px;padding-top:8px}
+.lg-th-tagrow{margin-bottom:10px}
+.lg-th-cap{margin-top:10px}
+@media (max-width:759px){
+  .lg-th-fig{max-height:160px}
+  .lg-th-stage{padding:17px 20px 11px}
+}
+@media (min-width:760px) and (max-height:820px){
+  .lg-th-fig{max-height:96px}
+  .lg-th-stage{padding-bottom:9px}
+}
+@media (min-width:760px) and (min-height:821px){
+  .lg-th-fig{max-height:126px}
+  .lg-th-stage{padding:14px 20px 10px}
+}
+
+/* 모바일 좁은 화면(≤380) — 카드 세로 여유 확보 */
+@media (max-width:380px){
+  .lg-th-stage{padding-top:16px;padding-bottom:11px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .lg-th-tk-t{animation:none;background:none;-webkit-text-fill-color:#E2BE74;color:#E2BE74}
+  .lg-th-tk-dot{animation:none}
+  .lg-th-tk{transition:none}
+}
 </style>
+<style id="ci-pro-1227">
+/* ============================================================================
+   CBC INTELLIGENCE · rivals/01 35mm 다큐 서막 영상 — 2026-12-27 ❤️BOSS 확정
+   · 표지(.cover) 배경: 클린룸 실리콘 웨이퍼 35mm 무음 루프 (1280×720 · 24fps · 5.000s · 1.12MB · faststart)
+   · 기존 img.cover-bg(hero_wafer.jpg) 는 영상 뒤 폴백 레이어(z -4) 로 보존
+   · 가독성 최우선: 다크 그라데이션 스크림 + 모바일 암부 방사형 보정(−11%↑)
+   · prefers-reduced-motion: reduce → 자동 재생 대신 poster 정지 표시
+   ============================================================================ */
+.cover-pro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-3;
+  pointer-events:none;filter:saturate(.98) contrast(1.02);background:#06090F}
+.cover-pro-poster{display:none;position:absolute;inset:0;z-index:-3;pointer-events:none;
+  background:#06090F url("assets/rivals_prologue_poster.jpg") 50% 42%/cover no-repeat}
+.cover .cover-bg{z-index:-4}
+.cover-pro-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(6,9,15,.30) 0%,rgba(6,9,15,.08) 24%,rgba(6,9,15,.26) 54%,rgba(6,9,15,.58) 84%,rgba(6,9,15,.80) 100%),
+    radial-gradient(90% 34% at 50% 54%,rgba(6,9,15,.42) 0%,rgba(6,9,15,.24) 48%,rgba(6,9,15,0) 100%)}
+@media (max-width:700px){
+  .cover-pro-scrim{background:
+    linear-gradient(180deg,rgba(6,9,15,.40) 0%,rgba(6,9,15,.14) 12%,rgba(6,9,15,.34) 26%,rgba(6,9,15,.32) 50%,rgba(6,9,15,.27) 62%,rgba(6,9,15,.60) 82%,rgba(6,9,15,.86) 100%),
+    radial-gradient(94% 34% at 50% 42%,rgba(6,9,15,.83) 0%,rgba(6,9,15,.63) 40%,rgba(6,9,15,.29) 72%,rgba(6,9,15,0) 100%)}
+}
+@media (prefers-reduced-motion: reduce){
+  .cover-pro-video{display:none}
+  .cover-pro-poster{display:block}
+}
+/* 표지 [ Easy | ▶ aha ] 캡슐 호흡 여백 — 위 22px+ · 아래 24px+ */
+.cover-cta{margin-top:clamp(22px,2.6vh,28px)}
+</style>
+<link rel="preload" as="image" href="assets/rivals_prologue_poster.jpg">
+
 </head>
 <body>
 <a class="skiplink" href="#prologue" style="position:absolute;left:-9999px">skip</a>
@@ -1225,8 +1371,13 @@ html[lang="en"] .aha-idx{display:none !important}
 <main id="top">
 <!-- ============ COVER ============ -->
 <section class="cover" id="cover" data-ch="0" data-year="1983">
+
+  <!-- v0.6 35mm 다큐 서막 — 클린룸 실리콘 웨이퍼 무음 루프 (1280×720 · 24fps · 5.000s · muted · loop) -->
+  <video class="cover-pro-video" id="coverProVideo" autoplay muted loop playsinline preload="metadata" poster="assets/rivals_prologue_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/rivals_prologue_loop_silent.mp4" type="video/mp4"></video>
+  <div class="cover-pro-poster" aria-hidden="true"></div>
   <img class="cover-bg" src="assets/hero_wafer.jpg" alt="클린룸에서 들고 있는 실리콘 웨이퍼 — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1344" height="756" fetchpriority="high">
   <div class="cover-shade" aria-hidden="true"></div>
+  <div class="cover-pro-scrim" aria-hidden="true"></div>
   <div class="cover-in">
     <div class="cover-art" aria-hidden="true">
       <img class="ca-samsung" src="assets/cover_logo_samsung.svg" alt="" width="1200" height="184" decoding="async" draggable="false">
@@ -3630,13 +3781,40 @@ html[lang="en"] .aha-idx{display:none !important}
 
   /* ---------- ③ ▶ Aha 극장 v0.5(B+) — 브러시드 티타늄 & 샴페인 골드 3D + 유튜브식 광점 스크럽 헤드 (2026-12-27 이식) ---------- */
   var TH = (function () {
-    var el = null, r = {}, st = { items: [], i: 0, speed: 0.25, sp: 1, dur: 2500, playing: false, frac: 0, last: 0, raf: 0, open: false, finished: false, opener: null };
+    var el = null, r = {}, st = { items: [], i: 0, speed: 0.25, sp: 1, dur: 2500, playing: false, frac: 0, last: 0, raf: 0, open: false, finished: false, opener: null, loopOn: false, holdUntil: 0, tkIdx: 0, tkTimer: 0, tkSwap: 0 };
     /* 기어: 오름차순 [0.15, 0.25, 0.5, 1] · 기본 시작 = 0.25x
        버튼을 누를 때마다 0.25x → 0.5x → 1x → 0.15x → 0.25x 순환 (1.5x 없음) */
     var SPEEDS = [0.15, 0.25, 0.5, 1];
     /* v0.5 — 속도별 기본 체류(45자 기준 ms) · 글자 수에 비례(0.7~1.8배) */
     var BASE = { 0.15: 5500, 0.25: 3500, 0.5: 2000, 1: 1200 };
     var DEF_SP = 1;
+    /* v0.6 — Studio 0 풀옵션: 🔁 무한 반복(마지막 컷 100% → 450ms 머문 뒤 1번부터 자동 재생) */
+    var LOOP_HOLD_MS = 450;
+    var TICKER_MS = 3500;
+    var HOME_URL = 'https://cbcintelligence.com/';
+    /* v0.6 — 상단 골드 페이드 티커: CBC INTELLIGENCE 창간 정예 10편 직통 링크 (3.5s 전환) */
+    var TICKER = [
+      { href: 'https://cbcintelligence.com/rivals/01/', label: '삼성 vs SK · HBM 전쟁' },
+      { href: 'https://cbcintelligence.com/rivals/02/', label: '현대차 vs 테슬라' },
+      { href: 'https://cbcintelligence.com/rivals/03/', label: '삼성 vs LG · 79년의 라이벌' },
+      { href: 'https://cbcintelligence.com/chairmen/01/', label: '이재용 vs 정의선' },
+      { href: 'https://cbcintelligence.com/chairmen/02/', label: '이재용 vs 최태원' },
+      { href: 'https://cbcintelligence.com/next/01/', label: '유니트리 vs 피규어 AI' },
+      { href: 'https://cbcintelligence.com/realestate/', label: '집값의 역사 50년' },
+      { href: 'https://cbcintelligence.com/power/01/', label: '백악관 vs 미 연준' },
+      { href: 'https://cbcintelligence.com/war/01/', label: '세계 4대 화약고' },
+      { href: 'https://cbcintelligence.com/bio/01/', label: '정복된 질병 vs 못 정복한 질병' }
+    ];
+    /* 선택: JSON 스크립트 id="ciTickerData" ([{href,label}]) 로 티커 목록을 덮어쓸 수 있다 */
+    (function () { var td = D.getElementById('ciTickerData'); if (!td) return; try { var arr = parse(td.textContent); if (arr && arr.length && arr[0] && arr[0].href && arr[0].label) TICKER = arr; } catch (e) {} })();
+    /* v0.6 — SNS 공유 바 아이콘 (Studio 0 ehs 5버튼 · 인라인 SVG · 외부 요청 0) */
+    var SH_ICO = {
+      x: '<svg class="ehs-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
+      fb: '<svg class="ehs-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.75c0-.84.23-1.41 1.44-1.41h1.54V4.74c-.27-.04-1.18-.11-2.24-.11-2.22 0-3.74 1.35-3.74 3.84v2.13H8v2.9h2.5V21h3z"/></svg>',
+      th: '<svg class="ehs-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242-.063-.494-.119-.755-.162a11.62 11.62 0 0 0-1.997-.107c-1.996.115-3.184 1.036-3.135 2.11.05 1.12 1.282 1.626 2.345 1.597 1.704-.045 3.153-.905 3.542-3.438Z"/></svg>',
+      copy: '<svg class="ehs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      share: '<svg class="ehs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
+    };
     /* 2026-12-27 ❤️BOSS 확정: 하단 ✕(골드 링 다크) + 뒤로 가기(popstate) 인터셉트 · 직접 닫기 시 쌓인 히스토리 정리 */
     var histPushed = false, swallowPop = false;
     function speedLabel(v) { return v + 'x'; }
@@ -3665,8 +3843,9 @@ html[lang="en"] .aha-idx{display:none !important}
           '<div class="lg-th-screen">' +
             '<div class="lg-th-grain" aria-hidden="true"></div>' +
             '<div class="lg-th-top">' +
-              '<span class="aha-easy lg-th-brand" aria-hidden="true"><span class="aha-easy-l">Easy</span><span class="aha-easy-sep"></span><span class="aha-easy-play">▶</span><span class="aha-easy-w">aha</span></span>' +
+              '<a class="aha-easy lg-th-brand lg-th-home" data-th-home href="https://cbcintelligence.com/" target="_blank" rel="noopener noreferrer" aria-label="CBC INTELLIGENCE 홈으로 이동 — 새 창에서 열기" title="CBC INTELLIGENCE 홈으로 이동"><span class="aha-easy-l">Easy</span><span class="aha-easy-sep"></span><span class="aha-easy-play">▶</span><span class="aha-easy-w">aha</span></a>' +
               '<span class="lg-th-kind" data-th-kind>▶ Aha</span>' +
+              '<div class="lg-th-ticker" data-th-ticker aria-label="CBC INTELLIGENCE 창간 정예 10편"><a class="lg-th-tk" data-th-tk href="https://cbcintelligence.com/rivals/01/" target="_blank" rel="noopener noreferrer"><span class="lg-th-tk-chip" aria-hidden="true"></span><span class="lg-th-tk-dot" aria-hidden="true"></span><span class="lg-th-tk-t" data-th-tk-t>삼성 vs SK · HBM 전쟁</span></a></div>' +
               '<span class="lg-th-count" data-th-count><b>1</b> / 1</span>' +
               '<button type="button" class="lg-th-x" data-th-close aria-label="닫기 (Esc)">✕</button>' +
             '</div>' +
@@ -3677,6 +3856,8 @@ html[lang="en"] .aha-idx{display:none !important}
                 '<p class="lg-th-line" data-th-line></p>' +
                 '<figure class="lg-th-fig" data-th-fig><img data-th-img alt="" decoding="async"></figure>' +
                 '<p class="lg-th-cap" data-th-cap></p>' +
+                '<a class="lg-th-link is-src" data-th-src hidden><span class="lg-th-link-tx"><span class="lg-th-link-l" data-th-src-l></span><span class="lg-th-link-s" data-th-src-s></span></span><span class="lg-th-link-ar" aria-hidden="true">→</span></a>' +
+                '<a class="lg-th-link is-home" data-th-more href="https://cbcintelligence.com/" target="_blank" rel="noopener noreferrer" hidden aria-label="더 많은 아하 보기 — CBC INTELLIGENCE 아카이브로 이동 (새 창)"><span class="lg-th-link-tx"><span class="lg-th-link-l">더 많은 아하 보기 →</span><span class="lg-th-link-s">CBC INTELLIGENCE 원본 아카이브로 이동</span></span><span class="lg-th-link-ar" aria-hidden="true">↗</span></a>' +
                 '<p class="lg-th-hint">← → 이동 · Space 일시정지 · Esc 닫기</p>' +
               '</div>' +
               '<div class="lg-th-foot">Easy | ▶ aha · CBC INTELLIGENCE</div>' +
@@ -3695,9 +3876,18 @@ html[lang="en"] .aha-idx{display:none !important}
                 '<button type="button" class="lg-th-btn is-main" data-th-toggle aria-label="일시정지">⏸</button>' +
                 '<button type="button" class="lg-th-btn" data-th-next aria-label="다음 화면">▶</button>' +
                 '<button type="button" class="lg-th-btn is-speed" data-th-speed data-speed="0.25" aria-label="재생 속도 0.25배 · 누르면 0.5배">0.25x</button>' +
+                '<button type="button" class="lg-th-btn is-loop" data-th-loop aria-label="무한 반복 꺼짐" aria-pressed="false" title="무한 반복 — 마지막 컷 뒤 1번부터 다시 재생"><svg class="lg-th-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>' +
                 '<button type="button" class="lg-th-btn lg-th-btn-x" data-th-close-x aria-label="닫기 · 뒤로 가기로도 닫힘" title="닫기"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
               '</div>' +
             '</div>' +
+            '<div class="lg-th-share ehs" data-th-share role="group" aria-label="공유">' +
+              '<a class="ehs-b" data-sh="x" href="#" target="_blank" rel="noopener noreferrer" aria-label="X에 공유" title="X에 공유">' + SH_ICO.x + '</a>' +
+              '<a class="ehs-b" data-sh="fb" href="#" target="_blank" rel="noopener noreferrer" aria-label="페이스북에 공유" title="페이스북에 공유">' + SH_ICO.fb + '</a>' +
+              '<a class="ehs-b" data-sh="th" href="#" target="_blank" rel="noopener noreferrer" aria-label="Threads에 공유" title="Threads에 공유">' + SH_ICO.th + '</a>' +
+              '<button type="button" class="ehs-b" data-sh="copy" aria-label="링크 복사" title="링크 복사">' + SH_ICO.copy + '</button>' +
+              '<button type="button" class="ehs-b" data-sh="share" aria-label="공유 시트 열기" title="공유 시트 열기">' + SH_ICO.share + '</button>' +
+            '</div>' +
+            '<div class="lg-th-toast" data-th-toast role="status" aria-live="polite"></div>' +
           '</div>' +
         '</div>';
       D.body.appendChild(el);
@@ -3709,6 +3899,9 @@ html[lang="en"] .aha-idx{display:none !important}
       r.bar = $('[data-th-bar]', el); r.ticks = $('[data-th-ticks]', el); r.head = $('[data-th-head]', el);
       r.prev = $('[data-th-prev]', el); r.next = $('[data-th-next]', el);
       r.toggle = $('[data-th-toggle]', el); r.speed = $('[data-th-speed]', el); r.closeX = $('[data-th-close-x]', el);
+      r.loop = $('[data-th-loop]', el); r.srcLink = $('[data-th-src]', el); r.srcL = $('[data-th-src-l]', el); r.srcS = $('[data-th-src-s]', el);
+      r.more = $('[data-th-more]', el); r.home = $('[data-th-home]', el); r.tk = $('[data-th-tk]', el); r.tkT = $('[data-th-tk-t]', el);
+      r.share = $('[data-th-share]', el); r.toast = $('[data-th-toast]', el);
 
       on(r.close, 'click', function () { close(); });
       on(r.closeX, 'click', function () { close(); });
@@ -3722,6 +3915,33 @@ html[lang="en"] .aha-idx{display:none !important}
         r.speed.setAttribute('data-speed', String(st.speed));
         r.speed.setAttribute('aria-label', speedAria(st.speed));
       });
+      /* v0.6 — 🔁 무한 반복 토글 (Studio 0 is-loop) */
+      on(r.loop, 'click', function () {
+        st.loopOn = !st.loopOn;
+        r.loop.setAttribute('aria-pressed', st.loopOn ? 'true' : 'false');
+        r.loop.setAttribute('aria-label', st.loopOn ? '무한 반복 켜짐' : '무한 반복 꺼짐');
+        r.loop.setAttribute('title', st.loopOn ? '무한 반복 켜짐 — 누르면 끕니다' : '무한 반복 — 마지막 컷 뒤 1번부터 다시 재생');
+      });
+      /* v0.6 — 카드 하단 '본문에서 이 대목 보기 →': 극장을 닫고 본문 앵커로 착지 */
+      on(r.srcLink, 'click', function (e) {
+        var h = r.srcLink.getAttribute('href') || '';
+        if (h.charAt(0) === '#') { e.preventDefault(); jump(h); }
+      });
+      /* v0.6 — SNS 공유 바 (Studio 0 ehs): X · Facebook · Threads · 링크 복사 · 공유 시트 */
+      on(r.share, 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('.ehs-b') : null; if (!b) return;
+        var kind = b.getAttribute('data-sh');
+        if (kind === 'x' || kind === 'fb' || kind === 'th') { if (b.getAttribute('href') === '#') e.preventDefault(); return; }
+        e.preventDefault();
+        var u = currentShareUrl(), tx = shareText();
+        if (kind === 'copy') copyText(u || tx).then(function (ok) { toast(ok ? (u ? '링크를 복사했습니다 ✓' : '공유 문구를 복사했습니다 ✓') : '복사가 막혔습니다'); });
+        else if (kind === 'share') {
+          if (W.navigator && typeof W.navigator.share === 'function') {
+            try { W.navigator.share({ title: (D.title || '').replace(/\s*\|\s*CBC INTELLIGENCE\s*$/, ''), text: tx, url: u || undefined }).catch(function () {}); }
+            catch (err) { copyText(u || tx).then(function (ok) { if (ok) toast('링크를 복사했습니다 ✓'); }); }
+          } else copyText(u || tx).then(function (ok) { toast(ok ? '공유 시트가 없는 기기라 링크를 복사했습니다 ✓' : '공유를 열 수 없습니다'); });
+        }
+      });
       on(el, 'keydown', function (e) {
         if (e.key !== 'Tab') return;
         var f = $$('button', el), first = f[0], last = f[f.length - 1];
@@ -3734,7 +3954,7 @@ html[lang="en"] .aha-idx{display:none !important}
         var rc = r.track.getBoundingClientRect(); if (!rc.width) return;
         var v = clampN((e.clientX - rc.left) / rc.width, 0, 0.9999);
         st.i = Math.min(n - 1, Math.floor(v * n));
-        st.frac = 0; st.last = 0; st.finished = false;
+        st.frac = 0; st.last = 0; st.holdUntil = 0; st.finished = false;
         render();
         if (st.playing) { W.cancelAnimationFrame(st.raf); st.raf = W.requestAnimationFrame(loop); }
         else setToggle(false);
@@ -3785,6 +4005,15 @@ html[lang="en"] .aha-idx{display:none !important}
       if (it.num) { r.num.hidden = false; r.b.textContent = it.num; r.s.textContent = it.lab || ''; r.s.hidden = !it.lab; }
       else r.num.hidden = true;
       r.cap.textContent = it.cap || ''; r.cap.hidden = !it.cap;
+      if (r.srcLink) {
+        if (it.href) {
+          r.srcLink.hidden = false; r.srcLink.setAttribute('href', it.href);
+          r.srcL.textContent = it.hrefLabel || '본문에서 이 대목 보기 →';
+          r.srcS.textContent = it.hrefSub || ''; r.srcS.hidden = !it.hrefSub;
+          r.srcLink.setAttribute('aria-label', (it.hrefLabel || '본문에서 이 대목 보기') + (it.hrefSub ? ' — ' + it.hrefSub : ''));
+        } else r.srcLink.hidden = true;
+      }
+      if (r.more) r.more.hidden = !(st.i === st.items.length - 1);
       r.cnt.innerHTML = '<b>' + (st.i + 1) + '</b> / ' + st.items.length;
       if (r.stage) r.stage.scrollTop = 0;
       progress();
@@ -3797,19 +4026,28 @@ html[lang="en"] .aha-idx{display:none !important}
       el.classList.toggle('is-playing', !!playing);
     }
 
+    function finishRun() {
+      st.frac = 1; st.playing = false; st.finished = true; st.holdUntil = 0;
+      setToggle(false);
+      r.toggle.textContent = '↻'; r.toggle.setAttribute('aria-label', '처음부터 다시 보기');
+      paintProg(1);
+    }
     function loop(ts) {
       if (!st.playing) return;
       if (!st.last) st.last = ts;
       var dt = ts - st.last; st.last = ts;
+      /* v0.6 🔁 ON: 마지막 컷 100% 에서 LOOP_HOLD_MS 머문 뒤 1번부터 자동 재생 */
+      if (st.holdUntil) {
+        if (ts < st.holdUntil) { st.raf = W.requestAnimationFrame(loop); return; }
+        st.holdUntil = 0;
+        if (st.loopOn) { st.i = 0; st.frac = 0; st.finished = false; render(); st.raf = W.requestAnimationFrame(loop); return; }
+        finishRun(); return;
+      }
       st.frac += dt / Math.max(300, dwellFor(st.items[st.i] || {}));
       if (st.frac >= 1) {
         if (st.i < st.items.length - 1) { st.i++; st.frac = 0; render(); }
-        else {
-          st.frac = 1; st.playing = false; st.finished = true;
-          setToggle(false);
-          r.toggle.textContent = '↻'; r.toggle.setAttribute('aria-label', '처음부터 다시 보기');
-          paintProg(1); return;
-        }
+        else if (st.loopOn) { st.frac = 1; paintProg(1); st.holdUntil = ts + LOOP_HOLD_MS; st.raf = W.requestAnimationFrame(loop); return; }
+        else { finishRun(); return; }
       } else progress();
       st.raf = W.requestAnimationFrame(loop);
     }
@@ -3819,6 +4057,7 @@ html[lang="en"] .aha-idx{display:none !important}
         st.playing = false; W.cancelAnimationFrame(st.raf);
         setToggle(false);
       } else {
+        st.holdUntil = 0;
         if (st.finished) { st.i = 0; st.frac = 0; st.finished = false; render(); }
         st.playing = true; st.last = 0;
         setToggle(true);
@@ -3828,15 +4067,100 @@ html[lang="en"] .aha-idx{display:none !important}
 
     function go(d) {
       var n = st.items.length; if (!n) return;
-      st.i = (st.i + d + n) % n; st.frac = 0; st.finished = false; render();
+      st.i = (st.i + d + n) % n; st.frac = 0; st.holdUntil = 0; st.finished = false; render();
       if (st.playing) st.last = 0; else setToggle(false);
+    }
+
+    /* v0.6 — 공유 URL: 현재 페이지 주소(동적) · http(s) 가 아니면 rivals/01 기본 주소 */
+    function currentShareUrl() {
+      try {
+        var l = W.location;
+        if (l && /^https?:$/.test(l.protocol)) {
+          var p = l.pathname.replace(/index\.html?$/i, '');
+          return l.origin + p;
+        }
+      } catch (e) {}
+      return 'https://cbcintelligence.com/rivals/01/';
+    }
+    function shareText() {
+      var t = (D.title || '').replace(/\s*\|\s*CBC INTELLIGENCE\s*$/, '').trim();
+      return (t || 'CBC INTELLIGENCE') + ' — Easy | ▶ aha';
+    }
+    function paintShare() {
+      if (!r.share) return;
+      var u = currentShareUrl(), tx = shareText();
+      r.share.setAttribute('data-url', u); r.share.setAttribute('data-text', tx);
+      var ax = $('[data-sh="x"]', r.share), afb = $('[data-sh="fb"]', r.share), ath = $('[data-sh="th"]', r.share);
+      if (ax) ax.setAttribute('href', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tx) + (u ? '&url=' + encodeURIComponent(u) : ''));
+      if (afb) afb.setAttribute('href', u ? ('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u)) : '#');
+      if (ath) ath.setAttribute('href', 'https://www.threads.net/intent/post?text=' + encodeURIComponent(tx + (u ? '\n' + u : '')));
+    }
+    function copyText(text) {
+      try {
+        var ta = D.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-2000px'; ta.style.left = '0'; ta.style.opacity = '0';
+        D.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = false; try { ok = D.execCommand('copy'); } catch (e) { ok = false; }
+        D.body.removeChild(ta); return Promise.resolve(ok);
+      } catch (e2) { return Promise.resolve(false); }
+    }
+    var toastTimer = 0;
+    function toast(m) {
+      if (!r.toast) return;
+      r.toast.textContent = m; r.toast.classList.add('is-on');
+      W.clearTimeout(toastTimer); toastTimer = W.setTimeout(function () { r.toast.classList.remove('is-on'); }, 2600);
+    }
+    /* v0.6 — 상단 골드 페이드 티커: 3.5s 마다 세로 미세 슬라이드 페이드 + 대작 직통 링크 교체 */
+    function setTicker(i) {
+      var it = TICKER[i % TICKER.length]; if (!it || !r.tk) return;
+      r.tk.setAttribute('href', it.href);
+      r.tk.setAttribute('title', it.label + ' — 새 창에서 열기');
+      r.tk.setAttribute('aria-label', it.label + ' — CBC INTELLIGENCE 대작 기사로 이동 (새 창)');
+      if (r.tkT) r.tkT.textContent = it.label;
+    }
+    function startTicker() {
+      stopTicker(); st.tkIdx = 0; if (!r.tk) return;
+      setTicker(0); r.tk.classList.remove('is-out'); r.tk.style.transform = '';
+      st.tkTimer = W.setInterval(function () {
+        if (!st.open) return;
+        r.tk.classList.add('is-out');
+        st.tkSwap = W.setTimeout(function () {
+          st.tkIdx = (st.tkIdx + 1) % TICKER.length;
+          setTicker(st.tkIdx);
+          r.tk.style.transform = 'translateY(5px)';
+          r.tk.classList.remove('is-out');
+          void r.tk.offsetWidth;
+          r.tk.style.transform = '';
+        }, 430);
+      }, TICKER_MS);
+    }
+    function stopTicker() {
+      if (st.tkTimer) { W.clearInterval(st.tkTimer); st.tkTimer = 0; }
+      if (st.tkSwap) { W.clearTimeout(st.tkSwap); st.tkSwap = 0; }
+    }
+    /* v0.6 — 카드 하단 '본문에서 이 대목 보기 →': 극장을 닫고 본문 앵커로 착지 */
+    function jump(href) {
+      var id = String(href || '').replace(/^#/, ''); if (!id) return;
+      var t = null; try { t = D.getElementById(id); } catch (e) {}
+      close();
+      if (!t) return;
+      W.setTimeout(function () {
+        var de = D.documentElement, prev = de.style.scrollBehavior;
+        de.style.scrollBehavior = 'auto';
+        var y = t.getBoundingClientRect().top + (W.pageYOffset || de.scrollTop || 0) - 84;
+        try { W.scrollTo(0, Math.max(0, y)); } catch (e) {}
+        de.style.scrollBehavior = prev;
+        t.classList.add('lg-th-jump');
+        W.setTimeout(function () { t.classList.remove('lg-th-jump'); }, 2400);
+        try { t.focus({ preventScroll: true }); } catch (e) {}
+      }, 40);
     }
 
     function open(items, opts) {
       if (!el) build();
       opts = opts || {};
       if (!items || !items.length) return;
-      st.items = items; st.i = Math.min(Math.max(0, opts.start || 0), items.length - 1); st.sp = DEF_SP; st.speed = SPEEDS[DEF_SP]; st.dur = opts.dur || 2500; st.frac = 0; st.finished = false; st.last = 0;
+      st.items = items; st.i = Math.min(Math.max(0, opts.start || 0), items.length - 1); st.sp = DEF_SP; st.speed = SPEEDS[DEF_SP]; st.dur = opts.dur || 2500; st.frac = 0; st.holdUntil = 0; st.finished = false; st.last = 0;
       r.kind.textContent = opts.kind || '▶ Aha';
       el.setAttribute('aria-label', (opts.kind || '▶ Aha') + ' · 핵심 요약 재생기');
       r.num.classList.toggle('is-term', !!opts.term);
@@ -3852,6 +4176,8 @@ html[lang="en"] .aha-idx{display:none !important}
       el.classList.add('is-open'); el.setAttribute('aria-hidden', 'false'); D.body.classList.add('lg-lock'); D.body.classList.add('aha-lock');
       st.open = true; st.playing = true;
       setToggle(true);
+      paintShare();
+      startTicker();
       st.scrollY = W.pageYOffset || D.documentElement.scrollTop || 0;
       if (!histPushed) { try { W.history.pushState({ ahaOpen: true }, ''); histPushed = true; } catch (e) {} }
       st.raf = W.requestAnimationFrame(loop);
@@ -3871,7 +4197,8 @@ html[lang="en"] .aha-idx{display:none !important}
     /* fromPop === true: 뒤로 가기(popstate)가 이미 히스토리를 되돌렸으므로 history.back()을 다시 부르지 않는다 */
     function close(fromPop) {
       if (!st.open) return;
-      st.open = false; st.playing = false; W.cancelAnimationFrame(st.raf);
+      st.open = false; st.playing = false; st.holdUntil = 0; W.cancelAnimationFrame(st.raf);
+      stopTicker();
       el.classList.remove('is-open'); el.classList.remove('is-playing'); el.setAttribute('aria-hidden', 'true'); D.body.classList.remove('lg-lock'); D.body.classList.remove('aha-lock');
       restoreScroll();
       if (histPushed) {
@@ -3892,17 +4219,35 @@ html[lang="en"] .aha-idx{display:none !important}
       if (e.key === 'Escape') { e.preventDefault(); close(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-      else if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+      else if (e.key === ' ' || e.key === 'Spacebar') { if (e.target && e.target.closest && e.target.closest('a')) return; e.preventDefault(); toggle(); }
     }
 
-    return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; }, dur: function () { return dwellFor(st.items[st.i] || {}); } };
+    return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; }, dur: function () { return dwellFor(st.items[st.i] || {}); }, isLoop: function () { return st.loopOn; }, tickerIndex: function () { return st.tkIdx; }, tickerLen: function () { return TICKER.length; } };
   })();
 
+  /* v0.6 — 표지 recap 카드 하단 링크: AHA INDEX(전 장 핵심 용어) 로 착지 */
+  function recapAnchor() {
+    var el = D.getElementById('ahaIndex');
+    if (!el) el = D.querySelector('section.ch');
+    return el && el.id ? ('#' + el.id) : '';
+  }
   $$('[data-lg-recap]').forEach(function (b) {
     on(b, 'click', function () {
       var s = $('script[data-lg-recap-data="' + b.getAttribute('data-lg-recap') + '"]');
       var items = s ? parse(s.textContent) : null;
-      if (items) TH.open(items, { dur: 2500 });
+      if (items) {
+        var nIdx = $$('#ahaIdxList .aha-idx-it').length, anc = recapAnchor();
+        items = items.map(function (it) {
+          it = it || {};
+          if (!it.href && anc) {
+            it.href = anc;
+            it.hrefLabel = nIdx ? ('AHA INDEX · 핵심 용어 ' + nIdx + '개 모아 보기 →') : '본문으로 이동 →';
+            it.hrefSub = nIdx ? 'Easy | ▶ aha 총정리 — 전 장 핵심 용어 한 번에 다시 보기' : '본문 처음부터 읽기';
+          }
+          return it;
+        });
+        TH.open(items, { dur: 2500 });
+      }
     });
   });
   D.addEventListener('keydown', function (e) { TH.key(e); });
@@ -4067,7 +4412,11 @@ html[lang="en"] .aha-idx{display:none !important}
           num: t.t,
           lab: n > 1 ? ('Aha 용어 ' + (i + 1) + ' / ' + n) : 'Aha 용어',
           cap: t.d,
-          img: im.src, alt: im.alt || t.t
+          img: im.src, alt: im.alt || t.t,
+          key: it.key,
+          href: D.getElementById('aha-t-' + it.key) ? ('#aha-t-' + it.key) : (sec.id ? '#' + sec.id : ''),
+          hrefLabel: '본문에서 이 대목 보기 →',
+          hrefSub: (sec._ahaShort ? sec._ahaShort + ' · ' : '') + t.t + ' 본문으로'
         };
       });
     }
@@ -4120,7 +4469,11 @@ html[lang="en"] .aha-idx{display:none !important}
             num: t.t,
             lab: 'Aha 용어 ' + (i + 1) + ' / ' + idxKeys.length,
             cap: t.d,
-            img: im.src, alt: im.alt || t.t
+            img: im.src, alt: im.alt || t.t,
+            key: k,
+            href: D.getElementById('aha-t-' + k) ? ('#aha-t-' + k) : ((sec && sec.id) ? '#' + sec.id : ''),
+            hrefLabel: '본문에서 이 대목 보기 →',
+            hrefSub: ((sec && sec._ahaShort) ? sec._ahaShort + ' · ' : '') + t.t + ' 본문으로'
           };
         });
       };
@@ -4147,6 +4500,18 @@ html[lang="en"] .aha-idx{display:none !important}
   })();
 })();
 
+</script>
+<script id="ci-pro-js">
+/* 35mm 다큐 서막 — prefers-reduced-motion:reduce 이면 자동 재생 대신 poster 정지 */
+(function () {
+  try {
+    var v = document.getElementById('coverProVideo'); if (!v) return;
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var apply = function () { if (mq.matches) { try { v.pause(); } catch (e) {} v.removeAttribute('autoplay'); } };
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
