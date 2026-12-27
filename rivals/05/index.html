@@ -1058,6 +1058,42 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
   .lg-th-ctrl .lg-th-btn.is-speed{min-width:52px}
   .lg-th-ctrl .lg-th-btn-x{width:46px;min-width:46px;height:46px}
 }
+/* ==========================================================================
+   2026-12-27 시즌 1 최종 마감 ① 표지 공식 단색 SVG 로고 실루엣 · ② ACT V 오너 동판화 초상(김범수) + 이해진 NAVER 공식 엠블럼 카드
+   ========================================================================== */
+
+/* ① 표지 상단 밴드 — NAVER(좌) · kakao(우) 공식 단색 SVG 로고(opacity .20).
+   .cover-in 의 첫 자식(흐름 안)이라 어떤 화면 높이에서도 한글 제목·키커와 겹침 0px. */
+.cover-art{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(14px,2.4vh,26px);
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.cover-art img{display:block;flex:0 0 auto;max-width:100%;height:auto;opacity:.20;
+  pointer-events:none;-webkit-user-select:none;user-select:none;border:0;border-radius:0;box-shadow:none;background:transparent}
+.cover-art .ca-naver{width:clamp(112px,38vw,150px)}
+.cover-art .ca-kakao{width:clamp(68px,23vw,90px)}
+@media (min-width:701px){
+  .cover-art .ca-naver{width:clamp(240px,30vw,420px)}
+  .cover-art .ca-kakao{width:clamp(144px,18vw,252px)}
+}
+@media (max-width:360px){
+  .cover-art{gap:10px}
+  .cover-art .ca-naver{width:clamp(104px,36vw,136px)}
+  .cover-art .ca-kakao{width:clamp(62px,21.6vw,82px)}
+}
+
+/* ② ACT V 두 오너 — 1인 1카드 일체형 골드 카드(이해진 NAVER 공식 엠블럼 카드 · 김범수 Track 1 동판화 초상) */
+.ow-duo{max-width:880px;margin:0 auto clamp(26px,4vw,48px)}
+.ow-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ow-duo-card{min-width:0;background:linear-gradient(180deg,#0C1424 0%,#080D18 100%);border:1px solid rgba(230,199,117,.26);border-radius:12px;overflow:hidden}
+.ow-duo-card img.ow-duo-pt{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ow-emblem{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:0 9%;background:radial-gradient(circle at 50% 44%,rgba(232,194,93,.10),transparent 62%)}
+.ow-emblem img{display:block;width:100%;max-width:280px;height:auto}
+.ow-duo-cap{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;padding:11px 14px 12px;border-top:1px solid rgba(230,199,117,.42)}
+.ow-duo-cap b{font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.9vw,22px);line-height:1.2;color:var(--gold2);letter-spacing:.01em}
+.ow-duo-cap .ow-duo-role{font-size:clamp(10.5px,1vw,12px);line-height:1.45;color:var(--muted)}
+.ow-duo figcaption{margin:11px 2px 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:var(--dim)}
+.ow-duo figcaption b{color:var(--muted);font-weight:600;white-space:nowrap}
+@media (max-width:420px){ .ow-duo-cap{padding:9px 10px 10px} .ow-duo figcaption{font-size:10.5px} }
+
 </style>
 </head>
 <body>
@@ -1110,7 +1146,7 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
     <i class="pulse" aria-hidden="true"></i><span class="lb-t">LIVING</span>
   </button>
   <div class="livepop" id="livePop" role="dialog" aria-label="LIVING EDITION" hidden>
-    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING EDITION <span class="lp-v">v2.1</span></div>
+    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING EDITION <span class="lp-v">v2.2</span></div>
     <dl class="lp-dl">
       <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd>2026-12-27</dd></div>
       <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cycle</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated when new primary filings, quarterly results or rulings are released</span></dd></div>
@@ -1144,6 +1180,10 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
   <img class="cover-bg" src="assets/hero_two_screens.jpg" alt="밤의 어두운 배경 위에 나란히 놓인 두 개의 스마트폰 화면 — 왼쪽은 빛나는 검색창, 오른쪽은 대화 말풍선 — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1344" height="756" fetchpriority="high">
   <div class="cover-shade" aria-hidden="true"></div>
   <div class="cover-in">
+    <div class="cover-art" aria-hidden="true">
+      <img class="ca-naver" src="assets/cover_logo_naver.svg" alt="" width="1200" height="230" decoding="async" draggable="false">
+      <img class="ca-kakao" src="assets/cover_logo_kakao.svg" alt="" width="1200" height="385" decoding="async" draggable="false">
+    </div>
     <div class="cover-kicker"><span>기업 라이벌전 · 제5호</span><i></i><span>THE RIVALRIES · NO. 05</span></div>
     <h1 class="cover-h1 vs-h1">
       <span class="l-ko vs-title">
@@ -1247,8 +1287,8 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <div class="stat" role="listitem"><b>2.21조</b><span class="l-ko">네이버 2025년 영업이익 &mdash; 카카오의 3.0배</span><span class="l-en">NAVER FY2025 operating profit</span></div>
       <div class="stat" role="listitem"><b>1.5%p</b><span class="l-ko">2026년 3분기 양사 영업이익률 격차 &mdash; 2025년 2분기 7.3%p에서</span><span class="l-en">Q3 2026 margin gap, down from 7.3%p in Q2 2025</span></div>
     </div>
-    <p class="smallnote l-ko">모든 수치는 각 사 실적발표·사업보고서·DART 공시와 거래소 시세(기준일 명시)에 근거합니다. 카카오의 2026년 실적과 분기별 수치는 카카오게임즈·카카오헬스케어를 중단영업으로 분류한 계속사업 기준으로 발표된 것으로, 2025년 회계연도 확정치(사업보고서 기준 매출 8조 990억 원·영업이익 7,320억 원)와는 기준이 다릅니다. 공시 원문의 반올림 값이 달라 합계·비율은 0.1%p 수준의 차이가 날 수 있으며, 추정·전망치는 본문에 그렇게 표시했습니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 실존 인물의 초상이나 외부 언론 사진을 사용하지 않았습니다.</p>
-    <p class="smallnote l-en">All figures rest on each company&rsquo;s earnings releases, annual reports and DART filings, and on exchange prices with as-of dates stated. Kakao&rsquo;s 2026 results and restated quarterly figures are on a continuing-operations basis (KakaoGames and Kakao Healthcare classified as discontinued) and differ in basis from the FY2025 figures as reported (KRW 8.10tn revenue, KRW 732.0bn operating profit). Rounding in source documents may cause differences of about 0.1%p; estimates and forecasts are labelled. Every image on this page is an original CBC INTELLIGENCE illustration; no real person&rsquo;s likeness or third-party press photo is used.</p>
+    <p class="smallnote l-ko">모든 수치는 각 사 실적발표·사업보고서·DART 공시와 거래소 시세(기준일 명시)에 근거합니다. 카카오의 2026년 실적과 분기별 수치는 카카오게임즈·카카오헬스케어를 중단영업으로 분류한 계속사업 기준으로 발표된 것으로, 2025년 회계연도 확정치(사업보고서 기준 매출 8조 990억 원·영업이익 7,320억 원)와는 기준이 다릅니다. 공시 원문의 반올림 값이 달라 합계·비율은 0.1%p 수준의 차이가 날 수 있으며, 추정·전망치는 본문에 그렇게 표시했습니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 외부 언론 사진은 사용하지 않았습니다. ACT V의 김범수 창업자 동판화 초상 1점은 공개 라이선스 원본(acrofan.com, CC BY-SA 3.0 · Wikimedia Commons)을 바탕으로 새로 그린 편집 일러스트이고, 표지의 NAVER·kakao 단색 실루엣과 이해진 의장의 NAVER 엠블럼 카드는 각 사 공식 로고(단순 문자 로고, Wikimedia Commons PD-textlogo)를 단색으로 변형한 상표입니다.</p>
+    <p class="smallnote l-en">All figures rest on each company&rsquo;s earnings releases, annual reports and DART filings, and on exchange prices with as-of dates stated. Kakao&rsquo;s 2026 results and restated quarterly figures are on a continuing-operations basis (KakaoGames and Kakao Healthcare classified as discontinued) and differ in basis from the FY2025 figures as reported (KRW 8.10tn revenue, KRW 732.0bn operating profit). Rounding in source documents may cause differences of about 0.1%p; estimates and forecasts are labelled. Every image on this page is an original CBC INTELLIGENCE illustration and no third-party press photograph is used. The single editorial engraving of founder Kim Beom-su in ACT V is drawn from an openly licensed photograph (acrofan.com, CC BY-SA 3.0, via Wikimedia Commons); the monochrome NAVER and kakao silhouettes on the cover and the NAVER emblem card for Chairman Lee Hae-jin are monochrome renderings of the companies&rsquo; official wordmarks (PD-textlogo, Wikimedia Commons).</p>
   </div>
 </section>
 
@@ -1879,6 +1919,20 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <p class="ch-dek l-en">Only court rulings, filings and official statements on the founders and controlling shareholders, in date order. No adjectives.</p>
     </header>
 
+    <figure class="ow-duo reveal" aria-label="두 오너 — 이해진 네이버 창업자·이사회 의장 공식 엠블럼 카드 · 김범수 카카오 창업자 동판화 초상">
+      <div class="ow-duo-grid">
+        <div class="ow-duo-card">
+          <div class="ow-emblem"><img src="assets/cover_logo_naver.svg" alt="NAVER 공식 단색 엠블럼 — 이해진 네이버 창업자·이사회 의장" width="1200" height="230" loading="lazy"></div>
+          <div class="ow-duo-cap"><b><span class="l-ko">이해진</span><span class="l-en">Lee Hae-jin</span></b><span class="ow-duo-role l-ko">네이버 창업자 · 이사회 의장</span><span class="ow-duo-role l-en">Founder &amp; Chairman of the Board, NAVER</span></div>
+        </div>
+        <div class="ow-duo-card">
+          <img class="ow-duo-pt" src="assets/portrait_beomsu_track1.webp" alt="김범수 카카오 창업자 — CBC INTELLIGENCE 에디토리얼 동판화(WSJ Hedcut 화풍) 초상 · 원자료: acrofan.com(CC BY-SA 3.0 · Wikimedia Commons)" width="720" height="720" loading="lazy">
+          <div class="ow-duo-cap"><b><span class="l-ko">김범수</span><span class="l-en">Kim Beom-su</span></b><span class="ow-duo-role l-ko">카카오 창업자 · 미래이니셔티브센터장</span><span class="ow-duo-role l-en">Founder, Kakao · Head of the Future Initiative Centre</span></div>
+        </div>
+      </div>
+      <figcaption><span class="l-ko"><b>일러스트=CBC INTELLIGENCE 제공</b> · 에디토리얼 동판화(WSJ Hedcut 화풍) · 원자료: acrofan.com · Wikimedia Commons(CC BY-SA 3.0) · 공개 라이선스(CC·PD·공공누리) 검증 초상 원본이 확인된 인물만 동판화로 그리고, 확인되지 않은 인물은 공식 단색 엠블럼 카드로 표기합니다.</span><span class="l-en"><b>Illustration: CBC INTELLIGENCE</b> · editorial engraving (WSJ Hedcut style) · Source: acrofan.com via Wikimedia Commons (CC BY-SA 3.0). Portraits are drawn only where an openly licensed official photograph is verified; otherwise the official monochrome emblem card is shown.</span></figcaption>
+    </figure>
+
     <div class="narr l-ko">
       <h3>1. 네이버 &mdash; 이해진, 지분 3.8%의 의장</h3>
       <p class="lead">2025년 3월 26일 제26기 주주총회에서 이해진 창업자가 사내이사로 선임돼 이사회 의장에 올랐다. 찬성률은 98.7%였다. 2017년 이사회에서 물러난 뒤 8년 만의 복귀였다. 그는 글로벌투자책임자(GIO) 직을 내려놓고 이사회 활동에 집중한다고 밝혔다.</p>
@@ -2258,7 +2312,7 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <p><b>Q. 네이버의 18조 7,400억 원은 빚인가.</b> 지급보증이다. 네이버클라우드가 GPU 공급계약을 이행하지 못할 때를 대비한 신용보강이고, 공시 시점에 확정된 지급 의무나 현금 유출은 없었다. 브룩필드의 90억 달러 투자 한도가 전액 집행된다는 가정 아래 최장 계약 기간의 명목 총액이다.</p>
       <p><b>Q. AI는 실제로 돈을 벌고 있나.</b> 네이버는 AI 브리핑 광고가 검색광고에 반영됐고, 2분기 콘퍼런스콜에서 AI가 광고 매출 성장의 60% 이상을 이끌었다고 밝혔다. 회사는 별도 AI 매출을 공시하지 않는다. 카카오도 AI 서비스 매출&middot;손익을 별도로 공시하지 않으며, AI 비서 '하츠'는 2026년 12월 29일 비공개 테스트를 시작해 정식 출시는 2027년 1분기가 목표다.</p>
       <p><b>Q. 이 리포트의 숫자는 언제 기준인가.</b> 기업 실적은 2026년 3분기 실적발표와 2025년 사업보고서, 시가총액은 2026년 12월 24일 종가, 그 밖의 사건은 2026년 12월 29일까지 공개된 공시&middot;발표 기준이다. 다음 갱신은 2026년 4분기 실적과 사업보고서가 나오는 2027년 1~2월이다.</p>
-      <p>이 리포트가 스스로에게 지우는 약속도 있다. 모든 수치는 1차 출처에 연결한다. 추정치는 그렇게 표시한다. 매수&middot;매도 추천은 하지 않는다. 실존 인물의 얼굴이나 외부 사진은 쓰지 않는다. 그리고 이 리포트는 정기 간행물이 아니라 살아있는 기업 호적초본이다. 새 1차 공시&middot;분기 실적&middot;판결문이 나오는 날에만 버전이 올라가고, 그 기록을 맨 아래 업데이트 기록에 남긴다.</p>
+      <p>이 리포트가 스스로에게 지우는 약속도 있다. 모든 수치는 1차 출처에 연결한다. 추정치는 그렇게 표시한다. 매수&middot;매도 추천은 하지 않는다. 실존 인물의 얼굴은 공개 라이선스 원본을 바탕으로 새로 그린 동판화 초상으로만 쓰고, 외부 언론 사진은 쓰지 않는다. 그리고 이 리포트는 정기 간행물이 아니라 살아있는 기업 호적초본이다. 새 1차 공시&middot;분기 실적&middot;판결문이 나오는 날에만 버전이 올라가고, 그 기록을 맨 아래 업데이트 기록에 남긴다.</p>
     </div>
 
     <div class="narr l-en" lang="en">
@@ -2266,7 +2320,7 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <p>Third, a guarantee is a ceiling: the KRW 18.74tn figure is the nominal total assuming Brookfield&rsquo;s full USD 9bn is drawn, and no payment obligation was fixed at filing. Fourth, connect Kakao&rsquo;s MAU with its revenue: domestic MAU was 49.58m in March 2026 and nearly flat, so growth rests on revenue per user in Talk Biz and platform-others. Fifth, the share price sees two or three years out.</p>
       <h3>Four frequent questions</h3>
       <p><b>Why does Kakao have two 2025 revenue figures?</b> KRW 8.10tn as reported (with KakaoGames) and KRW 7.67tn restated for continuing operations (operating profit KRW 771.1bn). To line up with 2026, use the latter. <b>Is NAVER&rsquo;s KRW 18.74tn a debt?</b> It is a payment guarantee: a nominal total assuming Brookfield&rsquo;s full USD 9bn is drawn, with no fixed payment obligation at filing. <b>Is AI actually earning?</b> NAVER says AI drove more than 60% of ad revenue growth in Q2 2026 but does not report AI revenue separately; Kakao reports no separate AI P&amp;L and Hearts starts private beta on 29 December. <b>As of when?</b> Q3 2026 results and FY2025 annual reports; market value at the 24 December 2026 close; events to 29 December 2026. Next update: Q4 2026 results and annual reports, January&ndash;February 2027.</p>
-      <p>Promises this report makes to itself: every figure links to a primary source; estimates are labelled; there is no buy or sell advice; no real person&rsquo;s likeness or outside photograph is used. And it is not a periodical but a living corporate record: the version rises only when new primary filings, quarterly results or rulings appear, and the log at the bottom says when.</p>
+      <p>Promises this report makes to itself: every figure links to a primary source; estimates are labelled; there is no buy or sell advice; real people&rsquo;s likenesses appear only as original engravings drawn from openly licensed photographs, and no outside press photograph is used. And it is not a periodical but a living corporate record: the version rises only when new primary filings, quarterly results or rulings appear, and the log at the bottom says when.</p>
     </div>
 
     <!-- ===== INTERACTIVE 13 · READER CHECKLIST ===== -->
@@ -2297,6 +2351,14 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <p class="ch-dek l-en">Only the actual record, by date. No inflated update cadence: the version rises only on days when new primary filings, quarterly results or rulings are released.</p>
     </header>
     <ol class="ul-list reveal">
+      <li>
+        <span class="ul-d">2026-12-27</span>
+        <div class="ul-body">
+          <b><span class="l-ko">v2.2 &middot; 시즌 1 표준 금형 최종 마감 — 표지 공식 단색 SVG 로고 실루엣(NAVER·kakao) · ACT V 오너 동판화 초상(김범수) + 이해진 NAVER 공식 엠블럼 카드</span><span class="l-en">v2.2 &middot; Season 1 standard mould final pass — official monochrome SVG logo silhouettes (NAVER · kakao) on the cover, an editorial engraving portrait of Kim Beom-su in ACT V and an official NAVER emblem card for Lee Hae-jin</span></b>
+          <p class="l-ko">표지 상단에 NAVER·kakao 공식 로고를 단색 실루엣으로 배치하고, ACT V에 두 오너 일체형 골드 카드(김범수 동판화 초상 · 이해진 NAVER 엠블럼 카드)를 더했습니다. 이미지 고지 문구를 사실에 맞게 고쳤습니다. 본문·그래픽·출처는 그대로입니다.</p>
+          <p class="l-en">Added official monochrome NAVER and kakao logo silhouettes to the cover and a paired gold owner card in ACT V (an engraving portrait of Kim Beom-su and a NAVER emblem card for Lee Hae-jin), and aligned the image notices with the new assets. Body text, graphics and sources are unchanged.</p>
+        </div>
+      </li>
       <li>
         <span class="ul-d">2026-12-27</span>
         <div class="ul-body">
@@ -2460,8 +2522,8 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <div class="disc-k">GLOBAL STANDARD DISCLAIMER</div>
       <p class="disc-ko" lang="ko">본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p class="disc-en" lang="en">This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security.</p>
-      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 실존 인물의 초상&middot;외부 언론 사진&middot;타사 자산&middot;실제 기업 로고를 사용하지 않았습니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장조사기관 자료에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 종목의 매수&middot;매도를 권하지 않습니다.</p>
-      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; no real person&rsquo;s likeness, third-party press photograph, outside asset or actual company logo is used. All figures come from company filings, official releases and market-research sources; estimates are labelled. This report recommends no purchase or sale of any security.</p>
+      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진&middot;삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션입니다. ACT V 오너 섹션의 김범수 창업자 동판화 초상 1점은 acrofan.com(CC BY-SA 3.0 &middot; Wikimedia Commons) 공개 사진을 원자료로 새로 그린 에디토리얼 일러스트이며, 이해진 의장 카드는 공식 NAVER 엠블럼(PD-textlogo)을, 표지 배경의 NAVER&middot;kakao 단색 실루엣은 각 사 공식 로고(PD-textlogo)를 단색으로 변형한 상표입니다. 모든 수치는 각 사 공시&middot;공식 발표와 시장조사기관 자료에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 종목의 매수&middot;매도를 권하지 않습니다.</p>
+      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style. The single editorial engraving of founder Kim Beom-su in the ACT V owners section is drawn from an openly licensed photograph (acrofan.com, CC BY-SA 3.0, via Wikimedia Commons); the Lee Hae-jin card shows NAVER&rsquo;s official emblem and the cover&rsquo;s NAVER and kakao silhouettes render the companies&rsquo; official wordmarks (PD-textlogo) in one tone. All figures come from company filings, official releases and market-research sources; estimates are labelled. This report recommends no purchase or sale of any security.</p>
     </div>
   </div>
   <footer class="foot">
