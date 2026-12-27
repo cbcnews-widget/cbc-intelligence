@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" role="img" aria-label="엔비디아 GPU 다이와 HBM 스택, 오픈AI 로제트 신경망 라인아트">
+<g fill="none" stroke="#E8C25D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 114 H1040" stroke-opacity=".32" stroke-dasharray="1 8" stroke-width="1.6"/>
+<circle cx="176" cy="60" r="52" stroke-opacity=".24" stroke-width="1.3" stroke-dasharray="2 6"/>
+<rect x="134" y="18" width="84" height="84" rx="8" stroke-opacity=".92" stroke-width="2.2"/>
+<path d="M150 18 V9" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M150 102 V111" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M168 18 V9" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M168 102 V111" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M186 18 V9" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M186 102 V111" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M204 18 V9" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M204 102 V111" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M134 34 H125" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M218 34 H227" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M134 52 H125" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M218 52 H227" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M134 70 H125" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M218 70 H227" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M134 88 H125" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M218 88 H227" stroke-opacity=".55" stroke-width="1.5"/>
+<rect x="152" y="36" width="48" height="48" rx="2" stroke-opacity=".85" stroke-width="1.8"/>
+<path d="M168 36 V84 M184 36 V84 M152 52 H200 M152 68 H200" stroke-opacity=".35" stroke-width="1.2"/>
+<path d="M152 44 V36 H160 M192 36 H200 V44 M200 76 V84 H192 M160 84 H152 V76" stroke-opacity=".6" stroke-width="1.2"/>
+<circle cx="176" cy="60" r="5" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="176" cy="60" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".9"/>
+<path d="M227 34 H252 L262 24 H270 M227 60 H270 M227 88 H252 L262 98 H270" stroke-opacity=".3" stroke-width="1.2"/>
+<rect x="270" y="24" width="86" height="14" rx="3" stroke-opacity=".88" stroke-width="1.7"/>
+<path d="M286 27 V35" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M302 27 V35" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M318 27 V35" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M334 27 V35" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<rect x="270" y="46" width="86" height="14" rx="3" stroke-opacity=".88" stroke-width="1.7"/>
+<path d="M286 49 V57" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M302 49 V57" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M318 49 V57" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M334 49 V57" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<rect x="270" y="68" width="86" height="14" rx="3" stroke-opacity=".88" stroke-width="1.7"/>
+<path d="M286 71 V79" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M302 71 V79" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M318 71 V79" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M334 71 V79" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<rect x="270" y="90" width="86" height="14" rx="3" stroke-opacity=".88" stroke-width="1.7"/>
+<path d="M286 93 V101" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M302 93 V101" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M318 93 V101" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M334 93 V101" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1.4 2.6"/>
+<path d="M350 28 V98" stroke-opacity=".3" stroke-width="1.1" stroke-dasharray="1 4"/>
+<path d="M356 31 H416 L432 47 H470" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M356 60 H470" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M356 79 H416 L432 63 H470" stroke-opacity=".3" stroke-width="1.2"/>
+<circle cx="416" cy="31" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="416" cy="79" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="470" cy="47" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="470" cy="60" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="470" cy="63" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<path d="M470 47 L540 47 M470 60 H560 M470 63 L540 63" stroke-opacity=".26" stroke-width="1.15"/>
+<circle cx="600" cy="60" r="34" stroke-opacity=".24" stroke-width="1.4" stroke-dasharray="2 6"/>
+<ellipse cx="600" cy="60" rx="44" ry="12" stroke-opacity=".3" stroke-width="1.3"/>
+<text x="600" y="73" text-anchor="middle" font-family="Georgia,times,serif" font-size="32" font-style="italic" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing="1">VS</text>
+<path d="M640 47 L680 47 M640 60 H712 M640 63 L680 63" stroke-opacity=".26" stroke-width="1.15"/>
+<path d="M680 47 H730 L746 31 H768" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M712 60 H768" stroke-opacity=".3" stroke-width="1.2"/>
+<path d="M680 63 H730 L746 89 H768" stroke-opacity=".3" stroke-width="1.2"/>
+<circle cx="746" cy="31" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="746" cy="89" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="768" cy="60" r="2.2" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<circle cx="900" cy="60" r="52" stroke-opacity=".26" stroke-width="1.3" stroke-dasharray="2 5"/>
+<ellipse cx="900" cy="60" rx="12" ry="34" transform="rotate(0 900 60)" stroke-opacity=".8" stroke-width="1.8"/>
+<ellipse cx="900" cy="60" rx="12" ry="34" transform="rotate(60 900 60)" stroke-opacity=".8" stroke-width="1.8"/>
+<ellipse cx="900" cy="60" rx="12" ry="34" transform="rotate(120 900 60)" stroke-opacity=".8" stroke-width="1.8"/>
+<ellipse cx="900" cy="60" rx="12" ry="34" transform="rotate(180 900 60)" stroke-opacity=".8" stroke-width="1.8"/>
+<ellipse cx="900" cy="60" rx="12" ry="34" transform="rotate(240 900 60)" stroke-opacity=".8" stroke-width="1.8"/>
+<ellipse cx="900" cy="60" rx="12" ry="34" transform="rotate(300 900 60)" stroke-opacity=".8" stroke-width="1.8"/>
+<circle cx="900" cy="60" r="5.4" fill="#E8C25D" stroke="none" fill-opacity=".9"/>
+<g stroke-opacity=".28" stroke-width="1.2">
+<path d="M930.0 60.0 L952.0 60.0"/>
+<path d="M915.0 86.0 L926.0 105.0"/>
+<path d="M885.0 86.0 L874.0 105.0"/>
+<path d="M870.0 60.0 L848.0 60.0"/>
+<path d="M885.0 34.0 L874.0 15.0"/>
+<path d="M915.0 34.0 L926.0 15.0"/>
+</g>
+<circle cx="952.0" cy="60.0" r="2.8" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<circle cx="926.0" cy="105.0" r="2.8" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<circle cx="874.0" cy="105.0" r="2.8" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<circle cx="848.0" cy="60.0" r="2.8" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<circle cx="874.0" cy="15.0" r="2.8" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<circle cx="926.0" cy="15.0" r="2.8" fill="#E8C25D" stroke="none" fill-opacity=".85"/>
+<path d="M768 31 C 800 31 820 46 848 60 M768 89 C 800 89 820 74 848 60" stroke-opacity=".24" stroke-width="1.15"/>
+</g>
+<g class="ci-wm" transform="translate(1064 84) scale(0.5)" opacity="0.6"><g fill="none" stroke="#F4E6BB" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/><path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/><path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/><path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/><path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/><path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="#FFEFB8"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><text x="56" y="31" font-family="Inter,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="1.6" fill="#F4E6BB">CBC INTELLIGENCE</text></g>
+</svg>
