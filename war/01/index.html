@@ -750,6 +750,20 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-ctrl .lg-th-btn.is-speed{min-width:52px}
   .lg-th-ctrl .lg-th-btn-x{width:46px;min-width:46px;height:46px}
 }
+
+/* ==========================================================================
+   2026-12-27 시즌 1 최종 마감 v2.2 — ① 표지 상단 공개 라이선스(PD) 평화 기호 단색 골드 심볼
+   ② 이미지 고지(.disc-note)
+   ========================================================================== */
+.hero>.cover-art{position:absolute;left:50%;top:calc(var(--hdr) + 16px);transform:translateX(-50%);
+  width:clamp(68px,8.2vw,104px);z-index:-1;line-height:0;
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.hero>.cover-art img{display:block;width:100%;height:auto;opacity:.20;
+  border:0;border-radius:0;box-shadow:none;background:transparent;
+  pointer-events:none;-webkit-user-select:none;user-select:none;
+  filter:drop-shadow(0 0 16px rgba(5,8,13,.45))}
+@media (max-width:360px){ .hero>.cover-art{top:calc(var(--hdr) + 14px);width:64px} }
+.disc .disc-note{margin-top:14px;padding-top:12px;border-top:1px dotted rgba(141,153,173,.28);color:#8E9AAC;font-size:11px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -781,7 +795,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <span class="ci-lv-ed">세계 4대 화약고 — 전운이 흔드는 글로벌 경제</span>
     </div>
     <dl class="ci-lv-dl">
-      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.1</span></dd></div>
+      <div><dt>최종 업데이트</dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.2</span></dd></div>
       <div><dt>업데이트 주기</dt><dd>공식 통계·지표 발표 시 업데이트</dd></div>
       <div><dt>다음 점검 예정</dt><dd>유가·환율·주요 외신 브리핑 확인 후</dd></div>
     </dl>
@@ -799,6 +813,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 <section class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
     <img src="assets/hero_hormuz.jpg" alt="">
+  </div>
+  <div class="cover-art" aria-hidden="true">
+    <img class="ca-peace" src="assets/cover_symbol_peace.svg" alt="" width="1200" height="1200" decoding="async" draggable="false">
   </div>
   <div class="hero-in">
     <p class="hero-eyebrow"><span class="rule"></span>WAR &amp; PEACE · CBC INTELLIGENCE 제6기둥 7-6<span class="rule" style="transform:scaleX(-1)"></span></p>
@@ -1659,6 +1676,11 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     <ol class="ci-log-list">
       <li>
         <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
+        <span class="ci-log-ver">v2.2</span>
+        <span class="ci-log-x">시즌 1 최종 마감 — 표지 상단 공개 라이선스(PD) 평화 기호 단색 골드 심볼·자체 이미지 10장 C-과녁 터널 워터마크(60%) 각인·이미지 고지 추가</span>
+      </li>
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
         <span class="ci-log-ver">v2.1</span>
         <span class="ci-log-x">Easy | ▶ aha 표준 금형 탑재 — 표지 정중앙 캡슐·챕터 경계 캡슐 8개·Aha 시네마 극장·핵심 용어 14개 주석·AHA INDEX</span>
       </li>
@@ -1870,6 +1892,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p><b>면책.</b> 본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p>이 페이지는 지정학적 리스크와 거시경제 지표를 정보로 정리한 것이며, 전쟁의 발발 여부와 시점, 유가·환율·주가의 미래를 예측하거나 보장하지 않습니다.</p>
       <p class="en">This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security. All investment decisions and their consequences are the reader's own. This page does not predict or guarantee whether, when or how a conflict may occur.</p>
+      <p class="disc-note">이미지 고지: 이 페이지의 모든 사진·삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 자체 일러스트레이션이며, 외부 언론 사진·타사 이미지는 사용하지 않았습니다. 모든 자체 이미지 우측 하단에는 C-과녁 터널·CBC INTELLIGENCE 워터마크를 새겼습니다. 표지 상단의 평화 기호(Peace sign)는 Gerald Holtom이 1958년에 디자인한 공개 심볼(Wikimedia Commons, Public domain)을 단색 골드로 변형한 것입니다. 모든 수치는 1차 공시·공식 발표와 시장 데이터에 근거하며, 추정치는 본문에 표시했습니다. 이 리포트는 특정 자산의 매수·매도를 권하지 않습니다.</p>
       <p>CBC INTELLIGENCE 7대 기둥 — 7-1 기업 라이벌전 · 7-2 회장 대 회장 · 7-3 넥스트 자이언트 · 7-4 부동산 LIVE · 7-5 권력 대 권력 · 7-6 전쟁과 평화 LIVE · 7-7 생명과 장수</p>
     </div>
   </div>
