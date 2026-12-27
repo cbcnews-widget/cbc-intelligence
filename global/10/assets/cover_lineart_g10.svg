@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" role="img" aria-label="나이키의 오리건 트랙·35달러 스우시·와플 틀·조던·에어 스니커와 아디다스의 테라스·트레포일·베른의 매치 볼·세 줄·슈퍼스타 대결 라인아트">
+<g fill="none" stroke="#E8C25D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 114 H1048" stroke-opacity=".32" stroke-dasharray="1 8" stroke-width="1.6"/>
+<rect x="40" y="36" width="36" height="38" rx="5" stroke-opacity=".85" stroke-width="2"/>
+<text x="58" y="63" text-anchor="middle" font-family="'Noto Serif KR',Noto Serif CJK KR,Georgia,serif" font-size="22" font-weight="700" fill="#E8C25D" stroke="none">勝</text>
+<ellipse cx="256" cy="62" rx="216" ry="21" stroke-opacity=".2" stroke-width="1.3" stroke-dasharray="2 6"/>
+<ellipse cx="112" cy="57" rx="34" ry="19" stroke-opacity=".95" stroke-width="1.8"/>
+<ellipse cx="112" cy="57" rx="25.5" ry="13.5" stroke-opacity=".6" stroke-width="1.3"/>
+<ellipse cx="112" cy="57" rx="17" ry="8" stroke-opacity=".42" stroke-width="1.1"/>
+<path d="M112 38 V46 M112 68 V76" stroke-opacity=".6" stroke-width="1.2"/>
+<text x="112" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">OREGON TRACK</text>
+<path d="M158 78 C 176 84 196 78 210 58 C 218 46 224 36 230 26 C 224 50 210 72 186 84 C 174 89 162 86 158 78 Z" stroke-opacity=".95" stroke-width="2"/>
+<path d="M166 76 C 180 78 194 72 206 58" stroke-opacity=".5" stroke-width="1.1"/>
+<text x="194" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">SWOOSH $35</text>
+<rect x="240" y="42" width="48" height="40" rx="3" stroke-opacity=".95" stroke-width="1.8"/>
+<path d="M252 42 V82 M264 42 V82 M276 42 V82 M240 52 H288 M240 62 H288 M240 72 H288" stroke-opacity=".55" stroke-width="1.15"/>
+<path d="M288 56 C 296 56 296 66 288 66" stroke-opacity=".8" stroke-width="1.5"/>
+<text x="264" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">WAFFLE</text>
+<circle cx="324" cy="60" r="19" stroke-opacity=".95" stroke-width="1.8"/>
+<path d="M324 41 V79 M305 60 H343" stroke-opacity=".55" stroke-width="1.15"/>
+<path d="M314 44 C 322 54 322 66 314 76" stroke-opacity=".6" stroke-width="1.2"/>
+<path d="M334 44 C 326 54 326 66 334 76" stroke-opacity=".6" stroke-width="1.2"/>
+<text x="324" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">JORDAN</text>
+<rect x="356" y="80" width="78" height="8" rx="3" stroke-opacity=".95" stroke-width="1.7"/>
+<path d="M360 80 C 360 66 365 60 373 58 L393 42 H407 L413 56 C 423 58 431 66 434 80 Z" stroke-opacity=".95" stroke-width="1.8"/>
+<path d="M389 49 L397 56 M394 56 L402 63" stroke-opacity=".75" stroke-width="1.3"/>
+<path d="M371 72 C 388 77 407 71 421 60" stroke-opacity=".8" stroke-width="1.5"/>
+<circle cx="424" cy="84" r="2.7" stroke-opacity=".9" stroke-width="1.2"/>
+<text x="394" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">AIR $35</text>
+<circle cx="600" cy="60" r="36" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="2 6"/>
+<g stroke-opacity=".5" stroke-width="1.6">
+<path d="M505 58 H530 V84 H554 V58 H578"/>
+<path d="M622 58 H644 V40 H668 V58 H695"/>
+</g>
+<circle cx="530" cy="84" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="554" cy="84" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="644" cy="40" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="668" cy="40" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="578" cy="58" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="622" cy="58" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="505" cy="58" r="11" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M497 61 C 501 63 506 61 512 53" stroke-opacity=".9" stroke-width="1.5"/>
+<circle cx="695" cy="58" r="11" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M690 65 L695 51 M696 65 L701 51 M702 65 L707 51" stroke-opacity=".9" stroke-width="1.3"/>
+<text x="600" y="76" text-anchor="middle" font-family="Georgia,times,serif" font-size="34" font-style="italic" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing="1">VS</text>
+<rect x="1120" y="36" width="38" height="38" rx="5" stroke-opacity=".85" stroke-width="2"/>
+<text x="1139" y="63" text-anchor="middle" font-family="'Noto Serif KR',Noto Serif CJK KR,Georgia,serif" font-size="22" font-weight="700" fill="#E8C25D" stroke="none">三</text>
+<ellipse cx="900" cy="62" rx="150" ry="21" stroke-opacity=".2" stroke-width="1.3" stroke-dasharray="2 6"/>
+<path d="M760 82 H772 V72 H784 V62 H796 V52 H808 V42 H818" stroke-opacity=".95" stroke-width="1.8"/>
+<path d="M764 88 H816" stroke-opacity=".4" stroke-width="1.1" stroke-dasharray="1 5"/>
+<text x="791" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">TERRACE</text>
+<g transform="rotate(-42 846 66)"><ellipse cx="846" cy="46" rx="8" ry="16" stroke-opacity=".9" stroke-width="1.6"/></g>
+<ellipse cx="846" cy="46" rx="8" ry="16" stroke-opacity=".95" stroke-width="1.7"/>
+<g transform="rotate(42 846 66)"><ellipse cx="846" cy="46" rx="8" ry="16" stroke-opacity=".9" stroke-width="1.6"/></g>
+<path d="M840 78 H852 M846 66 V80" stroke-opacity=".8" stroke-width="1.5"/>
+<text x="846" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">TREFOIL</text>
+<circle cx="892" cy="58" r="19" stroke-opacity=".95" stroke-width="1.8"/>
+<path d="M892 49 L900 55 L897 64 H887 L884 55 Z" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M892 49 V40 M900 55 L909 52 M897 64 L903 71 M887 64 L881 71 M884 55 L875 52" stroke-opacity=".6" stroke-width="1.15"/>
+<text x="892" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">BERN 54</text>
+<g stroke-opacity=".92" stroke-width="8" stroke-linecap="round"><path d="M926 82 L944 36"/><path d="M940 82 L958 36"/><path d="M954 82 L972 36"/></g>
+<text x="947" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">STRIPES</text>
+<rect x="974" y="80" width="68" height="8" rx="3" stroke-opacity=".95" stroke-width="1.7"/>
+<path d="M978 80 C 978 66 984 58 994 56 L1012 42 H1024 L1030 56 C 1036 60 1040 68 1040 80 Z" stroke-opacity=".95" stroke-width="1.8"/>
+<path d="M1028 64 V80 M1033 66 V80 M1037 70 V80" stroke-opacity=".7" stroke-width="1.25"/>
+<path d="M999 60 L1001 80 M1005 56 L1007 78 M1011 52 L1013 76" stroke-opacity=".8" stroke-width="1.4"/>
+<text x="1007" y="108" text-anchor="middle" font-family="Inter,Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing=".4">SUPERSTAR</text>
+</g>
+<g class="ci-wm" transform="translate(1048 84) scale(0.5)" opacity="0.6"><g fill="none" stroke="#F4E6BB" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/><path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/><path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/><path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/><path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/><path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="#FFEFB8"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><text x="56" y="31" font-family="Inter,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="1.6" fill="#F4E6BB">CBC INTELLIGENCE</text></g>
+</svg>
