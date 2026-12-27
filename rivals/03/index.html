@@ -1001,6 +1001,42 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
   .lg-th-ctrl .lg-th-btn.is-speed{min-width:52px}
   .lg-th-ctrl .lg-th-btn-x{width:46px;min-width:46px;height:46px}
 }
+/* ==========================================================================
+   2026-12-27 시즌 1 최종 마감 ① 표지 공식 단색 SVG 로고 실루엣 · ② ACT V 오너 동판화 초상(이재용) + LG 공식 엠블럼 카드
+   ========================================================================== */
+
+/* ① 표지 상단 밴드 — SAMSUNG(좌) · LG(우) 공식 단색 SVG 로고(opacity .20).
+   .cover-in 의 첫 자식(흐름 안)이라 어떤 화면 높이에서도 한글 제목·키커와 겹침 0px. */
+.cover-art{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(14px,2.4vh,26px);
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.cover-art img{display:block;flex:0 0 auto;max-width:100%;height:auto;opacity:.20;
+  pointer-events:none;-webkit-user-select:none;user-select:none;border:0;border-radius:0;box-shadow:none;background:transparent}
+.cover-art .ca-samsung{width:clamp(118px,40vw,168px)}
+.cover-art .ca-lg{width:clamp(78px,23vw,104px)}
+@media (min-width:701px){
+  .cover-art .ca-samsung{width:clamp(240px,30vw,420px)}
+  .cover-art .ca-lg{width:clamp(150px,16vw,220px)}
+}
+@media (max-width:360px){
+  .cover-art{gap:10px}
+  .cover-art .ca-samsung{width:clamp(104px,38vw,150px)}
+  .cover-art .ca-lg{width:clamp(70px,21vw,92px)}
+}
+
+/* ② ACT V 두 오너 — 1인 1카드 일체형 골드 카드(이재용 Track 1 동판화 초상 · 구광모 LG 공식 엠블럼 카드) */
+.ow-duo{max-width:880px;margin:0 auto clamp(26px,4vw,48px)}
+.ow-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ow-duo-card{min-width:0;background:linear-gradient(180deg,#0C1424 0%,#080D18 100%);border:1px solid rgba(230,199,117,.26);border-radius:12px;overflow:hidden}
+.ow-duo-card img.ow-duo-pt{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.ow-emblem{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:0 15%;background:radial-gradient(circle at 50% 44%,rgba(232,194,93,.10),transparent 62%)}
+.ow-emblem img{display:block;width:100%;max-width:240px;height:auto}
+.ow-duo-cap{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;padding:11px 14px 12px;border-top:1px solid rgba(230,199,117,.42)}
+.ow-duo-cap b{font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.9vw,22px);line-height:1.2;color:var(--gold2);letter-spacing:.01em}
+.ow-duo-cap .ow-duo-role{font-size:clamp(10.5px,1vw,12px);line-height:1.45;color:var(--muted)}
+.ow-duo figcaption{margin:11px 2px 0;font-family:var(--sans);font-size:11px;line-height:1.65;color:var(--dim)}
+.ow-duo figcaption b{color:var(--muted);font-weight:600;white-space:nowrap}
+@media (max-width:420px){ .ow-duo-cap{padding:9px 10px 10px} .ow-duo figcaption{font-size:10.5px} }
+
 </style>
 </head>
 <body>
@@ -1047,7 +1083,7 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <span class="ci-lv-ed"><span class="l-ko">삼성 vs LG</span><span class="l-en">Samsung vs LG</span></span>
     </div>
     <dl class="ci-lv-dl">
-      <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.1</span></dd></div>
+      <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd class="ci-lv-date">2026-12-27<span class="ci-lv-ver">v2.2</span></dd></div>
       <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cadence</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated as new filings, quarterly results and court rulings are released</span></dd></div>
       <div><dt><span class="l-ko">다음 점검 예정</span><span class="l-en">Next check</span></dt><dd><span class="l-ko">2026 Q4 실적·사업보고서 발표 후 (2027년 1월)</span><span class="l-en">After FY2026 Q4 results and annual reports (January 2027)</span></dd></div>
     </dl>
@@ -1080,6 +1116,10 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
   <img class="cover-bg" src="assets/hero_tv.jpg" alt="1970년대 전자상점 진열대 위에 나란히 놓인 두 대의 흑백·컬러 브라운관 TV — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1248" height="832" fetchpriority="high">
   <div class="cover-shade" aria-hidden="true"></div>
   <div class="cover-in">
+    <div class="cover-art" aria-hidden="true">
+      <img class="ca-samsung" src="assets/cover_logo_samsung.svg" alt="" width="1200" height="184" decoding="async" draggable="false">
+      <img class="ca-lg" src="assets/cover_logo_lg.svg" alt="" width="1200" height="550" decoding="async" draggable="false">
+    </div>
     <div class="cover-kicker"><span class="l-ko">기업 라이벌전 · 제5호</span><span class="l-en">THE RIVALRIES · NO. 05</span><i></i><span class="l-ko">SAMSUNG vs LG · 1938–2026</span><span class="l-en">SAMSUNG vs LG · 1938–2026</span></div>
     <h1 class="cover-h1 vs-h1">
       <span class="l-ko vs-title">
@@ -1183,8 +1223,8 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <div class="stat" role="listitem"><b>1978</b><span class="l-ko">흑백 TV 내수 1위 교체 &mdash; 삼성 40.1% vs 금성 34.2%</span><span class="l-en">TV lead changes hands &mdash; Samsung 40.1% vs GoldStar 34.2%</span></div>
       <div class="stat" role="listitem"><b>107.4조</b><span class="l-ko">삼성전자 2026년 3분기 영업이익 &mdash; LG전자 0.78조</span><span class="l-en">Samsung 3Q26 operating profit &mdash; LG Electronics KRW 0.78T</span></div>
     </div>
-    <p class="smallnote l-ko">모든 수치는 각 사 실적발표&middot;사업보고서&middot;DART 공시와 시장조사기관 발표(기준일 명시)에 근거합니다. 공시 원문의 반올림 값이 달라 합계&middot;비율은 0.1%p 수준의 차이가 날 수 있으며, 추정&middot;전망치는 본문에 그렇게 표시했습니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 실존 인물의 초상이나 외부 언론 사진을 사용하지 않았습니다.</p>
-    <p class="smallnote l-en">All figures come from company earnings releases, annual reports, DART filings and named market-research publications, with as-of dates stated. Rounding in source documents may cause differences of about 0.1%p. Estimates and forecasts are labelled as such. Every image on this page is an original CBC INTELLIGENCE illustration; no real person&rsquo;s likeness or third-party press photo is used.</p>
+    <p class="smallnote l-ko">모든 수치는 각 사 실적발표&middot;사업보고서&middot;DART 공시와 시장조사기관 발표(기준일 명시)에 근거합니다. 공시 원문의 반올림 값이 달라 합계&middot;비율은 0.1%p 수준의 차이가 날 수 있으며, 추정&middot;전망치는 본문에 그렇게 표시했습니다. 이 페이지의 모든 이미지는 CBC INTELLIGENCE가 새로 제작한 일러스트레이션이며 외부 언론 사진은 사용하지 않았습니다. ACT V의 이재용 회장 동판화 초상 1점은 공개 라이선스 원본(KOREA.NET 전한, CC BY-SA 2.0)을 바탕으로 새로 그린 편집 일러스트이고, 표지의 SAMSUNG·LG 단색 실루엣과 구광모 회장 엠블럼 카드는 각 사 공식 로고(단순 문자·도형 로고, Wikimedia Commons PD-textlogo)를 단색으로 변형한 상표입니다.</p>
+    <p class="smallnote l-en">All figures come from company earnings releases, annual reports, DART filings and named market-research publications, with as-of dates stated. Rounding in source documents may cause differences of about 0.1%p. Estimates and forecasts are labelled as such. Every image on this page is an original CBC INTELLIGENCE illustration and no third-party press photograph is used. The single editorial engraving of Chairman Lee Jae-yong in ACT V is drawn from an openly licensed photograph (KOREA.NET, Jeon Han, CC BY-SA 2.0); the monochrome SAMSUNG and LG silhouettes on the cover and the LG emblem card are monochrome renderings of the companies&rsquo; official wordmarks (PD-textlogo, Wikimedia Commons).</p>
   </div>
 </section>
 
@@ -1769,6 +1809,20 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <p class="ch-dek l-en">The founder had a son, and grandsons. Third-generation Lee Jae-yong runs Samsung Electronics on a 1.99% stake; fourth-generation Koo Kwang-mo holds 16.27% of LG Corp. The same word, owner, rests on two different structures.</p>
     </header>
 
+    <figure class="ow-duo reveal" aria-label="두 오너 — 이재용 삼성전자 회장 동판화 초상 · 구광모 ㈜LG 대표이사 회장 LG 공식 엠블럼 카드">
+      <div class="ow-duo-grid">
+        <div class="ow-duo-card">
+          <img class="ow-duo-pt" src="assets/portrait_ljy_track1.webp" alt="이재용 삼성전자 회장 — CBC INTELLIGENCE 에디토리얼 동판화(WSJ Hedcut 화풍) 초상 · 원자료: KOREA.NET 전한(CC BY-SA 2.0)" width="720" height="720" loading="lazy">
+          <div class="ow-duo-cap"><b><span class="l-ko">이재용</span><span class="l-en">Lee Jae-yong</span></b><span class="ow-duo-role l-ko">삼성전자 회장</span><span class="ow-duo-role l-en">Chairman, Samsung Electronics</span></div>
+        </div>
+        <div class="ow-duo-card">
+          <div class="ow-emblem"><img src="assets/cover_logo_lg.svg" alt="LG 공식 단색 엠블럼 — 구광모 ㈜LG 대표이사 회장" width="1200" height="550" loading="lazy"></div>
+          <div class="ow-duo-cap"><b><span class="l-ko">구광모</span><span class="l-en">Koo Kwang-mo</span></b><span class="ow-duo-role l-ko">㈜LG 대표이사 회장</span><span class="ow-duo-role l-en">Chairman &amp; CEO, LG Corp.</span></div>
+        </div>
+      </div>
+      <figcaption><span class="l-ko"><b>일러스트=CBC INTELLIGENCE 제공</b> · 에디토리얼 동판화(WSJ Hedcut 화풍) · 원자료: KOREA.NET 전한(CC BY-SA 2.0) · 공개 라이선스(CC·PD·공공누리) 검증 초상 원본이 확인된 인물만 동판화로 그리고, 확인되지 않은 인물은 공식 단색 엠블럼 카드로 표기합니다.</span><span class="l-en"><b>Illustration: CBC INTELLIGENCE</b> · editorial engraving (WSJ Hedcut style) · Source: KOREA.NET (Jeon Han, CC BY-SA 2.0). Portraits are drawn only where an openly licensed official photograph is verified; otherwise the official monochrome emblem card is shown.</span></figcaption>
+    </figure>
+
     <div class="narr l-ko">
       <p class="lead">삼성의 오너십은 지주회사 없이 이어진다. 이재용 회장은 삼성물산 보통주 22.01%를 가진 최대주주이고, 삼성물산이 삼성전자 5.11%를, 삼성생명이 8.51%를, 삼성화재가 1.49%를 보유한다. 최대주주 및 특수관계인을 합친 삼성전자 지분율은 17.32%다. 정작 이 회장이 직접 가진 삼성전자 주식은 보통주 1.99%(1억 1,623만 9,296주)다. 우선주까지 합치면 1.75%다.</p>
       <p>LG는 2002년 4월 지주회사 체제로 바뀌었다. ㈜LG가 LG전자 35.26%, LG화학 34.95%, LG유플러스 38.25%, LG생활건강 34.74%, LG씨엔에스 44.96%를 갖고, LG화학이 LG에너지솔루션 79.4%를, LG전자가 LG디스플레이 36.7%와 LG이노텍 40.8%를 보유한다. 구광모 회장은 ㈜LG 지분 16.27%를 가진 최대주주다. 구씨 일가와 특수관계인을 합치면 42.54%로, 경영권을 지키기에 충분한 숫자다.</p>
@@ -2098,6 +2152,11 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
     <ol class="ci-log-list">
       <li>
         <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
+        <span class="ci-log-ver">v2.2</span>
+        <span class="ci-log-x"><span class="l-ko">시즌 1 표준 금형 최종 마감 — 표지 공식 단색 SVG 로고 실루엣(SAMSUNG·LG) · ACT V 오너 동판화 초상(이재용) + 구광모 LG 공식 엠블럼 카드</span><span class="l-en">Season 1 standard mould final pass — official monochrome SVG logo silhouettes (SAMSUNG · LG) on the cover, an editorial engraving portrait of Lee Jae-yong in ACT V and an official LG emblem card for Koo Kwang-mo</span></span>
+      </li>
+      <li>
+        <span class="ci-log-date"><time datetime="2026-12-27">2026-12-27</time></span>
         <span class="ci-log-ver">v2.1</span>
         <span class="ci-log-x"><span class="l-ko">[ Easy | ▶ aha ] 표준 금형 적용 — 표지 정중앙 캡슐 · 챕터 경계 캡슐 7개 · Aha 시네마 극장(기어 0.15~1x) · AHA INDEX 핵심 용어 14개 · 표지 VS 모바일 3단 대칭</span><span class="l-en">[ Easy | ▶ aha ] standard mold applied — centred cover capsule, 7 chapter-boundary capsules, the Aha cinema theatre (0.15–1x gears) and a 14-term AHA INDEX, with a three-tier VS cover on mobile</span></span>
       </li>
@@ -2261,8 +2320,8 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
       <div class="disc-k">GLOBAL STANDARD DISCLAIMER</div>
       <p class="disc-ko" lang="ko">본 리포트는 공시·공식 발표 등 1차 사실 자료에 기반한 참고용 정보이며, 투자 제안·권유가 아닙니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
       <p class="disc-en" lang="en">This report is for informational purposes only, based on public filings and primary sources, and does not constitute investment advice or a solicitation to buy or sell any security.</p>
-      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진·삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션이며, 실존 인물의 초상·외부 언론 사진·타사 로고·타사 자산을 사용하지 않았습니다. 모든 수치는 각 사 공시·공식 발표와 시장조사기관 자료에 근거하며, 추정치는 본문에 표시했습니다.</p>
-      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style; no real person&rsquo;s likeness, third-party press photograph, logo or outside asset is used. All figures come from company filings, official releases and market-research sources; estimates are labelled.</p>
+      <p class="disc-note l-ko">이미지 고지: 이 페이지의 모든 사진·삽화는 CBC INTELLIGENCE가 새로 제작한 35mm 다큐멘터리 스타일의 일러스트레이션입니다. ACT V 오너 섹션의 이재용 회장 동판화 초상 1점은 KOREA.NET 전한(CC BY-SA 2.0) 공개 사진을 원자료로 새로 그린 에디토리얼 일러스트이며, 구광모 회장 카드는 공식 LG 엠블럼(PD-textlogo)을, 표지 배경의 SAMSUNG·LG 단색 실루엣은 각 사 공식 로고(PD-textlogo)를 단색으로 변형한 상표입니다. 모든 수치는 각 사 공시·공식 발표와 시장조사기관 자료에 근거하며, 추정치는 본문에 표시했습니다.</p>
+      <p class="disc-note l-en">Image notice: every photograph and illustration on this page is an original CBC INTELLIGENCE illustration in 35mm documentary style. The single editorial engraving of Chairman Lee Jae-yong in the ACT V owners section is drawn from an openly licensed photograph (KOREA.NET, Jeon Han, CC BY-SA 2.0); the Koo Kwang-mo card shows LG&rsquo;s official emblem and the cover&rsquo;s SAMSUNG and LG silhouettes render the companies&rsquo; official wordmarks (PD-textlogo, Wikimedia Commons) in one tone. All figures come from company filings, official releases and market-research sources; estimates are labelled.</p>
     </div>
   </div>
   <footer class="foot">
