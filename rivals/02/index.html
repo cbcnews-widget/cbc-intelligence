@@ -137,6 +137,8 @@ a{color:inherit}
 .band-cap p{margin:0;max-width:640px;font-size:12.5px;line-height:1.7;color:#D3CDBC;text-shadow:0 1px 12px rgba(0,0,0,.85)}
 .band-cap span{font-size:10px;letter-spacing:.24em;color:rgba(233,166,60,.78);white-space:nowrap}
 @media(max-width:640px){.band{height:56vh;min-height:280px}}
+/* band-cap 모바일 세로 깨짐 수리 (390px): nowrap span 이 가로 폭 독식 → 세로 스택 */
+@media (max-width:720px){.band-cap{flex-direction:column;align-items:flex-start;gap:8px}.band-cap p{max-width:none}.band-cap span{white-space:normal;letter-spacing:.14em}}
 
 /* figure (in-narrative image) */
 .fig{max-width:900px;margin:clamp(26px,4vh,48px) auto 0;padding:0 var(--pad)}
