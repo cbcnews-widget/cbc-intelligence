@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" role="img" aria-label="백악관과 미 연방준비제도의 권력 대결 라인아트">
+<g fill="none" stroke="#E8C25D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 114 H1040" stroke-opacity=".32" stroke-dasharray="1 8" stroke-width="1.6"/>
+<path d="M225 34 V10" stroke-opacity=".85" stroke-width="1.8"/>
+<path d="M225 10 L245 15.5 L225 21 Z" fill="#E8C25D" stroke="none" fill-opacity=".8"/>
+<path d="M150 62 L225 30 L300 62 Z" stroke-opacity=".95" stroke-width="2.2"/>
+<path d="M170 57.5 L225 36.5 L280 57.5" stroke-opacity=".4" stroke-width="1.4"/>
+<path d="M146 62 H304" stroke-opacity=".9" stroke-width="2"/>
+<path d="M152 67 H298" stroke-opacity=".45" stroke-width="1.4"/>
+<rect x="170" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M168 69 H180" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="198" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M196 69 H208" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="244" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M242 69 H254" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="272" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M270 69 H282" stroke-opacity=".75" stroke-width="1.6"/>
+<path d="M216 108 V94 A9 9 0 0 1 234 94 V108" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M114 84 H150 V112 H114 Z" stroke-opacity=".75" stroke-width="1.8"/>
+<path d="M300 84 H336 V112 H300 Z" stroke-opacity=".75" stroke-width="1.8"/>
+<rect x="121.5" y="90" width="5" height="8" stroke-opacity=".55" stroke-width="1.3"/>
+<rect x="133.5" y="90" width="5" height="8" stroke-opacity=".55" stroke-width="1.3"/>
+<rect x="311.5" y="90" width="5" height="8" stroke-opacity=".55" stroke-width="1.3"/>
+<rect x="323.5" y="90" width="5" height="8" stroke-opacity=".55" stroke-width="1.3"/>
+<path d="M104 112 H346" stroke-opacity=".55" stroke-width="1.7"/>
+<path d="M112 108 H338" stroke-opacity=".3" stroke-width="1.3"/>
+<circle cx="78" cy="54" r="17" stroke-opacity=".85" stroke-width="1.9"/>
+<text x="78" y="60" text-anchor="middle" font-family="Georgia,times,serif" font-size="19" font-weight="700" fill="#E8C25D" stroke="none">%</text>
+<path d="M60 76 C 44 84 44 98 62 104" stroke-opacity=".4" stroke-width="1.4" stroke-dasharray="2 4"/>
+<path d="M70 104 L62 104 L66 96" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M97 48 H108" stroke-opacity=".5" stroke-width="1.5"/>
+<path d="M104 44 L110 48 L104 52" stroke-opacity=".5" stroke-width="1.4"/>
+<circle cx="600" cy="62" r="38" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="2 6"/>
+<ellipse cx="600" cy="62" rx="52" ry="16" stroke-opacity=".3" stroke-width="1.4"/>
+<g stroke-opacity=".5" stroke-width="1.6">
+<path d="M368 66 H432 V44 H492 V66 H548"/>
+<path d="M652 66 H704 V88 H760 V66 H828"/>
+<path d="M432 66 H492 M704 66 H760" stroke-opacity=".28"/>
+</g>
+<circle cx="368" cy="66" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="432" cy="44" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="492" cy="44" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="548" cy="66" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="652" cy="66" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="704" cy="88" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="760" cy="88" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="828" cy="66" r="3.4" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="368" cy="66" r="10.5" stroke-opacity=".8" stroke-width="1.7"/>
+<text x="368" y="70.5" text-anchor="middle" font-family="Georgia,times,serif" font-size="12" font-weight="700" fill="#E8C25D" stroke="none">%</text>
+<circle cx="828" cy="66" r="10.5" stroke-opacity=".8" stroke-width="1.7"/>
+<text x="828" y="71" text-anchor="middle" font-family="Georgia,times,serif" font-size="13" font-weight="700" fill="#E8C25D" stroke="none">$</text>
+<text x="600" y="78" text-anchor="middle" font-family="Georgia,times,serif" font-size="34" font-style="italic" font-weight="700" fill="#E8C25D" stroke="none" letter-spacing="1">VS</text>
+<circle cx="862" cy="46" r="17" stroke-opacity=".85" stroke-width="1.9"/>
+<path d="M862 29 V32 M875 33 L873 35.5 M882 46 H879 M875 59 L873 56.5 M862 63 V60 M849 59 L851 56.5 M842 46 H845 M849 33 L851 35.5" stroke-opacity=".7" stroke-width="1.4"/>
+<path d="M862 46 L871 38" stroke-opacity=".95" stroke-width="2"/>
+<circle cx="862" cy="46" r="2.6" fill="#E8C25D" stroke="none" fill-opacity=".9"/>
+<path d="M892 62 L964 28 L1036 62 Z" stroke-opacity=".95" stroke-width="2.2"/>
+<path d="M912 57.5 L964 34.5 L1016 57.5" stroke-opacity=".4" stroke-width="1.4"/>
+<path d="M888 62 H1040" stroke-opacity=".9" stroke-width="2"/>
+<path d="M894 67 H1034" stroke-opacity=".45" stroke-width="1.4"/>
+<rect x="902" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M900 69 H912" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="924" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M922 69 H934" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="946" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M944 69 H956" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="974" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M972 69 H984" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="996" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M994 69 H1006" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="1018" y="69" width="8" height="39" stroke-opacity=".85" stroke-width="1.7"/>
+<path d="M1016 69 H1028" stroke-opacity=".75" stroke-width="1.6"/>
+<rect x="958" y="92" width="12" height="16" stroke-opacity=".7" stroke-width="1.5"/>
+<path d="M884 112 H1044" stroke-opacity=".55" stroke-width="1.7"/>
+<path d="M892 108 H1036" stroke-opacity=".3" stroke-width="1.3"/>
+<circle cx="1072" cy="42" r="21" stroke-opacity=".85" stroke-width="1.9"/>
+<circle cx="1072" cy="42" r="15.5" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="2 3"/>
+<text x="1072" y="47" text-anchor="middle" font-family="Georgia,times,serif" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#E8C25D" stroke="none">FED</text>
+<ellipse cx="1072" cy="42" rx="33" ry="10.5" transform="rotate(-14 1072 42)" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="2 5"/>
+</g>
+<g class="ci-wm" transform="translate(1064 84) scale(0.5)" opacity="0.6"><g fill="none" stroke="#F4E6BB" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/><path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/><path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/><path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/><path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/><path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="#FFEFB8"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><text x="56" y="31" font-family="Inter,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" letter-spacing="1.6" fill="#F4E6BB">CBC INTELLIGENCE</text></g>
+</svg>
