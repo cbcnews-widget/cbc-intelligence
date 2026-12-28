@@ -2,468 +2,634 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CBC INTELLIGENCE — BEYOND THE FUTURE</title>
-<meta name="description" content="세상 모든 지식과 지혜의 서막. 2026. 12. 26.">
-<meta name="theme-color" content="#050506">
-<meta name="color-scheme" content="dark">
-<meta property="og:title" content="CBC INTELLIGENCE — BEYOND THE FUTURE">
-<meta property="og:description" content="세상 모든 지식과 지혜의 서막. 2026. 12. 26.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050506'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23E6C775' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E6C775'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBC INTELLIGENCE — 독립 인터랙티브 저널리즘</title>
+<meta name="description" content="기업·인물·권력·부동산·안보·생명, 1차 공시와 기록만으로 다시 쓴 심층 인터랙티브 리포트. CBC INTELLIGENCE.">
+<meta name="theme-color" content="#18181B">
+<meta property="og:title" content="CBC INTELLIGENCE — 독립 인터랙티브 저널리즘">
+<meta property="og:description" content="기업·인물·권력·부동산·안보·생명, 1차 공시와 기록만으로 다시 쓴 심층 인터랙티브 리포트.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cbcintelligence.com/">
+<meta property="og:image" content="https://cbcintelligence.com/assets/solo-samsung.webp">
+<link rel="canonical" href="https://cbcintelligence.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318181B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23FFFFFF'%3EC%3C/text%3E%3Crect x='10' y='49' width='44' height='3' fill='%23B8954A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#050506;
-    --gold:#E6C775;
-    --gold-hi:#F4E6BB;
-    --gold-deep:#9A7C3B;
-    --ink:#E9E3D2;
-    --pad-x:clamp(22px,4vw,56px);
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{background:var(--bg);-webkit-text-size-adjust:100%}
-  html,body{margin:0}
-  body{
-    min-height:100svh;
-    min-height:100dvh;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
-    font-weight:400;
-    display:flex;
-    flex-direction:column;
-    position:relative;
-    overflow-x:hidden;
-    isolation:isolate;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-  }
+:root{
+  --ink:#303030; --ink2:#555C66; --meta:#767A82; --navy:#16324F; --gold:#B8954A;
+  --live:#B91C1C; --line:#D9DCE1; --paper:#FFFFFF; --char:#18181B; --serif:'Noto Serif KR','Nanum Myeongjo',Georgia,'Times New Roman',serif;
+  --sans:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;border-radius:0!important;box-shadow:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:#FFFFFF}
+body{color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 60px}
 
-  /* ---------- 배경: 딥 블랙 + 샴페인 골드 빛결 (CSS only) ---------- */
-  .stage{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-    pointer-events:none;
-    background:
-      radial-gradient(130% 100% at 50% 38%, #101012 0%, #0A0A0C 30%, #060607 60%, #050506 100%);
-  }
-  .orb{position:absolute;border-radius:50%;will-change:transform,opacity}
-  .orb-a{
-    left:50%;top:44%;width:min(74vw,980px);aspect-ratio:1;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle at 50% 50%, rgba(230,199,117,.15) 0%, rgba(230,199,117,.065) 30%, rgba(230,199,117,.018) 52%, transparent 68%);
-    animation:orbA 16s ease-in-out infinite alternate;
-  }
-  .orb-b{
-    left:-14%;top:-18%;width:min(60vw,780px);aspect-ratio:1;
-    background:radial-gradient(circle, rgba(255,232,170,.09) 0%, transparent 66%);
-    animation:orbB 24s ease-in-out infinite alternate;
-  }
-  .orb-c{
-    right:-16%;bottom:-22%;width:min(66vw,840px);aspect-ratio:1;
-    background:radial-gradient(circle, rgba(230,199,117,.09) 0%, transparent 66%);
-    animation:orbC 28s ease-in-out infinite alternate;
-  }
-  @keyframes orbA{from{transform:translate(-50%,-50%) scale(1);opacity:.85}to{transform:translate(-50%,-50%) scale(1.14);opacity:1}}
-  @keyframes orbB{from{transform:translate(0,0) scale(1)}to{transform:translate(15%,13%) scale(1.18)}}
-  @keyframes orbC{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-12%,-10%) scale(.94)}}
+/* ---------- HEADER ---------- */
+.site-head{position:sticky;top:0;z-index:200;background:#fff}
+.top-row{height:80px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:.055em;color:#18181B;text-decoration:none;white-space:nowrap;line-height:1}
+.wordmark em{font-style:normal;font-weight:500}
+.ticker{overflow:hidden;white-space:nowrap;min-width:0;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 14px;font-size:12px;color:var(--ink2);line-height:20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+.ticker-track{display:inline-flex;align-items:center;animation:tick 46s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.tk-sep{margin:0 10px;color:var(--gold)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.date-now{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.navbar{background:var(--char);height:28px}
+.nav-inner{display:flex;align-items:stretch;height:28px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-inner a{display:block;font-size:14px;font-weight:700;line-height:28px;padding:0 10px;color:#fff;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.nav-inner a:hover{color:#D9B96E}
+.nav-inner a.is-active{color:#D9B96E}
 
-  .silk{
-    position:absolute;inset:-18%;
-    -webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 48%, #000 0%, rgba(0,0,0,.55) 46%, transparent 74%);
-    mask-image:radial-gradient(ellipse 62% 56% at 50% 48%, #000 0%, rgba(0,0,0,.55) 46%, transparent 74%);
-  }
-  .silk i{
-    position:absolute;left:-40%;top:-30%;width:180%;height:160%;display:block;
-    background:repeating-linear-gradient(102deg, transparent 0 56px, rgba(230,199,117,.065) 56px 57px, transparent 57px 112px);
-    animation:silk 26s ease-in-out infinite alternate;
-    will-change:transform;
-  }
-  @keyframes silk{from{transform:translate3d(-90px,0,0)}to{transform:translate3d(90px,0,0)}}
+/* ---------- HERO ---------- */
+.hero{padding:30px 0 0}
+.hero-badge-row{display:flex;align-items:center;justify-content:center;gap:10px}
+.live-badge{display:inline-flex;align-items:center;gap:5px;background:var(--live);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;padding:3px 8px;line-height:1.25}
+.live-dot{width:5px;height:5px;background:#fff;display:inline-block}
+.hero-kicker{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy)}
+.hero-link{display:block;text-decoration:none;color:inherit}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,9vw,70px);line-height:1.04;letter-spacing:-.025em;text-align:center;margin:14px 0 0;padding:10px 0 6px;color:var(--ink)}
+.hero-sub{font-size:clamp(18px,3vw,32px);font-weight:500;line-height:1.15;letter-spacing:-.01em;text-align:center;color:var(--ink);max-width:920px;margin:0 auto 20px;padding:0 4px}
+.hero-fig{margin:0}
+.hero-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mini-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px;padding:18px 0 22px;border-top:1px solid var(--line)}
+.mini-card{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:start;text-decoration:none}
+.mini-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.mini-k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--navy)}
+.mini-card h3{font-size:15px;font-weight:600;line-height:1.35;margin:3px 0 3px}
+.mini-d{font-size:11px;color:var(--meta)}
 
-  .beam{
-    position:absolute;left:-34%;top:50%;width:58%;height:175vh;
-    transform:translate(-10vw,-50%) rotate(24deg);
-    background:linear-gradient(90deg, transparent 0%, rgba(255,238,190,.04) 40%, rgba(255,238,190,.075) 50%, rgba(255,238,190,.04) 60%, transparent 100%);
-    animation:beam 24s ease-in-out infinite alternate;
-    will-change:transform;
-  }
-  @keyframes beam{from{transform:translate(-10vw,-50%) rotate(24deg)}to{transform:translate(44vw,-50%) rotate(24deg)}}
+/* ---------- 3 COLUMN ---------- */
+.three-col-wrap{border-top:1px solid var(--line)}
+.three-col{display:grid;grid-template-columns:21fr 44fr 35fr;gap:30px;padding:26px 0 46px}
+.col-left .stack-item{display:block;text-decoration:none;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.col-left .stack-item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.stack-item img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px}
+.stack-k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--navy)}
+.stack-item h3{font-size:20px;font-weight:600;line-height:1.28;letter-spacing:-.01em;margin:4px 0 6px}
+.stack-item p{font-size:13px;line-height:1.55;color:var(--ink2);margin:0 0 8px}
+.stack-sec{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--meta)}
+.feature{display:block;text-decoration:none}
+.feature img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.feature-k{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--navy);margin-top:12px}
+.feature h2{font-size:32px;font-weight:500;line-height:1.1;letter-spacing:-.02em;margin:6px 0 8px}
+.feature-d{font-size:15px;line-height:1.6;color:var(--ink2)}
+.hrows{margin-top:14px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:start;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}
+.hrow:hover h4{text-decoration:underline}
+.hrow-k{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--navy)}
+.hrow h4{font-size:17px;font-weight:500;line-height:1.32;margin:3px 0 4px}
+.hrow-d{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.hrow img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.col-right{border-left:1px solid var(--line);padding-left:22px}
+.right-title{font-size:14px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:7px}
+.top-list li{border-bottom:1px solid var(--line)}
+.top-list a{display:block;padding:9px 0;font-size:14px;font-weight:500;line-height:1.3}
+.top-list a:hover{text-decoration:underline}
+.aha-card{display:block;margin-top:20px;border:1px solid var(--line);border-top:2px solid var(--navy);text-decoration:none;background:#fff}
+.aha-card-media{position:relative}
+.aha-card-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.aha-card-body{padding:14px 16px 16px}
+.aha-card-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--meta);margin-top:9px}
+.aha-card h3{font-size:21px;font-weight:600;line-height:1.28;margin:4px 0 6px}
+.aha-card p{font-size:13px;line-height:1.55;color:var(--ink2);margin-bottom:10px}
+.aha-card-go{font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.02em}
 
-  .vignette{
-    position:absolute;inset:0;
-    background:radial-gradient(ellipse 82% 74% at 50% 50%, transparent 42%, rgba(0,0,0,.46) 100%);
-  }
-  .grain{
-    position:absolute;inset:0;opacity:.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .frame{
-    position:absolute;inset:clamp(10px,1.5vw,24px);
-    border:1px solid rgba(230,199,117,.13);
-  }
-  .frame::before,.frame::after{
-    content:"";position:absolute;width:16px;height:16px;
-  }
-  .frame::before{top:-1px;left:-1px;border-top:1px solid rgba(230,199,117,.62);border-left:1px solid rgba(230,199,117,.62)}
-  .frame::after{bottom:-1px;right:-1px;border-bottom:1px solid rgba(230,199,117,.62);border-right:1px solid rgba(230,199,117,.62)}
+/* ---------- Easy | ▶ aha logo ---------- */
+.aha-logo{display:inline-flex;align-items:center;gap:.28em;font-family:var(--sans);font-weight:800;line-height:1;color:#18181B;white-space:nowrap}
+.aha-logo.is-dark{color:#fff}
+.aha-logo .al-easy{font-weight:800;letter-spacing:-.01em}
+.aha-logo .al-bar{font-weight:400;opacity:.55;margin:0 .05em}
+.aha-logo .al-play{display:inline-flex;align-items:center;justify-content:center;width:1.42em;height:1.42em;background:#C81E1E;border-radius:50%!important;flex:0 0 auto}
+.aha-logo .al-play svg{width:.92em;height:.92em;display:block;margin-left:.08em}
+.aha-logo .al-aha{font-weight:800;letter-spacing:-.01em}
+.aha-card .aha-logo{font-size:19px}
+.aha-stage-top .aha-logo{font-size:20px}
+.aha-band-head .aha-logo{font-size:21px}
 
-  /* ---------- 상단 ---------- */
-  .top{
-    position:relative;z-index:6;
-    display:flex;align-items:center;justify-content:center;
-    padding:clamp(26px,4.2vh,46px) var(--pad-x) 0;
-  }
-  .brand{
-    margin:0;
-    font-size:clamp(10.5px,.95vw,13px);
-    font-weight:500;
-    letter-spacing:.44em;text-indent:.44em;
-    color:var(--gold);
-    text-transform:uppercase;
-    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .lang{
-    position:absolute;
-    right:var(--pad-x);
-    top:calc(clamp(26px,4.2vh,46px) - 5px);
-    display:flex;align-items:center;gap:9px;
-    font-size:11px;letter-spacing:.18em;
-  }
-  .lang-btn{
-    appearance:none;-webkit-appearance:none;
-    background:none;border:0;padding:7px 3px;margin:0;
-    font:inherit;letter-spacing:.18em;
-    color:rgba(230,199,117,.4);
-    cursor:pointer;
-    transition:color .3s ease;
-  }
-  .lang-btn.is-on{color:var(--gold)}
-  .lang-btn:hover{color:rgba(230,199,117,.8)}
-  .lang-btn:focus-visible{outline:1px solid rgba(230,199,117,.65);outline-offset:3px}
-  .lang-sep{width:1px;height:10px;background:rgba(230,199,117,.28)}
+/* play circles */
+.play-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;background:#C81E1E;border-radius:50%!important;color:#fff}
+.play-circle .tri{display:block}
+.play-lg{width:76px;height:76px}.play-lg .tri{width:32px;height:32px;margin-left:5px}
+.play-sm{width:48px;height:48px}.play-sm .tri{width:20px;height:20px;margin-left:3px}
+.play-xs{width:34px;height:34px}.play-xs .tri{width:15px;height:15px;margin-left:2px}
 
-  /* ---------- 메인 ---------- */
-  .hero{
-    position:relative;z-index:2;
-    flex:1;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;
-    padding:clamp(20px,4vh,44px) var(--pad-x) clamp(16px,3vh,30px);
-  }
-  .eyebrow{
-    display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.4vw,18px);
-    margin:0 0 clamp(22px,3.8vh,40px);
-    color:rgba(230,199,117,.8);
-    font-size:clamp(10px,.82vw,12px);
-    font-weight:500;
-    letter-spacing:.52em;text-indent:.52em;
-    transition:opacity .9s ease;
-    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .15s both;
-  }
-  .eyebrow.is-gone{opacity:0;animation:none;transition:opacity .9s ease}
-  .ey-line{display:block;width:clamp(26px,5vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.55))}
-  .ey-line:last-child{transform:scaleX(-1)}
+/* ---------- AHA DARK BAND ---------- */
+.aha-band{background:var(--char);color:#fff;padding:34px 0 30px;margin-top:6px}
+.aha-band-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:14px}
+.aha-band-title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.aha-band-title>span:last-child{font-size:11px;letter-spacing:.1em;color:#B8BBC2;font-weight:600}
+.aha-nav{display:flex;gap:6px}
+.aha-chev{width:28px;height:28px;border:1px solid rgba(255,255,255,.35)!important;color:#fff;font-size:18px;line-height:24px;text-align:center}
+.aha-chev:hover{background:#fff;color:#18181B}
+.aha-stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:22px}
+.aha-stage-media{position:relative;display:block}
+.aha-stage-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.aha-stage-copy{min-width:0}
+.aha-stage-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.aha-stage-k{font-size:10.5px;letter-spacing:.1em;color:#B8BBC2;font-weight:600}
+.aha-stage-copy h3{font-family:var(--serif);font-size:31px;font-weight:500;line-height:1.18;letter-spacing:-.01em;margin:12px 0 12px;color:#fff}
+.aha-points li{position:relative;padding:6px 0 6px 16px;font-size:14.5px;line-height:1.45;color:#D9DCE1;border-top:1px solid rgba(255,255,255,.1)}
+.aha-points li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:2px;background:var(--gold)}
+.aha-cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;border:1px solid var(--gold)!important;padding:8px 16px 8px 10px;text-decoration:none;color:#fff}
+.aha-cta:hover{background:var(--gold);color:#18181B}
+.aha-cta-play{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#C81E1E;border-radius:50%!important}
+.aha-cta-play svg{width:14px;height:14px;margin-left:2px}
+.aha-cta-txt{font-size:13px;letter-spacing:.02em}
+.aha-cta-txt b{font-weight:800}
+.aha-strip{display:grid;grid-auto-flow:column;grid-auto-columns:186px;gap:14px;overflow-x:auto;margin-top:24px;padding:2px 0 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.aha-thumb{display:block;text-align:left;color:#fff;scroll-snap-align:start;opacity:.72;transition:opacity .2s}
+.aha-thumb:hover{opacity:1}
+.aha-thumb.is-on{opacity:1}
+.aha-thumb-img{position:relative;display:block;border-bottom:2px solid transparent}
+.aha-thumb.is-on .aha-thumb-img{border-bottom:2px solid var(--gold)}
+.aha-thumb-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.aha-thumb-t{display:block;font-size:12.5px;font-weight:600;line-height:1.3;margin-top:7px}
+.aha-thumb-s{display:block;font-size:10px;letter-spacing:.06em;color:#9FA3AB;margin-top:2px}
 
-  .title{
-    margin:0;
-    font-family:Georgia,'Times New Roman','Noto Serif KR','Noto Serif CJK KR',serif;
-    font-weight:400;
-    font-size:clamp(30px,5.2vw,84px);
-    line-height:1.1;
-    letter-spacing:.12em;text-indent:.12em;
-    color:var(--gold);
-    animation:rise 1.4s cubic-bezier(.2,.7,.2,1) .3s both;
-  }
-  .title .nowrap{white-space:nowrap}
-  @media (min-width:561px){
-    .title{white-space:nowrap}
-  }
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    .title{
-      background:linear-gradient(180deg,#FFF7DE 0%,#F3DE9E 28%,#E6C775 55%,#B8944A 82%,#8C6E30 100%);
-      -webkit-background-clip:text;background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-  }
+/* ---------- SECTIONS ---------- */
+.section-block{padding:26px 0 0}
+.sec-head{border-top:2px solid var(--accent);padding:10px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.sec-head h2{font-size:24px;font-weight:500;line-height:26px;letter-spacing:.05em}
+.sec-living{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--accent)}
+.sec-body{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:32px;align-items:start}
+.sec-list li{border-bottom:1px solid var(--line)}
+.sec-list li:first-child{border-top:1px solid var(--line)}
+.sec-list a{display:grid;grid-template-columns:26px minmax(0,1fr) 20px;gap:8px;padding:11px 0;text-decoration:none;align-items:start}
+.sec-list a:hover strong{text-decoration:underline}
+.sec-num{font-size:11px;font-weight:700;color:var(--accent);line-height:20px;letter-spacing:.04em}
+.sec-row-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--meta)}
+.sec-list strong{display:block;font-size:16px;font-weight:600;line-height:1.35;margin:2px 0 2px}
+.sec-list em{display:block;font-style:normal;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.sec-arrow{font-size:14px;color:var(--accent);line-height:22px}
+.sec-photo{display:block;text-decoration:none}
+.sec-photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sec-photo-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--accent);margin-top:9px}
+.sec-photo strong{display:block;font-size:19px;font-weight:600;line-height:1.32;margin-top:3px}
+.sec-more{display:flex;justify-content:flex-start;padding:12px 0 0}
+.sec-more-btn{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent)!important;padding:5px 12px}
+.sec-more-btn:hover{background:var(--accent);color:#fff}
 
-  .tagline{
-    margin:clamp(22px,3.6vh,36px) 0 0;
-    font-size:clamp(14.5px,1.3vw,19px);
-    font-weight:300;
-    letter-spacing:.32em;text-indent:.32em;
-    color:#EDE6D4;
-    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .55s both;
-  }
-  html[lang="en"] .tagline{letter-spacing:.16em;text-indent:.16em}
+/* ---------- SECTION FILTER VIEW ---------- */
+#section-view[hidden]{display:none}
+body.section-mode{background:var(--sec-bg,#16324F)}
+.section-canvas{max-width:1140px;margin:22px auto 40px;background:#fff;padding:30px 60px 46px}
+.section-top{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:2px solid var(--sec-accent,#16324F);padding-bottom:12px}
+.section-top h2{font-size:clamp(30px,5vw,46px);font-weight:500;letter-spacing:.04em;line-height:1.05}
+.section-sub{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink2);text-align:right}
+.section-back{display:inline-block;margin-bottom:12px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--ink2);text-decoration:none}
+.section-back:hover{color:var(--ink)}
+.section-lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:34px;padding:24px 0 20px}
+.section-lead-media{display:block;text-decoration:none}
+.section-lead-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.section-lead h3{font-size:32px;font-weight:500;line-height:1.14;letter-spacing:-.02em;margin:12px 0 8px}
+.section-lead p{font-size:15px;line-height:1.6;color:var(--ink2)}
+.section-rail li{border-bottom:1px solid var(--line)}
+.section-rail li:first-child{border-top:1px solid var(--line)}
+.section-rail a{display:block;padding:10px 0;text-decoration:none}
+.section-rail span{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--meta)}
+.section-rail strong{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:2px}
+.section-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;border-top:1px solid var(--line);padding-top:24px}
+.section-card{display:block;text-decoration:none}
+.section-card img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px}
+.section-card span{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--sec-accent,#16324F)}
+.section-card strong{display:block;font-size:15px;font-weight:600;line-height:1.35;margin:3px 0 4px}
+.section-card em{display:block;font-style:normal;font-size:12px;line-height:1.5;color:var(--ink2)}
 
-  .date{
-    display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,20px);
-    margin:clamp(12px,2vh,20px) 0 0;
-    color:rgba(230,199,117,.74);
-    font-size:clamp(11.5px,1vw,14px);
-    letter-spacing:.46em;text-indent:.46em;
-    font-variant-numeric:tabular-nums;
-    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .7s both;
-  }
-  .date-line{display:block;width:clamp(18px,4vw,48px);height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.42))}
-  .date-line:last-child{transform:scaleX(-1)}
+/* ---------- FOOTER ---------- */
+.site-foot{border-top:1px solid var(--line);margin-top:46px;padding:34px 0 54px;background:#fff}
+.foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.foot-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.foot-col a,.foot-col .foot-link{display:block;width:100%;text-align:left;font-size:12.5px;line-height:1.6;color:var(--ink2);text-decoration:none;padding:2px 0}
+.foot-col a:hover,.foot-col .foot-link:hover{color:var(--ink);text-decoration:underline}
+.foot-bottom{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--meta);letter-spacing:.02em}
 
-  .countdown{
-    display:flex;align-items:flex-start;justify-content:center;
-    gap:clamp(8px,1.9vw,30px);
-    margin:clamp(28px,5vh,52px) 0 0;
-    animation:rise 1.2s cubic-bezier(.2,.7,.2,1) .85s both;
-  }
-  .unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(46px,5vw,84px)}
-  .num{
-    font-family:Georgia,'Times New Roman','Noto Serif KR',serif;
-    font-weight:400;
-    font-size:clamp(38px,4.6vw,64px);
-    line-height:1;
-    letter-spacing:.02em;
-    color:#F2E3B3;
-    font-variant-numeric:tabular-nums lining-nums;
-    text-shadow:0 0 28px rgba(230,199,117,.26);
-  }
-  .lab{
-    margin-top:clamp(8px,1.2vh,12px);
-    font-size:clamp(9.5px,.8vw,11.5px);
-    font-weight:500;
-    letter-spacing:.34em;text-indent:.34em;
-    color:rgba(230,199,117,.62);
-  }
-  .colon{
-    font-family:Georgia,'Times New Roman',serif;
-    font-size:clamp(24px,2.9vw,42px);
-    line-height:1;
-    color:rgba(230,199,117,.3);
-    margin-top:.22em;
-  }
-  .opened{
-    margin:clamp(28px,5vh,52px) 0 0;
-    font-family:Georgia,'Times New Roman','Noto Serif KR',serif;
-    font-size:clamp(28px,3.9vw,54px);
-    letter-spacing:.46em;text-indent:.46em;
-    color:var(--gold);
-    animation:openIn 1.8s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    .opened{
-      background:linear-gradient(180deg,#FFF7DE 0%,#F3DE9E 32%,#E6C775 58%,#B8944A 86%,#8C6E30 100%);
-      -webkit-background-clip:text;background-clip:text;
-      -webkit-text-fill-color:transparent;
-    }
-  }
-
-  .enter{
-    display:inline-flex;align-items:center;gap:12px;
-    margin:clamp(22px,3.6vh,36px) 0 0;padding:15px 32px;
-    border:1px solid rgba(230,199,117,.65);border-radius:999px;
-    color:#F4E6BB;text-decoration:none;
-    font-size:clamp(12px,1.05vw,14px);letter-spacing:.3em;text-indent:.3em;
-    background:linear-gradient(180deg,rgba(230,199,117,.16),rgba(230,199,117,.04));
-    box-shadow:0 0 36px -10px rgba(230,199,117,.55);
-    transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease;
-    animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;
-  }
-  .enter:hover{background:rgba(230,199,117,.22);border-color:var(--gold);color:#FFF7DE;box-shadow:0 0 48px -8px rgba(230,199,117,.7)}
-  .enter:focus-visible{outline:1px solid rgba(230,199,117,.85);outline-offset:4px}
-  .enter .enter-arrow{letter-spacing:0;text-indent:0;font-size:1.15em;line-height:1}
-  @media (max-width:560px){
-    .enter{padding:13px 24px;letter-spacing:.22em;text-indent:.22em}
-  }
-  [hidden]{display:none !important}
-
-  /* ---------- 하단 ---------- */
-  .foot{
-    position:relative;z-index:2;
-    padding:0 var(--pad-x) clamp(20px,3.2vh,34px);
-    text-align:center;
-    font-size:clamp(8.5px,.72vw,10.5px);
-    letter-spacing:.32em;text-indent:.32em;
-    color:rgba(230,199,117,.36);
-    animation:fade 1.2s ease 1s both;
-  }
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-
-  @keyframes rise{
-    from{opacity:0;transform:translateY(16px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-  @keyframes openIn{
-    from{opacity:0;letter-spacing:.7em;filter:blur(8px)}
-    to{opacity:1;letter-spacing:.46em;filter:blur(0)}
-  }
-
-  /* ---------- 좁은 화면 (모바일) ---------- */
-  @media (max-width:560px){
-    .title{font-size:clamp(28px,8.2vw,40px);letter-spacing:.11em;text-indent:.11em;line-height:1.24}
-    .tagline{letter-spacing:.24em;text-indent:.24em;line-height:1.5}
-    html[lang="en"] .tagline{letter-spacing:.1em;text-indent:.1em;line-height:1.55}
-    .brand{letter-spacing:.34em;text-indent:.34em}
-    .eyebrow{letter-spacing:.4em;text-indent:.4em}
-    .date{letter-spacing:.24em;text-indent:.24em}
-    .countdown{gap:6px}
-    .unit{min-width:44px}
-    .num{font-size:clamp(34px,10.4vw,46px)}
-    .colon{font-size:clamp(20px,6vw,28px)}
-    .lab{letter-spacing:.22em;text-indent:.22em}
-  }
-  @media (max-width:340px){
-    .num{font-size:30px}
-    .unit{min-width:38px}
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .orb,.silk i,.beam{animation:none !important}
-    .brand,.eyebrow,.title,.tagline,.date,.countdown,.foot,.opened,.enter{animation-duration:.01s !important;animation-delay:0s !important}
-  }
+/* ---------- MOBILE ---------- */
+@media (max-width:980px){
+  .wrap{padding:0 24px}
+  .three-col{grid-template-columns:1fr;gap:26px}
+  .col-left{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .col-left .stack-item{border-bottom:0;margin:0;padding:0}
+  .col-left .stack-item:last-child{display:none}
+  .col-right{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .aha-card{max-width:520px}
+  .sec-body{grid-template-columns:1fr;gap:18px}
+  .sec-photo{order:-1}
+  .section-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .section-lead{grid-template-columns:1fr;gap:18px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .wrap{padding:0 16px}
+  .top-row{height:54px;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+  .ticker{display:none}
+  .wordmark{font-size:18px;letter-spacing:.04em}
+  .date-now{font-size:11px}
+  .hero{padding:18px 0 0}
+  .hero-sub{margin-bottom:14px}
+  .hero h1{padding:6px 0 4px}
+  .mini-strip{grid-template-columns:1fr;gap:14px;margin-top:16px;padding:14px 0 18px}
+  .mini-card{grid-template-columns:118px minmax(0,1fr);gap:12px}
+  .three-col{padding:18px 0 30px}
+  .col-left{grid-template-columns:1fr;gap:20px}
+  .col-left .stack-item:last-child{display:block}
+  .col-left .stack-item{border-bottom:1px solid var(--line);padding-bottom:18px}
+  .feature h2{font-size:24px}
+  .hrow{grid-template-columns:minmax(0,1fr) 118px;gap:12px}
+  .hrow h4{font-size:15px}
+  .hrow-d{display:none}
+  .aha-band{padding:26px 0 22px}
+  .aha-stage{grid-template-columns:1fr;gap:18px}
+  .aha-stage-copy h3{font-size:24px}
+  .aha-strip{grid-auto-columns:150px}
+  .sec-head{flex-direction:column;gap:4px;padding:8px 0 10px}
+  .sec-list strong{font-size:15px}
+  .sec-list em{display:none}
+  .section-canvas{padding:18px 16px 30px;margin:0}
+  .section-top{flex-direction:column;gap:6px}
+  .section-sub{text-align:left}
+  .section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+  .section-lead h3{font-size:24px}
+  .site-foot{margin-top:30px;padding:24px 0 40px}
+  .foot-grid{gap:20px 16px}
+}
+@media (max-width:380px){
+  .wordmark{font-size:16px}
+  .section-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-
-<div class="stage" aria-hidden="true">
-  <span class="orb orb-a"></span>
-  <span class="orb orb-b"></span>
-  <span class="orb orb-c"></span>
-  <span class="silk"><i></i></span>
-  <span class="beam"></span>
-  <span class="vignette"></span>
-  <span class="grain"></span>
-  <span class="frame"></span>
-</div>
-
-<header class="top">
-  <p class="brand">CBC INTELLIGENCE</p>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn is-on" data-lang="ko" aria-pressed="true">KR</button>
-    <span class="lang-sep" aria-hidden="true"></span>
-    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+<header class="site-head" id="siteHead">
+  <div class="top-row wrap">
+    <a class="wordmark" href="#top" aria-label="CBC INTELLIGENCE 1면">CBC <em>INTELLIGENCE</em></a>
+    <div class="ticker" aria-label="LIVING 업데이트"><div class="ticker-track"><span class="ticker-seq"><span class="tk">● LIVING — 집값의 역사(歷史) · 대한민국 부동산 50년 대서사</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성전자, HBM 13년 · 100조의 문을 열다</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">글로벌 3호 — 샘 올트먼 vs 일론 머스크</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">기업 라이벌전 10호 — CU vs GS25</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">이재용 회장 · 10년의 승진, 100조의 대답</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">농심 vs 삼양 — 63년 라면 왕좌의 교체</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">Easy | ▶ aha — 아이유, 빛을 입은 포토월</span><span class="tk-sep" aria-hidden="true">·</span></span><span class="ticker-seq" aria-hidden="true"><span class="tk">● LIVING — 집값의 역사(歷史) · 대한민국 부동산 50년 대서사</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성전자, HBM 13년 · 100조의 문을 열다</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">글로벌 3호 — 샘 올트먼 vs 일론 머스크</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">기업 라이벌전 10호 — CU vs GS25</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">이재용 회장 · 10년의 승진, 100조의 대답</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">농심 vs 삼양 — 63년 라면 왕좌의 교체</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">Easy | ▶ aha — 아이유, 빛을 입은 포토월</span><span class="tk-sep" aria-hidden="true">·</span></span></div></div>
+    <span class="date-now">2026.12.28</span>
   </div>
+  <nav class="navbar" aria-label="7대 공식 간판">
+    <div class="nav-inner wrap"><a href="#top" class="is-active" data-nav="HOME">HOME</a><a href="#sec-COMPANIES" data-nav="COMPANIES">COMPANIES</a><a href="#sec-LEADERS" data-nav="LEADERS">LEADERS</a><a href="#sec-RISING" data-nav="RISING">RISING</a><a href="#sec-PROPERTY" data-nav="PROPERTY">PROPERTY</a><a href="#sec-POWER" data-nav="POWER">POWER</a><a href="#sec-MILITARY" data-nav="MILITARY">MILITARY</a><a href="#sec-LONGEVITY" data-nav="LONGEVITY">LONGEVITY</a></div>
+  </nav>
 </header>
 
-<main class="hero">
-  <p class="eyebrow" id="eyebrow">
-    <span class="ey-line" aria-hidden="true"></span>
-    <span class="ey-text" data-ko="COMING SOON" data-en="COMING SOON">COMING SOON</span>
-    <span class="ey-line" aria-hidden="true"></span>
-  </p>
+<main id="front">
 
-  <h1 class="title" id="title"><span class="nowrap">BEYOND</span> <span class="nowrap">THE FUTURE</span></h1>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-badge-row">
+      <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+      <span class="hero-kicker">ONE COMPANY · DEEP REPORT</span>
+    </div>
+    <a class="hero-link" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/" target="_blank" rel="noopener">
+      <h1>삼성전자, HBM 13년<br>100조의 문을 열다</h1>
+      <p class="hero-sub">1983년 도쿄 선언에서 2026년 HBM4까지 — 1차 공시 55건 · 인터랙티브 그래픽 12개</p>
+      <figure class="hero-fig"><img class="hero-img" src="assets/solo-samsung.webp" alt="삼성전자 HBM 13년 대표 비주얼 — 웨이퍼를 든 장갑" width="1280" height="720" fetchpriority="high"></figure>
+    </a>
+    <div class="mini-strip">
+      <a class="mini-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/" target="_blank" rel="noopener">
+        <img class="" src="assets/rivals-06.webp" alt="농심 vs 삼양 — 63년 라면 왕좌의 교체" width="1280" height="720" loading="lazy" decoding="async">
+        <div><span class="mini-k">기업 라이벌전 06</span><h3>농심 vs 삼양 — 63년 라면 왕좌의 교체</h3><span class="mini-d">2026.12.28</span></div>
+      </a>
+      <a class="mini-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-01/" target="_blank" rel="noopener">
+        <img class="" src="assets/global-01.webp" alt="머스크 vs 저커버그 — 21세기 제국의 충돌" width="1280" height="720" loading="lazy" decoding="async">
+        <div><span class="mini-k">GLOBAL · DEEP REPORT</span><h3>머스크 vs 저커버그 — 21세기 제국의 충돌</h3><span class="mini-d">2026.12.28</span></div>
+      </a>
+      <a class="mini-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-01/" target="_blank" rel="noopener">
+        <img class="" src="assets/rivals-01.webp" alt="삼성전자 vs SK하이닉스 — HBM 13년 전쟁" width="1280" height="720" loading="lazy" decoding="async">
+        <div><span class="mini-k">기업 라이벌전 01</span><h3>삼성전자 vs SK하이닉스 — HBM 13년 전쟁</h3><span class="mini-d">2026.12.28</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <p class="tagline" data-ko="세상 모든 지식과 지혜의 서막" data-en="The Overture to All Knowledge and Wisdom">세상 모든 지식과 지혜의 서막</p>
+<section class="three-col-wrap" aria-label="1면 주요 기사">
+  <div class="wrap">
+    <div class="three-col">
+      <div class="col-left">
+        <a class="stack-item" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-05/" target="_blank" rel="noopener">
+      <img class="" src="assets/rivals-05.webp" alt="네이버 vs 카카오 — 27년의 대결" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="stack-k">기업 라이벌전 05</span>
+      <h3>네이버 vs 카카오 — 검색창과 메신저, 27년의 대결</h3>
+      <p>1999년 검색창에서 2026년 AI 비서까지. 1차 출처 109건, 인터랙티브 그래픽 13개로 따라가는 27년.</p>
+      <span class="stack-sec">COMPANIES</span>
+    </a>
+        <a class="stack-item" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-04/" target="_blank" rel="noopener">
+      <img class="" src="assets/rivals-04.webp" alt="HD현대중공업 vs 한화오션 — 바다의 주권" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="stack-k">기업 라이벌전 04</span>
+      <h3>HD현대중공업 vs 한화오션 — 울산과 거제, 반세기 바다의 주권</h3>
+      <p>1972년 울산 기공식에서 2026년 KDDX와 미 해군 MRO까지. 1차 공시 111건, 인터랙티브 그래픽 13개.</p>
+      <span class="stack-sec">COMPANIES</span>
+    </a>
+        <a class="stack-item" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-09/" target="_blank" rel="noopener">
+      <img class="" src="assets/rivals-09.webp" alt="아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="stack-k">기업 라이벌전 09</span>
+      <h3>아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년, 화장품 1위의 교체</h3>
+      <p>1945년 태평양화학과 1947년 락희화학에서 2026년 3분기까지. 2025년 실적·해외 비중·지배구조를 1차 공시로 대조.</p>
+      <span class="stack-sec">LONGEVITY</span>
+    </a>
+      </div>
+      <div class="col-center">
+        <a class="feature" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener">
+          <img class="" src="assets/realestate.webp" alt="대한민국 부동산 50년 대서사 — 서울 도심 항공 비주얼" width="1280" height="720" fetchpriority="high">
+          <span class="feature-k">PROPERTY · DEEP REPORT</span>
+          <h2>집값의 역사(歷史) — 대한민국 부동산 50년 대서사</h2>
+          <p class="feature-d">1970년 강남 개발부터 2026년 12월까지. 전국 17개 시·도 히트맵, 서울 25개 자치구 양극화, 스트레스 DSR·PIR·전세가율 계산기까지 공식 통계만으로 읽는다.</p>
+        </a>
+        <div class="hrows">
+          <a class="hrow" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-02/" target="_blank" rel="noopener">
+      <div><span class="hrow-k">기업 라이벌전 02</span><h4>현대차 vs 테슬라 — 미래차 패권 전쟁</h4><p class="hrow-d">판매는 현대차가 두 배 반, 시가총액은 테슬라가 서른두 배. 두 회사의 숫자와 공식을 모두 따라간 장문 리포트.</p></div>
+      <img class="" src="assets/rivals-02.webp" alt="현대차 vs 테슬라 — 미래차 패권 전쟁" width="1280" height="720" loading="lazy" decoding="async">
+    </a>
+          <a class="hrow" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-07/" target="_blank" rel="noopener">
+      <div><span class="hrow-k">기업 라이벌전 07</span><h4>쿠팡 vs 신세계·롯데 — 1993년 이마트 1호점에서 이커머스 패권까지</h4><p class="hrow-d">1993년 이마트 창동점에서 2026년 이커머스 패권까지. 물류 인프라와 2026년 3분기 실적·시가총액.</p></div>
+      <img class="" src="assets/rivals-07.webp" alt="쿠팡 vs 신세계·롯데 — 33년의 유통 대전" width="1280" height="720" loading="lazy" decoding="async">
+    </a>
+          <a class="hrow" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-03/" target="_blank" rel="noopener">
+      <div><span class="hrow-k">RISING · DEEP REPORT</span><h4>샘 올트먼 vs 일론 머스크 — OpenAI vs xAI</h4><p class="hrow-d">2015년 비영리로 출발한 OpenAI와 2023년 설립된 xAI. 공시·법원 기록·지배구조를 건조하게 대조한다.</p></div>
+      <img class="" src="assets/global-03.webp" alt="샘 올트먼 vs 일론 머스크 — OpenAI vs xAI" width="1280" height="720" loading="lazy" decoding="async">
+    </a>
+          <a class="hrow" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-08/" target="_blank" rel="noopener">
+      <div><span class="hrow-k">기업 라이벌전 08</span><h4>카카오뱅크 vs 토스 — 금융의 첫 화면은 누구의 것인가</h4><p class="hrow-d">2013년 비바리퍼블리카 설립에서 2026년 3분기까지. 인터넷은행 1호와 슈퍼앱의 13년 기록.</p></div>
+      <img class="" src="assets/rivals-08.webp" alt="카카오뱅크 vs 토스 — 금융의 첫 화면" width="1280" height="720" loading="lazy" decoding="async">
+    </a>
+        </div>
+      </div>
+      <aside class="col-right">
+        <h2 class="right-title">Top Headlines</h2>
+        <ul class="top-list">
+          <li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener">집값의 역사(歷史) — 대한민국 부동산 50년</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong/" target="_blank" rel="noopener">이재용 회장 — 10년의 승진, 100조의 대답</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia/" target="_blank" rel="noopener">엔비디아 실록 — AI 계산의 설계자</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-01/" target="_blank" rel="noopener">이재용 vs 정의선 — 두 제국의 세 번째 세대</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-01/" target="_blank" rel="noopener">삼성전자 vs SK하이닉스 — HBM 13년 전쟁</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/" target="_blank" rel="noopener">농심 vs 삼양 — 63년 라면 왕좌의 교체</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-03/" target="_blank" rel="noopener">샘 올트먼 vs 일론 머스크 — OpenAI vs xAI</a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-10/" target="_blank" rel="noopener">CU vs GS25 — 1만 8,700개 점포의 전쟁</a></li>
+        </ul>
+        <a class="aha-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/" target="_blank" rel="noopener">
+          <div class="aha-card-media"><img class="" src="assets/aha-iu-demo.webp" alt="아이유, 빛을 입은 포토월" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-sm" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></div>
+          <div class="aha-card-body">
+            <span class="aha-logo" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span>
+            <span class="aha-card-k">SPOTLIGHT · 소장용 화보 카드 1호</span>
+            <h3>아이유, 빛을 입은 포토월</h3>
+            <p>광고 없는 5초 무음 영상 1컷과 포토 3컷. 저장하고, 소장하고, 팬클럽에 나눠 주세요.</p>
+            <span class="aha-card-go">지금 보기 <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
 
-  <p class="date">
-    <span class="date-line" aria-hidden="true"></span>
-    <span>2026. 12. 26 · 00:00 KST</span>
-    <span class="date-line" aria-hidden="true"></span>
-  </p>
+<section class="aha-band" id="aha" aria-label="Easy aha 인터랙티브 익스플레이너">
+  <div class="wrap">
+    <div class="aha-band-head">
+      <div class="aha-band-title"><span class="aha-logo is-dark" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span><span>INTERACTIVE EXPLAINER · 한 장면씩 눌러 보는 심층 해설</span></div>
+      <div class="aha-nav">
+        <button type="button" class="aha-chev" id="ahaPrev" aria-label="이전 썸네일">‹</button>
+        <button type="button" class="aha-chev" id="ahaNext" aria-label="다음 썸네일">›</button>
+      </div>
+    </div>
+    
+<div class="aha-stage" id="ahaStage">
+  <a class="aha-stage-media" id="ahaStageMedia" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/" target="_blank" rel="noopener">
+    <img id="ahaStageImg" src="assets/aha-iu-demo.webp" alt="아이유, 빛을 입은 포토월" width="1280" height="720" decoding="async">
+    <span class="play-circle play-lg" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>
+  </a>
+  <div class="aha-stage-copy">
+    <div class="aha-stage-top"><span class="aha-logo is-dark" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span><span class="aha-stage-k" id="ahaStageK">EASY | ▶ AHA · INTERACTIVE EXPLAINER</span></div>
+    <h3 id="ahaStageTitle">아이유, 빛을 입은 포토월</h3>
+    <ul class="aha-points" id="ahaStagePoints">
+      <li>2026 NEWSIS K-EXPO 포토월의 한 컷.</li><li>광고 없는 5초 무음 영상 1컷과 포토 3컷.</li><li>Easy | ▶ aha 소장용 화보 카드 1호.</li>
+    </ul>
+    <a class="aha-cta" id="ahaStageCta" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/" target="_blank" rel="noopener">
+      <span class="aha-cta-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
+      <span class="aha-cta-txt"><b>Easy | ▶ aha</b> 리포트 보기</span>
+    </a>
+  </div>
+</div>
+    <div class="aha-strip" id="ahaStrip"><button type="button" class="aha-thumb is-on" data-aha="0" aria-pressed="true"><span class="aha-thumb-img"><img class="" src="assets/aha-iu-demo.webp" alt="아이유, 빛을 입은 포토월" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-xs" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span><span class="aha-thumb-t">아이유, 빛을 입은 포토월</span><span class="aha-thumb-s">EASY | ▶ AHA · 소장용 화보 카드 1호</span></button><button type="button" class="aha-thumb" data-aha="1" aria-pressed="false"><span class="aha-thumb-img"><img class="" src="assets/realestate.webp" alt="집값의 역사(歷史) — 대한민국 부동산 50년" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-xs" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span><span class="aha-thumb-t">집값의 역사(歷史)</span><span class="aha-thumb-s">PROPERTY · DEEP REPORT</span></button><button type="button" class="aha-thumb" data-aha="2" aria-pressed="false"><span class="aha-thumb-img"><img class="" src="assets/solo-samsung.webp" alt="삼성전자, HBM 13년 — 100조의 문을 열다" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-xs" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span><span class="aha-thumb-t">삼성전자</span><span class="aha-thumb-s">ONE COMPANY · DEEP REPORT</span></button><button type="button" class="aha-thumb" data-aha="3" aria-pressed="false"><span class="aha-thumb-img"><img class="" src="assets/global-01.webp" alt="머스크 vs 저커버그 — 21세기 제국의 충돌" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-xs" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span><span class="aha-thumb-t">머스크 vs 저커버그</span><span class="aha-thumb-s">GLOBAL · DEEP REPORT</span></button><button type="button" class="aha-thumb" data-aha="4" aria-pressed="false"><span class="aha-thumb-img"><img class="" src="assets/rivals-06.webp" alt="농심 vs 삼양 — 63년 라면 왕좌의 교체" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-xs" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span><span class="aha-thumb-t">농심 vs 삼양</span><span class="aha-thumb-s">기업 라이벌전 06</span></button><button type="button" class="aha-thumb" data-aha="5" aria-pressed="false"><span class="aha-thumb-img"><img class="" src="assets/rivals-09.webp" alt="아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년" width="1280" height="720" loading="lazy" decoding="async"><span class="play-circle play-xs" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span><span class="aha-thumb-t">아모레퍼시픽 vs LG생활건강</span><span class="aha-thumb-s">기업 라이벌전 09</span></button></div>
+  </div>
+</section>
+<div class="sections">
 
-  <section class="countdown" id="countdown" aria-label="Countdown">
-    <div class="unit"><span class="num" id="cd-d">00</span><span class="lab" data-ko="일" data-en="DAYS">일</span></div>
-    <span class="colon" aria-hidden="true">:</span>
-    <div class="unit"><span class="num" id="cd-h">00</span><span class="lab" data-ko="시" data-en="HRS">시</span></div>
-    <span class="colon" aria-hidden="true">:</span>
-    <div class="unit"><span class="num" id="cd-m">00</span><span class="lab" data-ko="분" data-en="MIN">분</span></div>
-    <span class="colon" aria-hidden="true">:</span>
-    <div class="unit"><span class="num" id="cd-s">00</span><span class="lab" data-ko="초" data-en="SEC">초</span></div>
-  </section>
-
-  <p class="opened" id="opened" hidden>NOW OPEN</p>
-
-  <a class="enter" id="enter" href="./ep01/" hidden>ENTER REPORT <span class="enter-arrow" aria-hidden="true">→</span></a>
+<section class="section-block" id="sec-COMPANIES" data-cat="COMPANIES" style="--accent:#16324F">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>COMPANIES</h2>
+      <span class="sec-living">● LIVING STORY</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">ONE COMPANY · DEEP REPORT</span><strong>삼성전자 — HBM 13년, 100조의 문을 열다</strong><em>1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 55건과 인터랙티브 그래픽 12개로 따라가는 반도체 43년.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">ONE COMPANY · DEEP REPORT</span><strong>엔비디아 실록 — AI 계산의 설계자</strong><em>1993년 데니스 다이너의 커피 한 잔에서 2026년 베라 루빈까지. 1차 출처 95건, 인터랙티브 도표 14종.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-01/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">GLOBAL · DEEP REPORT</span><strong>일론 머스크 vs 마크 저커버그 — 21세기 제국의 충돌</strong><em>테슬라·스페이스X·xAI와 메타. 공시와 1차 출처만으로 같은 잣대에 올린 두 제국의 대조.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-02/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">GLOBAL · DEEP REPORT</span><strong>젠슨 황 vs 리사 수 — 엔비디아 vs AMD, AI 가속기 전쟁</strong><em>엔비디아와 AMD의 33년. AI 가속기 점유율 75% 대 4%, 시가총액 3조 4,000억 달러 대 7,960억 달러.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/" target="_blank" rel="noopener">
+        <img class="" src="assets/solo-samsung.webp" alt="삼성전자, HBM 13년 — 100조의 문을 열다" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">ONE COMPANY · DEEP REPORT</span>
+        <strong>삼성전자 — HBM 13년, 100조의 문을 열다</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="COMPANIES">COMPANIES 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="section-block" id="sec-LEADERS" data-cat="LEADERS" style="--accent:#2B2D42">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>LEADERS</h2>
+      <span class="sec-living">● LIVING PROFILE</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">ONE LEADER · DEEP REPORT</span><strong>이재용 회장 — 10년의 승진, 100조의 대답</strong><em>1968년 출생에서 2026년 3분기 영업이익 107조 원까지. 1차 출처 81건, 인터랙티브 그래픽 13종.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-01/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">회장 대 회장 01</span><strong>이재용 vs 정의선 — 반도체와 모빌리티, 두 제국의 세 번째 세대</strong><em>1938년 삼성상회에서 2026년 HBM4와 피지컬 AI까지. 1차 출처 111건, 인터랙티브 그래픽 15개.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-02/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">회장 대 회장 02</span><strong>이재용 vs 최태원 — 삼성·SK, 글로벌 AI 반도체 동맹의 30년</strong><em>1998년 최태원의 취임에서 2026년 7,500억 달러 AI 동맹까지. 1차 출처 131건, 인터랙티브 그래픽 17개.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-01/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">GLOBAL · DEEP REPORT</span><strong>일론 머스크 vs 마크 저커버그 — 21세기 제국의 충돌</strong><em>테슬라·스페이스X·xAI와 메타. 공시와 1차 출처만으로 같은 잣대에 올린 두 제국의 대조.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong/" target="_blank" rel="noopener">
+        <img class="" src="assets/solo-lee-jaeyong.webp" alt="이재용 회장 — 10년의 승진, 100조의 대답" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">ONE LEADER · DEEP REPORT</span>
+        <strong>이재용 회장 — 10년의 승진, 100조의 대답</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="LEADERS">LEADERS 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="section-block" id="sec-RISING" data-cat="RISING" style="--accent:#9A6B25">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>RISING</h2>
+      <span class="sec-living">● LIVING WATCH</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-03/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">RISING · DEEP REPORT</span><strong>샘 올트먼 vs 일론 머스크 — OpenAI vs xAI</strong><em>2015년 비영리로 출발한 OpenAI와 2023년 설립된 xAI. 공시·법원 기록·지배구조를 건조하게 대조한다.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">ONE COMPANY · DEEP REPORT</span><strong>엔비디아 실록 — AI 계산의 설계자</strong><em>1993년 데니스 다이너의 커피 한 잔에서 2026년 베라 루빈까지. 1차 출처 95건, 인터랙티브 도표 14종.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-05/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 05</span><strong>네이버 vs 카카오 — 검색창과 메신저, 27년의 대결</strong><em>1999년 검색창에서 2026년 AI 비서까지. 1차 출처 109건, 인터랙티브 그래픽 13개로 따라가는 27년.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-07/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 07</span><strong>쿠팡 vs 신세계·롯데 — 1993년 이마트 1호점에서 이커머스 패권까지</strong><em>1993년 이마트 창동점에서 2026년 이커머스 패권까지. 물류 인프라와 2026년 3분기 실적·시가총액.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-03/" target="_blank" rel="noopener">
+        <img class="" src="assets/global-03.webp" alt="샘 올트먼 vs 일론 머스크 — OpenAI vs xAI" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">RISING · DEEP REPORT</span>
+        <strong>샘 올트먼 vs 일론 머스크 — OpenAI vs xAI</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="RISING">RISING 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="section-block" id="sec-PROPERTY" data-cat="PROPERTY" style="--accent:#145A47">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>PROPERTY</h2>
+      <span class="sec-living">● LIVING MAP</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">PROPERTY · DEEP REPORT</span><strong>집값의 역사(歷史) — 대한민국 부동산 50년 대서사</strong><em>1970년 강남 개발부터 2026년 12월까지. 전국 17개 시·도 히트맵, 서울 25개 자치구 양극화, 스트레스 DSR·PIR·전세가율 계산기.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-04/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 04</span><strong>HD현대중공업 vs 한화오션 — 울산과 거제, 반세기 바다의 주권</strong><em>1972년 울산 기공식에서 2026년 KDDX와 미 해군 MRO까지. 1차 공시 111건, 인터랙티브 그래픽 13개.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-09/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 09</span><strong>아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년, 화장품 1위의 교체</strong><em>1945년 태평양화학과 1947년 락희화학에서 2026년 3분기까지. 2025년 실적·해외 비중·지배구조를 1차 공시로 대조.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">ONE COMPANY · DEEP REPORT</span><strong>삼성전자 — HBM 13년, 100조의 문을 열다</strong><em>1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 55건과 인터랙티브 그래픽 12개로 따라가는 반도체 43년.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener">
+        <img class="" src="assets/realestate.webp" alt="집값의 역사(歷史) — 대한민국 부동산 50년" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">PROPERTY · DEEP REPORT</span>
+        <strong>집값의 역사(歷史) — 대한민국 부동산 50년 대서사</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="PROPERTY">PROPERTY 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="section-block" id="sec-POWER" data-cat="POWER" style="--accent:#4A2545">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>POWER</h2>
+      <span class="sec-living">● LIVING BRIEF</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-01/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">회장 대 회장 01</span><strong>이재용 vs 정의선 — 반도체와 모빌리티, 두 제국의 세 번째 세대</strong><em>1938년 삼성상회에서 2026년 HBM4와 피지컬 AI까지. 1차 출처 111건, 인터랙티브 그래픽 15개.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-02/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">회장 대 회장 02</span><strong>이재용 vs 최태원 — 삼성·SK, 글로벌 AI 반도체 동맹의 30년</strong><em>1998년 최태원의 취임에서 2026년 7,500억 달러 AI 동맹까지. 1차 출처 131건, 인터랙티브 그래픽 17개.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-01/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 01</span><strong>삼성전자 vs SK하이닉스 — HBM 13년 전쟁</strong><em>1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 107건, 인터랙티브 그래픽 12개로 따라가는 43년.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-02/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 02</span><strong>현대차 vs 테슬라 — 미래차 패권 전쟁</strong><em>판매는 현대차가 두 배 반, 시가총액은 테슬라가 서른두 배. 두 회사의 숫자와 공식을 모두 따라간 장문 리포트.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-01/" target="_blank" rel="noopener">
+        <img class="" src="assets/chairmen-01.webp" alt="이재용 vs 정의선 — 두 제국의 세 번째 세대" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">회장 대 회장 01</span>
+        <strong>이재용 vs 정의선 — 반도체와 모빌리티, 두 제국의 세 번째 세대</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="POWER">POWER 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="section-block" id="sec-MILITARY" data-cat="MILITARY" style="--accent:#6E1D1B">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>MILITARY</h2>
+      <span class="sec-living">● LIVING DOSSIER</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-02/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">GLOBAL · DEEP REPORT</span><strong>젠슨 황 vs 리사 수 — 엔비디아 vs AMD, AI 가속기 전쟁</strong><em>엔비디아와 AMD의 33년. AI 가속기 점유율 75% 대 4%, 시가총액 3조 4,000억 달러 대 7,960억 달러.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 06</span><strong>농심 vs 삼양 — 신라면과 불닭, 63년 라면 왕좌의 교체</strong><em>1963년 첫 라면 삼양라면에서 2026년 불닭볶음면까지. 해외 매출 비중·시가총액·마일스톤을 대조한다.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">ONE COMPANY · DEEP REPORT</span><strong>엔비디아 실록 — AI 계산의 설계자</strong><em>1993년 데니스 다이너의 커피 한 잔에서 2026년 베라 루빈까지. 1차 출처 95건, 인터랙티브 도표 14종.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">PROPERTY · DEEP REPORT</span><strong>집값의 역사(歷史) — 대한민국 부동산 50년 대서사</strong><em>1970년 강남 개발부터 2026년 12월까지. 전국 17개 시·도 히트맵, 서울 25개 자치구 양극화, 스트레스 DSR·PIR·전세가율 계산기.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-02/" target="_blank" rel="noopener">
+        <img class="" src="assets/global-02.webp" alt="젠슨 황 vs 리사 수 — AI 가속기 전쟁" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">GLOBAL · DEEP REPORT</span>
+        <strong>젠슨 황 vs 리사 수 — 엔비디아 vs AMD, AI 가속기 전쟁</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="MILITARY">MILITARY 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="section-block" id="sec-LONGEVITY" data-cat="LONGEVITY" style="--accent:#265363">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>LONGEVITY</h2>
+      <span class="sec-living">● LIVING GUIDE</span>
+    </div>
+    <div class="sec-body">
+      <ul class="sec-list"><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-08/" target="_blank" rel="noopener"><span class="sec-num">01</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 08</span><strong>카카오뱅크 vs 토스 — 금융의 첫 화면은 누구의 것인가</strong><em>2013년 비바리퍼블리카 설립에서 2026년 3분기까지. 인터넷은행 1호와 슈퍼앱의 13년 기록.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-09/" target="_blank" rel="noopener"><span class="sec-num">02</span><span class="sec-row-txt"><span class="sec-row-k">기업 라이벌전 09</span><strong>아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년, 화장품 1위의 교체</strong><em>1945년 태평양화학과 1947년 락희화학에서 2026년 3분기까지. 2025년 실적·해외 비중·지배구조를 1차 공시로 대조.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener"><span class="sec-num">03</span><span class="sec-row-txt"><span class="sec-row-k">PROPERTY · DEEP REPORT</span><strong>집값의 역사(歷史) — 대한민국 부동산 50년 대서사</strong><em>1970년 강남 개발부터 2026년 12월까지. 전국 17개 시·도 히트맵, 서울 25개 자치구 양극화, 스트레스 DSR·PIR·전세가율 계산기.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li><li><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/" target="_blank" rel="noopener"><span class="sec-num">04</span><span class="sec-row-txt"><span class="sec-row-k">EASY | ▶ AHA · 소장용 화보 카드 1호</span><strong>아이유, 빛을 입은 포토월</strong><em>광고 없는 5초 무음 영상 1컷과 포토 3컷. 저장하고, 소장하고, 팬클럽에 나눠 주세요.</em></span><span class="sec-arrow" aria-hidden="true">→</span></a></li></ul>
+      <a class="sec-photo" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-08/" target="_blank" rel="noopener">
+        <img class="" src="assets/rivals-08.webp" alt="카카오뱅크 vs 토스 — 금융의 첫 화면" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="sec-photo-k">기업 라이벌전 08</span>
+        <strong>카카오뱅크 vs 토스 — 금융의 첫 화면은 누구의 것인가</strong>
+      </a>
+    </div>
+    <div class="sec-more"><button type="button" class="sec-more-btn" data-open="LONGEVITY">LONGEVITY 전체 리포트 보기 <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+</div>
 </main>
 
-<footer class="foot">© 2026 CBC INTELLIGENCE</footer>
+<div id="section-view" hidden></div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid"><div class="foot-col"><h4>7대 공식 간판</h4><button type="button" class="foot-link" data-open="COMPANIES">COMPANIES</button><button type="button" class="foot-link" data-open="LEADERS">LEADERS</button><button type="button" class="foot-link" data-open="RISING">RISING</button><button type="button" class="foot-link" data-open="PROPERTY">PROPERTY</button><button type="button" class="foot-link" data-open="POWER">POWER</button><button type="button" class="foot-link" data-open="MILITARY">MILITARY</button><button type="button" class="foot-link" data-open="LONGEVITY">LONGEVITY</button></div><div class="foot-col"><h4>대표 심층 리포트</h4><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/" target="_blank" rel="noopener">집값의 역사(歷史) — 대한민국 부동산 50년</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/" target="_blank" rel="noopener">삼성전자, HBM 13년 — 100조의 문을 열다</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong/" target="_blank" rel="noopener">이재용 회장 — 10년의 승진, 100조의 대답</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia/" target="_blank" rel="noopener">엔비디아 실록 — AI 계산의 설계자</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-03/" target="_blank" rel="noopener">샘 올트먼 vs 일론 머스크 — OpenAI vs xAI</a></div><div class="foot-col"><h4>기업 라이벌전</h4><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-01/" target="_blank" rel="noopener">삼성전자 vs SK하이닉스 — HBM 13년 전쟁</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/" target="_blank" rel="noopener">농심 vs 삼양 — 63년 라면 왕좌의 교체</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-08/" target="_blank" rel="noopener">카카오뱅크 vs 토스 — 금융의 첫 화면</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-09/" target="_blank" rel="noopener">아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년</a><a href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-10/" target="_blank" rel="noopener">CU vs GS25 — 1만 8,700개 점포의 전쟁</a></div><div class="foot-col"><h4>CBC MEDIA</h4><a href="https://cbcnews.co.kr/" target="_blank" rel="noopener">CBC뉴스</a><a href="https://www.youtube.com/@danbakcbc" target="_blank" rel="noopener">단박 CBC</a><a href="https://www.youtube.com/@cbcworld4k" target="_blank" rel="noopener">월드 CBC</a><a href="/demo/" target="_blank" rel="noopener">맛보기 시제품</a></div></div>
+    <div class="foot-bottom">
+      <span>© 2026 CBC MEDIA · 무광고 독립 저널리즘</span>
+      <span>서울 · 대한민국 — CBC INTELLIGENCE</span>
+    </div>
+  </div>
+</footer>
 
 <script>
+
 (function(){
-  var TARGET = Date.UTC(2026, 11, 25, 15, 0, 0); /* 2026-12-26 00:00:00 KST (성탄절 자정) */
-  var countdown = document.getElementById('countdown');
-  var opened = document.getElementById('opened');
-  var enter = document.getElementById('enter');
-  var eyebrow = document.getElementById('eyebrow');
-  var done = false;
+  var SEED = {"items": {"solo-samsung": {"title": "삼성전자 — HBM 13년, 100조의 문을 열다", "short": "삼성전자, HBM 13년 — 100조의 문을 열다", "kicker": "ONE COMPANY · DEEP REPORT", "deck": "1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 55건과 인터랙티브 그래픽 12개로 따라가는 반도체 43년.", "img": "assets/solo-samsung.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/"}, "solo-nvidia": {"title": "엔비디아 실록 — AI 계산의 설계자", "short": "엔비디아 실록 — AI 계산의 설계자", "kicker": "ONE COMPANY · DEEP REPORT", "deck": "1993년 데니스 다이너의 커피 한 잔에서 2026년 베라 루빈까지. 1차 출처 95건, 인터랙티브 도표 14종.", "img": "assets/solo-nvidia.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia/"}, "global-01": {"title": "일론 머스크 vs 마크 저커버그 — 21세기 제국의 충돌", "short": "머스크 vs 저커버그 — 21세기 제국의 충돌", "kicker": "GLOBAL · DEEP REPORT", "deck": "테슬라·스페이스X·xAI와 메타. 공시와 1차 출처만으로 같은 잣대에 올린 두 제국의 대조.", "img": "assets/global-01.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-01/"}, "global-02": {"title": "젠슨 황 vs 리사 수 — 엔비디아 vs AMD, AI 가속기 전쟁", "short": "젠슨 황 vs 리사 수 — AI 가속기 전쟁", "kicker": "GLOBAL · DEEP REPORT", "deck": "엔비디아와 AMD의 33년. AI 가속기 점유율 75% 대 4%, 시가총액 3조 4,000억 달러 대 7,960억 달러.", "img": "assets/global-02.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-02/"}, "global-03": {"title": "샘 올트먼 vs 일론 머스크 — OpenAI vs xAI", "short": "샘 올트먼 vs 일론 머스크 — OpenAI vs xAI", "kicker": "RISING · DEEP REPORT", "deck": "2015년 비영리로 출발한 OpenAI와 2023년 설립된 xAI. 공시·법원 기록·지배구조를 건조하게 대조한다.", "img": "assets/global-03.webp", "cat": "RISING", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-03/"}, "rivals-01": {"title": "삼성전자 vs SK하이닉스 — HBM 13년 전쟁", "short": "삼성전자 vs SK하이닉스 — HBM 13년 전쟁", "kicker": "기업 라이벌전 01", "deck": "1983년 도쿄 선언에서 2026년 HBM4까지. 1차 공시 107건, 인터랙티브 그래픽 12개로 따라가는 43년.", "img": "assets/rivals-01.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-01/"}, "rivals-02": {"title": "현대차 vs 테슬라 — 미래차 패권 전쟁", "short": "현대차 vs 테슬라 — 미래차 패권 전쟁", "kicker": "기업 라이벌전 02", "deck": "판매는 현대차가 두 배 반, 시가총액은 테슬라가 서른두 배. 두 회사의 숫자와 공식을 모두 따라간 장문 리포트.", "img": "assets/rivals-02.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-02/"}, "rivals-03": {"title": "삼성 vs LG — 사돈에서 라이벌로, 79년의 두 가문", "short": "삼성 vs LG — 79년의 두 가문", "kicker": "기업 라이벌전 03", "deck": "1947년 부산의 크림 한 통에서 2026년 3분기까지. 1차 공시 129건, 인터랙티브 그래픽 14개.", "img": "assets/rivals-03.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-03/"}, "rivals-04": {"title": "HD현대중공업 vs 한화오션 — 울산과 거제, 반세기 바다의 주권", "short": "HD현대중공업 vs 한화오션 — 바다의 주권", "kicker": "기업 라이벌전 04", "deck": "1972년 울산 기공식에서 2026년 KDDX와 미 해군 MRO까지. 1차 공시 111건, 인터랙티브 그래픽 13개.", "img": "assets/rivals-04.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-04/"}, "rivals-05": {"title": "네이버 vs 카카오 — 검색창과 메신저, 27년의 대결", "short": "네이버 vs 카카오 — 27년의 대결", "kicker": "기업 라이벌전 05", "deck": "1999년 검색창에서 2026년 AI 비서까지. 1차 출처 109건, 인터랙티브 그래픽 13개로 따라가는 27년.", "img": "assets/rivals-05.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-05/"}, "rivals-06": {"title": "농심 vs 삼양 — 신라면과 불닭, 63년 라면 왕좌의 교체", "short": "농심 vs 삼양 — 63년 라면 왕좌의 교체", "kicker": "기업 라이벌전 06", "deck": "1963년 첫 라면 삼양라면에서 2026년 불닭볶음면까지. 해외 매출 비중·시가총액·마일스톤을 대조한다.", "img": "assets/rivals-06.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/"}, "rivals-07": {"title": "쿠팡 vs 신세계·롯데 — 1993년 이마트 1호점에서 이커머스 패권까지", "short": "쿠팡 vs 신세계·롯데 — 33년의 유통 대전", "kicker": "기업 라이벌전 07", "deck": "1993년 이마트 창동점에서 2026년 이커머스 패권까지. 물류 인프라와 2026년 3분기 실적·시가총액.", "img": "assets/rivals-07.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-07/"}, "rivals-08": {"title": "카카오뱅크 vs 토스 — 금융의 첫 화면은 누구의 것인가", "short": "카카오뱅크 vs 토스 — 금융의 첫 화면", "kicker": "기업 라이벌전 08", "deck": "2013년 비바리퍼블리카 설립에서 2026년 3분기까지. 인터넷은행 1호와 슈퍼앱의 13년 기록.", "img": "assets/rivals-08.webp", "cat": "LONGEVITY", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-08/"}, "rivals-09": {"title": "아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년, 화장품 1위의 교체", "short": "아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년", "kicker": "기업 라이벌전 09", "deck": "1945년 태평양화학과 1947년 락희화학에서 2026년 3분기까지. 2025년 실적·해외 비중·지배구조를 1차 공시로 대조.", "img": "assets/rivals-09.webp", "cat": "LONGEVITY", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-09/"}, "rivals-10": {"title": "CU vs GS25 — 36년 편의점 왕좌, 1만 8,700개 점포의 전쟁", "short": "CU vs GS25 — 1만 8,700개 점포의 전쟁", "kicker": "기업 라이벌전 10", "deck": "1990년 훼미리마트와 LG25에서 2026년까지. 점포 수·점포당 매출·해외 점포·시가총액을 1차 공시로 비교.", "img": "assets/rivals-10.webp", "cat": "COMPANIES", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-10/"}, "solo-lee-jaeyong": {"title": "이재용 회장 — 10년의 승진, 100조의 대답", "short": "이재용 회장 — 10년의 승진, 100조의 대답", "kicker": "ONE LEADER · DEEP REPORT", "deck": "1968년 출생에서 2026년 3분기 영업이익 107조 원까지. 1차 출처 81건, 인터랙티브 그래픽 13종.", "img": "assets/solo-lee-jaeyong.webp", "cat": "LEADERS", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong/"}, "chairmen-01": {"title": "이재용 vs 정의선 — 반도체와 모빌리티, 두 제국의 세 번째 세대", "short": "이재용 vs 정의선 — 두 제국의 세 번째 세대", "kicker": "회장 대 회장 01", "deck": "1938년 삼성상회에서 2026년 HBM4와 피지컬 AI까지. 1차 출처 111건, 인터랙티브 그래픽 15개.", "img": "assets/chairmen-01.webp", "cat": "POWER", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-01/"}, "chairmen-02": {"title": "이재용 vs 최태원 — 삼성·SK, 글로벌 AI 반도체 동맹의 30년", "short": "이재용 vs 최태원 — 글로벌 AI 반도체 동맹", "kicker": "회장 대 회장 02", "deck": "1998년 최태원의 취임에서 2026년 7,500억 달러 AI 동맹까지. 1차 출처 131건, 인터랙티브 그래픽 17개.", "img": "assets/chairmen-02.webp", "cat": "POWER", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/chairmen-02/"}, "realestate": {"title": "집값의 역사(歷史) — 대한민국 부동산 50년 대서사", "short": "집값의 역사(歷史) — 대한민국 부동산 50년", "kicker": "PROPERTY · DEEP REPORT", "deck": "1970년 강남 개발부터 2026년 12월까지. 전국 17개 시·도 히트맵, 서울 25개 자치구 양극화, 스트레스 DSR·PIR·전세가율 계산기.", "img": "assets/realestate.webp", "cat": "PROPERTY", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/"}, "aha-iu-demo": {"title": "아이유, 빛을 입은 포토월", "short": "아이유, 빛을 입은 포토월", "kicker": "EASY | ▶ AHA · 소장용 화보 카드 1호", "deck": "광고 없는 5초 무음 영상 1컷과 포토 3컷. 저장하고, 소장하고, 팬클럽에 나눠 주세요.", "img": "assets/aha-iu-demo.webp", "cat": "LONGEVITY", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/"}}, "cats": [{"name": "COMPANIES", "accent": "#16324F", "living": "● LIVING STORY", "sub": "반도체 · HBM · 자동차 · 조선 · 유통 · 뷰티", "items": ["solo-samsung", "solo-nvidia", "global-01", "global-02", "global-03", "rivals-01", "rivals-02", "rivals-03", "rivals-04", "rivals-05", "rivals-06", "rivals-07", "rivals-08", "rivals-09", "rivals-10"]}, {"name": "LEADERS", "accent": "#2B2D42", "living": "● LIVING PROFILE", "sub": "이재용 · 정의선 · 최태원 · 오너십", "items": ["solo-lee-jaeyong", "chairmen-01", "chairmen-02", "global-01", "global-02"]}, {"name": "RISING", "accent": "#9A6B25", "living": "● LIVING WATCH", "sub": "AI · 플랫폼 · 넥스트 자이언트", "items": ["global-03", "solo-nvidia", "rivals-05", "rivals-07", "rivals-10"]}, {"name": "PROPERTY", "accent": "#145A47", "living": "● LIVING MAP", "sub": "서울 아파트 · 전세 · 청약 · 정책", "items": ["realestate", "rivals-04", "rivals-09", "solo-samsung"]}, {"name": "POWER", "accent": "#4A2545", "living": "● LIVING BRIEF", "sub": "대통령 · 검찰 · 기업 권력", "items": ["chairmen-01", "chairmen-02", "rivals-01", "rivals-02"]}, {"name": "MILITARY", "accent": "#6E1D1B", "living": "● LIVING DOSSIER", "sub": "한미동맹 · 해군 · 방산 · 안보", "items": ["global-02", "rivals-06", "solo-nvidia", "realestate"]}, {"name": "LONGEVITY", "accent": "#265363", "living": "● LIVING GUIDE", "sub": "노화 · 바이오 · 금융 · 생활", "items": ["rivals-08", "rivals-09", "realestate", "aha-iu-demo"]}], "aha": [{"slug": "aha-iu-demo", "title": "아이유, 빛을 입은 포토월", "points": ["2026 NEWSIS K-EXPO 포토월의 한 컷.", "광고 없는 5초 무음 영상 1컷과 포토 3컷.", "Easy | ▶ aha 소장용 화보 카드 1호."], "img": "assets/aha-iu-demo.webp", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/", "kicker": "EASY | ▶ AHA · 소장용 화보 카드 1호"}, {"slug": "realestate", "title": "집값의 역사(歷史) — 대한민국 부동산 50년", "points": ["1970년 강남 개발에서 2026년 12월까지.", "전국 17개 시·도 히트맵, 서울 25개 자치구 양극화.", "스트레스 DSR·PIR·전세가율 계산기 수록."], "img": "assets/realestate.webp", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/realestate/", "kicker": "PROPERTY · DEEP REPORT"}, {"slug": "solo-samsung", "title": "삼성전자 — HBM 13년, 100조의 문을 열다", "points": ["1983년 도쿄 선언에서 2026년 HBM4까지.", "1차 공시 55건, 자체 제작 일러스트레이션 10장.", "인터랙티브 그래픽 12개로 읽는 반도체 43년."], "img": "assets/solo-samsung.webp", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-samsung/", "kicker": "ONE COMPANY · DEEP REPORT"}, {"slug": "global-01", "title": "머스크 vs 저커버그 — 21세기 제국의 충돌", "points": ["2004년 페이스북 창업과 테슬라 합류.", "머스크 제국과 저커버그 제국을 같은 잣대로.", "공시와 1차 출처만으로 대조한 글로벌 1호."], "img": "assets/global-01.webp", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-01/", "kicker": "GLOBAL · DEEP REPORT"}, {"slug": "rivals-06", "title": "농심 vs 삼양 — 63년 라면 왕좌의 교체", "points": ["1963년 첫 라면 삼양라면에서 2026년 불닭까지.", "농심과 삼양식품 63년의 왕좌 교체.", "해외 매출 비중·시가총액·마일스톤 비교."], "img": "assets/rivals-06.webp", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/", "kicker": "기업 라이벌전 06"}, {"slug": "rivals-09", "title": "아모레퍼시픽 vs LG생활건강 — K-뷰티 왕좌 30년", "points": ["1945년 태평양화학과 1947년 락희화학.", "아모레퍼시픽과 LG생활건강 81년의 기록.", "2026년 3분기 실적·해외 비중·지배구조 대조."], "img": "assets/rivals-09.webp", "url": "https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-09/", "kicker": "기업 라이벌전 09"}]};
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var front = $('#front'), sv = $('#section-view');
+  var current = null;
 
-  function pad(n){ return n < 10 ? '0' + n : '' + n; }
-  function put(id, v){
-    var el = document.getElementById(id);
-    if (el && el.textContent !== v) el.textContent = v;
+  /* ---- Easy | aha carousel ---- */
+  var idx = 0, AHA = SEED.aha;
+  function renderAha(i){
+    idx = (i + AHA.length) % AHA.length;
+    var a = AHA[idx];
+    $('#ahaStageImg').src = a.img; $('#ahaStageImg').alt = a.title;
+    $('#ahaStageTitle').textContent = a.title;
+    $('#ahaStageK').textContent = (a.kicker.indexOf('AHA') >= 0 ? 'EASY | ▶ AHA' : a.kicker) + ' · INTERACTIVE EXPLAINER';
+    var pts = $('#ahaStagePoints'); pts.innerHTML = '';
+    a.points.forEach(function(p){ var li=document.createElement('li'); li.textContent=p; pts.appendChild(li); });
+    $('#ahaStageMedia').href = a.url; $('#ahaStageCta').href = a.url;
+    $$('.aha-thumb').forEach(function(b,j){ var on = j===idx; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on?'true':'false'); });
   }
-  function tick(){
-    var diff = TARGET - Date.now();
-    if (diff <= 0){
-      if (!done){
-        done = true;
-        countdown.hidden = true;
-        opened.hidden = false;
-        enter.hidden = false;
-        eyebrow.classList.add('is-gone');
-      }
-      return;
-    }
-    var s = Math.floor(diff / 1000);
-    var d = Math.floor(s / 86400); s -= d * 86400;
-    var h = Math.floor(s / 3600);  s -= h * 3600;
-    var m = Math.floor(s / 60);    s -= m * 60;
-    put('cd-d', pad(d));
-    put('cd-h', pad(h));
-    put('cd-m', pad(m));
-    put('cd-s', pad(s));
-  }
-  tick();
-  setInterval(tick, 200);
+  $$('.aha-thumb').forEach(function(b){ b.addEventListener('click', function(){ renderAha(parseInt(b.getAttribute('data-aha'),10)); }); });
+  var prev=$('#ahaPrev'), next=$('#ahaNext');
+  if(prev) prev.addEventListener('click', function(){ renderAha(idx-1); var strip=$('#ahaStrip'); strip.scrollBy({left:-200,behavior:'smooth'}); });
+  if(next) next.addEventListener('click', function(){ renderAha(idx+1); var strip=$('#ahaStrip'); strip.scrollBy({left:200,behavior:'smooth'}); });
 
-  /* 언어 토글: 기본 KR */
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.lang-btn'));
-  var items = Array.prototype.slice.call(document.querySelectorAll('[data-ko]'));
-  function setLang(lang){
-    document.documentElement.lang = (lang === 'en') ? 'en' : 'ko';
-    items.forEach(function(el){
-      var v = el.getAttribute('data-' + lang);
-      if (v !== null) el.textContent = v;
-    });
-    btns.forEach(function(b){
-      var on = b.getAttribute('data-lang') === lang;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+  /* ---- section filter view ---- */
+  function buildSection(name){
+    var c = SEED.cats.filter(function(x){return x.name===name})[0];
+    if(!c) return;
+    var lead = SEED.items[c.items[0]];
+    var rail = c.items.slice(0,5).map(function(s){ var it=SEED.items[s]; return '<li><a href="'+it.url+'" target="_blank" rel="noopener"><span>'+it.kicker+'</span><strong>'+it.title+'</strong></a></li>'; }).join('');
+    var grid = c.items.map(function(s){ var it=SEED.items[s]; return '<a class="section-card" href="'+it.url+'" target="_blank" rel="noopener"><img src="'+it.img+'" alt="'+it.short+'" width="1280" height="720" loading="lazy" decoding="async"><span>'+it.kicker+'</span><strong>'+it.title+'</strong><em>'+it.deck+'</em></a>'; }).join('');
+    sv.innerHTML = '<div class="section-canvas" style="--sec-accent:'+c.accent+'">'
+      + '<a class="section-back" href="#top" id="sectionBack">← HOME · 1면으로</a>'
+      + '<div class="section-top"><h2>'+c.name+'</h2><div class="section-sub"><b>'+c.living+'</b><br>'+c.sub+'</div></div>'
+      + '<div class="section-lead"><a class="section-lead-media" href="'+lead.url+'" target="_blank" rel="noopener"><img src="'+lead.img+'" alt="'+lead.short+'" width="1280" height="720"><h3>'+lead.title+'</h3><p>'+lead.deck+'</p></a>'
+      + '<ul class="section-rail">'+rail+'</ul></div>'
+      + '<div class="section-grid">'+grid+'</div></div>';
+    sv.style.setProperty('--sec-accent', c.accent);
+    document.body.style.setProperty('--sec-bg', c.accent);
+    document.body.classList.add('section-mode');
+    $('#sectionBack').addEventListener('click', function(e){ e.preventDefault(); closeSection(); });
   }
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  function openSection(name, push){
+    if(!SEED.cats.some(function(x){return x.name===name})) return;
+    current = name;
+    buildSection(name);
+    front.hidden = true; sv.hidden = false;
+    $$('.nav-inner a').forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('data-nav')===name); });
+    if(push!==false){ try{ history.pushState({section:name}, '', '?section='+name); }catch(e){} }
+    window.scrollTo({top:0, behavior:'auto'});
+  }
+  function closeSection(push){
+    current = null; front.hidden = false; sv.hidden = true;
+    document.body.classList.remove('section-mode');
+    document.body.style.removeProperty('--sec-bg');
+    $$('.nav-inner a').forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('data-nav')==='HOME'); });
+    if(push!==false){ try{ history.pushState({}, '', location.pathname); }catch(e){} }
+  }
+  $$('.nav-inner a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var n = a.getAttribute('data-nav');
+      e.preventDefault();
+      if(n==='HOME'){ closeSection(); window.scrollTo({top:0,behavior:'smooth'}); }
+      else openSection(n);
+    });
   });
+  $$('[data-open]').forEach(function(b){ b.addEventListener('click', function(){ openSection(b.getAttribute('data-open')); }); });
+  window.addEventListener('popstate', function(){
+    var p = new URLSearchParams(location.search).get('section');
+    if(p) openSection(p, false); else closeSection(false);
+  });
+  var initSec = new URLSearchParams(location.search).get('section');
+  if(initSec) openSection(initSec, false);
 
-  /* 타이틀 1줄 폭 맞춤 — 어떤 모니터·글꼴에서도 좌우 잘림 0 */
-  var titleEl = document.getElementById('title');
-  var heroEl = titleEl ? titleEl.parentNode : null;
-  function fitTitle(){
-    if (!titleEl || !heroEl) return;
-    titleEl.style.fontSize = '';
-    if (window.innerWidth <= 560) return;
-    var cs = window.getComputedStyle(heroEl);
-    var padL = parseFloat(cs.paddingLeft) || 0;
-    var padR = parseFloat(cs.paddingRight) || 0;
-    var avail = heroEl.clientWidth - padL - padR;
-    if (avail <= 0) return;
-    var maxW = avail * 0.9;
-    var r = document.createRange();
-    r.selectNodeContents(titleEl);
-    var w = r.getBoundingClientRect().width;
-    if (w > maxW) {
-      var fs = parseFloat(window.getComputedStyle(titleEl).fontSize) || 32;
-      titleEl.style.fontSize = (fs * maxW / w).toFixed(2) + 'px';
-    }
-  }
-  fitTitle();
-  window.addEventListener('resize', fitTitle);
-  window.addEventListener('load', fitTitle);
-  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-    document.fonts.ready.then(fitTitle);
-  }
-  window.setTimeout(fitTitle, 300);
+  /* expose for verification */
+  window.__CBCI__ = { renderAha: renderAha, openSection: openSection, closeSection: closeSection, state: function(){ return {aha: idx, section: current}; } };
 })();
+
 </script>
 </body>
 </html>
