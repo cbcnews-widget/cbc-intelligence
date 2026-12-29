@@ -121,12 +121,15 @@ h1,h2,h3,h4,p{margin:0}
 .hero-fig{margin:0}
 .hero-img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .mini-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px;padding:18px 0 22px;border-top:1px solid var(--line)}
-.mini-card{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:start;text-decoration:none}
+.mini-card{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:start;text-decoration:none}
 .mini-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.mini-cat{display:none}
-.mini-k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--navy)}
-.mini-card h3{font-size:15px;font-weight:600;line-height:1.35;margin:3px 0 3px}
-.mini-d{font-size:11px;color:var(--meta)}
+.mini-num{position:absolute;left:0;top:0;z-index:4;display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 7px;background:#FFFCF3;border-right:1px solid rgba(154,116,32,.42);border-bottom:1px solid rgba(154,116,32,.42);font-family:var(--serif);font-weight:700;font-size:15px;line-height:1;letter-spacing:.02em;color:#9A7420;font-variant-numeric:tabular-nums}
+.mini-meta{display:block;white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:var(--meta);line-height:1.25}
+.mini-cat{display:inline;font-size:10px;font-weight:800;letter-spacing:.07em}
+.mini-sep{margin:0 4px;color:#B8954A}
+.mini-up{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.mini-card h3{font-size:15px;font-weight:600;line-height:1.35;margin:4px 0 0;transition:color .15s ease}
+.mini-card:hover h3,.mini-card:focus-visible h3{color:#9A7420}
 
 /* ---------- 3 COLUMN ---------- */
 .three-col-wrap{border-top:1px solid var(--line)}
@@ -184,6 +187,28 @@ h1,h2,h3,h4,p{margin:0}
 .play-lg{width:76px;height:76px}.play-lg .tri{width:32px;height:32px;margin-left:5px}
 .play-sm{width:48px;height:48px}.play-sm .tri{width:20px;height:20px;margin-left:3px}
 .play-xs{width:34px;height:34px}.play-xs .tri{width:15px;height:15px;margin-left:2px}
+
+/* ---------- CLIP BAND · Easy | ▶ aha SHORTS ---------- */
+.clip-band{background:#FAF7EF;border-top:1px solid var(--line);padding:22px 0 24px}
+.clip-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #E3DAC6;padding-bottom:12px}
+.clip-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clip-title .aha-logo{font-size:19px}
+.clip-sub{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8A7C61}
+.clip-hint{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--meta);white-space:nowrap}
+.clip-arrow{color:#B8954A}
+.clip-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;margin-top:16px;padding:0 0 4px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
+.clip-track::-webkit-scrollbar{display:none}
+.clip-card{display:block;min-width:0;text-decoration:none;scroll-snap-align:start}
+.clip-ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.clip-time{position:absolute;left:8px;bottom:8px;z-index:4;display:inline-flex;align-items:center;gap:5px;background:rgba(12,13,16,.86);color:#fff;font-size:11.5px;font-weight:700;line-height:1;letter-spacing:.04em;padding:5px 7px 5px 6px;font-variant-numeric:tabular-nums}
+.clip-tri{display:inline-flex}
+.clip-time .tri{width:8px;height:8px;display:block;margin-left:1px}
+.clip-meta{display:block;margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#8A7C61;white-space:nowrap;line-height:1.25}
+.clip-cat{font-size:10px;font-weight:800;letter-spacing:.09em}
+.clip-sep{margin:0 5px;color:#B8954A}
+.clip-t{display:block;font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin:4px 0 0;transition:color .15s ease}
+.clip-card:hover .clip-t,.clip-card:focus-visible .clip-t{color:#9A7420}
+.clip-card:focus,.clip-card:focus-visible{outline:0}
 
 /* ---------- AHA DARK BAND ---------- */
 .aha-band{background:var(--char);color:#fff;padding:34px 0 30px;margin-top:6px}
@@ -361,10 +386,16 @@ body.section-mode{background:var(--sec-bg,#16324F)}
   .mini-strip{grid-template-columns:1fr;gap:13px;margin-top:16px;padding:14px 0 18px}
   .mini-card{grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center}
   .mini-card img{aspect-ratio:1/1}
-  .mini-cat{display:block;font-size:10px;font-weight:800;letter-spacing:.09em;line-height:1.2}
-  .mini-k{display:none}
-  .mini-card h3{font-size:15.5px;font-weight:700;line-height:1.3;margin:2px 0 2px}
-  .mini-d{font-size:10.5px;color:var(--meta)}
+  .mini-num{min-width:26px;height:21px;padding:0 5px;font-size:13px}
+  .mini-meta{font-size:10px}
+  .mini-cat{display:inline;font-size:9.5px;letter-spacing:.07em}
+  .mini-card h3{font-size:15.5px;font-weight:700;line-height:1.3;margin:3px 0 0}
+
+  .clip-band{padding:16px 0 18px}
+  .clip-sub{font-size:10px;letter-spacing:.08em}
+  .clip-hint{display:none}
+  .clip-track{grid-auto-columns:min(74vw,258px);gap:12px;margin-top:12px}
+  .clip-t{font-size:15px}
 
   .three-col{padding:18px 0 30px}
   .col-left{grid-template-columns:1fr;gap:20px}
@@ -516,16 +547,16 @@ body.section-mode{background:var(--sec-bg,#16324F)}
     </a>
     <div class="mini-strip">
       <a class="mini-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-06/" target="_blank" rel="noopener">
-        <span class="ph mini-ph"><img src="assets/rivals-06.webp?v=20261229c" alt="농심 vs 삼양 — 63년 라면 왕좌의 교체" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span>
-        <div><span class="mini-cat" style="color:#16324F">● COMPANIES</span><span class="mini-k">기업 라이벌전 06</span><h3>농심 vs 삼양 — 63년 라면 왕좌의 교체</h3><span class="mini-d">2026.12.29</span></div>
+        <span class="ph mini-ph"><img src="assets/rivals-06.webp?v=20261229c" alt="농심 vs 삼양 — 63년 라면 왕좌의 교체" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span><span class="mini-num" aria-hidden="true">01</span></span>
+        <div><span class="mini-meta"><span class="mini-cat" style="color:#16324F">● COMPANIES</span><span class="mini-sep" aria-hidden="true">·</span><span class="mini-up">업데이트 2026-12-28</span></span><h3>농심 vs 삼양 — 63년 라면 왕좌의 교체</h3></div>
       </a>
       <a class="mini-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/global-01/" target="_blank" rel="noopener">
-        <span class="ph mini-ph"><img src="assets/global-01.webp?v=20261229c" alt="머스크 vs 저커버그 — 21세기 제국의 충돌" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span>
-        <div><span class="mini-cat" style="color:#16324F">● COMPANIES</span><span class="mini-k">GLOBAL · DEEP REPORT</span><h3>머스크 vs 저커버그 — 21세기 제국의 충돌</h3><span class="mini-d">2026.12.29</span></div>
+        <span class="ph mini-ph"><img src="assets/global-01.webp?v=20261229c" alt="머스크 vs 저커버그 — 21세기 제국의 충돌" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span><span class="mini-num" aria-hidden="true">02</span></span>
+        <div><span class="mini-meta"><span class="mini-cat" style="color:#16324F">● COMPANIES</span><span class="mini-sep" aria-hidden="true">·</span><span class="mini-up">업데이트 2026-12-28</span></span><h3>머스크 vs 저커버그 — 21세기 제국의 충돌</h3></div>
       </a>
       <a class="mini-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-01/" target="_blank" rel="noopener">
-        <span class="ph mini-ph"><img src="assets/rivals-01.webp?v=20261229c" alt="삼성전자 vs SK하이닉스 — HBM 13년 전쟁" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span>
-        <div><span class="mini-cat" style="color:#16324F">● COMPANIES</span><span class="mini-k">기업 라이벌전 01</span><h3>삼성전자 vs SK하이닉스 — HBM 13년 전쟁</h3><span class="mini-d">2026.12.29</span></div>
+        <span class="ph mini-ph"><img src="assets/rivals-01.webp?v=20261229c" alt="삼성전자 vs SK하이닉스 — HBM 13년 전쟁" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span><span class="mini-num" aria-hidden="true">03</span></span>
+        <div><span class="mini-meta"><span class="mini-cat" style="color:#16324F">● COMPANIES</span><span class="mini-sep" aria-hidden="true">·</span><span class="mini-up">업데이트 2026-12-28</span></span><h3>삼성전자 vs SK하이닉스 — HBM 13년 전쟁</h3></div>
       </a>
     </div>
   </div>
@@ -599,6 +630,33 @@ body.section-mode{background:var(--sec-bg,#16324F)}
           </div>
         </a>
       </aside>
+    </div>
+  </div>
+</section>
+
+<section class="clip-band" id="aha-shorts" aria-label="Easy aha Shorts — 3분 만에 끝내는 핵심 요약">
+  <div class="wrap">
+    <div class="clip-head">
+      <div class="clip-title"><span class="aha-logo" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span><span class="clip-sub">SHORTS · 3분 만에 끝내는 핵심 요약</span></div>
+      <span class="clip-hint" aria-hidden="true">옆으로 넘겨 보기 <span class="clip-arrow">→</span></span>
+    </div>
+    <div class="clip-track" id="clipTrack"><a class="clip-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong-slim/" target="_blank" rel="noopener">
+      <span class="ph clip-ph"><img src="assets/solo-lee-jaeyong-slim.webp?v=20261229c" alt="이재용 회장 1부 — 10년의 승진, 100조의 답" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="clip-time"><span class="clip-tri" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>03:00</span></span>
+      <span class="clip-meta"><span class="clip-cat" style="color:#2B2D42">● LEADERS</span><span class="clip-sep" aria-hidden="true">·</span><span class="clip-mk">3분 요약</span></span>
+      <strong class="clip-t">이재용 회장 1부 — 10년의 승진, 100조의 답</strong>
+    </a><a class="clip-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-nvidia-slim/" target="_blank" rel="noopener">
+      <span class="ph clip-ph"><img src="assets/solo-nvidia-slim.webp?v=20261229c" alt="엔비디아 1부 — 30일 후 망한다던 회사" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="clip-time"><span class="clip-tri" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>03:00</span></span>
+      <span class="clip-meta"><span class="clip-cat" style="color:#16324F">● COMPANIES</span><span class="clip-sep" aria-hidden="true">·</span><span class="clip-mk">3분 요약</span></span>
+      <strong class="clip-t">엔비디아 1부 — 30일 후 망한다던 회사</strong>
+    </a><a class="clip-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/power-01-slim/" target="_blank" rel="noopener">
+      <span class="ph clip-ph"><img src="assets/power-01-slim.webp?v=20261229c" alt="백악관 vs 미 연준 — 세계 경제를 흔드는 두 권력" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="clip-time"><span class="clip-tri" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>03:00</span></span>
+      <span class="clip-meta"><span class="clip-cat" style="color:#4A2545">● POWER</span><span class="clip-sep" aria-hidden="true">·</span><span class="clip-mk">3분 요약</span></span>
+      <strong class="clip-t">백악관 vs 미 연준 — 세계 경제를 흔드는 두 권력</strong>
+    </a><a class="clip-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/rivals-10-slim/" target="_blank" rel="noopener">
+      <span class="ph clip-ph"><img src="assets/rivals-10-slim.webp?v=20261229c" alt="CU vs GS25 — 1만 8,700개 점포의 전쟁" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="clip-time"><span class="clip-tri" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>03:00</span></span>
+      <span class="clip-meta"><span class="clip-cat" style="color:#16324F">● COMPANIES</span><span class="clip-sep" aria-hidden="true">·</span><span class="clip-mk">3분 요약</span></span>
+      <strong class="clip-t">CU vs GS25 — 1만 8,700개 점포의 전쟁</strong>
+    </a>
     </div>
   </div>
 </section>
