@@ -1404,5 +1404,8 @@ body.section-mode{background:var(--sec-bg,#16324F)}
 })();
 
 </script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(function(){});});}
+</script>
 </body>
 </html>
