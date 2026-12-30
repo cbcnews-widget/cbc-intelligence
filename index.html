@@ -164,7 +164,7 @@ h1,h2,h3,h4,p{margin:0}
 .aha-card-media{position:relative}
 .aha-card-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .aha-card-body{padding:14px 16px 16px}
-.aha-card-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--meta);margin-top:9px}
+.aha-card-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--meta);margin-top:9px}
 .aha-card h3{font-size:21px;font-weight:600;line-height:1.28;margin:4px 0 6px}
 .aha-card p{font-size:13px;line-height:1.55;color:var(--ink2);margin-bottom:10px}
 .aha-card-go{font-size:12.5px;font-weight:700;color:var(--navy);letter-spacing:.02em}
@@ -177,9 +177,8 @@ h1,h2,h3,h4,p{margin:0}
 .aha-logo .al-play{display:inline-flex;align-items:center;justify-content:center;width:1.42em;height:1.42em;background:#C81E1E;border-radius:50%!important;flex:0 0 auto}
 .aha-logo .al-play svg{width:.92em;height:.92em;display:block;margin-left:.08em}
 .aha-logo .al-aha{font-weight:800;letter-spacing:-.01em}
-.aha-card .aha-logo{font-size:19px}
-.aha-stage-top .aha-logo{font-size:20px}
-.aha-band-head .aha-logo{font-size:21px}
+.aha-card-brand{font-weight:800;letter-spacing:.1em;color:#9A7420}
+.aha-band-mark{font-size:11px;font-weight:800;letter-spacing:.16em;color:#C9A24B;white-space:nowrap}
 
 /* play circles */
 .play-circle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;background:#C81E1E;border-radius:50%!important;color:#fff;z-index:4}
@@ -194,7 +193,8 @@ h1,h2,h3,h4,p{margin:0}
 .clip-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .clip-title .aha-logo{font-size:19px}
 .clip-sub{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8A7C61}
-.clip-hint{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--meta);white-space:nowrap}
+.clip-hint{display:none;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--meta);white-space:nowrap;margin-left:auto}
+.clip-hint.is-on{display:inline-flex}
 .clip-arrow{color:#B8954A}
 .clip-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;margin-top:16px;padding:0 0 4px;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none}
 .clip-track::-webkit-scrollbar{display:none}
@@ -392,8 +392,8 @@ body.section-mode{background:var(--sec-bg,#16324F)}
   .mini-card h3{font-size:15.5px;font-weight:700;line-height:1.3;margin:3px 0 0}
 
   .clip-band{padding:16px 0 18px}
+  .clip-head{flex-wrap:wrap;row-gap:6px}
   .clip-sub{font-size:10px;letter-spacing:.08em}
-  .clip-hint{display:none}
   .clip-track{grid-auto-columns:min(74vw,258px);gap:12px;margin-top:12px}
   .clip-t{font-size:15px}
 
@@ -495,6 +495,7 @@ body.section-mode{background:var(--sec-bg,#16324F)}
 }
 @media (min-width:769px){
   .m-menu-panel,.search-panel{display:none!important}
+  .clip-hint{display:none!important}
 }
 </style>
 </head>
@@ -504,7 +505,7 @@ body.section-mode{background:var(--sec-bg,#16324F)}
     <button type="button" class="m-icon m-search" id="mSearchBtn" aria-label="검색 열기" aria-expanded="false" aria-controls="searchPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.6 15.6 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <a class="wordmark" href="#top" aria-label="CBC INTELLIGENCE 홈으로" title="1면 홈으로"><svg class="ci-em" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="ciEmG" x1="5" y1="4" x2="43" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F9E8B4"/><stop offset=".5" stop-color="#D8B061"/><stop offset="1" stop-color="#9B7A39"/></linearGradient><radialGradient id="ciEmC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4CC" stop-opacity=".95"/><stop offset=".45" stop-color="#F0CE7A" stop-opacity=".55"/><stop offset="1" stop-color="#E6C775" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#ciEmG)" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/><path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/><path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/><path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/><path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/><path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="url(#ciEmC)"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><path d="M24 20.1V27.9M20.6 24H27.4" stroke="#C69A45" stroke-width=".55" fill="none"/></svg><span class="wm-txt">CBC <em>INTELLIGENCE</em></span></a>
     <div class="ticker" aria-label="LIVING 업데이트"><div class="ticker-track"><span class="ticker-seq"><span class="tk">● LIVING — 전투기 엔진의 비밀 · 섭씨 1,600도 단결정 날개</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">산토리니는 왜 하얀가 · 300년의 계산</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">이지스 구축함 vs 정조대왕함 · 바다 위 방공 요새</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">페라리 · 1923년의 검은 말</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">● LIVING — 삼성전자 vs SK하이닉스 · HBM 13년 전쟁</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">현대차 vs 테슬라 · 미래차 패권 전쟁</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성 vs LG · 79년의 두 가문</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">이재용 회장 1부 · 10년의 승진, 100조의 답</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">엔비디아 1부 — 30일 후 망한다던 회사</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성전자 2부 — 부천의 작은 회사에서 기흥의 기적까지</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">집값의 역사(歷史) · 대한민국 부동산 50년 대서사</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성전자 — 1983 도쿄의 새벽 전화</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">글로벌 3호 — 샘 올트먼 vs 일론 머스크</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">기업 라이벌전 10호 — CU vs GS25</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">농심 vs 삼양 — 63년 라면 왕좌의 교체</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">Easy | ▶ aha — 아이유, 빛을 입은 포토월</span><span class="tk-sep" aria-hidden="true">·</span></span><span class="ticker-seq" aria-hidden="true"><span class="tk">● LIVING — 전투기 엔진의 비밀 · 섭씨 1,600도 단결정 날개</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">산토리니는 왜 하얀가 · 300년의 계산</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">이지스 구축함 vs 정조대왕함 · 바다 위 방공 요새</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">페라리 · 1923년의 검은 말</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">● LIVING — 삼성전자 vs SK하이닉스 · HBM 13년 전쟁</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">현대차 vs 테슬라 · 미래차 패권 전쟁</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성 vs LG · 79년의 두 가문</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">이재용 회장 1부 · 10년의 승진, 100조의 답</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">엔비디아 1부 — 30일 후 망한다던 회사</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성전자 2부 — 부천의 작은 회사에서 기흥의 기적까지</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">집값의 역사(歷史) · 대한민국 부동산 50년 대서사</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">삼성전자 — 1983 도쿄의 새벽 전화</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">글로벌 3호 — 샘 올트먼 vs 일론 머스크</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">기업 라이벌전 10호 — CU vs GS25</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">농심 vs 삼양 — 63년 라면 왕좌의 교체</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">Easy | ▶ aha — 아이유, 빛을 입은 포토월</span><span class="tk-sep" aria-hidden="true">·</span></span></div></div>
-    <span class="date-now">2026.12.29</span>
+    <span class="date-now">2026.12.30</span>
     <button type="button" class="m-icon m-menu-btn" id="mMenuBtn" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
   <nav class="navbar" aria-label="전체 작품 ALL · 7대 공식 간판">
@@ -622,8 +623,7 @@ body.section-mode{background:var(--sec-bg,#16324F)}
         <a class="aha-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/aha-iu-demo/" target="_blank" rel="noopener">
           <div class="aha-card-media"><span class="ph aha-card-ph"><img src="assets/aha-iu-demo.webp?v=20261229c" alt="아이유, 빛을 입은 포토월" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span></span><span class="play-circle play-sm" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></div>
           <div class="aha-card-body">
-            <span class="aha-logo" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span>
-            <span class="aha-card-k">SPOTLIGHT · 소장용 화보 카드 1호</span>
+            <span class="aha-card-k"><b class="aha-card-brand">EASY | ▶ AHA</b> · SPOTLIGHT · 소장용 화보 카드 1호</span>
             <h3>아이유, 빛을 입은 포토월</h3>
             <p>광고 없는 5초 무음 영상 1컷과 포토 3컷. 저장하고, 소장하고, 팬클럽에 나눠 주세요.</p>
             <span class="aha-card-go">지금 보기 <span aria-hidden="true">→</span></span>
@@ -638,7 +638,7 @@ body.section-mode{background:var(--sec-bg,#16324F)}
   <div class="wrap">
     <div class="clip-head">
       <div class="clip-title"><span class="aha-logo" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span><span class="clip-sub">SHORTS · 3분 만에 끝내는 핵심 요약</span></div>
-      <span class="clip-hint" aria-hidden="true">옆으로 넘겨 보기 <span class="clip-arrow">→</span></span>
+      <span class="clip-hint" id="clipHint" aria-hidden="true">옆으로 넘겨 보기 <span class="clip-arrow">→</span></span>
     </div>
     <div class="clip-track" id="clipTrack"><a class="clip-card" href="https://cbc-ci-factcheck.web.app/v3-vault-9f4k2x8m/solo-lee-jaeyong-slim/" target="_blank" rel="noopener">
       <span class="ph clip-ph"><img src="assets/solo-lee-jaeyong-slim.webp?v=20261229c" alt="이재용 회장 1부 — 10년의 승진, 100조의 답" width="1280" height="720" loading="lazy" decoding="async"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="clip-time"><span class="clip-tri" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>03:00</span></span>
@@ -664,7 +664,7 @@ body.section-mode{background:var(--sec-bg,#16324F)}
 <section class="aha-band" id="aha" aria-label="Easy aha 인터랙티브 익스플레이너">
   <div class="wrap">
     <div class="aha-band-head">
-      <div class="aha-band-title"><span class="aha-logo is-dark" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span><span>INTERACTIVE EXPLAINER · 한 장면씩 눌러 보는 심층 해설</span></div>
+      <div class="aha-band-title"><span class="aha-band-mark">EASY | ▶ AHA</span><span>INTERACTIVE EXPLAINER · 한 장면씩 눌러 보는 심층 해설</span></div>
       <div class="aha-nav">
         <button type="button" class="aha-chev" id="ahaPrev" aria-label="이전 썸네일">‹</button>
         <button type="button" class="aha-chev" id="ahaNext" aria-label="다음 썸네일">›</button>
@@ -678,7 +678,7 @@ body.section-mode{background:var(--sec-bg,#16324F)}
     <span class="play-circle play-lg" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>
   </a>
   <div class="aha-stage-copy">
-    <div class="aha-stage-top"><span class="aha-logo is-dark" aria-label="Easy aha"><span class="al-easy">Easy</span><span class="al-bar">|</span><span class="al-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span><span class="al-aha">aha</span></span><span class="aha-stage-k" id="ahaStageK">EASY | ▶ AHA · INTERACTIVE EXPLAINER</span></div>
+    <div class="aha-stage-top"><span class="aha-stage-k" id="ahaStageK">EASY | ▶ AHA · INTERACTIVE EXPLAINER</span></div>
     <h3 id="ahaStageTitle">삼성전자 vs SK하이닉스 — HBM 13년 전쟁</h3>
     <ul class="aha-points" id="ahaStagePoints">
       <li>1983년 도쿄 오쿠라 호텔의 새벽 전화 한 통.</li><li>이천에서 D램을 수직으로 쌓아 만든 HBM.</li><li>2026년 한 분기, 두 회사 합쳐 190조 원.</li>
@@ -1290,6 +1290,27 @@ body.section-mode{background:var(--sec-bg,#16324F)}
   var prev=$('#ahaPrev'), next=$('#ahaNext');
   if(prev) prev.addEventListener('click', function(){ renderAha(idx-1); var strip=$('#ahaStrip'); strip.scrollBy({left:-200,behavior:'smooth'}); });
   if(next) next.addEventListener('click', function(){ renderAha(idx+1); var strip=$('#ahaStrip'); strip.scrollBy({left:200,behavior:'smooth'}); });
+
+  /* ---- clip strip: '옆으로 넘겨 보기 →' — 모바일에서 실제 가로 넘침이 있을 때만 ---- */
+  function updateClipHint(){
+    var track = $('#clipTrack'), hint = $('#clipHint');
+    if(!track || !hint) return;
+    hint.classList.toggle('is-on', window.innerWidth < 768 && track.scrollWidth > track.clientWidth + 1);
+  }
+  updateClipHint();
+  window.addEventListener('resize', updateClipHint);
+
+  /* ---- 헤더 날짜: KST(Asia/Seoul) 오늘 날짜 YYYY.MM.DD 자동 표시 ---- */
+  function updateDateNow(){
+    var el = $('.date-now'); if(!el) return;
+    try{
+      var p = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+      var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+      if(o.year && o.month && o.day) el.textContent = o.year + '.' + o.month + '.' + o.day;
+    }catch(e){}
+  }
+  updateDateNow();
+  setInterval(updateDateNow, 60000);
 
   /* ---- section filter view ---- */
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
