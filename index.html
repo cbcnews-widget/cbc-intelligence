@@ -497,6 +497,28 @@ body.section-mode{background:var(--sec-bg,#16324F)}
   .m-menu-panel,.search-panel{display:none!important}
   .clip-hint{display:none!important}
 }
+
+/* ==== ci-approved-front CSS ==== */
+.ap-head{margin:0}
+.ap-front .hero-badge-row{margin-top:18px}
+.ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;margin-top:22px;padding:22px 0 8px;border-top:1px solid var(--line)}
+.ap-card{display:block;text-decoration:none;min-width:0}
+.ap-card:hover .ap-title,.ap-card:focus-visible .ap-title{color:#9A7420}
+.ap-card .ap-ph{margin-bottom:10px}
+.ap-card .ap-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ap-meta{display:block;white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.01em;color:var(--meta);line-height:1.25}
+.ap-cat{display:inline;font-size:10px;font-weight:800;letter-spacing:.07em}
+.ap-date{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.ap-k{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--navy);margin-top:6px}
+.ap-title{display:block;font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.22;letter-spacing:-.02em;margin:4px 0 6px;transition:color .15s ease}
+.ap-deck{display:block;font-style:normal;font-size:14px;line-height:1.58;color:var(--ink2)}
+@media (max-width:768px){
+  .ap-front .hero-badge-row{margin-top:14px}
+  .ap-grid{grid-template-columns:1fr;gap:22px;margin-top:16px;padding:16px 0 4px}
+  .ap-title{font-size:22px}
+  .ap-deck{font-size:13px}
+  .ap-card .ap-ph .mini-num{min-width:26px;height:21px;padding:0 5px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -1792,6 +1814,170 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
       if(auto!==true) return;         
       if(!list.length) return;        
       okList=list.map(String); okCount=cnt; start();
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<script id="ci-approved-front">
+(function(){
+  'use strict';
+  var FS='https://firestore.googleapis.com/v1/projects/cbc-ci-factcheck/databases/(default)/documents/hq_ci_layout/visibility?key=AIzaSyAiWxo6xr6klx00nzwc3Gux6F47IVkSLQA';
+  function dec(v){
+    if(!v) return null;
+    if('stringValue' in v) return v.stringValue;
+    if('booleanValue' in v) return v.booleanValue;
+    if('integerValue' in v) return Number(v.integerValue);
+    if('doubleValue' in v) return v.doubleValue;
+    if('timestampValue' in v) return v.timestampValue;
+    if('nullValue' in v) return null;
+    if('mapValue' in v){ var o={}; var f=v.mapValue.fields||{}; for(var k in f) o[k]=dec(f[k]); return o; }
+    if('arrayValue' in v){ return (v.arrayValue.values||[]).map(dec); }
+    return null;
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function slugOf(href){ var m=String(href||'').match(/\/v3-vault-[a-z0-9]+\/([^\/?#]+)/); return m?m[1]:null; }
+  function pad2(n){ return ('0'+n).slice(-2); }
+  var TRI='<span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>';
+  var WM='<span class="wm" aria-hidden="true">CBC INTELLIGENCE</span>';
+  var done=false;
+
+  function itemOf(slug){
+    var S=window.__CBCI_SEED__||{}; var it=(S.items||{})[slug];
+    if(!it) return null;
+    var c={}; for(var k in it) c[k]=it[k]; c.slug=slug; return c;
+  }
+  function hide(el){ if(el && el.style.display!=='none'){ el.style.display='none'; el.setAttribute('data-ci-ap','hidden'); } }
+
+  function frontHtml(items){
+    var hero=items[0], rest=items.slice(1);
+    var h='<div class="wrap"><div class="aw-head ap-head"><h2>ALL WORKS</h2><span class="aw-sub">검수 통과 '+items.length+'편</span></div>';
+    h+='<div class="hero-badge-row"><span class="live-badge"><span class="live-dot"></span>LIVE</span><span class="hero-kicker">'+esc(hero.kicker||'')+'</span></div>';
+    h+='<a class="hero-link" href="'+esc(hero.url||'#')+'" target="_blank" rel="noopener">'
+      +'<h1>'+esc(hero.title||'')+'</h1>'
+      +'<p class="hero-sub">'+esc(hero.deck||'')+'</p>'
+      +'<figure class="hero-fig"><span class="ph hero-ph"><img class="hero-img" src="'+esc(hero.img||'')+'" alt="'+esc(hero.short||hero.title||'')+'" width="1280" height="720" fetchpriority="high">'+WM+TRI+'</span></figure>'
+      +'</a>';
+    if(rest.length){
+      h+='<div class="ap-grid">';
+      for(var j=0;j<rest.length;j++){
+        var c=rest[j];
+        h+='<a class="ap-card" href="'+esc(c.url||'#')+'" target="_blank" rel="noopener">'
+          +'<span class="ph ap-ph"><img class="ap-img" src="'+esc(c.img||'')+'" alt="'+esc(c.short||c.title||'')+'" width="1280" height="720" loading="lazy" decoding="async">'+WM+TRI+'<span class="mini-num" aria-hidden="true">'+pad2(j+1)+'</span></span>'
+          +'<span class="ap-meta"><span class="ap-cat" style="color:'+esc(c.accent||'#16324F')+'">● '+esc(c.cat||'')+'</span><span class="mini-sep" aria-hidden="true">·</span><span class="ap-date">업데이트 '+esc(c.date||'')+'</span></span>'
+          +'<span class="ap-k">'+esc(c.kicker||'')+'</span>'
+          +'<strong class="ap-title">'+esc(c.title||'')+'</strong>'
+          +'<em class="ap-deck">'+esc(c.deck||'')+'</em>'
+          +'</a>';
+      }
+      h+='</div>';
+    }
+    h+='</div>';
+    return h;
+  }
+
+  function filterChrome(okSet, items, list){
+    var S=window.__CBCI_SEED__||{};
+    var catsWith={};
+    (S.cats||[]).forEach(function(c){ (c.items||[]).forEach(function(s){ if(okSet[s]) catsWith[c.name]=1; }); });
+    var i, els;
+    els=document.querySelectorAll('.nav-inner a[data-nav]');
+    for(i=0;i<els.length;i++){ var n=els[i].getAttribute('data-nav'); if(n!=='ALL' && !catsWith[n]) hide(els[i]); }
+    els=document.querySelectorAll('#mobileMenu .m-mi[data-mnav]');
+    for(i=0;i<els.length;i++){ var mnn=els[i].getAttribute('data-mnav'); if(mnn!=='ALL' && !catsWith[mnn]) hide(els[i]); }
+    els=document.querySelectorAll('.site-foot [data-open]');
+    for(i=0;i<els.length;i++){ var fo=els[i].getAttribute('data-open'); if(!catsWith[fo]) hide(els[i]); }
+    els=document.querySelectorAll('.site-foot a[href*="/v3-vault-"]');
+    for(i=0;i<els.length;i++){ var sl=slugOf(els[i].getAttribute('href')); if(sl && !okSet[sl]) hide(els[i]); }
+    els=document.querySelectorAll('.site-foot .foot-col');
+    for(i=0;i<els.length;i++){
+      var col=els[i], kids=col.children, visN=0;
+      for(var j=0;j<kids.length;j++){ if(kids[j].tagName==='H4') continue; if(kids[j].style.display!=='none') visN++; }
+      if(!visN) hide(col);
+    }
+    var awLink=document.querySelector('.site-foot a[href="#all-works"]');
+    if(awLink){
+      awLink.setAttribute('href','#approved-front'); awLink.textContent='검수 통과 '+items.length+'편 →';
+      awLink.addEventListener('click', function(ev){ try{ var st0=window.__CBCI__&&window.__CBCI__.state&&window.__CBCI__.state(); if(st0&&st0.section){ ev.preventDefault(); window.__CBCI__.closeSection(); window.scrollTo(0,0); } }catch(e){} });
+    }
+    var tr=document.querySelector('.ticker-track');
+    if(tr){
+      var seq='';
+      for(i=0;i<items.length;i++){ seq+='<span class="tk">● LIVING — '+esc(items[i].short||items[i].title||'')+'</span><span class="tk-sep" aria-hidden="true">·</span>'; }
+      tr.innerHTML='<span class="ticker-seq">'+seq+'</span><span class="ticker-seq" aria-hidden="true">'+seq+'</span>';
+    }
+    var hint=document.getElementById('searchHint');
+    var hintTxt=list.length+'편의 심층 리포트에서 제목·키워드로 찾습니다.';
+    if(hint) hint.textContent=hintTxt;
+    var res=document.getElementById('searchResults');
+    if(res){
+      var fixRes=function(){
+        var lis=res.querySelectorAll('li');
+        for(var k=0;k<lis.length;k++){ var a=lis[k].querySelector('a[href]'); var ss=slugOf(a&&a.getAttribute('href')); if(ss && !okSet[ss]) lis[k].style.display='none'; }
+      };
+      try{ new MutationObserver(fixRes).observe(res,{childList:true}); }catch(e){}
+    }
+    if(hint){ try{ new MutationObserver(function(){ if(/70편의/.test(hint.textContent||'')) hint.textContent=hintTxt; }).observe(hint,{childList:true,characterData:true,subtree:true}); }catch(e){} }
+    var chips=document.querySelectorAll('#searchChips .sp-chip');
+    for(i=0;i<chips.length;i++){
+      var q=String(chips[i].textContent||'').trim().toLowerCase(); if(!q) continue;
+      var hit=items.some(function(it){ var hay=(String(it.title||'')+' '+String(it.short||'')+' '+String(it.deck||'')+' '+String(it.kicker||'')+' '+String(it.cat||'')).toLowerCase(); return hay.indexOf(q)>=0; });
+      if(!hit) hide(chips[i]);
+    }
+  }
+
+  function filterSeed(okSet, list){
+    var S=window.__CBCI_SEED__; if(!S) return null;
+    var good=list.filter(function(s){ return !!(S.items||{})[s]; });
+    S.all=good.slice(); S.archive=[];
+    S.cats=(S.cats||[]).map(function(c){ var o={}; for(var k in c) o[k]=c[k]; o.items=(c.items||[]).filter(function(s){ return !!okSet[s]; }); return o; }).filter(function(c){ return c.items.length; });
+    return S;
+  }
+
+  function applyApproved(list){
+    if(done) return;
+    var items=[], missing=[], i;
+    for(i=0;i<list.length;i++){ var it=itemOf(String(list[i])); if(it) items.push(it); else missing.push(String(list[i])); }
+    if(!items.length) return;
+    var front=document.getElementById('front'); if(!front) return;
+    done=true;
+    var okSet={}; for(i=0;i<list.length;i++) okSet[String(list[i])]=1;
+    var af=document.getElementById('approved-front');
+    if(!af){
+      af=document.createElement('section');
+      af.id='approved-front'; af.className='hero ap-front';
+      af.setAttribute('aria-label','검수 통과 작품');
+      front.insertBefore(af, front.firstChild);
+    }
+    af.innerHTML=frontHtml(items);
+    var kids=front.children;
+    for(i=0;i<kids.length;i++){ if(kids[i]!==af) hide(kids[i]); }
+    front.hidden=false;
+    var S=filterSeed(okSet, list);
+    filterChrome(okSet, items, list);
+    try{
+      var svEl=document.getElementById('section-view');
+      if(svEl && window.MutationObserver){
+        var fixArc=function(){ var a=svEl.querySelector('.all-archive'); if(!a) return; var g=a.querySelector('.all-grid'); if(!g || !g.children.length) a.style.display='none'; };
+        new MutationObserver(fixArc).observe(svEl,{childList:true,subtree:true});
+      }
+    }catch(e){}
+    try{
+      var api=window.__CBCI__, st=api&&api.state&&api.state();
+      if(st && st.section && S){
+        var nm=st.section, valid=(nm==='ALL')||(S.cats||[]).some(function(c){ return c.name===nm; });
+        if(valid) api.openSection(nm,false); else api.closeSection(false);
+      }
+    }catch(e){}
+    try{ window.__CBCI_APPROVED__={ applied:true, okSlugs:list.slice(), items:items.map(function(x){ return x.slug; }), hero:items[0].slug, cards:items.slice(1).map(function(x){ return x.slug; }), missing:missing }; }catch(e){}
+  }
+
+  try{ window.__CBCI_APPROVED__={ applied:false }; }catch(e){}
+  try{
+    fetch(FS,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      var f=j&&j.fields; if(!f) return;
+      var auto=dec(f.autoPublish); var list=dec(f.okSlugs)||[];
+      if(auto!==true || !list.length) return;
+      applyApproved(list.map(String));
     }).catch(function(){});
   }catch(e){}
 })();
