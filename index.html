@@ -1701,5 +1701,93 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   }catch(e){}
 })();
 </script>
+<!-- ═══ 🔗 2027-01-01 3단계 — CI 제작 2국 [OK 통과] → cbcintelligence.com 자동 노출 스위치 (Firestore `hq_ci_layout/visibility`)
+     · visibility.autoPublish === true 일 때만: okSlugs 에 없는 작품 카드를 대문(#front)에서 자동 필터링(숨김)
+     · autoPublish === false (기본값) 이면 아무것도 건드리지 않는다 — 기존 정상 화면 그대로, DOM 무변경
+     · okSlugs 가 비어 있으면(안전) 아무것도 숨기지 않는다 ═══ -->
+<script>
+(function(){
+  'use strict';
+  var FS='https://firestore.googleapis.com/v1/projects/cbc-ci-factcheck/databases/(default)/documents/hq_ci_layout/visibility?key=AIzaSyAiWxo6xr6klx00nzwc3Gux6F47IVkSLQA';
+  function dec(v){
+    if(!v) return null;
+    if('stringValue' in v) return v.stringValue;
+    if('booleanValue' in v) return v.booleanValue;
+    if('integerValue' in v) return Number(v.integerValue);
+    if('doubleValue' in v) return v.doubleValue;
+    if('timestampValue' in v) return v.timestampValue;
+    if('nullValue' in v) return null;
+    if('mapValue' in v){ var o={}; var f=v.mapValue.fields||{}; for(var k in f) o[k]=dec(f[k]); return o; }
+    if('arrayValue' in v){ return (v.arrayValue.values||[]).map(dec); }
+    return null;
+  }
+  function slugOf(href){ var m=String(href||'').match(/\/v3-vault-[a-z0-9]+\/([^\/?#]+)/); return m?m[1]:null; }
+  var SEL=['#top .hero-link','#top .mini-card','.three-col-wrap .stack-item','.three-col-wrap .feature','.three-col-wrap .hrow','.three-col-wrap .top-list li','.three-col-wrap .aha-card','#clipTrack .clip-card','#ahaStrip .aha-thumb','#all-works .aw-card'];
+  var FIELDS=['COMPANIES','LEADERS','RISING','PROPERTY','POWER','MILITARY','LIFE'];
+  for(var fi=0; fi<FIELDS.length; fi++){ SEL.push('#sec-'+FIELDS[fi]+' .sec-list li'); SEL.push('#sec-'+FIELDS[fi]+' .sec-photo'); }
+  var SELQ=SEL.join(',');
+  function anyVis(root, q){ if(!root) return false; var e=root.querySelectorAll(q); for(var i=0;i<e.length;i++){ if(e[i].style.display!=='none') return true; } return false; }
+  function hideIfEmpty(el, q){ if(!el) return; var e=el.querySelectorAll(q); if(!e.length) return; var v=0; for(var i=0;i<e.length;i++){ if(e[i].style.display!=='none') v++; } if(!v) el.style.display='none'; }
+  function apply(okSet){
+    var els=document.querySelectorAll(SELQ); var n=0;
+    for(var i=0;i<els.length;i++){
+      var el=els[i]; var a=(el.tagName==='A')?el:(el.querySelector?el.querySelector('a[href]'):null);
+      var slug=slugOf(a?a.getAttribute('href'):null); if(!slug) continue;
+      if(!okSet[slug]){ if(el.style.display!=='none'){ el.style.display='none'; el.setAttribute('data-ci-vis','hidden'); n++; } }
+    }
+    /* 빈 구역은 통째로 숨김 — 히어로 · 중간 3단 · SHORTS · 간판 7 · ALL WORKS */
+    hideIfEmpty(document.getElementById('top'), '.hero-link, .mini-card');
+    hideIfEmpty(document.querySelector('.three-col-wrap'), '.stack-item, .feature, .hrow, .top-list li, .aha-card');
+    hideIfEmpty(document.getElementById('aha-shorts'), '.clip-card');
+    for(var f=0; f<FIELDS.length; f++){ var sec=document.getElementById('sec-'+FIELDS[f]); if(sec) hideIfEmpty(sec, '.sec-list li, .sec-photo'); }
+    hideIfEmpty(document.getElementById('all-works'), '.aw-card');
+    /* aha 스테이지 — 지금 스테이지 작품이 숨김이면 보이는 썸네일로 이동, 보이는 썸네일이 없으면 구역 숨김 */
+    var ahaSec=document.getElementById('aha');
+    if(ahaSec){
+      var thumbs=ahaSec.querySelectorAll('#ahaStrip .aha-thumb'); var any=false, firstVis=-1;
+      for(var t=0;t<thumbs.length;t++){ if(thumbs[t].style.display!=='none'){ any=true; if(firstVis<0) firstVis=t; } }
+      if(thumbs.length && !any){ ahaSec.style.display='none'; }
+      else {
+        var stage=document.getElementById('ahaStageMedia');
+        var cs=slugOf(stage?stage.getAttribute('href'):null);
+        if(cs && !okSet[cs] && firstVis>=0){ try{ thumbs[firstVis].click(); }catch(e){} }
+      }
+    }
+    return n;
+  }
+  var okList=[], okCount=0, stopped=false, lastN=0;
+  function run(){
+    if(stopped) return;
+    var ok={}; for(var i=0;i<okList.length;i++) ok[String(okList[i])]=1;
+    try{ lastN=apply(ok); }catch(e){}
+    try{ window.__CBCI_VISIBILITY__={ source:'firestore', autoPublish:true, okCount:okCount, okSlugs:okList.slice(), applied:true, hidden:lastN }; }catch(e){}
+  }
+  function start(){
+    run();
+    /* 렌더러(main·sections)가 늦게 Firestore 값으로 다시 그릴 수 있어 몇 번 더 확인 (idempotent) */
+    var ts=[300, 900, 1800, 3000, 4500];
+    for(var i=0;i<ts.length;i++) setTimeout(run, ts[i]);
+    try{
+      if(window.MutationObserver){
+        var mo=new MutationObserver(function(){ run(); });
+        var tgt=document.getElementById('front')||document.body;
+        mo.observe(tgt,{childList:true,subtree:true});
+        setTimeout(function(){ stopped=true; try{ mo.disconnect(); }catch(e){} }, 6000);
+      }
+    }catch(e){}
+  }
+  try{ window.__CBCI_VISIBILITY__={ source:'static', autoPublish:false, applied:false }; }catch(e){}
+  try{
+    fetch(FS,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){
+      var f=j&&j.fields; if(!f) return;
+      var auto=dec(f.autoPublish); var list=dec(f.okSlugs)||[]; var cnt=Number(dec(f.okCount))||0;
+      try{ window.__CBCI_VISIBILITY__={ source:'firestore', autoPublish:auto===true, okCount:cnt, okSlugs:list.slice(), applied:false }; }catch(e){}
+      if(auto!==true) return;        /* OFF(기본) → 기존 정상 화면 그대로, DOM 무변경 */
+      if(!list.length) return;       /* 안전: OK 명단이 비어 있으면 아무것도 숨기지 않는다 */
+      okList=list.map(String); okCount=cnt; start();
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
