@@ -7,7 +7,7 @@
 <meta name="description" content="CBC INTELLIGENCE 회장 대 회장 제2호. 1938년 삼성상회와 1953년 선경직물에서 2026년 HBM4·2,000억 vs 7,500억 달러 AI 동맹까지. 이재용과 최태원 30년의 기록을 1차 출처 131건과 열세 장의 자체 제작 일러스트레이션, 열세 개의 인터랙티브 그래픽과 [인물 호적초본]으로 추적한다.">
 <meta name="theme-color" content="#06090F">
 <meta name="color-scheme" content="dark">
-<script>/* 표지 VS 오프닝 — 첫 진입 딱 1회(약 1.2초)만 · prefers-reduced-motion 존중 · 무한 반복 없음 */
+<script> 
 (function(){try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('vs-play');setTimeout(function(){document.documentElement.classList.remove('vs-play');},1200);}}catch(e){}})();
 </script>
 <meta property="og:title" content="이재용 vs 최태원 — 삼성·SK, 글로벌 AI 반도체 동맹과 오너 리더십의 30년 · 1938–2026 | CBC INTELLIGENCE">
@@ -16,10 +16,7 @@
 <meta property="og:site_name" content="CBC INTELLIGENCE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306090F'/%3E%3Cpath d='M8 44 L20 34 L34 38 L56 24 L56 44 Z' fill='%235CC6E8'/%3E%3Cpath d='M14 24 L20 34 L26 24 Z' fill='%23E6C775'/%3E%3C/svg%3E">
 <style>
-/* ==========================================================================
-   CBC INTELLIGENCE · 기업 라이벌전 04 · HD현대중공업 vs 한화오션
-   Snow Fall+ edition — dedicated stylesheet
-   ========================================================================== */
+ 
 :root{
   --bg:#06090F; --bg2:#0A1220; --bg3:#0E1830; --bg4:#131F3A;
   --ink:#E9E4D6; --ink2:#F5F1E6; --muted:#98A3B8; --dim:#6E7A90;
@@ -47,7 +44,7 @@ h1,h2,h3,h4,p,figure,ol,ul,dl,dd,dt{margin:0;padding:0}
 ol,ul{list-style:none}
 sub,sup{font-size:.72em;line-height:0}
 
-/* ---------- language visibility ---------- */
+ 
 html[lang="ko"] .l-en{display:none !important}
 html[lang="en"] .l-ko{display:none !important}
 #editionOther{display:none}
@@ -55,7 +52,7 @@ body.lang-other #cover,body.lang-other .ch:not(#editionOther){display:none !impo
 body.lang-other #editionOther{display:block}
 body.lang-other .rail{display:none !important}
 
-/* ---------- top bar ---------- */
+ 
 .topbar{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:80;display:flex;align-items:center;gap:14px;
   padding:0 clamp(12px,2.2vw,24px);background:linear-gradient(180deg,rgba(6,9,15,.92),rgba(6,9,15,.55) 70%,transparent);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(230,199,117,.10)}
@@ -71,7 +68,7 @@ body.lang-other .rail{display:none !important}
 .lang button.is-on{color:#0B0F18;background:var(--gold);font-weight:700}
 @media (max-width:720px){ .tb-mid{display:none} .lang{margin-left:auto} }
 
-/* ---------- chapter rail ---------- */
+ 
 .rail{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:60;display:none;flex-direction:column;gap:10px;
   padding:12px 10px 12px 8px;border-left:1px solid rgba(230,199,117,.16);background:rgba(6,9,15,.62);border-radius:0 12px 12px 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .rail a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--dim);font-size:10.5px;letter-spacing:.06em;position:relative;padding-left:10px}
@@ -83,7 +80,7 @@ body.lang-other .rail{display:none !important}
 .rail a.is-on::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,199,117,.14)}
 @media (min-width:1280px){ .rail{display:flex} }
 
-/* ---------- cover ---------- */
+ 
 .cover{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--hdr) + 28px) 0 clamp(26px,6vh,64px);overflow:hidden;isolation:isolate}
 .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:-2;transform:scale(1.04)}
 .cover-shade{position:absolute;inset:0;z-index:-1;
@@ -121,7 +118,7 @@ body.lang-other .rail{display:none !important}
   .duel-val{font-size:18px;gap:5px}
 }
 
-/* ---------- layout ---------- */
+ 
 .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--pad)}
 .wrap.wide{max-width:1240px}
 main{display:block}
@@ -152,7 +149,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 @media (max-width:900px){ .statstrip{grid-template-columns:1fr 1fr} }
 @media (max-width:520px){ .statstrip{grid-template-columns:1fr} }
 
-/* ---------- images ---------- */
+ 
 .hero-fig{margin:clamp(34px,5.5vw,74px) auto;overflow:hidden}
 .hero-fig.bleed{width:100%;max-width:none}
 .hero-fig img{display:block;width:100%;height:auto;max-height:84vh;object-fit:cover;border-radius:0;box-shadow:0 30px 80px rgba(0,0,0,.4)}
@@ -161,11 +158,11 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 @media (min-width:1000px){ .hero-fig.bleed{width:min(100vw,1560px);margin-left:calc(50% - min(50vw, 780px));margin-right:0} }
 .hero-fig img[data-parallax],.hero-fig[data-parallax] img{will-change:transform}
 
-/* reveal */
+ 
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.is-in{opacity:1;transform:none}
 
-/* ---------- viz shell ---------- */
+ 
 .viz{margin:clamp(40px,5.5vw,84px) auto;background:linear-gradient(180deg,#0A1220 0%,#080D18 100%);border:1px solid var(--line);border-radius:16px;
   padding:clamp(18px,2.8vw,36px);box-shadow:0 34px 90px rgba(0,0,0,.42);position:relative;overflow:hidden}
 .viz::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,199,117,.55),transparent)}
@@ -176,7 +173,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .viz-note{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--dim)}
 .viz-warn{color:var(--coral)}
 
-/* buttons */
+ 
 .fbtn,.btn{border:1px solid rgba(230,199,117,.32);background:rgba(230,199,117,.04);color:var(--ink);font-size:12.5px;line-height:1.1;
   padding:8px 13px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
 .fbtn:hover,.btn:hover{border-color:var(--gold);color:var(--gold2)}
@@ -186,7 +183,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .fbtn .l-en,.btn .l-en{margin-left:0}
 .row-scroll{display:flex;gap:8px;flex-wrap:wrap}
 
-/* ---------- throne board ---------- */
+ 
 .board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(14px,2.4vw,34px)}
 .board-left{display:flex;flex-direction:column;gap:14px}
 .bd-year{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -219,7 +216,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .crown.H{border-color:rgba(230,199,117,.4);color:var(--gold)}
 @media (max-width:860px){ .board{grid-template-columns:1fr} .bd-grid{grid-template-columns:1fr 1fr} }
 
-/* ---------- HBM stack ---------- */
+ 
 .stack-tabs,.fin-tabs,.sh-tabs,.mx-filter,.ms-filter,.src-filter,.ow-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .sbtn{border:1px solid rgba(230,199,117,.28);background:transparent;color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:13px;line-height:1.15;text-align:left}
 .sbtn span{display:block;font-size:10.5px;color:var(--dim);margin-top:3px}
@@ -252,7 +249,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .stack-hover{min-height:24px;margin-top:10px;font-size:12.5px;color:var(--gold2);font-family:var(--mono)}
 @media (max-width:860px){ .stack-stage{grid-template-columns:1fr} }
 
-/* ---------- matrix table ---------- */
+ 
 .mx-scroll{overflow-x:auto;border:1px solid var(--line2);border-radius:12px}
 .mx{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
 .mx th,.mx td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:top;text-align:left;line-height:1.65}
@@ -263,7 +260,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .mx.focus-h td.scol,.mx.focus-h th.scol{opacity:.25}
 .mx td.who{white-space:nowrap;color:var(--muted)}
 
-/* ---------- financial chart ---------- */
+ 
 .fin-stage{position:relative;border:1px solid var(--line2);border-radius:12px;background:rgba(6,9,15,.45);padding:6px}
 #finSvg{display:block;width:100%;height:auto}
 .fin-tip{position:absolute;pointer-events:none;background:rgba(6,9,15,.95);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;color:var(--ink);white-space:nowrap;z-index:5;box-shadow:0 8px 26px rgba(0,0,0,.5)}
@@ -271,7 +268,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
 .lg.s{background:var(--cyan)} .lg.h{background:var(--gold)} .lg.m{background:var(--coral)}
 
-/* ---------- share switcher ---------- */
+ 
 .sh-stage{display:flex;flex-direction:column;gap:14px}
 .sh-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
 .sh-q{font-family:var(--mono);font-size:12px;color:var(--muted)}
@@ -283,7 +280,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .sh-seg.o{background:rgba(120,134,160,.28);color:var(--muted);font-weight:500}
 .sh-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
 
-/* ---------- market cap race ---------- */
+ 
 .mc-stage{display:flex;flex-direction:column;gap:12px}
 .mc-year{font-family:var(--serif);font-size:30px;color:var(--gold2);font-variant-numeric:tabular-nums}
 .mc-bars{display:flex;flex-direction:column;gap:10px}
@@ -298,7 +295,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .mc-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
 @media (max-width:520px){ .mc-bar{grid-template-columns:72px minmax(0,1fr) 80px} .mc-bar b{font-size:15px} }
 
-/* ---------- supply chain map ---------- */
+ 
 .sc-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 #scSvg{width:100%;height:auto;border:1px solid var(--line2);border-radius:12px;background:radial-gradient(90% 80% at 50% 40%,rgba(92,198,232,.06),rgba(6,9,15,.4))}
 #scSvg .land{fill:rgba(150,170,200,.14);stroke:rgba(150,170,200,.22);stroke-width:.5;pointer-events:none}
@@ -321,7 +318,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .sc-panel li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
 @media (max-width:860px){ .sc-wrap{grid-template-columns:1fr} }
 
-/* ---------- fab map ---------- */
+ 
 .fab-wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 #fabSvg{width:100%;height:auto;border:1px solid var(--line2);border-radius:12px;background:radial-gradient(90% 80% at 40% 40%,rgba(230,199,117,.05),rgba(6,9,15,.4))}
 .fab-kor{fill:rgba(150,170,200,.10);stroke:rgba(150,170,200,.28);stroke-width:1;pointer-events:none}
@@ -345,7 +342,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .fab-panel li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
 @media (max-width:860px){ .fab-wrap{grid-template-columns:1fr} }
 
-/* ---------- owner compare ---------- */
+ 
 .ow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ow-col{border:1px solid var(--line2);border-radius:12px;padding:16px;background:rgba(10,18,32,.55)}
 .ow-col.s{border-top:2px solid var(--cyan)} .ow-col.h{border-top:2px solid var(--gold)}
@@ -368,7 +365,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .ow-facts li b{color:var(--ink2)}
 @media (max-width:760px){ .ow-grid{grid-template-columns:1fr} }
 
-/* ---------- simulator ---------- */
+ 
 .sim-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:20px;align-items:start}
 .sim-controls{display:flex;flex-direction:column;gap:12px}
 .sim-ctl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:12.5px;color:var(--muted)}
@@ -387,7 +384,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .sim-legend b{color:var(--muted)}
 @media (max-width:860px){ .sim-wrap{grid-template-columns:1fr} .sim-cards{grid-template-columns:1fr} }
 
-/* ---------- milestone tracker ---------- */
+ 
 .ms-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:12px}
 .ms-legend .st{display:inline-flex;align-items:center;gap:6px}
 .ms-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -409,7 +406,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .ms-item .who.S{background:var(--cyan)} .ms-item .who.H{background:var(--gold)} .ms-item .who.B{background:var(--ink)}
 @media (max-width:620px){ .ms-item button.msb{grid-template-columns:64px 1fr} .ms-item .stt{grid-column:2;justify-self:start} .ms-item .msx{padding-left:14px} }
 
-/* ---------- checklist ---------- */
+ 
 .ck-wrap{display:flex;flex-direction:column;gap:10px}
 .ck-bar{height:8px;border-radius:999px;background:rgba(6,9,15,.6);border:1px solid var(--line2);overflow:hidden}
 .ck-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold));transition:width .4s}
@@ -420,7 +417,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .ck-item.done{border-color:rgba(230,199,117,.45);background:rgba(230,199,117,.06)}
 .ck-item.done .ck-t{color:var(--gold2)}
 
-/* ---------- sources ---------- */
+ 
 .sources{padding-bottom:0}
 .src-filter{margin-bottom:12px}
 .src-list{counter-reset:src;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:6px}
@@ -448,7 +445,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .chan a:hover{color:var(--gold2);border-color:var(--gold)}
 .foot-copy{font-size:11px;color:var(--dim);margin-top:6px}
 
-/* ---------- edition other ---------- */
+ 
 #editionOther{padding-top:calc(var(--hdr) + 60px)}
 .ed-wrap{max-width:780px;margin:0 auto}
 .ed-kicker{font-size:12px;letter-spacing:.24em;color:var(--gold);margin-bottom:14px}
@@ -462,7 +459,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .ed-note{margin-top:22px;font-size:14px;line-height:1.8;color:var(--muted);border-left:2px solid var(--gold);padding-left:14px}
 .ed-btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 
-/* ---------- misc / responsive ---------- */
+ 
 @media (max-width:640px){
   .narr{font-size:17px;line-height:1.92}
   .ch{padding:52px 0}
@@ -479,10 +476,8 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 }
 
 
-/* ==========================================================================
-   rivals/04 — additions: era stepper, ship anatomy, portfolio, orderbook, table
-   ========================================================================== */
-/* ---------- era stepper ---------- */
+ 
+ 
 .era-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .era-stage{border:1px solid var(--line2);border-radius:12px;padding:18px 18px 16px;background:rgba(10,18,32,.55)}
 .era-y{font-family:var(--serif);font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
@@ -495,7 +490,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .era-side p{font-size:12.5px;line-height:1.75;color:var(--muted)}
 @media (max-width:700px){ .era-two{grid-template-columns:1fr} }
 
-/* ---------- ship anatomy ---------- */
+ 
 .shp-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
 .shp-svg{width:100%;height:auto;display:block;background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
 .shp-hull{fill:rgba(140,160,190,.10);stroke:rgba(230,199,117,.55);stroke-width:1.6}
@@ -523,7 +518,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .shp-specs dt{color:var(--dim)} .shp-specs dd{color:var(--ink);font-weight:600;text-align:right}
 @media (max-width:860px){ .shp-wrap{grid-template-columns:1fr} }
 
-/* ---------- portfolio stack ---------- */
+ 
 .port-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .port-blk{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:8px;padding:9px 10px;background:rgba(10,18,32,.55);font-size:12px;line-height:1.4;color:var(--ink)}
 .port-blk b{font-family:var(--mono);font-size:10.5px;color:var(--gold);flex:0 0 auto}
@@ -534,7 +529,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .ps.s{color:var(--cyan);border-color:rgba(92,198,232,.4)} .ps.h{color:var(--gold);border-color:rgba(230,199,117,.4)}
 @media (max-width:760px){ .port-grid{grid-template-columns:1fr 1fr} }
 
-/* ---------- orderbook ---------- */
+ 
 .ob-list{display:flex;flex-direction:column;gap:10px}
 .ob-row{display:grid;grid-template-columns:190px minmax(0,1fr) 110px;gap:10px;align-items:center}
 .ob-n{font-size:12.5px;color:var(--ink);line-height:1.4}
@@ -553,7 +548,7 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .ob-seg.h0{background:linear-gradient(90deg,#C9A956,var(--gold))}
 @media (max-width:620px){ .ob-row{grid-template-columns:1fr auto} .ob-track{grid-column:1 / -1} .ob-note{grid-column:1 / -1} .ob-v{text-align:right} }
 
-/* ---------- fact table ---------- */
+ 
 .hjj{overflow-x:auto;border:1px solid var(--line2);border-radius:12px;margin-top:16px}
 .hjj table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
 .hjj th,.hjj td{padding:10px 12px;border-bottom:1px solid var(--line2);text-align:left;line-height:1.6;vertical-align:top}
@@ -562,12 +557,12 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 .hjj td:first-child{color:var(--muted)}
 .hjj td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--sans);color:var(--ink);white-space:nowrap}
 
-/* ---------- misc small ---------- */
+ 
 .sim-revs{font-size:12px;color:var(--muted);margin-top:6px}
 #yardSvg .land{fill:rgba(150,170,200,.14);stroke:rgba(150,170,200,.22);stroke-width:.5;pointer-events:none}
 #yardSvg{background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
 
-/* ---------- rivals/04 fixes ---------- */
+ 
 .duel-val{white-space:normal;flex-wrap:wrap;font-size:clamp(15px,1.62vw,22px);gap:6px 8px}
 @media (max-width:480px){ .duel{grid-template-columns:1fr} .duel-val{font-size:21px} }
 .shp-hot text{font-size:12px;fill:#fff;font-weight:700}
@@ -575,11 +570,9 @@ html[lang="en"] .narr p.lead::first-letter{font-size:3.3em}
 
 html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 
-/* ==========================================================================
-   rivals/05 — NAVER vs KAKAO · Snow Fall+ v2 additions
-   ========================================================================== */
+ 
 
-/* ---------- LIVING EDITION badge (fixed top-right) ---------- */
+ 
 .livewrap{position:fixed;right:clamp(8px,2vw,18px);top:calc(var(--hdr) + 8px);z-index:76;display:flex;flex-direction:column;align-items:flex-end}
 .livebadge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 9px;border-radius:999px;
   border:1px solid rgba(92,198,232,.32);background:rgba(8,14,26,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -614,7 +607,7 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 }
 @media (max-width:360px){ .livebadge .lb-s{display:none} }
 
-/* ---------- UPDATE LOG box ---------- */
+ 
 .uplog .ch-head{margin-bottom:20px}
 .ul-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
 .ul-list li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;border:1px solid var(--line2);border-radius:10px;padding:12px 14px;background:rgba(10,18,32,.5)}
@@ -626,7 +619,7 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 .ul-body p b{display:inline;font-family:var(--sans);font-size:12.5px;color:var(--ink)}
 @media (max-width:560px){ .ul-list li{grid-template-columns:1fr;gap:4px} }
 
-/* ---------- segment duel (INTERACTIVE 09) ---------- */
+ 
 .seg-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .seg-card{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:rgba(10,18,32,.55)}
 .seg-card.s{border-top:2px solid var(--cyan)} .seg-card.h{border-top:2px solid var(--gold)}
@@ -646,7 +639,7 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 .seg-who-bar b{color:var(--gold);font-size:11px;letter-spacing:.14em;display:block;margin-bottom:3px}
 @media (max-width:760px){ .seg-wrap,.seg-txt{grid-template-columns:1fr} }
 
-/* ---------- AI stack anatomy (INTERACTIVE 06) ---------- */
+ 
 #stackSvg{width:100%;height:auto;display:block;background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
 #stackSvg .stk-band{fill:rgba(150,170,200,.035);stroke:rgba(150,170,200,.14);stroke-width:1}
 #stackSvg .stk-band.alt{fill:rgba(92,198,232,.035)}
@@ -664,7 +657,7 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 #stackSvg .stk-node.is-on .halo{fill-opacity:.45}
 #stackSvg .stk-flow{stroke:rgba(230,199,117,.14);stroke-width:1;fill:none;stroke-dasharray:3 4}
 
-/* ---------- global map ---------- */
+ 
 #mapSvg{width:100%;height:auto;display:block;background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
 #mapSvg .land{fill:rgba(150,170,200,.14);stroke:rgba(150,170,200,.22);stroke-width:.5;pointer-events:none}
 #mapSvg .map-pin{cursor:pointer}
@@ -681,7 +674,7 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 .map-legend .s i{background:#0B1220;border:1.6px solid var(--cyan)} .map-legend .h i{background:#0B1220;border:1.6px solid var(--gold)}
 .map-legend .e i{background:#0B1220;border:1.6px dashed var(--gold)}
 
-/* ---------- timeline appendix ---------- */
+ 
 .tl{display:flex;flex-direction:column;gap:6px;margin-top:18px}
 .tl li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;border-left:1px solid var(--line);background:rgba(10,18,32,.35);border-radius:0 8px 8px 0;padding:9px 12px}
 .tl-y{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.02em;padding-top:2px}
@@ -689,7 +682,7 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 .tl p.l-en{color:var(--muted);font-size:12px}
 @media (max-width:560px){ .tl li{grid-template-columns:1fr;gap:2px} }
 
-/* ---------- fact sheet small ---------- */
+ 
 .factgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .factgrid div{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:rgba(10,18,32,.5)}
 .factgrid b{display:block;font-family:var(--serif);font-size:20px;color:var(--gold2)}
@@ -697,13 +690,11 @@ html[lang="en"] .cover-h1{font-size:clamp(34px,5.4vw,78px)}
 @media (max-width:700px){ .factgrid{grid-template-columns:1fr 1fr} }
 @media (max-width:420px){ .factgrid{grid-template-columns:1fr} }
 
-/* ==========================================================================
-   chairmen/01 — 이재용 vs 정의선 · Snow Fall+ v2 additions
-   ========================================================================== */
-/* ---------- global word-break (BOSS mobile 9:1) ---------- */
+ 
+ 
 h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 
-/* ---------- [인물 호적초본] DOSSIER ---------- */
+ 
 .dsviz{border-color:rgba(230,199,117,.32)}
 .ds-duel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
 .ds-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;cursor:pointer;
@@ -769,8 +760,8 @@ h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 .ds-foot .btn{font-size:12.5px}
 .ds-back{opacity:.85}
 
-/* ---------- 2-Track 인물 화풍 금형 (2026-12-27) ---------- */
-/* [인물 호적초본] 일체형 골드 카드 (2026-12-27) — 1인 = 1카드 */
+ 
+ 
 .ds-col{display:flex;flex-direction:column;gap:0;min-width:0;border:1px solid rgba(212,175,90,.42);border-radius:14px;overflow:hidden;
   background:linear-gradient(160deg,rgba(10,20,40,.92),rgba(7,13,26,.86));
   box-shadow:0 10px 30px rgba(0,0,0,.3);
@@ -789,7 +780,7 @@ h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:420px){.ds-portrait figcaption{font-size:10px;padding:7px 14px 8px}.ci-illus{padding:8px 8px 0;border-radius:13px}.ci-illus figcaption{font-size:11px;padding:8px 1px 10px}}
 
 
-/* ---------- score (취임일=100) ---------- */
+ 
 .score-stage{position:relative;margin-top:6px}
 #scoreSvg{width:100%;height:auto;display:block;background:rgba(6,9,15,.45);border:1px solid var(--line2);border-radius:12px}
 #scoreSvg .sc-dot{cursor:pointer}
@@ -803,7 +794,7 @@ h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 .score-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .score-links .btn{font-size:12.5px}
 
-/* ---------- stack (세대별 아키텍처) ---------- */
+ 
 .stack-stage{margin-top:6px;border:1px solid var(--line2);border-radius:12px;padding:16px 18px;background:rgba(10,18,32,.5)}
 .st-gen{display:flex;align-items:baseline;gap:12px}
 .st-g{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--cyan)}
@@ -817,7 +808,7 @@ h1,h2,h3,h4,p,li,dt,dd,th,td{word-break:keep-all;overflow-wrap:break-word}
 .st-col p{font-size:13px;line-height:1.75;color:var(--ink)}
 .st-cap{margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--gold2);border-top:1px dashed var(--line2);padding-top:8px}
 
-/* ---------- ledger table ---------- */
+ 
 .tbl-wrap{margin:clamp(28px,4vw,48px) auto 0;max-width:1100px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 table.ledger{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.6;min-width:560px}
 table.ledger caption{caption-side:top;text-align:left;font-family:var(--serif);font-size:16px;color:var(--gold2);padding:0 0 10px;line-height:1.5}
@@ -827,7 +818,7 @@ table.ledger td:first-child{color:var(--muted);width:30%}
 table.ledger .scol{color:#CFF1FB} table.ledger .hcol{color:#F4E6BB}
 table.ledger thead .scol{color:var(--cyan)} table.ledger thead .hcol{color:var(--gold)}
 
-/* ---------- alliance map ---------- */
+ 
 .al-stage{margin-top:6px}
 .al-flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:stretch}
 .al-node{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:rgba(10,18,32,.55);display:flex;flex-direction:column;gap:4px}
@@ -846,11 +837,11 @@ table.ledger thead .scol{color:var(--cyan)} table.ledger thead .hcol{color:var(-
 .al-facts li .d{font-family:var(--mono);font-size:10.5px;color:var(--gold);padding-top:2px;white-space:nowrap}
 .al-facts li.al-fhead{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:5px}
 
-/* ---------- update log correction line ---------- */
+ 
 .ul-correction{max-width:900px;margin:16px auto 0;font-size:12px;line-height:1.7;color:var(--muted);border:1px solid rgba(230,199,117,.22);border-radius:10px;padding:10px 14px;background:rgba(10,18,32,.45)}
 .ul-correction b{color:var(--gold2);font-weight:700}
 
-/* ---------- mobile 9:1 (BOSS) ---------- */
+ 
 @media (max-width:560px){
   .duel{grid-template-columns:1fr !important;gap:8px}
   .duel-card{padding:12px 12px 10px}
@@ -898,7 +889,7 @@ table.ledger thead .scol{color:var(--cyan)} table.ledger thead .hcol{color:var(-
   .ds-no{font-size:10px;letter-spacing:.06em}
 }
 
-/* ---------- fixes after first verification ---------- */
+ 
 .ds-body .ds-sec:nth-of-type(5){grid-column:1/-1}
 @media (max-width:560px){
   .ds-body .ds-sec:nth-of-type(5){grid-column:auto}
@@ -910,7 +901,7 @@ table.ledger thead .scol{color:var(--cyan)} table.ledger thead .hcol{color:var(-
 
 .bd-bar b{white-space:nowrap;flex:0 0 auto}
 
-/* ---------- chairmen/02 : mobile language dropdown (clean [KO ▾], never clipped) ---------- */
+ 
 .ci-langm{display:none;position:relative;flex:0 0 auto}
 .ci-langm-btn{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:7px;cursor:pointer;
   border:1px solid rgba(230,199,117,.30);background:rgba(10,18,32,.62);color:var(--gold);font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.05em;line-height:1}
@@ -932,7 +923,7 @@ body.ci-lm-open .livewrap{visibility:hidden}
 .score-win .fbtn{font-size:11.5px;padding:7px 10px}
 @media (max-width:560px){ .ci-langm-btn{height:24px;padding:0 8px;font-size:10.5px} }
 
-/* ---------- chairmen/02 : legend grouping + mobile chart scroll ---------- */
+ 
 .lgi{display:inline-flex;align-items:center;gap:6px;min-width:0}
 @media (max-width:560px){
   .fin-legend .lgi{flex:1 1 100%}
@@ -941,9 +932,7 @@ body.ci-lm-open .livewrap{visibility:hidden}
 }
 .ds-corr{flex:1 1 100%;margin:10px 0 0;font-size:11.5px;color:#8C97A8;line-height:1.6}
 
-/* ---------- 표지 좌·우 38% 동판화 실루엣 (2026-12-27 ❤️BOSS 확정 1안 · 은은한 실루엣) ----------
-   배경 이미지(z-index:-2) → cover-shade(-1) → cover-ghost(0) → cover-in(1, 본문) 순.
-   테두리·그림자 0, pointer-events none, 투명도 38% — 얼굴은 절대 화면 밖으로 잘리지 않게 안쪽으로 당김. */
+ 
 .cover-ghost{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none}
 .cover-ghost img{position:absolute;display:block;height:auto;aspect-ratio:1/1;opacity:.38;
   pointer-events:none;-webkit-user-select:none;user-select:none;
@@ -959,17 +948,9 @@ body.ci-lm-open .livewrap{visibility:hidden}
 </style>
 
 <style id="ci-gold-1227">
-/* ==========================================================================
-   CBC INTELLIGENCE · chairmen/02 최종 황금 패키지 (2026-12-27 KST) — 회장 대 회장 제2호 이재용 vs 최태원
-   ① 표지 VS 오프닝(1회 1.2초) · 모바일(≤700) 왕글씨 정중앙 3단 대칭 /
-      PC(>700) 왕글씨 가로 1줄 대결 + 긴 이름용 .vs-long 폴백
-   ② [가- / 가 / 가+] 글자 크기 (15·17·19px · localStorage)
-   ③ ▶ 아하 시그니처 버튼 + 순수 HTML/CSS/JS 극장(6컷 · 기어 0.15/0.25/0.5/1 · 기본 0.25x)
-   ④ 아하 용어 주석(골드 점선 밑줄) + 다크 골드 팝오버 / 모바일 하단 슬림 시트
-   ⑤ 아하 모아 보기 카드 그리드
-   ========================================================================== */
+ 
 
-/* ---------- ① 표지 VS ---------- */
+ 
 .cover-h1.vs-h1{font-size:clamp(40px,7vw,88px);line-height:1.04}
 .vs-title{position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;column-gap:.28em;row-gap:0;white-space:nowrap}
 .vs-word{position:relative;display:inline-block;flex:0 0 auto;white-space:nowrap}
@@ -997,7 +978,7 @@ html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
   .vs-beam,.vs-spark{display:none}
 }
 
-/* 모바일(≤700px): 이름 길이와 무관하게 왕글씨 정중앙 3단 대칭 — 삼성전자 / ── VS ── / SK하이닉스 */
+ 
 @media (max-width:700px){
   .cover-h1.vs-h1{font-size:clamp(38px,11.5vw,56px);line-height:1.06;letter-spacing:-.01em}
   .cover-h1 .vs-title{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;text-align:center;column-gap:0;row-gap:0;white-space:normal;width:100%}
@@ -1008,7 +989,7 @@ html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
   .cover-h1 .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
 }
 
-/* 긴 이름용 폴백(.vs-long) — body 또는 .vs-title 에 클래스 하나로 정중앙 3단 대칭 */
+ 
 .vs-title.vs-long, body.vs-long .vs-title{flex-direction:column !important;flex-wrap:nowrap !important;align-items:center !important;justify-content:center !important;text-align:center !important;column-gap:0 !important;row-gap:0 !important;white-space:normal !important}
 .cover-h1 .vs-title.vs-long{font-size:clamp(28px,5vw,64px) !important;line-height:1.1 !important;letter-spacing:-.01em !important}
 .vs-title.vs-long .vs-word{display:block;text-align:center}
@@ -1017,7 +998,7 @@ html.vs-play .vs-spark{animation:vsSpark .5s ease-out .44s both}
 .vs-title.vs-long .vs-c::before{background:linear-gradient(90deg,rgba(230,199,117,0),rgba(230,199,117,.95))}
 .vs-title.vs-long .vs-c::after{background:linear-gradient(90deg,rgba(230,199,117,.95),rgba(230,199,117,0))}
 
-/* ---------- ② [가- / 가 / 가+] ---------- */
+ 
 .ci-fs{display:inline-flex;align-items:center;flex:0 0 auto;border:1px solid rgba(230,199,117,.30);border-radius:999px;overflow:hidden;background:rgba(10,18,32,.62)}
 .ci-fs button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--serif);font-size:11.5px;font-weight:700;line-height:1;padding:0 7px;min-height:26px;cursor:pointer;letter-spacing:0}
 .ci-fs button[aria-pressed="true"]{background:var(--gold);color:#0A0F18}
@@ -1046,12 +1027,12 @@ html[data-ci-fs] .narr p, html[data-ci-fs] .narr li{font-size:var(--ci-fs);line-
 html[data-ci-fs] .narr p.lead{font-size:var(--ci-fs-lead);line-height:1.8}
 html[data-ci-fs] .ch-dek, html[data-ci-fs] .cover-lead{font-size:var(--ci-fs);line-height:1.8}
 
-/* ---------- ③ 3D 입체 화이트 aha 키캡 (2026-12-26 22:36 ❤️BOSS 최종 합격 · 표지 가로형 ▶ aha) + 극장 ---------- */
-/* 2026-12-27 ❤️BOSS — 표지 [ Easy | ▶ aha ] 도 경계 캡슐과 같은 ──── [ Easy | ▶ aha ] ──── 정중앙(모바일·PC 공통) */
+ 
+ 
 .cover-cta{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:clamp(16px,2.6vh,26px)}
 .cover-cta-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
-/* ---------- ③ [ Easy | ▶ aha ] 3D 입체 화이트 슬림 가로 캡슐 (2026-12-26 23:44 ❤️BOSS 최종 합격 · 모바일·PC 100% 동일 1종) + 극장 ---------- */
-/* 148×34px 내외 · border-radius 999px · #343a48 1.5px 테두리 · 흰 그라디언트 · 하단 3D 베벨 · :active translateY(2px) */
+ 
+ 
 .aha-easy{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;
   height:34px;padding:0 20px 0 21px;border-radius:999px;cursor:pointer;
   border:1.5px solid #343a48;background:linear-gradient(180deg,#ffffff 0%,#eef1f6 100%);color:#12141a;
@@ -1088,7 +1069,7 @@ html[data-ci-fs] .ch-dek, html[data-ci-fs] .cover-lead{font-size:var(--ci-fs);li
 .lg-th-num.is-term b{font-size:clamp(27px,6.4vw,44px);line-height:1.14;letter-spacing:-.01em}
 .lg-th-cap{margin:0;font-size:14.5px;line-height:1.68;color:#C9D1DF;word-break:keep-all}
 .lg-th-hint{margin:2px 0 0;font-size:10.5px;letter-spacing:.04em;color:var(--dim)}
-/* 키보드 단축키 안내는 PC에서만 — 모바일(좁은 화면·터치)에서는 완전 숨김 */
+ 
 @media(max-width:720px),(hover:none) and (pointer:coarse){.lg-th-hint{display:none}}
 .lg-th-prog{flex:0 0 auto;height:4px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
 .lg-th-prog i{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold2),var(--gold));will-change:transform}
@@ -1112,7 +1093,7 @@ html[data-ci-fs] .ch-dek, html[data-ci-fs] .cover-lead{font-size:var(--ci-fs);li
   .lg-th-num b{font-size:clamp(28px,7vw,40px)}
 }
 
-/* ---------- ④ 아하 용어 주석 ---------- */
+ 
 .aha-t{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;
   cursor:pointer;text-decoration:underline dotted rgba(230,199,117,.72);text-decoration-thickness:1.5px;text-underline-offset:.26em;text-decoration-skip-ink:none;
   border-radius:3px;-webkit-tap-highlight-color:transparent}
@@ -1139,7 +1120,7 @@ html[data-ci-fs] .ch-dek, html[data-ci-fs] .cover-lead{font-size:var(--ci-fs);li
 .aha-pop-go:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 body.aha-lock{overflow:hidden}
 body.lg-lock{overflow:hidden}
-/* 모바일·터치: 하단 슬림 시트 */
+ 
 @media (max-width:720px),(hover:none) and (pointer:coarse){
   body.aha-lock{overflow:hidden}
   .aha-pop{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;max-width:none;
@@ -1150,13 +1131,13 @@ body.lg-lock{overflow:hidden}
   .aha-pop::before{content:"";display:block;width:36px;height:4px;border-radius:99px;background:rgba(230,199,117,.35);margin:0 auto 10px}
 }
 
-/* 각 장(챕터) 경계 정중앙 — ──── [ Easy | ▶ aha ] ──── (2026-12-26 23:44 ❤️BOSS 최종 종결: 세로 책갈피·PC 우측 레일 완전 제거 · 모바일·PC 동일) */
+ 
 .aha-bd{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:1180px;margin:0 auto;
   padding:clamp(6px,1.2vw,14px) clamp(22px,4vw,48px);box-sizing:border-box}
 .aha-bd-l{flex:1 1 0;min-width:0;height:1px;background:#2b3649}
 body.lang-other .aha-bd,body.aha-ko-off .aha-bd{display:none !important}
 
-/* ---------- ⑤ 아하 모아 보기 ---------- */
+ 
 .aha-all{background:linear-gradient(180deg,rgba(10,18,32,0),rgba(10,18,32,.55) 14%,rgba(10,18,32,.55) 86%,rgba(10,18,32,0))}
 .aha-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:clamp(18px,3vw,30px) 0 0;padding:0;list-style:none}
 @media (max-width:900px){.aha-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1167,7 +1148,7 @@ body.lang-other .aha-bd,body.aha-ko-off .aha-bd{display:none !important}
 .aha-card-a{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--gold);text-decoration:none;letter-spacing:.03em}
 .aha-card-a:hover{color:var(--gold2);text-decoration:underline}
 
-/* ---------- ⑥ [ Easy | ▶ aha ] 총정리 모아보기 (AHA INDEX) — 2026-12-27 ❤️BOSS 최종 봉인 ---------- */
+ 
 html:not([lang="ko"]) .aha-idx{display:none !important}
 .aha-idx .wrap{padding-left:clamp(10px,2.5vw,48px);padding-right:clamp(10px,2.5vw,48px)}
 .aha-idx-in{position:relative;max-width:880px;margin:0 auto;padding:clamp(22px,2.6vw,30px) clamp(10px,2.4vw,26px) clamp(22px,2.8vw,32px);border-radius:22px;border:1px solid #222D44;background:linear-gradient(180deg,#101724 0%,#0B1220 100%);box-shadow:0 30px 80px rgba(0,0,0,.42)}
@@ -1200,11 +1181,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 
 </style>
 <style id="ci-ux-1227">
-/* ============================================================================
-   CBC INTELLIGENCE · Aha 극장 하단 ✕ 닫기 · 뒤로 가기(pushState/popstate) · 2026-12-27 KST
-   ❤️BOSS 확정 ① 골드 링 다크: 원형 다크 #1E1C16 + 골드 링 2px solid #E8C25D + 선 아이콘 X #F5D376
-   모바일 360/390px: ◀ ⏸ ▶ 0.25x ✕ 5버튼 한 줄 · 겹침/넘침 0 (overflowX 0)
-   ============================================================================ */
+ 
 .lg-th-ctrl .lg-th-btn-x{min-width:48px;width:48px;height:48px;padding:0;border-radius:50%;background:#1E1C16;border:2px solid #E8C25D;color:#F5D376;box-shadow:0 2px 10px rgba(0,0,0,.42),inset 0 0 0 1px rgba(232,194,93,.16);-webkit-tap-highlight-color:transparent}
 .lg-th-ctrl .lg-th-btn-x svg{display:block;width:19px;height:19px;pointer-events:none}
 .lg-th-ctrl .lg-th-btn-x:hover,.lg-th-ctrl .lg-th-btn-x:active{background:#2B271C;border-color:#F5D376;color:#FFE49C}
@@ -1223,7 +1200,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-ctrl .lg-th-btn-x{width:46px;min-width:46px;height:46px}
 }
 
-/* chairmen/02 헤더 .brand C-과녁 터널 엠블럼 (다른 8편과 동일 규격) */
+ 
 .brand{display:inline-flex;align-items:center;gap:8px;min-width:0}
 .brand>.ci-bn{min-width:0}
 .brand .ci-em{width:24px;height:24px;flex:0 0 auto;display:block}
@@ -1233,17 +1210,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 }
 </style>
 <style id="ci-aha-v05-1227">
-/* ============================================================================
-   CBC INTELLIGENCE · Easy | ▶ aha 극장 v0.5(B+) 이식 — 2026-12-27 ❤️BOSS 확정
-   브러시드 티타늄 & 샴페인 골드 3D + 유튜브식 광점 스크럽 헤드
-   출처: mini-apps/easy-aha-studio-0/index.html v0.5(B+) 플레이어 엔진
-   · backdrop-filter 0 (모바일 버벅임 방지) · 외부 요청 0
-   · 하단 골드 링 ✕ 48px · 5버튼 한 줄 (◀ ⏸ ▶ 0.25x ✕) 유지
-   · AHA INDEX · 용어 팝오버 · 극장 전체를 같은 팔레트로 통일
-   적용: 기사 HTML 의 head 닫는 태그 직전에 style#ci-aha-v05-1227 블록으로 붙인다.
-   ============================================================================ */
+ 
 
-/* ── 1. 극장 오버레이 — 브러시드 티타늄 & 샴페인 골드 (backdrop-filter 0) ── */
+ 
 .lg-th{-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(700px 500px at 50% 42%, rgba(226,190,116,.10), transparent 64%),radial-gradient(900px 620px at 50% 104%, rgba(150,96,32,.09), transparent 70%),#0B0906}
 .lg-th-device{position:relative;width:100%;height:100dvh;display:flex;flex-direction:column;background:#0B0906;overflow:hidden;isolation:isolate}
@@ -1255,7 +1224,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .lg-th-grain{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* 상단 — 3D 화이트 [Easy | ▶ aha] 캡슐 + i / N 카운트(세리프·헤어라인) + 상단 ✕ */
+ 
 .lg-th-top{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;gap:8px;height:auto;
   padding:calc(env(safe-area-inset-top, 0px) + 10px) 16px 6px}
 .lg-th-brand{flex:0 0 auto;cursor:default;transform:scale(.86);transform-origin:left center;pointer-events:none}
@@ -1268,7 +1237,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .lg-th-x:hover{background:rgba(226,190,116,.14);color:#F6E0AC}
 .lg-th-x:focus-visible{outline:2px solid #F3DCA6;outline-offset:2px}
 
-/* 매트 종이 카드 — 1.5px 5스톱 금속 림(conic) + 안쪽 각인 헤어라인, 세로 중앙 균형(짧으면 중앙 · 길면 스크롤) */
+ 
 .lg-th-stage{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:0;
   margin:8px 12px 0;padding:21px 20px 15px;border-radius:26px;border:1.5px solid transparent;
   background:
@@ -1288,21 +1257,21 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .lg-th-tag{display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:700;color:#E2BE74;letter-spacing:.14em;line-height:1.5;
   border:1px solid rgba(226,190,116,.46);border-radius:3px;padding:4px 10px 3px;
   background:linear-gradient(180deg,rgba(226,190,116,.15) 0%,rgba(226,190,116,.03) 100%);box-shadow:inset 0 1px 0 rgba(255,240,210,.14)}
-/* 숫자·용어 — 샴페인 골드 세리프 */
+ 
 .lg-th-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0}
 .lg-th-num b,.lg-th-num.is-term b{font-family:var(--serif);font-weight:700;font-size:clamp(28px,9vw,38px);line-height:1.1;letter-spacing:-.01em;color:#E2BE74;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
 .lg-th-num span{font-size:13px;line-height:1.5;color:#B9AB93;letter-spacing:.02em;word-break:keep-all}
-/* 제목 — 세리프 디스플레이 */
+ 
 .lg-th-line{margin:10px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(20px,5.9vw,24px);line-height:1.46;color:#F5EFE2;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-/* 삽화 — 둥근 14px · 16:10 */
+ 
 .lg-th-fig{position:relative;margin:14px 0 0;width:100%;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#120E0A;border:1px solid rgba(255,240,210,.10);aspect-ratio:16/10;max-height:min(184px,30vh)}
 .lg-th-fig img{display:block;width:100%;height:100%;object-fit:cover}
-/* 본문 — 산세리프 17px / 1.80 */
+ 
 .lg-th-cap{margin:14px 0 0;font-size:17px;line-height:1.80;color:#E7DFCF;letter-spacing:-.002em;word-break:keep-all;overflow-wrap:anywhere}
 .lg-th-hint{margin:14px 0 0;font-size:10.5px;letter-spacing:.04em;color:#8D816B}
 .lg-th-foot{margin-top:18px;padding-top:11px;border-top:1px solid rgba(226,190,116,.20);font-size:11px;letter-spacing:.2em;color:#9C8E74;font-weight:600;line-height:1.4;display:flex;align-items:center;gap:7px;white-space:nowrap}
 
-/* 진행 바 — 헤어라인 챕터 틱 + 3→5px 발광 스크럽 헤드 + 100% 종단 캡 (누르면 그 자리로 이동) */
+ 
 .lg-th-prog{position:relative;z-index:2;flex:0 0 auto;margin:10px 18px 0;height:18px;display:flex;align-items:center;cursor:pointer;background:transparent;border-radius:0;overflow:visible}
 .lg-th-track{position:relative;width:100%;height:3px;border-radius:99px;background:rgba(226,190,116,.22);transition:height .18s ease}
 .lg-th-prog:hover .lg-th-track{height:5px}
@@ -1319,7 +1288,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .lg-th-prog[data-full="1"] .lg-th-head{opacity:0}
 .lg-th-prog[data-full="1"] .lg-th-fill{background:linear-gradient(90deg,#B98E42 0%,#E2BE74 55%,#FFF0C8 100%)}
 
-/* 컨트롤 바 — 다크 티타늄 트레이 + 샴페인 골드 각인 5버튼 한 줄 (◀ ⏸ ▶ 0.25x ✕) */
+ 
 .lg-th-ctrl{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:0;
   padding:9px 14px calc(env(safe-area-inset-bottom, 0px) + 8px)}
 .lg-th-tray{position:relative;display:flex;align-items:center;gap:2px;height:54px;padding:3px 5px;border-radius:18px;
@@ -1340,7 +1309,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(90,60,10,.55),0 4px 12px rgba(0,0,0,.55),0 0 0 3px rgba(226,190,116,.12)}
 .lg-th-tray .lg-th-btn.is-main:hover{filter:brightness(1.06);background:radial-gradient(130% 130% at 32% 14%,#FFF6DA 0%,#EBCB86 30%,#D9B36C 58%,#9E7B36 100%)}
 .lg-th-tray .lg-th-btn.is-speed{min-width:62px;font-size:13.5px;font-variant-numeric:tabular-nums;color:#F3DCA6;letter-spacing:.04em}
-/* 하단 골드 링 ✕ 48px — 기존 ci-ux-1227 규격 그대로(여기서는 자리만 보정) */
+ 
 .lg-th-tray .lg-th-btn-x{flex:0 0 auto}
 @media(max-width:420px){
   .lg-th-tray{gap:1px;padding:3px 4px}
@@ -1354,7 +1323,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-tray .lg-th-btn.is-speed{min-width:50px;font-size:12.5px}
 }
 
-/* ── 1440×900 검토용 — 브러시드 티타늄 스마트폰 오브젝트 (v0.5 B+ 시그니처) ── */
+ 
 @media(min-width:760px) and (min-height:640px){
   .lg-th-device{width:420px;height:min(880px, calc(100dvh - 12px));padding:15px;border-radius:62px;
     background:
@@ -1374,13 +1343,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-side-v1{left:-3px;top:170px;height:34px}
   .lg-th-side-v2{left:-3px;top:218px;height:62px}
   .lg-th-side-p{right:-3px;top:210px;height:92px}
-  /* 구형 760px 가로(좌우 2단) 규격 무효화 — v0.5 카드 단일 열 */
+   
   .lg-th-stage{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:18px 20px 13px}
   .lg-th-fig{flex:0 0 auto;aspect-ratio:16/10;max-height:160px}
   .lg-th-line{font-size:clamp(20px,5.9vw,24px)}
 }
 
-/* 낮은 가로 화면(1024×768·노트북 768p) — 같은 폰 오브젝트 안에서 카드만 촘촘히 */
+ 
 @media(min-width:760px) and (max-height:820px){
   .lg-th-top{padding:58px 16px 4px}
   .lg-th-stage{padding:14px 20px 12px}
@@ -1396,7 +1365,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-track,.lg-th-head,.lg-th-endcap,.lg-th-btn{transition:none !important;animation:none !important}
 }
 
-/* ── 2. Aha 용어 팝오버 — v0.5 B+ 팔레트 ── */
+ 
 .aha-pop{border:1px solid rgba(226,190,116,.55);
   background:linear-gradient(180deg,#1D1913 0%,#16130E 46%,#100E0A 100%);
   box-shadow:0 22px 60px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,240,210,.12),0 0 26px rgba(226,190,116,.10)}
@@ -1411,7 +1380,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .aha-pop-go:hover{filter:brightness(1.05);background:linear-gradient(180deg,#FFF3D6 0%,#E9C77E 46%,#C79A45 100%)}
 .aha-pop-go:focus-visible{outline:2px solid #F3DCA6;outline-offset:2px}
 
-/* ── 3. AHA INDEX — v0.5 B+ 매트 카드 + 금속 림 ── */
+ 
 .aha-idx-in{border:1.5px solid transparent;border-radius:26px;
   background:
     radial-gradient(110px 30px at 34px 6px, rgba(255,244,214,.20) 0%, rgba(255,244,214,0) 72%),
@@ -1433,15 +1402,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .aha-idx-all{border:1px solid rgba(226,190,116,.85);background:rgba(226,190,116,.10);color:#F3DCA6}
 .aha-idx-all:hover{background:rgba(226,190,116,.18);border-color:#E2BE74;color:#FFE9B8}
 
-/* ── v0.6 Studio 0 풀옵션 이식 — 2026-12-27 ❤️BOSS `큐!` 확정 ──
-   ① 상단 흰색+빨간 [Easy | ▶ aha] 캡슐 = CBC INTELLIGENCE 홈 직통 링크
-   ② 상단 골드 페이드 티커 — 창간 정예 10편 (3.5s 세로 페이드 · 샴페인 골드 쉬머 3.8s · 숨쉬는 점 · 18px 마이크로 시네마 칩)
-   ③ 🔁 무한 반복 토글 — 6버튼 한 줄 (◀ ⏸ ▶ 0.25x 🔁 ✕)
-   ④ 카드 하단 링크 — '본문에서 이 대목 보기 →' (마지막 컷 = '더 많은 아하 보기 →' 홈 배너)
-   ⑤ SNS 공유 바 (X · Facebook · Threads · 링크 복사 · 공유)
-   backdrop-filter 0 · 외부 요청 0 */
+ 
 
-/* ── ① 상단 캡슐 = 홈 버튼 (Studio 0 eh-cap-home) ── */
+ 
 .lg-th-top .lg-th-brand{pointer-events:auto}
 .lg-th-brand.lg-th-home{position:relative;cursor:pointer;text-decoration:none;margin-right:-20px;border-radius:999px;
   -webkit-tap-highlight-color:transparent;transition:border-color .15s,box-shadow .15s,filter .15s}
@@ -1450,7 +1413,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   box-shadow:0 2px 0 #a2aab8,0 3px 0 #343a48,0 0 0 3px rgba(232,194,93,.32),0 0 16px rgba(232,194,93,.42)}
 .lg-th-home:active{filter:brightness(.95)}
 
-/* ── ② 상단 골드 페이드 티커 ── */
+ 
 .lg-th-screen .lg-th-top{padding-left:12px;padding-right:12px;gap:6px}
 .lg-th-ticker{flex:1 1 auto;min-width:0;display:flex;align-items:center;overflow:hidden;height:22px;margin:0;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5px,#000 calc(100% - 6px),transparent 100%);
@@ -1460,7 +1423,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   -webkit-tap-highlight-color:transparent}
 .lg-th-tk.is-out{opacity:0;transform:translateY(-5px)}
 .lg-th-tk:focus-visible{outline:1px solid rgba(232,194,93,.7);outline-offset:2px;border-radius:4px}
-/* 18×18 원형 마이크로 시네마 칩 — 표지 35mm 서막 포스터(이미 로드된 같은 파일 = 추가 용량·요청 0) */
+ 
 .lg-th-tk-chip{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1px solid rgba(226,190,116,.78);
   background:url("assets/rivals_prologue_poster.jpg") 50% 45%/cover no-repeat,radial-gradient(circle at 35% 30%,#3A2F1C 0%,#15110B 70%);
   box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 8px rgba(226,190,116,.30),inset 0 0 0 1px rgba(255,243,207,.14)}
@@ -1476,18 +1439,18 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 @keyframes lgTkShimmer{0%{background-position:100% 0}44%{background-position:0% 0}100%{background-position:0% 0}}
 @keyframes lgTkBreath{0%,100%{opacity:.55;transform:scale(.86);box-shadow:0 0 4px rgba(226,190,116,.45)}
   50%{opacity:1;transform:scale(1.08);box-shadow:0 0 10px rgba(232,114,97,.72)}}
-/* 우측 1 / N 카운터 — 컴팩트(11px · 티커 폭 최대 확보) */
+ 
 .lg-th-top .lg-th-count{margin-left:0;font-size:11px;letter-spacing:.04em;gap:2px;padding-bottom:2px;border-bottom-color:rgba(226,190,116,.28)}
 .lg-th-top .lg-th-count b{font-size:12.5px;letter-spacing:0}
 
-/* ── ③ 🔁 무한 반복 토글 (Studio 0 is-loop) ── */
+ 
 .lg-th-tray .lg-th-btn.is-loop{width:44px;min-width:44px;padding:0;color:#9C8E74}
 .lg-th-tray .lg-th-btn.is-loop:hover{color:#F3DCA6}
 .lg-th-tray .lg-th-btn.is-loop[aria-pressed="true"]{color:#FFF0C8;background:rgba(226,190,116,.18);
   box-shadow:inset 0 0 0 1px rgba(226,190,116,.65),0 0 14px rgba(226,190,116,.35)}
 .lg-th-btn.is-loop .lg-th-ico{display:block;width:18px;height:18px;pointer-events:none}
 
-/* ── ④ 카드 하단 링크 (Studio 0 ehc-home) ── */
+ 
 .lg-th-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;padding:4px 10px;border-radius:12px;
   border:1px solid rgba(232,194,93,.55);min-width:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
   background:linear-gradient(180deg,rgba(226,190,116,.10) 0%,rgba(29,25,19,.72) 60%,rgba(16,14,10,.86) 100%);
@@ -1499,12 +1462,12 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .lg-th-link-l{font-size:13px;font-weight:800;line-height:1.3;color:#FFF3D4;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg-th-link-s{font-size:9.5px;font-weight:600;line-height:1.32;color:#C8B586;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lg-th-link-ar{flex:0 0 auto;font-size:15px;line-height:1;color:#E2BE74}
-/* 키보드 힌트는 하단 링크 배너가 대신한다 (세로 여유 확보) */
+ 
 .lg-th-hint{display:none}
-/* 본문 착지 표시 */
+ 
 .lg-th-jump{outline:2px solid #F3DCA6 !important;outline-offset:3px;border-radius:5px;box-shadow:0 0 0 6px rgba(232,194,93,.22) !important}
 
-/* ── ⑤ SNS 공유 바 (Studio 0 ehs) ── */
+ 
 .lg-th-share{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px calc(env(safe-area-inset-bottom,0px) + 2px);min-width:0}
 .lg-th-screen .lg-th-ctrl{padding:5px 14px 1px}
 .lg-th-share .ehs-b{-webkit-appearance:none;appearance:none;position:relative;flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:999px;border:1px solid rgba(226,190,116,.24);background:rgba(226,190,116,.02);
@@ -1520,7 +1483,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:calc(100% - 32px);text-align:center;white-space:nowrap}
 .lg-th-toast.is-on{opacity:1;transform:translate(-50%,0)}
 
-/* 세로 여유 — 하단 링크·공유 바·6버튼 트레이가 들어와도 20컷 × 6뷰포트 세로 넘침 0 */
+ 
 .lg-th-foot{margin-top:10px;padding-top:8px}
 .lg-th-tagrow{margin-bottom:10px}
 .lg-th-cap{margin-top:10px}
@@ -1537,7 +1500,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-stage{padding:14px 20px 10px}
 }
 
-/* 모바일 좁은 화면(≤380) — 카드 세로 여유 확보 */
+ 
 @media (max-width:380px){
   .lg-th-stage{padding-top:16px;padding-bottom:11px}
 }
@@ -1547,16 +1510,12 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .lg-th-tk-dot{animation:none}
   .lg-th-tk{transition:none}
 }
-/* ── chairmen/02 전용 컴팩트 보정 (2026-12-28) ──
-   chairmen/02 의 Aha 용어 정의는 최대 369자(rivals/01 최대 107자 · rivals/03 최대 265자)로 길어
-   v0.6 기본 세로 예산에서 다수 컷이 넘쳤다.
-   글자 크기·삽화 높이·여백만 페이지별로 조정해 6뷰포트 × 20컷(recap 6 + INDEX 14) 세로 넘침 0 을 복원한다.
-   (엔진·구조·버튼·티커·반복·공유·링크 동작은 공용 v0.6 과 100% 동일) */
+ 
 
-/* ② 상단 티커 18×18 마이크로 시네마 칩 — 이 편의 35mm 서막 포스터로 교체(이미 로드된 표지 포스터 재사용) */
+ 
 .lg-th-tk-chip{background:url("assets/chairmen_prologue_poster.jpg") 50% 45%/cover no-repeat,radial-gradient(circle at 35% 30%,#3A2F1C 0%,#15110B 70%)}
 
-/* 공통(모바일 우선) */
+ 
 .lg-th-cap{font-size:14.5px;line-height:1.5;margin-top:8px}
 .lg-th-line{font-size:clamp(17.5px,5vw,20px);line-height:1.34;margin-top:6px}
 .lg-th-num b,.lg-th-num.is-term b{font-size:clamp(25px,7.6vw,32px);line-height:1.06}
@@ -1605,15 +1564,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 }
 </style>
 <style id="ci-pro-1227">
-/* ============================================================================
-   CBC INTELLIGENCE · chairmen/02 35mm 다큐 서막 영상 — 2026-12-28 ❤️BOSS 확정
-   · 표지(.cover) 배경: 강남 오피스 창가에서 내려다본 밤의 서울 스카이라인 35mm 무음 루프
-     (1280×720 · 24fps · 5.000s · 1.23MB · faststart)
-   · 기존 img.cover-bg(hero_duel.jpg) 는 영상 뒤 폴백 레이어(z -4) 로 보존
-   · 표지 좌우 .cover-ghost(동판화 실루엣, z 0) 는 기존 그대로
-   · 가독성 최우선: 다크 그라데이션 스크림 + 모바일 암부 방사형 보정
-   · prefers-reduced-motion: reduce → 자동 재생 대신 poster 정지 표시
-   ============================================================================ */
+ 
 .cover-pro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:-3;
   pointer-events:none;filter:saturate(.98) contrast(1.02);background:#06090F}
 .cover-pro-poster{display:none;position:absolute;inset:0;z-index:-3;pointer-events:none;
@@ -1632,17 +1583,11 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   .cover-pro-video{display:none}
   .cover-pro-poster{display:block}
 }
-/* 표지 [ Easy | ▶ aha ] 캡슐 호흡 여백 — 위 22px+ · 아래 24px+ */
+ 
 .cover-cta{margin-top:clamp(22px,2.6vh,28px)}
 </style>
 <style id="ci-breath-1227">
-/* ============================================================================
-   CBC INTELLIGENCE · chairmen/02 35mm 시네마 '중간 휴식처(INTERLUDE)' & '막판(EPILOGUE)'
-   2026-12-28 — 본문 글줄 뒤 금지: 독립 섹션 (.ci-breath) · 외부 요청 0
-   · c02_mid_loop_silent.mp4 : 밤 반도체·배터리 연구소 유리벽 너머 청록·호박빛 (1280×720 · 24fps · 5.000s · muted · loop)
-   · c02_end_loop_silent.mp4 : 비 갠 새벽 한강 다리 너머 서울 도심 안개·고요한 물결 (1280×720 · 24fps · 5.000s · muted · loop)
-   · prefers-reduced-motion: reduce → 자동 재생 대신 poster 정지 표시
-   ============================================================================ */
+ 
 .ci-breath{position:relative;width:100%;margin:clamp(22px,5vh,56px) 0 0;
   min-height:clamp(320px,58svh,560px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#06090F}
 .ci-breath--end{margin:clamp(22px,5vh,56px) 0 clamp(14px,3vh,36px)}
@@ -1651,7 +1596,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 .ci-breath-poster{display:none;position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:#06090F url("assets/c02_mid_poster.jpg") 50% 50%/cover no-repeat}
 .ci-breath--end .ci-breath-poster{background-image:url("assets/c02_end_poster.jpg")}
-/* c02_mid(밤 연구소 유리벽·창등)은 1440 에서 중하단이 밝아 — 하단 가독 스크림을 c01 보다 한 단 올렸다 (WCAG AAA 7:1+ 실측) */
+ 
 .ci-breath-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(6,9,15,.16) 0%,rgba(6,9,15,.02) 30%,rgba(6,9,15,.34) 48%,rgba(6,9,15,.78) 64%,rgba(6,9,15,.94) 100%),
@@ -1670,6 +1615,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 }
 </style>
 <link rel="preload" as="image" href="assets/chairmen_prologue_poster.jpg">
+<link rel="stylesheet" href="../../ci-blackpen-ending.css">
 </head>
 <body>
 <a class="skiplink" href="#prologue" style="position:absolute;left:-9999px">skip</a>
@@ -1707,13 +1653,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </header>
 
-<!-- LIVING SNOW FALL badge (fixed top-right) -->
+
 <div class="livewrap" id="liveWrap">
   <button type="button" class="livebadge" id="liveBtn" aria-expanded="false" aria-controls="livePop" aria-haspopup="dialog">
     <i class="pulse" aria-hidden="true"></i><span class="lb-t">LIVING</span><span class="lb-s">&middot; SNOW FALL</span>
   </button>
   <div class="livepop" id="livePop" role="dialog" aria-label="LIVING SNOW FALL" hidden>
-    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING SNOW FALL <span class="lp-v">v2.2</span></div>
+    <div class="lp-k"><i class="pulse" aria-hidden="true"></i>LIVING SNOW FALL</div>
     <dl class="lp-dl">
       <div><dt><span class="l-ko">최종 업데이트</span><span class="l-en">Last updated</span></dt><dd>2026-12-27</dd></div>
       <div><dt><span class="l-ko">업데이트 주기</span><span class="l-en">Update cycle</span></dt><dd><span class="l-ko">새 1차 공시·분기 실적·판결문 발표 시 업데이트</span><span class="l-en">Updated when new primary filings, quarterly results or rulings are released</span></dd></div>
@@ -1741,9 +1687,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 </aside>
 
 <main id="top">
-<!-- ============ COVER ============ -->
+
 <section class="cover" id="cover" data-ch="0" data-year="1998">
-  <!-- v0.6 35mm 다큐 서막 — 밤의 서울 스카이라인·강남 오피스 창가 무음 루프 (1280×720 · 24fps · 5.000s · muted · loop) -->
+  
   <video class="cover-pro-video" id="coverProVideo" autoplay muted loop playsinline preload="metadata" poster="assets/chairmen_prologue_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/chairmen_prologue_loop_silent.mp4" type="video/mp4"></video>
   <div class="cover-pro-poster" aria-hidden="true"></div>
   <img class="cover-bg" src="assets/hero_duel.jpg" alt="밤의 데이터센터, 왼쪽은 푸른 HBM 메모리 스택의 빛, 오른쪽은 금빛 웨이퍼와 클린룸의 라인 — CBC INTELLIGENCE 자체 제작 일러스트레이션" width="1344" height="756" fetchpriority="high">
@@ -1801,8 +1747,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       </div>
     </div>
 
-    <!-- 2026-12-27 ❤️BOSS 표준 금형: 표지 중복 안내 줄(● LIVING · 최근 업데이트…) 삭제 — 상단 헤더 ● LIVING 배지로 일원화.
-         첫 단추는 모바일·PC 정중앙 오차 0px — ──── [ Easy | ▶ aha ] ──── (rivals/01 표준과 100% 동일) -->
+    
     <div class="cover-cta">
       <i class="cover-cta-l" aria-hidden="true"></i>
       <button type="button" class="aha-easy aha-easy--cover" data-lg-recap="gold06" aria-haspopup="dialog" aria-label="Aha — 6막 핵심 요약 재생"><span class="aha-easy-l" aria-hidden="true">Easy</span><span class="aha-easy-sep" aria-hidden="true"></span><span class="aha-easy-play" aria-hidden="true">▶</span><span class="aha-easy-w" aria-hidden="true">aha</span></button>
@@ -1812,7 +1757,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ PROLOGUE ============ -->
+
 <section class="ch prologue" id="prologue" data-ch="0" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -1870,7 +1815,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ ACT I ============ -->
+
 <section class="ch act" id="roots" data-ch="1" data-year="1938">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -1954,7 +1899,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     </figure>
   </div>
 
-  <!-- ===== INTERACTIVE 01 · TIMELAPSE SCOREBOARD 1995–2026 ===== -->
+  
   <div class="wrap wide">
     <section class="viz reveal" id="boardViz" aria-label="타임랩스 스코어보드 1995–2026">
       <div class="viz-head">
@@ -2001,7 +1946,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p class="viz-note l-en">Basis: consolidated revenue and operating profit from annual reports and releases (KRW tn). 2026 is the nine-month cumulative. Samsung revenue for 1995&ndash;2003 is the company-level figure then reported, not comparable with the consolidated basis used from 2004. SK hynix figures for 1995&ndash;2009 follow the Korean encyclopaedia of culture (annual reports); up to February 2012 they are those of the former Hynix Semiconductor. Market value is ordinary shares (30 Dec 2025 and 24 Dec 2026 closes) shown only for years confirmed. Operating margin is calculated from annual revenue and operating profit.</p>
     </section>
 
-    <!-- ===== INTERACTIVE 02 · THREE TIERS ARCHITECTURE ===== -->
+    
     <section class="viz reveal" id="stackViz" aria-label="두 오너 리더십의 세 층">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 02</div>
@@ -2021,7 +1966,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ INTERLUDE 1 ============ -->
+
 <section class="ch interlude" id="interlude1" data-ch="1" data-year="1998">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2045,7 +1990,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ ACT II ============ -->
+
 <section class="ch act" id="turning" data-ch="2" data-year="2012">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2100,7 +2045,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     </figure>
   </div>
 
-  <!-- ===== INTERACTIVE 03 · SEVEN TURNING POINTS ===== -->
+  
   <div class="wrap wide">
     <section class="viz reveal" id="eraViz" aria-label="일곱 개의 분기점 연대기">
       <div class="viz-head">
@@ -2124,7 +2069,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ INTERLUDE 2 ============ -->
+
 <section class="ch interlude" id="interlude2" data-ch="2" data-year="2012">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2152,7 +2097,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ ACT III ============ -->
+
 <section class="ch act" id="numbers" data-ch="3" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2240,7 +2185,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     </div>
   </div>
 
-  <!-- ===== INTERACTIVE 04 · 7-TAB FINANCIAL CHART ===== -->
+  
   <div class="wrap wide">
     <section class="viz reveal" id="finChart" aria-label="7탭 분기·연간 차트">
       <div class="viz-head">
@@ -2266,7 +2211,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p class="viz-note" id="finNote">출처: 각 사 분기 실적발표&middot;사업보고서(연결, K-IFRS).</p>
     </section>
 
-    <!-- ===== INTERACTIVE 05 · SEVEN BATTLEGROUNDS MATRIX ===== -->
+    
     <section class="viz reveal" id="matrixViz" aria-label="일곱 개 승부처 매트릭스">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 05</div>
@@ -2289,7 +2234,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p class="viz-note l-en">Sources: annual and quarterly reports, earnings releases, filings, the Supreme Court rulings (2025Do2805, 2026Meu10577) and FTC and KRX records, with dates stated.</p>
     </section>
 
-    <!-- ===== INTERACTIVE 06 · MARKET CAP RACE ===== -->
+    
     <section class="viz reveal" id="mcapViz" aria-label="시가총액 레이스">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 06</div>
@@ -2312,7 +2257,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ INTERLUDE 3 ============ -->
+
 <section class="ch interlude" id="interlude3" data-ch="3" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2343,7 +2288,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ================= INTERLUDE · 35mm 중간 휴식처 ================= -->
+
 <section class="ci-breath" id="interlude" aria-labelledby="ciBreathH">
   <video class="ci-breath-video" id="breathMidVideo" autoplay muted loop playsinline preload="metadata" poster="assets/c02_mid_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/c02_mid_loop_silent.mp4" type="video/mp4"></video>
   <div class="ci-breath-poster" aria-hidden="true"></div>
@@ -2351,11 +2296,11 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   <div class="ci-breath-in">
     <p class="ci-breath-k"><i aria-hidden="true"></i>INTERLUDE · 잠시, 숨을 고르며</p>
     <h2 class="ci-breath-h" id="ciBreathH">유리벽 너머 불 밝은 연구소의 밤.<br>한 호흡 쉬고, 다음 막으로.</h2>
-    <p class="ci-breath-s">35mm 무음 시네마 루프 · 5초 — <a href="#dossier">다음 장 · ACT IV →</a></p>
+    <p class="ci-breath-s">시네마 루프 · 5초 — <a href="#dossier">다음 장 · ACT IV →</a></p>
   </div>
 </section>
 
-<!-- ============ ACT IV · 인물 호적초본 ============ -->
+
 <section class="ch act" id="dossier" data-ch="4" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2377,7 +2322,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>No photographs of faces — no press photograph and no photorealistic AI composite. Instead each dossier card opens with an editorial engraving portrait drawn from a verified official source (CC, PD, KOGL), and each dossier carries an illustration of the decisive factory or product: the HBM4 module of February 2026 in Lee&rsquo;s, the Icheon memory fab of 2012 in Chey&rsquo;s. The legal records are written on the same scale: one has a final prison term and a final acquittal; the other a four-year sentence, a pardon, and a nine-year divorce case made final. Both chairmen have final rulings on the public record, and this document ranks neither.</p>
     </div>
 
-    <!-- ===== INTERACTIVE 07 · [인물 호적초본] DOSSIER ===== -->
+    
     <section class="viz reveal dsviz" id="dossierViz" aria-label="인물 호적초본 C02-A·C02-B">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 07 · 인물 호적초본</div>
@@ -2450,7 +2395,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p>Errors can be reported to the CBC INTELLIGENCE desk; where a primary source contradicts the text, the correction date is written in the document and the UPDATE LOG the same day. First issued 26 December 2026, revision 0; the next revision becomes 1 on the day the FY2026 results arrive in January–February 2027.</p>
     </div>
 
-    <!-- ===== INTERACTIVE 08 · INAUGURATION = 100 OWNER SCORECARD ===== -->
+    
     <section class="viz reveal" id="scoreViz" aria-label="취임일=100 오너 성적표">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 08 · 호적초본 연결</div>
@@ -2510,7 +2455,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ INTERLUDE 4 ============ -->
+
 <section class="ch interlude" id="interlude4" data-ch="4" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2534,7 +2479,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ ACT V ============ -->
+
 <section class="ch act" id="owners" data-ch="5" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2590,7 +2535,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     </figure>
   </div>
 
-  <!-- ===== INTERACTIVE 09 · OWNER COMPARE ===== -->
+  
   <div class="wrap wide">
     <section class="viz reveal" id="ownerViz" aria-label="두 오너·지배구조 공적 기록 비교">
       <div class="viz-head">
@@ -2609,7 +2554,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p class="viz-note l-en">Sources: Supreme Court rulings (2025Do2805, 17 Jul 2025; 2026Meu10577, 24 Dec 2026), Seoul High Court (24 Jul 2026), Seoul Central District Court (29 Oct 2026), Samsung Electronics and SK hynix annual reports, DART shareholder disclosure (30 Sep 2026), DART shareholding change (13 Nov 2026), the FTC group shareholding map (1 May 2026) and company releases. Both chairmen have final rulings; this section ranks neither.</p>
     </section>
 
-    <!-- ===== INTERACTIVE 10 · ALLIANCE MAP ===== -->
+    
     <section class="viz reveal" id="allianceViz" aria-label="AI 동맹 지도">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 10</div>
@@ -2630,7 +2575,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ INTERLUDE 5 ============ -->
+
 <section class="ch interlude" id="interlude5" data-ch="5" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2658,7 +2603,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ ACT VI ============ -->
+
 <section class="ch act" id="next" data-ch="6" data-year="2027">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2702,7 +2647,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     </div>
   </div>
 
-  <!-- ===== INTERACTIVE 11 · MILESTONE TRACKER ===== -->
+  
   <div class="wrap wide">
     <section class="viz reveal" id="msViz" aria-label="공시·마일스톤 트래커">
       <div class="viz-head">
@@ -2728,7 +2673,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       <p class="viz-note l-en">Status: Done = officially announced or confirmed; In progress = current stage per filings; Official plan = target date published by company or government; Reported only = confirmed by press or reports citing the company. Subject to change.</p>
     </section>
 
-    <!-- ===== INTERACTIVE 12 · 5-HANDLE SIMULATOR ===== -->
+    
     <section class="viz reveal" id="simViz" aria-label="AI 메모리 사이클·배당성향·환율·AI 설비투자·지배구조 리스크 5축 시나리오 시뮬레이터">
       <div class="viz-head">
         <div class="viz-kicker">INTERACTIVE 12</div>
@@ -2767,7 +2712,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ INTERLUDE 6 ============ -->
+
 <section class="ch interlude" id="interlude6" data-ch="6" data-year="2027">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2791,7 +2736,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ================= EPILOGUE · 35mm 막판 ================= -->
+
 <section class="ci-breath ci-breath--end" id="epilogue" aria-labelledby="ciEpiH">
   <video class="ci-breath-video" id="breathEndVideo" autoplay muted loop playsinline preload="metadata" poster="assets/c02_end_poster.jpg" aria-hidden="true" tabindex="-1"><source src="assets/c02_end_loop_silent.mp4" type="video/mp4"></video>
   <div class="ci-breath-poster" aria-hidden="true"></div>
@@ -2803,7 +2748,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ AHA INDEX · [ Easy | ▶ aha ] 총정리 모아보기 (2026-12-27 ❤️BOSS 최종 봉인) ============ -->
+
 <section class="ch aha-idx" id="ahaIndex" aria-labelledby="ahaIdxH">
   <div class="wrap">
     <div class="aha-idx-in">
@@ -2865,7 +2810,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ ACT VII · CHECKLIST ============ -->
+
 <section class="ch act" id="checklist" data-ch="7" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -2903,63 +2848,23 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   </div>
 </section>
 
-<!-- ============ UPDATE LOG ============ -->
-<section class="ch uplog" id="updatelog" data-ch="7" data-year="2026">
-  <div class="wrap">
-    <header class="ch-head reveal">
-      <div class="ch-kicker">UPDATE LOG · 업데이트 기록</div>
-      <h2 class="ch-h"><span class="l-ko">이 리포트가 바뀐 날들</span><span class="l-en">The days this report changed</span></h2>
-      <p class="ch-dek l-ko">날짜별 실제 이력만 적습니다. 정기 갱신 주기를 과장하지 않으며, 새 1차 공시&middot;분기 실적&middot;판결문이 나오는 날에만 버전이 올라갑니다.</p>
-      <p class="ch-dek l-en">Only the actual record, by date. No inflated update cadence: the version rises only on days when new primary filings, quarterly results or rulings are released.</p>
-    </header>
-    <ol class="ul-list reveal">
-      <li>
-        <span class="ul-d">2026-12-27</span>
-        <div class="ul-body">
-          <b><span class="l-ko">v2.2 &middot; 2-Track 인물 화풍 금형 — [인물 호적초본] 동판화 초상 2점 &middot; 본문 크림지 스토리 만평 3점</span><span class="l-en">v2.2 &middot; 2-Track portrait mould &mdash; two engraving portraits in the [Personal Dossier] &middot; three cream-paper story illustrations</span></b>
-          <p class="l-ko">[인물 호적초본] 대결판의 두 회장 카드 상단에 공식 검증 원본(이재용 KOREA.NET 전한 CC BY-SA 2.0 &middot; 최태원 대한민국 국회 공공누리 제1유형)을 기반으로 한 <b>에디토리얼 동판화(WSJ Hedcut 화풍)</b> 초상을 넣고, 본문 인터루드 「3조 3,747억 원의 베팅」&middot;「1,074조 원과 832.6조 원의 무게」&middot;「같은 엔비디아, 두 개의 지도」에 <b>잉크 펜&middot;색연필 스토리 만평</b>(단독 2점 + 두 회장 회담 테이블 상징 컷 1점)을 크림지 프레임으로 배치했습니다. 모든 일러스트 우하단에 C-과녁 터널 엠블럼 &middot; CBC INTELLIGENCE 워터마크를 각인했습니다. 본문&middot;그래픽&middot;출처&middot;AHA INDEX&middot;하단 닫기 단추는 그대로입니다.</p>
-          <p class="l-en">Added two <b>editorial engraving portraits</b> (WSJ Hedcut style) to the top of the two dossier cards in the [Personal Dossier], drawn from verified official sources (Lee: KOREA.NET, Jeon Han, CC BY-SA 2.0; Chey: National Assembly of the Republic of Korea, KOGL Type 1), and three <b>ink-and-coloured-pencil story illustrations</b> in cream-paper frames inside the interludes &ldquo;The KRW 3,374.7bn bet&rdquo;, &ldquo;The weight of KRW 1,074tn and KRW 832.6tn&rdquo; and &ldquo;The same NVIDIA, two maps&rdquo; (two single portraits and one symbolic meeting-table cut). Every illustration carries the C-target-tunnel emblem and CBC INTELLIGENCE watermark at bottom right. Body text, graphics, sources, the AHA INDEX and the bottom close button are unchanged.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ul-d">2026-12-27</span>
-        <div class="ul-body">
-          <b><span class="l-ko">v2.1 &middot; [ Easy | ▶ aha ] 표준 금형 탑재</span><span class="l-en">v2.1 &middot; [ Easy | ▶ aha ] standard mould applied</span></b>
-          <p class="l-ko">표지 정중앙 [ Easy | ▶ aha ] 캡슐과 모바일 3단 대칭 VS, 챕터 경계 캡슐 7개, Aha 시네마 극장(기어 0.15x~1x · 기본 0.25x), 본문 핵심 용어 14개 주석과 AHA INDEX를 표준 금형으로 적용했습니다. 본문·그래픽·출처·[인물 호적초본]은 그대로입니다.</p>
-          <p class="l-en">Applied the standard mould: a centred cover capsule and three-tier mobile VS cover, seven chapter-boundary capsules, the Aha cinema theatre (0.15x&ndash;1x gears, 0.25x default) and 14 annotated terms with an AHA INDEX. Body text, graphics, sources and the [Personal Dossier] are unchanged.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ul-d">2026-12-26</span>
-        <div class="ul-body">
-          <b><span class="l-ko">v2.0 &middot; Snow Fall+ 전면 재건축 &middot; [인물 호적초본] C02-A&middot;C02-B</span><span class="l-en">v2.0 &middot; full Snow Fall+ rebuild &middot; [Personal Dossier] C02-A and C02-B</span></b>
-          <p class="l-ko">본문 20,000자 이상&middot;자체 제작 일러스트레이션 12장&middot;인터랙티브 그래픽 13개&middot;1차 출처 131건으로 처음부터 다시 썼습니다. <b>[인물 호적초본] DOSSIER NO. C02-A(이재용)&middot;C02-B(최태원)</b>, <b>취임일=100 오너 성적표 곡선</b>(+4년 창 비교 포함), 상단 고정 <b>LIVING SNOW FALL</b> 배지와 <b>UPDATE LOG</b>, 모바일 <b>[KO ▾]</b> 언어 드롭다운을 새로 넣었습니다. 2026년 3분기 실적발표(삼성전자 10-29, SK하이닉스 10-28), 2025년 사업보고서, 대법원 무죄 확정(2025-07-17), 최태원 재산분할 9,440억 원 확정(2026-12-24), 7월 24~25일 AI 동맹(2,000억 vs 7,500억 달러), 11월 13일 이재용 회장 지분 변동 공시(1.99%)까지 반영했습니다.</p>
-          <p class="l-en">Rewritten from the ground up: 20,000+ Korean characters of body text, 12 original illustrations, 13 interactive graphics and 131 primary sources. New: <b>[Personal Dossier] DOSSIER NO. C02-A (Lee Jae-yong) and C02-B (Chey Tae-won)</b>, the <b>inauguration = 100 owner scorecard</b> (with a +4 year window), the fixed <b>LIVING SNOW FALL</b> badge, the <b>UPDATE LOG</b> and a mobile <b>[KO ▾]</b> language dropdown. It reflects the Q3 2026 releases (Samsung 29 Oct; SK hynix 28 Oct), FY2025 annual reports, the Supreme Court acquittal (17 Jul 2025), Chey&rsquo;s final KRW 944bn property division (24 Dec 2026), the 24–25 July AI alliances (USD 200bn vs USD 750bn) and Lee&rsquo;s 13 November 2026 shareholding disclosure (1.99%).</p>
-        </div>
-      </li>
-      <li>
-        <span class="ul-d">2026-12-26</span>
-        <div class="ul-body">
-          <b><span class="l-ko">v1.0 &middot; 초판 공개 (살아있는 오너 호적초본)</span><span class="l-en">v1.0 &middot; first edition (a living owner record)</span></b>
-          <p class="l-ko">2025 회계연도 확정 실적과 2026년 3분기 실적을 1차 출처 78건으로 정리해 처음 올렸습니다. v2.0은 이 초판을 백업(backup_v1_index.html)으로 보존하고 대체했습니다.</p>
-          <p class="l-en">First published with FY2025 results and Q3 2026 results on 78 primary sources. v2.0 keeps the first edition as a backup (backup_v1_index.html) and replaces it.</p>
-        </div>
-      </li>
-      <li class="next">
-        <span class="ul-d"><span class="l-ko">다음 예정</span><span class="l-en">Next</span></span>
-        <div class="ul-body">
-          <b><span class="l-ko">2026년 4분기 실적&middot;사업보고서 발표 후 (2027년 1~2월)</span><span class="l-en">After Q4 2026 results and annual reports (Jan–Feb 2027)</span></b>
-          <p class="l-ko">삼성전자&middot;SK하이닉스의 2026년 4분기 및 연간 확정치를 반영합니다. 함께 확인할 예정인 일정: SK㈜ 자기주식 약 1,542만 주 소각(2027-03-31), HBM4E 양산(2027년 목표), SK텔레콤 AI 팩토리 1단계 가동(2027년, 최대 2GW), 2026년 연간 HBM 점유율 추정치.</p>
-          <p class="l-en">Will reflect final Q4 and FY2026 figures for Samsung Electronics and SK hynix. Also on the watch list: SK Inc&rsquo;s cancellation of about 15.42 million treasury shares (31 Mar 2027), HBM4E mass production (targeted 2027), SK Telecom&rsquo;s AI factory phase 1 (2027, up to 2GW) and the full-year 2026 HBM share estimate.</p>
-        </div>
-      </li>
-    </ol>
-    <p class="ul-correction reveal l-ko"><b>공식 정정&middot;반론 접수</b> &mdash; 본문의 수치&middot;판결&middot;지분에 오류가 있거나 반론이 있으면 CBC INTELLIGENCE 편집실로 제보해 주세요. 1차 출처와 대조해 오류가 확인되면 같은 날 이 페이지와 UPDATE LOG에 정정 사항을 기록합니다.</p>
-    <p class="ul-correction reveal l-en" lang="en"><b>Corrections and responses</b> &mdash; if a figure, ruling or shareholding in this report is wrong, or you have a response, contact the CBC INTELLIGENCE desk. Errors confirmed against primary sources are corrected on this page and recorded in the UPDATE LOG the same day.</p>
-  </div>
-</section>
 
-<!-- ============ SOURCES & DISCLAIMER ============ -->
+<section class="ch uplog bp-end-sec" id="updatelog" aria-labelledby="bpEndH">
+    <div class="wrap">
+      <p class="bp-end-k">UPDATE LOG · 업데이트 기록</p>
+      <h2 class="bp-end-h" id="bpEndH">이 리포트는 계속 자랍니다</h2>
+      <div class="bp-end" data-bp-end data-bp-article="chairmen-02" data-bp-mail="cbcnews0000@gmail.com">
+        <div class="bp-end-stage">
+          <p class="bp-end-line" aria-hidden="true"><span class="bp-end-typed" data-bp-typed></span><span class="bp-end-caret" aria-hidden="true"></span></p>
+          <p class="bp-end-sr">다음 문장은 독자 여러분이 이어 씁니다.</p>
+          <button type="button" class="bp-end-btn" data-bp-open hidden><span class="bp-end-dot" aria-hidden="true"></span><span>BLACK <i>pen</i> 들기</span></button>
+        </div>
+        <p class="bp-end-next"><span class="bp-end-next-k">다음 갱신</span><span class="bp-end-next-v">2026년 4분기 실적·사업보고서 발표 후 (2027년 1~2월)</span></p>
+      </div>
+    </div>
+  </section>
+
+
 <section class="ch sources" id="sources" data-ch="8">
   <div class="wrap wide">
     <header class="ch-head reveal">
@@ -3115,19 +3020,19 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   <footer class="foot">
     <div class="wrap wide foot-in">
       <a class="foot-brand" href="https://cbcintelligence.com/" aria-label="CBC INTELLIGENCE">CBC INTELLIGENCE</a>
-      <p class="foot-tag l-ko">세상 모든 지식과 지혜의 서막 &mdash; 회장 대 회장 제2호 &middot; 이재용 vs 최태원 &middot; 기준일 2026.12.26</p>
+      <p class="foot-tag l-ko">The Pleasure of Reading. · 읽는 즐거움 &mdash; 회장 대 회장 제2호 &middot; 이재용 vs 최태원 &middot; 기준일 2026.12.26</p>
       <p class="foot-tag l-en">The Overture to All Knowledge and Wisdom &mdash; Chairman vs Chairman No. 02 &middot; Lee Jae-yong vs Chey Tae-won &middot; As of 26 Dec 2026</p>
       <div class="chan">
-        <a href="https://www.youtube.com/@CBCNEWSCOREA" target="_blank" rel="noopener">CBC NEWS COREA</a>
+        <a href="https://www.youtube.com/@CBCNEWSCOREA" target="_blank" rel="noopener">CBC NEWS KOREA</a>
         <a href="https://www.youtube.com/@CBCNEWS_World" target="_blank" rel="noopener">CBC NEWS WORLD</a>
-        <a href="https://www.youtube.com/@CBC_DeepWorld4K" target="_blank" rel="noopener">CBC DEEP WORLD 4K</a>
+        <a href="https://www.youtube.com/@CBCGlobalNews4K" target="_blank" rel="noopener">CBC GLOBAL NEWS 4K</a>
       </div>
-      <p class="foot-copy">© 2026 CBC INTELLIGENCE · cbcintelligence.com</p>
+      <p class="foot-copy">© 2027 CBC INTELLIGENCE · cbcintelligence.com</p>
     </div>
   </footer>
 </section>
 
-<!-- ============ TIMELINE APPENDIX ============ -->
+
 <section class="ch" id="timeline" data-ch="7" data-year="2026">
   <div class="wrap">
     <header class="ch-head reveal">
@@ -3191,7 +3096,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 
 <script>window.__CI__ = {"annual":{"1995":{"s":[16.19,4.28],"h":[3.9,1.51]},"1996":{"s":[15.88,1.45],"h":[3.17,0.54]},"1997":{"s":[18.47,2.86],"h":[3.49,0.64]},"1998":{"s":[20.08,3.1],"h":[4.42,0.02]},"1999":{"s":[26.12,4.48],"h":[6.01,0.65]},"2000":{"s":[34.28,7.44],"h":[8.9,1.5]},"2001":{"s":[32.38,2.3],"h":[3.98,-1.29]},"2002":{"s":[40.51,7.25],"h":[3.0,-0.78]},"2003":{"s":[43.58,7.19],"h":[2.97,-0.21]},"2004":{"s":[81.96,11.76],"h":[5.09,1.68]},"2005":{"s":[80.63,7.58],"h":[5.75,1.43]},"2006":{"s":[85.43,9.01],"h":[7.57,1.87]},"2007":{"s":[98.51,8.97],"h":[8.43,0.26]},"2008":{"s":[121.29,6.03],"h":[6.5,-2.2]},"2009":{"s":[136.32,11.04],"h":[7.52,-0.12]},"2010":{"s":[154.63,16.76],"h":[12.11,2.98]},"2011":{"s":[165.0,15.64],"h":[10.4,0.33]},"2012":{"s":[201.1,29.05],"h":[10.16,-0.23]},"2013":{"s":[228.69,36.79],"h":[14.17,3.38]},"2014":{"s":[206.21,25.03],"h":[17.13,5.11]},"2015":{"s":[200.65,26.41],"h":[18.8,5.34]},"2016":{"s":[201.87,29.24],"h":[17.2,3.28]},"2017":{"s":[239.58,53.65],"h":[30.11,13.72]},"2018":{"s":[243.77,58.89],"h":[40.45,20.84]},"2019":{"s":[230.4,27.77],"h":[26.99,2.72]},"2020":{"s":[236.81,35.99],"h":[31.9,5.01]},"2021":{"s":[279.6,51.63],"h":[43.0,12.41]},"2022":{"s":[302.23,43.38],"h":[44.62,6.81]},"2023":{"s":[258.94,6.57],"h":[32.77,-7.73]},"2024":{"s":[300.87,32.73],"h":[66.19,23.47]},"2025":{"s":[333.61,43.6],"h":[97.15,47.21]},"2026":{"s":[500.63,254.17],"h":[236.51,181.49],"partial":true}},"extra":{"1995":{"tvS":26.4,"tvH":38.7},"1996":{"tvS":9.1,"tvH":17.0},"1997":{"tvS":15.5,"tvH":18.3},"1998":{"tvS":15.4,"tvH":0.5},"1999":{"tvS":17.2,"tvH":10.8},"2000":{"tvS":21.7,"tvH":16.9},"2001":{"tvS":7.1,"tvH":-32.4},"2002":{"tvS":17.9,"tvH":-26.0},"2003":{"tvS":16.5,"tvH":-7.1},"2004":{"tvS":14.3,"tvH":33.0},"2005":{"tvS":9.4,"tvH":24.9},"2006":{"tvS":10.5,"tvH":24.7},"2007":{"tvS":9.1,"tvH":3.1},"2008":{"tvS":5.0,"tvH":-33.8},"2009":{"tvS":8.1,"tvH":-1.6},"2010":{"tvS":10.8,"tvH":24.6},"2011":{"tvS":9.5,"tvH":3.2},"2012":{"tvS":14.4,"tvH":-2.3},"2013":{"tvS":16.1,"tvH":23.9},"2014":{"tvS":12.1,"tvH":29.8},"2015":{"tvS":13.2,"tvH":28.4},"2016":{"tvS":14.5,"tvH":19.1},"2017":{"tvS":22.4,"tvH":45.6},"2018":{"tvS":24.2,"tvH":51.5},"2019":{"tvS":12.1,"tvH":10.1},"2020":{"tvS":15.2,"tvH":15.7},"2021":{"tvS":18.5,"tvH":28.9},"2022":{"tvS":14.4,"tvH":15.3},"2023":{"tvS":2.5,"tvH":-23.6},"2024":{"tvS":10.9,"tvH":35.5},"2025":{"tvS":13.1,"tvH":48.6,"mcapS":709.8,"mcapH":473.9},"2026":{"tvS":50.8,"tvH":76.7,"mcapS":1074.0,"mcapH":832.6}},"events":{"1995":{"w":"B"},"1997":{"w":"H"},"1998":{"w":"H"},"2001":{"w":"S"},"2003":{"w":"S"},"2007":{"w":"S"},"2009":{"w":"S"},"2010":{"w":"S"},"2012":{"w":"B"},"2013":{"w":"H"},"2014":{"w":"H"},"2015":{"w":"H"},"2016":{"w":"S"},"2017":{"w":"B"},"2018":{"w":"S"},"2019":{"w":"S"},"2020":{"w":"S"},"2021":{"w":"B"},"2022":{"w":"B"},"2024":{"w":"B"},"2025":{"w":"B"},"2026":{"w":"B"}},"evText":{"ko":{"1995":"삼성전자 영업이익률 26.5% — 이건희 체제의 정점 · 최태원, 선경 이사 취임","1997":"최태원, SK㈜ 대표이사 부사장 취임","1998":"최종현 선대회장 별세(8.26) → 최태원, SK㈜ 회장 취임(9.1) · 선경그룹 → SK그룹","2001":"이재용, 삼성전자 경영기획팀 상무보","2003":"이재용, 삼성전자 경영기획팀 상무","2007":"이재용, 삼성전자 전무 · 최고운영책임자(CCO)","2009":"이재용, 삼성전자 부사장","2010":"이재용, 삼성전자 사장(COO) · 이건희 회장 경영 복귀(3.24)","2012":"최태원, 하이닉스 인수(2.14, 3조 3,747억원) · 이재용, 삼성전자 부회장(12월)","2013":"최태원, 1심 징역 4년 선고·법정구속(1.31) · SK하이닉스, TSV 기반 HBM 세계 최초 개발(12월)","2014":"최태원, 징역 4년 확정(2.27) — 이건희 회장 급성 심근경색, 이재용 체제로","2015":"최태원, 광복 70주년 특별사면·복권(8.14) · 삼성물산-제일모직 합병(9.1)","2016":"이재용, 삼성전자 등기이사(10월) · 삼성전자, 하만 인수(11월) · SK하이닉스, HBM2 세계 최초 양산(1월)","2017":"이재용 구속(2.17)·1심 징역 5년(8월) · 최태원, 이혼 조정 신청(7월)","2018":"이재용, 항소심 집행유예 석방(2.5) · 최태원, 이혼 소송(2월)","2019":"이재용, 대법원 파기환송(8.29)","2020":"이건희 선대회장 별세(10.25)","2021":"이재용, 실형 확정·재구속(1.18) → 가석방(8.13) · 최태원, 대한상공회의소 회장(3월)","2022":"이재용, 특별사면(8.12)·삼성전자 회장 취임(10.27) · 최태원, 이혼 1심 재산분할 665억원(12월)","2024":"이재용, 부당합병 1심 무죄(2.5) · 최태원, 항소심 재산분할 1조 3,808억원(5.30)","2025":"이재용, 대법원 무죄 확정(7.17) · 최태원, 대법원 파기환송·이혼 확정(10.16)","2026":"이재용, HBM4 첫 출하(2.12)·3분기 영업이익 107.4조 · 최태원, 재산분할 9,440억원 확정(12.24)"},"en":{"1995":"Samsung Electronics operating margin 26.5% — peak of the Lee Kun-hee era; Chey Tae-won joins the Sunkyung board","1997":"Chey Tae-won becomes CEO of SK Corporation","1998":"Chey Jong-hyun dies (26 Aug); Chey Tae-won becomes chairman of SK Corporation (1 Sep); Sunkyung renamed SK Group","2001":"Lee Jae-yong becomes deputy managing director, Samsung Electronics planning team","2003":"Lee Jae-yong becomes managing director, planning team","2007":"Lee Jae-yong becomes executive director and chief customer officer","2009":"Lee Jae-yong becomes executive vice president","2010":"Lee Jae-yong becomes president and COO; Lee Kun-hee returns to management (24 Mar)","2012":"Chey Tae-won buys Hynix (14 Feb, KRW 3,374.7bn); Lee Jae-yong becomes vice chairman (Dec)","2013":"Chey sentenced to four years at first instance, taken into custody (31 Jan); SK hynix develops the world's first TSV-based HBM (Dec)","2014":"Chey's four-year sentence final (27 Feb) — Lee Kun-hee's heart attack hands Samsung to Lee Jae-yong","2015":"Chey pardoned (14 Aug); Samsung C&T–Cheil Industries merger (1 Sep)","2016":"Lee Jae-yong becomes a registered director of Samsung Electronics (Oct); Samsung buys Harman (Nov); SK hynix mass-produces HBM2 first in the world (Jan)","2017":"Lee Jae-yong arrested (17 Feb), sentenced to five years (Aug); Chey Tae-won files for divorce (Jul)","2018":"Lee Jae-yong released on a suspended sentence (5 Feb); Chey Tae-won's divorce suit begins (Feb)","2019":"Supreme Court remands Lee's case (29 Aug)","2020":"Lee Kun-hee dies (25 Oct)","2021":"Lee sentenced to 2.5 years and re-arrested (18 Jan), paroled (13 Aug); Chey becomes chair of the Korea Chamber of Commerce and Industry (Mar)","2022":"Lee specially pardoned (12 Aug), chairman of Samsung Electronics (27 Oct); Chey's first-instance property division KRW 66.5bn (Dec)","2024":"Lee acquitted at first instance on the merger case (5 Feb); Chey's appeal court sets KRW 1,380.8bn (30 May)","2025":"Supreme Court acquits Lee, final (17 Jul); Supreme Court remands Chey's property division and finalises the divorce (16 Oct)","2026":"Samsung ships HBM4 first (12 Feb) and posts Q3 operating profit KRW 107.4tn; Chey's property division final at KRW 944bn (24 Dec)"}},"q":[{"k":"25Q1","s":[79.14,6.69],"h":[17.64,7.44]},{"k":"25Q2","s":[74.57,4.68],"h":[22.23,9.21]},{"k":"25Q3","s":[86.06,12.17],"h":[24.45,11.38]},{"k":"25Q4","s":[93.8,20.1],"h":[32.83,19.17]},{"k":"26Q1","s":[133.87,57.23],"h":[52.58,37.61]},{"k":"26Q2","s":[171.5,89.5],"h":[79.32,60.54]},{"k":"26Q3","s":[195.25,107.44],"h":[104.62,83.33]}],"opm":[{"k":"25Q1","s":8.5,"h":42.2},{"k":"25Q2","s":6.3,"h":41.4},{"k":"25Q3","s":14.1,"h":46.5},{"k":"25Q4","s":21.4,"h":58.4},{"k":"26Q1","s":42.8,"h":71.5},{"k":"26Q2","s":52.2,"h":76.3},{"k":"26Q3","s":55.0,"h":79.7}],"rnd":[{"k":"2021","s":22.6,"h":4.04},{"k":"2022","s":24.92,"h":4.91},{"k":"2023","s":28.34,"h":4.19},{"k":"2024","s":35.02,"h":4.95},{"k":"2025","s":37.75,"h":6.73},{"k":"26 9M","s":52.65,"h":10.09}],"capex":[{"k":"2024","s":53.65,"h":17.96},{"k":"2025","s":52.65,"h":30.17}],"emp":[{"k":"2025","s":128881,"h":34549}],"mcap":[{"k":"2025.12.30","s":709.8,"h":473.9},{"k":"2026.12.24","s":1074.0,"h":832.6}],"stack":[{"g":"TIER 1 · DECISION","y":"2012 → 2026","t":{"ko":"1층 결단 &mdash; 2012 SK하이닉스, 2026 HBM4","en":"Layer 1 &middot; Decision — SK hynix in 2012, HBM4 in 2026"},"sd":{"ko":"2012년 2월 14일 SK텔레콤이 3조 3,747억 원으로 하이닉스 지분 21.05%를 인수 &mdash; 최태원 회장의 결단. 2022년 10월 27일 이재용 회장 취임 뒤 2024년 DS 수장 교체(전영현), 2026년 2월 12일 세계 최초 HBM4 양산 출하, 3분기 영업이익 107.4조 원.","en":"14 February 2012: SK Telecom pays KRW 3,374.7bn for 21.05% of Hynix — Chey Tae-won&rsquo;s decision. After Lee Jae-yong became chairman on 27 October 2022: a new DS head (Jun Young-hyun) in 2024, the world&rsquo;s first HBM4 mass shipment on 12 February 2026 and Q3 2026 operating profit of KRW 107.4tn."},"hd":{"ko":"2011년 11월 21.05% 인수 계약 → 2012년 2월 14일 3조 3,747억 원 납입·대표이사 회장 선임 → 3월 SK하이닉스 출범 → 2013년 12월 TSV 기반 HBM 세계 최초 개발 → 2016년 1월 HBM2 세계 최초 양산.","en":"November 2011: agreement for 21.05%; 14 February 2012: KRW 3,374.7bn paid and elected chairman; March: renamed SK hynix; December 2013: world&rsquo;s first TSV-based HBM; January 2016: world&rsquo;s first HBM2 mass production."},"scap":{"ko":"2026년 2월 12일 &mdash; 세계 최초 HBM4 양산 출하","en":"12 February 2026 — world&rsquo;s first HBM4 mass shipment"},"hcap":{"ko":"2012년 2월 14일 &mdash; 3조 3,747억 원, SK하이닉스 인수","en":"14 February 2012 — KRW 3,374.7bn for SK hynix"}},{"g":"TIER 2 · NETWORK","y":"2025 → 2026","t":{"ko":"2층 네트워크 &mdash; 같은 엔비디아, 다른 지도","en":"Layer 2 &middot; Network — the same NVIDIA, two different maps"},"sd":{"ko":"2025년 10월 서울 치맥 회동 → 2026년 7월 24일 엔비디아 본사·25일 오픈AI 본사 방문. 브로드컴과 5년 2,000억 달러 MOU, 테슬라 165억 달러, AMD HBM4, 퀄컴·IBM. 같은 엔비디아에 HBM4를 대는 두 회사.","en":"October 2025 meeting in Seoul → 24 July 2026 NVIDIA headquarters and 25 July OpenAI headquarters. A five-year USD 200bn MOU with Broadcom, USD 16.5bn with Tesla, HBM4 for AMD, plus Qualcomm and IBM. Two companies feeding the same NVIDIA."},"hd":{"ko":"2026년 7월 24일 샌프란시스코 K-AI 서밋 &mdash; 엔비디아와 5,000억 달러 이상 LOI, 마이크로소프트·앤트로픽·AWS와 2,500억 달러. SK텔레콤·SK하이닉스·SK이노베이션·SK E&amp;S의 &lsquo;AI 풀스택&rsquo;. SK텔레콤 2GW AI 팩토리(2027~).","en":"24 July 2026, K-AI Summit in San Francisco — a LOI of more than USD 500bn with NVIDIA, and USD 250bn with Microsoft, Anthropic and AWS. An &lsquo;AI full stack&rsquo; across SK Telecom, SK hynix, SK Innovation and SK E&amp;S. SK Telecom&rsquo;s 2GW AI factory from 2027."},"scap":{"ko":"브로드컴 2,000억 달러 MOU · 오픈AI HBM4·HBM5 협력 논의","en":"USD 200bn Broadcom MOU · OpenAI talks on HBM4 and HBM5"},"hcap":{"ko":"엔비디아 5,000억 + MS·앤트로픽·AWS 2,500억 달러","en":"NVIDIA USD 500bn + Microsoft, Anthropic, AWS USD 250bn"}},{"g":"TIER 3 · SUCCESSION","y":"2026","t":{"ko":"3층 승계 &mdash; 다음 세대의 지배구조","en":"Layer 3 &middot; Succession — the governance of the next generation"},"sd":{"ko":"삼성물산 22.01% · 삼성전자 1.99%, 특수관계인 포함 삼성물산 38.07%. 2026년 4월 상속세 약 12조 원 완납. 삼성물산→삼성생명→삼성전자, 순환출자 없음. 이재용은 삼성전자 등기이사가 아니다.","en":"Samsung C&amp;T 22.01% and Samsung Electronics 1.99%; 38.07% of Samsung C&amp;T with related parties. About KRW 12tn of inheritance tax paid in full in April 2026. Samsung C&amp;T → Samsung Life → Samsung Electronics, no circular holdings. Lee is not a registered director of Samsung Electronics."},"hd":{"ko":"SK㈜ 15.49%(특수관계인 포함 22.93%). SK㈜→SK스퀘어 32.22%→SK하이닉스 20.00%. 2026년 11월 165만 3,924주 매각으로 17.76%→15.49%. 2027년 3월 31일 자사주 소각 뒤 약 19.6% 전망.","en":"SK Inc 15.49% (22.93% with related parties). SK Inc → SK Square 32.22% → SK hynix 20.00%. The sale of 1,653,924 shares in November 2026 cut the stake from 17.76% to 15.49%; about 19.6% is expected after the 31 March 2027 treasury-share cancellation."},"scap":{"ko":"삼성물산 22.01% · 삼성전자 1.99% · 순환출자 없음","en":"Samsung C&amp;T 22.01% · Samsung Electronics 1.99% · no loop"},"hcap":{"ko":"SK㈜ 15.49% → SK스퀘어 32.22% → SK하이닉스 20.00%","en":"SK Inc 15.49% → SK Square 32.22% → SK hynix 20.00%"}}],"eras":[{"y":"1998 – 2011","t":{"ko":"두 오너의 출발 — SK는 최태원, 삼성은 이재용","en":"Two starts — Chey at SK, Lee at Samsung"},"b":{"ko":"1998년 9월 1일 최태원이 서른여덟 살에 SK㈜ 회장에 올랐다. 이재용은 그해 삼성전자 입사 7년차였다. 이재용은 2001년 상무보, 2003년 상무, 2007년 전무, 2009년 부사장, 2010년 사장(COO)으로 올랐고, 최태원은 2011년 11월 하이닉스 인수 계약을 맺었다.","en":"On 1 September 1998 Chey Tae-won became chairman of SK Corporation at 38. Lee Jae-yong was in his seventh year at Samsung Electronics. Lee rose through deputy managing director (2001), managing director (2003), executive director (2007), executive vice president (2009) and president/COO (2010); Chey signed the Hynix acquisition in November 2011."},"s":{"ko":"1991 입사 → 2001 상무보 → 2010.10 사장(COO).","en":"Joined 1991 → 2001 deputy managing director → Oct 2010 president (COO)."},"h":{"ko":"1998.9.1 회장 취임 → 2011.11 하이닉스 지분 인수 계약.","en":"1 Sep 1998 chairman → Nov 2011 Hynix stake agreement."}},{"y":"2012 – 2013","t":{"ko":"2012년 — SK는 하이닉스를 샀고, 이재용은 부회장이 됐다","en":"2012 — SK buys Hynix, Lee becomes vice chairman"},"b":{"ko":"2012년 2월 14일 SK텔레콤이 3조 3,747억 원을 들여 하이닉스 지분 21.05%를 인수했다. 최태원은 같은 날 하이닉스 대표이사 회장에 선임됐다. 같은 해 12월 이재용은 삼성전자 부회장에 올랐다. 이듬해 2013년 1월 31일 최태원은 횡령 혐의로 징역 4년을 선고받고 법정구속됐다.","en":"On 14 February 2012 SK Telecom paid KRW 3,374.7bn for 21.05% of Hynix; Chey was elected chairman of Hynix the same day. In December Lee became vice chairman of Samsung Electronics. On 31 January 2013 Chey was sentenced to four years for embezzlement and taken into custody."},"s":{"ko":"2012.12 이재용, 삼성전자 부회장.","en":"Dec 2012: Lee becomes vice chairman."},"h":{"ko":"2012.2.14 SK하이닉스 인수 완료 → 2013.1.31 1심 징역 4년.","en":"14 Feb 2012 completion → 31 Jan 2013 four years at first instance."}},{"y":"2014 – 2016","t":{"ko":"2014~2016년 — 법정에 선 오너, 실적은 사상 최대","en":"2014–2016 — the owner in court, record earnings"},"b":{"ko":"2014년 2월 27일 최태원의 징역 4년이 확정됐고 2015년 8월 14일 특별사면으로 돌아왔다. 이재용은 2015년 5월 삼성문화재단·삼성생명공익재단 이사장에 올랐고 2016년 10월 삼성전자 등기이사에 선임됐다. 삼성전자는 2016년 11월 하만을 인수했고, SK하이닉스는 같은 해 1월 HBM2를 세계 최초로 양산했다.","en":"On 27 February 2014 Chey&rsquo;s four-year sentence was final; he returned by special pardon on 14 August 2015. Lee became chairman of the Samsung Culture Foundation and Samsung Life Foundation in May 2015 and a registered director of Samsung Electronics in October 2016. Samsung bought Harman in November 2016; SK hynix had mass-produced HBM2 first in the world that January."},"s":{"ko":"2015.5 삼성문화재단 이사장 → 2016.10 삼성전자 등기이사 → 2016.11 하만 인수.","en":"May 2015 foundation chair → Oct 2016 registered director → Nov 2016 Harman."},"h":{"ko":"2014.2.27 징역 4년 확정 → 2015.8.14 특별사면·복권.","en":"27 Feb 2014 sentence final → 14 Aug 2015 pardon."}},{"y":"2017 – 2020","t":{"ko":"2017년 — 국정농단, 이재용 구속","en":"2017 — Lee Jae-yong arrested"},"b":{"ko":"2017년 2월 17일 이재용은 국정농단 사건으로 구속됐다. 2017년 8월 1심에서 징역 5년, 2018년 2월 항소심에서 징역 2년 6개월·집행유예 4년으로 석방됐다. 2019년 8월 29일 대법원은 원심을 파기하고 사건을 서울고법으로 돌려보냈다. 최태원은 2017년 7월 이혼 조정을 신청했다.","en":"On 17 February 2017 Lee Jae-yong was arrested over the state-affairs influence-peddling case. He received five years at first instance in August 2017 and was released in February 2018 with two and a half years suspended for four. On 29 August 2019 the Supreme Court quashed the verdict and sent the case back to the Seoul High Court. Chey filed for divorce mediation in July 2017."},"s":{"ko":"2017.2.17 구속 → 2018.2.5 집행유예 석방 → 2019.8.29 파기환송.","en":"17 Feb 2017 arrested → 5 Feb 2018 released → 29 Aug 2019 remanded."},"h":{"ko":"2017.7 이혼 조정 신청 → 2018.2 이혼 소송.","en":"Jul 2017 mediation → Feb 2018 divorce suit."}},{"y":"2021 – 2022","t":{"ko":"2021~2022년 — 실형과 사면, 그리고 회장 취임","en":"2021–2022 — prison, pardon and the chair"},"b":{"ko":"2021년 1월 18일 파기환송심에서 징역 2년 6개월이 확정돼 이재용은 다시 구속됐고 8월 13일 가석방됐다. 2022년 8월 12일 특별사면·복권, 10월 27일 삼성전자 회장에 올랐다. 최태원은 2021년 3월 대한상공회의소 회장에 취임했고 2022년 12월 이혼 소송 1심에서 재산분할 665억 원이 나왔다.","en":"On 18 January 2021 the remand court fixed two and a half years; Lee was re-arrested and paroled on 13 August. He was specially pardoned on 12 August 2022 and became chairman of Samsung Electronics on 27 October. Chey became chairman of the Korea Chamber of Commerce and Industry in March 2021; in December 2022 the first-instance court ordered KRW 66.5bn of property division."},"s":{"ko":"2021.1.18 실형 확정 → 2021.8.13 가석방 → 2022.8.12 사면 → 2022.10.27 회장.","en":"18 Jan 2021 sentence final → 13 Aug 2021 parole → 12 Aug 2022 pardon → 27 Oct 2022 chairman."},"h":{"ko":"2021.3 대한상공회의소 회장 → 2022.12 이혼 1심 재산분할 665억 원.","en":"Mar 2021 KCCI chair → Dec 2022 first-instance division KRW 66.5bn."}},{"y":"2024 – 2025","t":{"ko":"2024~2025년 — 무죄 확정과 이혼 확정","en":"2024–2025 — acquittal and divorce, both final"},"b":{"ko":"2024년 2월 5일 부당합병·회계부정 1심 무죄, 2025년 2월 3일 2심 무죄, 2025년 7월 17일 대법원 무죄 확정. 최태원은 2024년 5월 30일 항소심에서 재산분할 1조 3,808억 원을 선고받았으나 2025년 10월 16일 대법원이 파기환송했다. 같은 날 이혼은 확정됐다.","en":"Acquitted at first instance on 5 February 2024, on appeal on 3 February 2025, and finally by the Supreme Court on 17 July 2025. On 30 May 2024 the appeal court had ordered Chey to pay KRW 1,380.8bn, but on 16 October 2025 the Supreme Court remanded the division (the divorce itself became final that day)."},"s":{"ko":"2024.2.5 1심 무죄 → 2025.2.3 2심 무죄 → 2025.7.17 대법원 무죄 확정.","en":"5 Feb 2024 acquitted → 3 Feb 2025 appeal acquitted → 17 Jul 2025 final acquittal."},"h":{"ko":"2024.5.30 2심 1조 3,808억 원 → 2025.10.16 대법원 파기환송·이혼 확정.","en":"30 May 2024 appeal KRW 1,380.8bn → 16 Oct 2025 remanded, divorce final."}},{"y":"2026","t":{"ko":"2026년 — HBM4, 그리고 2,000억 vs 7,500억 달러","en":"2026 — HBM4, and USD 200bn against USD 750bn"},"b":{"ko":"2026년 2월 12일 삼성전자가 세계 최초로 HBM4 양산 출하를 시작했다. 6월 엔비디아 차세대 가속기 &lsquo;베라 루빈&rsquo;에 양사 HBM4가 탑재됐다. 7월 24일 SK는 엔비디아와 5,000억 달러 이상, 마이크로소프트·앤트로픽·AWS와 합계 7,500억 달러의 AI 인프라 협력에 합의했다. 25일 삼성전자는 브로드컴과 5년 2,000억 달러 MOU를 맺었다. 12월 24일 최태원의 재산분할 9,440억 원이 확정됐다.","en":"On 12 February 2026 Samsung Electronics began the world&rsquo;s first mass shipment of HBM4. In June both companies&rsquo; HBM4 was selected for NVIDIA&rsquo;s next accelerator, Vera Rubin. On 24 July SK agreed with NVIDIA on more than USD 500bn and with Microsoft, Anthropic and AWS on USD 250bn — USD 750bn in total. On 25 July Samsung signed a five-year USD 200bn MOU with Broadcom. On 24 December Chey&rsquo;s property division of KRW 944bn became final."},"s":{"ko":"2026.2.12 HBM4 첫 출하 → 7.24 브로드컴 2,000억 달러 MOU → 3분기 영업이익 107.4조.","en":"12 Feb 2026 first HBM4 shipment → 24 Jul USD 200bn Broadcom MOU → Q3 operating profit KRW 107.4tn."},"h":{"ko":"2026.7.24 엔비디아 5,000억 달러 LOI → MS·앤트로픽·AWS 2,500억 달러 → 12.24 재산분할 9,440억 확정.","en":"24 Jul 2026 NVIDIA USD 500bn LOI → Microsoft, Anthropic, AWS USD 250bn → 24 Dec KRW 944bn division final."}}],"matrix":[{"gen":{"ko":"1세대 — 창업의 뿌리","en":"Gen 1 — the founding roots"},"s":{"ko":"이병철 — 1938 삼성상회, 1969 삼성전자, 1983 &lsquo;도쿄 선언&rsquo;으로 반도체 진출, 1992 D램 1위.","en":"Lee Byung-chull — Samsung Sanghoe in 1938, Samsung Electronics in 1969, the Tokyo declaration of 1983, world No.1 in DRAM by 1992."},"h":{"ko":"최종건·최종현 — 1953 선경직물, 1973 최종현 회장, 1980 유공(정유), 1994 한국이동통신.","en":"Chey Jong-gun and Chey Jong-hyun — Sunkyung Textiles in 1953, Chey Jong-hyun chairman in 1973, Yukong (oil) in 1980, Korea Mobile Telecom in 1994."},"who":{"ko":"1세대는 &lsquo;각자의 판&rsquo; — 삼성은 반도체, SK는 에너지·통신","en":"Gen 1 kept its own ground — Samsung in chips, SK in energy and telecom"}},{"gen":{"ko":"2세대 — 승계의 방식","en":"Gen 2 — two ways of succeeding"},"s":{"ko":"이건희 — 1987 취임, 1993 신경영, 2008 퇴진, 2010 복귀, 2014년 이후 경영 공백, 2020년 10월 별세.","en":"Lee Kun-hee — chairman 1987, new management 1993, stepped back 2008, returned 2010, incapacitated from 2014, died October 2020."},"h":{"ko":"최태원 — 1998년 38세 회장, 2012년 하이닉스 인수, 2013~2014년 실형, 2015년 사면.","en":"Chey Tae-won — chairman at 38 in 1998, Hynix bought in 2012, prison 2013–2014, pardoned 2015."},"who":{"ko":"삼성은 &lsquo;아버지의 계단&rsquo;, SK는 &lsquo;아버지의 이름 위에 새 M&amp;A&rsquo;","en":"Samsung climbed its father&rsquo;s stairs; SK bought a new business on his father&rsquo;s name"}},{"gen":{"ko":"2012년 — SK하이닉스 인수 vs 삼성전자 부회장","en":"2012 — Hynix bought vs vice chairman"},"s":{"ko":"이재용 — 2010년 사장(COO), 2012년 12월 삼성전자 부회장. 승계의 마지막 계단을 오르다.","en":"Lee Jae-yong — president (COO) in 2010, vice chairman in December 2012: the last step of succession."},"h":{"ko":"최태원 — 2012년 2월 14일 하이닉스 지분 21.05% 인수 완료(3조 3,747억 원). 그룹의 미래를 반도체로 바꿨다.","en":"Chey Tae-won — 14 February 2012, 21.05% of Hynix for KRW 3,374.7bn; he turned the group&rsquo;s future to semiconductors."},"who":{"ko":"한 해에 두 오너의 다음 30년이 갈렸다 — SK의 무기는 반도체가 됐다","en":"One year split the next thirty — SK&rsquo;s weapon became memory"}},{"gen":{"ko":"2013~2021년 — 법정에 선 두 오너","en":"2013–2021 — two owners in court"},"s":{"ko":"2017년 2월 구속 → 2018년 2월 집행유예 석방 → 2021년 1월 실형 확정·재구속 → 2021년 8월 가석방.","en":"Arrested Feb 2017 → released on a suspended sentence Feb 2018 → 2.5 years final and re-arrested Jan 2021 → paroled Aug 2021."},"h":{"ko":"2013년 1월 1심 징역 4년 → 2014년 2월 확정 → 2015년 8월 광복 70주년 특별사면·복권.","en":"Four years at first instance Jan 2013 → final Feb 2014 → special pardon on the 70th Liberation Day, Aug 2015."},"who":{"ko":"두 오너 모두 특별사면으로 경영에 복귀했다","en":"Both owners returned to management by special pardon"}},{"gen":{"ko":"2022~2025년 — 재기","en":"2022–2025 — comeback"},"s":{"ko":"2022년 8월 사면 → 10월 27일 회장 취임. 2024년 2월·2025년 2월 무죄 → 2025년 7월 17일 대법원 무죄 확정.","en":"Pardoned Aug 2022 → chairman 27 Oct 2022. Acquitted Feb 2024 and Feb 2025 → Supreme Court acquittal final 17 Jul 2025."},"h":{"ko":"2021년 3월 대한상공회의소 회장. 2024년 5월 항소심 1조 3,808억 원 → 2025년 10월 대법원 파기환송·이혼 확정.","en":"KCCI chairman Mar 2021. Appeal court KRW 1,380.8bn May 2024 → Supreme Court remands Oct 2025, divorce final."},"who":{"ko":"두 오너가 다시 경영 일선으로 — 이재용은 회장, 최태원은 대한상의 회장","en":"Both back at the front — Lee as chairman, Chey as chamber president"}},{"gen":{"ko":"2026년 — 같은 해에 끝난 숙제","en":"2026 — both finished their homework"},"s":{"ko":"2026년 1~11월 삼성물산 22.01%·삼성전자 1.99%. 4월 상속세 약 12조 원 완납. 3분기 영업이익 107.4조 원.","en":"Jan–Nov 2026: Samsung C&amp;T 22.01%, Samsung Electronics 1.99%. About KRW 12tn inheritance tax paid in April. Q3 operating profit KRW 107.4tn."},"h":{"ko":"2026년 7월 24일 재산분할 9,440억 원 → 11월 SK㈜ 165만 3,924주 매각(15.49%) → 12월 24일 대법원 확정.","en":"24 Jul 2026 division of KRW 944bn → Nov sale of 1,653,924 SK Inc shares (15.49%) → Supreme Court final 24 Dec."},"who":{"ko":"삼성은 승계를, SK는 이혼을 2026년에 끝냈다","en":"Samsung finished succession and SK finished its divorce in 2026"}},{"gen":{"ko":"2026년 — AI 동맹의 판","en":"2026 — the board of AI alliances"},"s":{"ko":"브로드컴 2,000억 달러 MOU(7.25). 엔비디아 HBM4·그록3 LPU 파운드리, 테슬라 165억 달러(2025.7), AMD HBM4, 퀄컴·IBM·오픈AI.","en":"USD 200bn Broadcom MOU (25 Jul). NVIDIA HBM4 and Groq3 LPU foundry, Tesla USD 16.5bn (Jul 2025), AMD HBM4, Qualcomm, IBM and OpenAI."},"h":{"ko":"엔비디아 5,000억 달러 LOI(7.24) + MS·앤트로픽·AWS 2,500억 달러. SK텔레콤 2GW AI 팩토리(2027~).","en":"NVIDIA USD 500bn LOI (24 Jul) + Microsoft, Anthropic, AWS USD 250bn. SK Telecom 2GW AI factory from 2027."},"who":{"ko":"삼성은 &lsquo;원스톱(IDM)&rsquo;, SK는 &lsquo;AI 풀스택&rsquo; — 같은 엔비디아를 사이에 둔 동맹","en":"Samsung as a one-stop IDM, SK as an AI full stack — allies around the same NVIDIA"}}],"check":[{"ko":"&lsquo;삼성전자 연결&rsquo;과 &lsquo;SK하이닉스 연결&rsquo;을 같은 잣대로 놓고 있는가 &mdash; 두 회사 모두 단독 연결 기준이다. 2026년 3분기 영업이익 107.4조와 83.3조는 같은 기간, 같은 기준(K-IFRS 연결)의 숫자다.","en":"Am I putting Samsung Electronics and SK hynix on one measure? Both figures are consolidated, stand-alone, K-IFRS — Q3 2026 operating profit of KRW 107.44tn and KRW 83.33tn for the same quarter on the same basis."},{"ko":"2026년 수치는 9개월 누계인가 &mdash; 삼성전자 매출 500.63조·영업이익 254.17조, SK하이닉스 매출 236.51조·영업이익 181.49조는 모두 1~3분기 누계다. 연간 실적과 한 줄에 놓으면 2026년이 과대평가된다.","en":"Is the 2026 figure nine months? Samsung&rsquo;s KRW 500.63tn and KRW 254.17tn and SK hynix&rsquo;s KRW 236.51tn and KRW 181.49tn are January–September totals. Beside full years they overstate 2026."},{"ko":"삼성전자 이익의 원천을 나눠 보고 있는가 &mdash; 2026년 3분기 DS 부문 매출 147.1조·영업이익 106.5조, DX 부문 매출 52.1조·영업손실 0.8조. 전사 영업이익 107.44조의 약 99%가 반도체에서 나왔다.","en":"Am I separating the sources of Samsung&rsquo;s profit? In Q3 2026 DS posted KRW 147.1tn revenue and KRW 106.5tn operating profit while DX posted KRW 52.1tn and a KRW 0.8tn loss — about 99% of the company&rsquo;s KRW 107.44tn came from chips."},{"ko":"SK하이닉스의 2023년 적자를 잊지 않았는가 &mdash; SK하이닉스의 영업이익은 2022년 6.81조에서 2023년 -7.73조로 떨어졌다가 2024년 23.47조, 2025년 47.21조, 2026년 9개월 누계 181.49조가 됐다. 사이클의 밑바닥을 지운 채 정점만 보지 않는다.","en":"Have I remembered SK hynix&rsquo;s 2023 loss? Operating profit fell from KRW 6.81tn in 2022 to a KRW 7.73tn loss in 2023, then KRW 23.47tn (2024), KRW 47.21tn (2025) and KRW 181.49tn in nine months of 2026. Do not look only at the peak."},{"ko":"HBM 점유율의 출처와 기준을 밝히고 있는가 &mdash; 이 리포트의 HBM 점유율은 Counterpoint Research의 매출 기준 추정치다. 2025년 연간(뉴데일리 인용)은 SK 61%·삼성 18%·마이크론 22%, 2026년 3분기는 SK 44%·삼성 35%·마이크론 21%다.","en":"Is the source and basis of the HBM share stated? This report uses Counterpoint Research revenue estimates: 2025 had SK hynix 61%, Samsung 18%, Micron 22% (via New Daily); Q3 2026 had 44%, 35% and 21%."},{"ko":"시가총액의 기준 시점을 밝히고 있는가 &mdash; 2026년 12월 24일 코스피 보통주 종가는 삼성전자 1,074.0조, SK하이닉스 832.6조다. 2025년 12월 30일은 709.8조와 473.9조였다. 우선주를 포함한 집계와는 다르다.","en":"Is the market-value date stated? KOSPI ordinary-share closes on 24 December 2026 were KRW 1,074.0tn and KRW 832.6tn; on 30 December 2025 they were KRW 709.8tn and KRW 473.9tn. Including preferred shares gives different numbers."},{"ko":"연구개발비의 기간을 맞춰 보고 있는가 &mdash; 2025년 삼성전자 37.75조(연결), SK하이닉스 6.73조(연결). 2026년 9개월 누계는 52.65조와 10.09조다. 2025년 연간과 2026년 9개월을 같은 줄에 놓지 않는다.","en":"Am I matching the R&amp;D periods? FY2025: Samsung KRW 37.75tn and SK hynix KRW 6.73tn, both consolidated. Nine months of 2026: KRW 52.65tn and KRW 10.09tn. Never set a full year beside nine months."},{"ko":"&lsquo;취임일 = 100&rsquo;의 기준 연도를 아는가 &mdash; 이재용 지수는 취임 회계연도 FY2022(삼성전자) = 100, 최태원 지수는 SK하이닉스 회장 취임(2012-02-14) 이듬해 FY2013 = 100이다. 취임 회계연도 FY2012의 SK하이닉스 영업손익은 -0.23조의 적자였다.","en":"Do I know the base year of the inauguration = 100 index? Lee uses FY2022 for Samsung Electronics = 100; Chey uses FY2013 = 100, the year after he became SK hynix chairman on 14 February 2012, because the inauguration fiscal year 2012 showed a KRW 0.23tn operating loss."},{"ko":"확정 판결과 진행 중 사건을 구분하고 있는가 &mdash; 이재용 회장의 부당합병·회계부정 사건은 2025년 7월 17일 대법원 무죄 확정(2025도2805)이고, 최태원 회장의 이혼·재산분할은 2026년 12월 24일 대법원 재상고 기각(2026므10577)으로 확정됐다. 두 사건의 성격은 다르며, 어느 쪽에도 우열을 매기지 않는다.","en":"Am I separating final rulings from pending matters? Lee&rsquo;s merger case ended in final acquittal on 17 July 2025 (2025Do2805); Chey&rsquo;s divorce and property division became final on 24 December 2026 (2026Meu10577). The two cases differ in kind and neither is ranked."},{"ko":"동맹 금액의 단위를 확인하고 있는가 &mdash; 2026년 7월 공개된 금액은 5년 기준 &lsquo;억 달러&rsquo;다. 삼성전자-브로드컴 2,000억 달러 MOU, SK-엔비디아 5,000억 달러 이상 LOI, 마이크로소프트·앤트로픽·AWS 2,500억 달러. 대부분의 공급 계약 금액은 공개되지 않았다.","en":"Are the alliance units right? The July 2026 figures are five-year amounts in USD: Samsung–Broadcom USD 200bn MOU; SK–NVIDIA more than USD 500bn LOI; Microsoft, Anthropic and AWS USD 250bn. Most supply contract values are undisclosed."}],"ms":[{"d":"2025.07.28","w":"S","st":"done","t":{"ko":"테슬라, 삼성 파운드리와 165억 달러 계약","en":"Tesla signs a USD 16.5bn foundry deal with Samsung"},"x":{"ko":"테슬라가 차세대 자율주행·AI 칩 &lsquo;AI6&rsquo;를 텍사스 테일러의 삼성전자 파운드리에서 생산하는 계약을 체결했다. 계약 규모는 165억 달러다.","en":"Tesla agreed to have its next autonomous-driving and AI chip, AI6, made at Samsung Foundry&rsquo;s Taylor plant in Texas for USD 16.5bn."},"s":{"ko":"월간중앙(2026-10-21) · 보도 종합","en":"Monthly JoongAng (21 Oct 2026), reports"}},{"d":"2025.10.01","w":"B","st":"done","t":{"ko":"오픈AI &lsquo;스타게이트&rsquo;, 삼성·SK 메모리 협력","en":"OpenAI&rsquo;s Stargate agrees memory supply with Samsung and SK"},"x":{"ko":"오픈AI가 주도하는 AI 인프라 프로젝트 &lsquo;스타게이트&rsquo;에 삼성전자·SK하이닉스가 고성능 메모리를 공급하는 협약을 맺었다. 삼성전자는 오픈AI에 D램 웨이퍼 기준 월 90만 장 규모 공급을 합의했다.","en":"Samsung Electronics and SK hynix signed agreements to supply high-performance memory to OpenAI&rsquo;s Stargate AI infrastructure project. Samsung agreed to supply the equivalent of 900,000 DRAM wafers a month."},"s":{"ko":"월간중앙(2026-10-21) · 연합뉴스(2026-07-22)","en":"Monthly JoongAng (21 Oct 2026), Yonhap (22 Jul 2026)"}},{"d":"2026.02.12","w":"S","st":"done","t":{"ko":"삼성전자, 세계 최초 HBM4 양산 출하","en":"Samsung Electronics ships HBM4 first in the world"},"x":{"ko":"삼성전자가 1c D램과 4나노 파운드리 베이스 다이를 결합한 HBM4를 세계 최초로 양산 출하했다. 엔비디아 공급을 시작으로 AMD·IBM·퀄컴 등 고객사를 확보했다.","en":"Samsung shipped the world&rsquo;s first mass-produced HBM4, combining 1c DRAM and a 4nm foundry base die. Customers began with NVIDIA and extend to AMD, IBM and Qualcomm."},"s":{"ko":"서울경제(2026-02-22) · 연합뉴스(2026-02-14)","en":"Seoul Economic Daily (22 Feb 2026), Yonhap (14 Feb 2026)"}},{"d":"2026.03","w":"S","st":"done","t":{"ko":"AMD MI455X에 삼성전자 HBM4 우선 공급","en":"Samsung HBM4 chosen first for AMD&rsquo;s MI455X"},"x":{"ko":"AMD의 차세대 가속기 &lsquo;Instinct MI455X&rsquo;에 삼성전자 HBM4가 우선 공급자로 선정됐다.","en":"Samsung&rsquo;s HBM4 was selected as the lead supply for AMD&rsquo;s next accelerator, Instinct MI455X."},"s":{"ko":"월간중앙(2026-10-21)","en":"Monthly JoongAng (21 Oct 2026)"}},{"d":"2026.03 – 05","w":"S","st":"done","t":{"ko":"삼성전자, HBM4E 샘플 업계 첫 공개·12단 고객 전달","en":"Samsung shows HBM4E samples first and ships 12-high to customers"},"x":{"ko":"삼성전자는 3월 HBM4E 샘플을 업계 최초로 공개하고 5월 HBM4E 12단 샘플을 글로벌 고객사에 전달했다.","en":"Samsung showed the industry&rsquo;s first HBM4E samples in March and delivered 12-high HBM4E samples to global customers in May."},"s":{"ko":"월간중앙(2026-10-21)","en":"Monthly JoongAng (21 Oct 2026)"}},{"d":"2026.06","w":"B","st":"done","t":{"ko":"엔비디아 &lsquo;베라 루빈&rsquo;에 양사 HBM4 탑재","en":"Both firms&rsquo; HBM4 goes into NVIDIA&rsquo;s Vera Rubin"},"x":{"ko":"엔비디아 차세대 AI 가속기 &lsquo;베라 루빈&rsquo;에 삼성전자와 SK하이닉스의 HBM4가 함께 탑재된다. 엔비디아는 2026년 물량을 SK하이닉스 55% 이상, 삼성전자 20%대 중후반으로 배정한 것으로 알려졌다.","en":"NVIDIA&rsquo;s Vera Rubin accelerator carries HBM4 from both Samsung and SK hynix. NVIDIA was reported to have allocated its 2026 volume with more than 55% to SK hynix and the mid-to-high 20s to Samsung."},"s":{"ko":"한국경제(2026-02-18) · TrendForce(2026-03-09)","en":"Hankyung (18 Feb 2026), TrendForce (9 Mar 2026)"}},{"d":"2026.06","w":"H","st":"now","t":{"ko":"SK &lsquo;3대 메가 프로젝트&rsquo;, 전국 15GW AI 데이터센터","en":"SK&rsquo;s three mega projects: 15GW of AI data centres"},"x":{"ko":"SK는 6월 국민보고회에서 전국 단위 15GW AI 데이터센터 구축과 반도체 벨트 조성을 발표했다. SK하이닉스 용인 클러스터 완공 시점은 2045년에서 2033년으로 앞당겨졌다.","en":"At a June public briefing SK announced a national 15GW AI data-centre build-out and a semiconductor belt. Completion of SK hynix&rsquo;s Yongin cluster was moved forward from 2045 to 2033."},"s":{"ko":"CNBIZ(2026-08-21)","en":"CNBIZ (21 Aug 2026)"}},{"d":"2026.07.24","w":"H","st":"done","t":{"ko":"SK, 엔비디아 5,000억 달러 LOI · MS·앤트로픽·AWS 2,500억 달러","en":"SK: NVIDIA USD 500bn LOI; Microsoft, Anthropic, AWS USD 250bn"},"x":{"ko":"샌프란시스코 K-AI 서밋에서 SK는 엔비디아와 AI 팩토리·AI 메모리 5,000억 달러 이상 규모의 포괄적 협력 LOI를 체결했다. SK텔레콤은 2027년부터 최대 2GW AI 팩토리를 구축한다. SK하이닉스는 마이크로소프트와 메모리 장기 공급, SK텔레콤은 앤트로픽·AWS와 AI 데이터센터 협력에 합의했다.","en":"At the K-AI Summit in San Francisco SK signed a letter of intent with NVIDIA worth more than USD 500bn covering AI factories and AI memory. SK Telecom will build up to 2GW of AI factory from 2027. SK hynix agreed long-term memory supply with Microsoft; SK Telecom agreed AI data-centre cooperation with Anthropic and AWS."},"s":{"ko":"SK하이닉스 뉴스룸 · 연합뉴스(2026-07-25)","en":"SK hynix Newsroom, Yonhap (25 Jul 2026)"}},{"d":"2026.07.25","w":"S","st":"done","t":{"ko":"삼성전자, 브로드컴과 5년 2,000억 달러 MOU","en":"Samsung Electronics signs a five-year USD 200bn Broadcom MOU"},"x":{"ko":"삼성전자는 브로드컴과 차세대 AI 가속기용 HBM 공급, 2나노 이하 파운드리, 2.3D·2.5D 첨단 패키징을 묶은 2,000억 달러 규모 MOU를 체결했다. 25일에는 이재용 회장이 오픈AI 본사에서 샘 올트먼 CEO와 HBM4·HBM5, 파운드리 협력을 논의했다.","en":"Samsung signed a USD 200bn MOU with Broadcom covering HBM for next-generation AI accelerators, sub-2nm foundry and 2.3D/2.5D advanced packaging. On 25 July Lee Jae-yong discussed HBM4, HBM5 and foundry cooperation with Sam Altman at OpenAI."},"s":{"ko":"전자신문(2026-07-26) · 매일경제(2026-07-26)","en":"ETNews (26 Jul 2026), Maeil Business (26 Jul 2026)"}},{"d":"2026.11.02","w":"H","st":"done","t":{"ko":"최태원, SK㈜ 165만 3,924주 매각 — 지분 15.49%","en":"Chey sells 1,653,924 SK Inc shares — stake 15.49%"},"x":{"ko":"최태원 회장은 재산분할금 9,440억 원을 마련하기 위해 SK㈜ 보통주 165만 3,924주를 처분해 지분율이 17.76%에서 15.49%로 낮아졌다. 최대주주 지위는 유지되며 특수관계인 포함 22.93%다.","en":"Chey sold 1,653,924 SK Inc shares to fund the KRW 944bn property division, cutting his stake from 17.76% to 15.49%. He remains the largest shareholder; with related parties the stake is 22.93%."},"s":{"ko":"더투데이(2026-10-03) · 시사저널(2026-12-24)","en":"The Today (3 Oct 2026), Sisa Journal (24 Dec 2026)"}},{"d":"2026.11.12","w":"S","st":"done","t":{"ko":"이재용, 삼성전자 보통주 1.99% 확정","en":"Lee Jae-yong reaches 1.99% of Samsung Electronics"},"x":{"ko":"이재용 회장은 10월 12일 삼성전자 766만 7,100주를 장외 취득하고 11월 12일 홍라희 명예관장으로부터 1,115만 8,000주를 증여받아 삼성전자 보통주 지분율 1.99%를 확정했다. 삼성물산 지분율은 22.01%다.","en":"Lee bought 7,667,100 Samsung Electronics shares off-market on 12 October and received 11,158,000 more from Hong Ra-hee on 12 November, reaching 1.99% of ordinary shares. His Samsung C&amp;T stake is 22.01%."},"s":{"ko":"DART 소유주식 변동신고 · 보도 종합(2026-11-13)","en":"DART shareholding change, reports (13 Nov 2026)"}},{"d":"2026.12.24","w":"H","st":"done","t":{"ko":"최태원, 재산분할 9,440억 원 확정","en":"Chey&rsquo;s property division fixed at KRW 944bn"},"x":{"ko":"대법원이 최태원 회장의 재상고를 기각했다. 2026년 7월 24일 파기환송심이 정한 재산분할 9,440억 원이 확정됐다.","en":"The Supreme Court dismissed Chey&rsquo;s further appeal. The KRW 944bn property division set by the remand court on 24 July 2026 became final."},"s":{"ko":"시사저널(2026-12-24) · 비즈니스포스트(2026-12-24)","en":"Sisa Journal (24 Dec 2026), Business Post (24 Dec 2026)"}},{"d":"2027","w":"H","st":"plan","t":{"ko":"SK텔레콤 AI 팩토리 1단계 가동 (최대 2GW)","en":"SK Telecom AI factory phase 1 (up to 2GW)"},"x":{"ko":"SK텔레콤은 엔비디아 DSX 플랫폼과 SK하이닉스 HBM4를 탑재한 &lsquo;베라 루빈&rsquo; 시스템으로 2027년부터 단계적으로 AI 팩토리를 가동한다.","en":"SK Telecom will ramp up AI factory capacity from 2027 with NVIDIA&rsquo;s DSX platform and Vera Rubin systems carrying SK hynix HBM4."},"s":{"ko":"SK하이닉스 뉴스룸(2026-07-25)","en":"SK hynix Newsroom (25 Jul 2026)"}},{"d":"2027","w":"B","st":"plan","t":{"ko":"HBM4E 양산 (삼성전자·SK하이닉스)","en":"HBM4E mass production (Samsung and SK hynix)"},"x":{"ko":"삼성전자와 SK하이닉스 모두 2027년 HBM4E 양산을 목표로 한다. SK하이닉스는 2027년 3월 31일자 SK㈜ 자사주 약 1,542만 주 소각도 예정돼 있다.","en":"Both Samsung and SK hynix target HBM4E mass production in 2027. SK Inc also plans to cancel about 15.42 million treasury shares on 31 March 2027."},"s":{"ko":"글로벌이코노믹(2026-04-24) · 월간중앙(2026-10-21)","en":"Global Economic (24 Apr 2026), Monthly JoongAng (21 Oct 2026)"}},{"d":"2027.01 – 02","w":"B","st":"plan","t":{"ko":"2026년 4분기·연간 실적 발표 (다음 갱신)","en":"Q4 and FY2026 results (next update)"},"x":{"ko":"삼성전자·SK하이닉스의 2026년 4분기 및 연간 확정 실적이 나오면 이 리포트의 숫자와 변경 로그를 같은 날 갱신한다.","en":"When Samsung Electronics and SK hynix publish final Q4 and FY2026 results, the figures and this log will be updated the same day."},"s":{"ko":"각 사 실적발표 일정(통상 1~2월)","en":"Company results calendars (normally Jan–Feb)"}}],"sim":{"sRev":333.61,"sOp":43.6,"hRev":97.15,"hOp":47.21,"sMemEl":0.9,"sFxEl":-0.25,"sInvEl":0.25,"sGovEl":-0.2,"sDivEl":-0.05,"sRevMemEl":0.55,"sRevFxEl":0.05,"sRevInvEl":0.15,"sRevGovEl":-0.08,"sRevDivEl":-0.02,"hMemEl":1.4,"hFxEl":0.35,"hInvEl":0.35,"hGovEl":-0.25,"hDivEl":-0.05,"hRevMemEl":1.1,"hRevFxEl":0.15,"hRevInvEl":0.2,"hRevGovEl":-0.1,"hRevDivEl":-0.02,"fx0":100,"fxMin":80,"fxMax":120},"owner":{"s":{"name":{"ko":"이재용 — 삼성전자 회장 (2022.10.27 취임)","en":"Lee Jae-yong — Chairman, Samsung Electronics (27 Oct 2022)"},"sub":{"ko":"1968년생 · 1991년 삼성전자 입사 · 2012년 부회장 · 2022년 회장 · 삼성전자 등기이사 아님(2019년 임기 만료 후 미복귀)","en":"Born 1968 · joined Samsung Electronics in 1991 · vice chairman 2012 · chairman 2022 · not a registered director of Samsung Electronics (term ended 2019, not reappointed)"},"chain":[{"ko":"이재용 — 삼성물산 22.01% (최대주주) · 삼성전자 1.99%","en":"Lee Jae-yong — Samsung C&amp;T 22.01% (largest shareholder) · Samsung Electronics 1.99%"},{"ko":"삼성물산 — 삼성생명 19.34% · 삼성전자 5.11%","en":"Samsung C&amp;T — Samsung Life 19.34% · Samsung Electronics 5.11%"},{"ko":"삼성생명 — 삼성전자 8.51% (최대주주) · 삼성화재 1.49%","en":"Samsung Life — Samsung Electronics 8.51% (largest shareholder) · Samsung Fire &amp; Marine 1.49%"}],"chainNote":{"ko":"2026년 1월 2일 홍라희 명예관장으로부터 삼성물산 180만 8,577주를 증여받아 19.93%→21.00%, 3월 13일 자사주 소각으로 22.01%가 됐다. 10월 12일 삼성전자 766만 7,100주를 장외 취득하고 11월 12일 1,115만 8,000주를 증여받아 삼성전자 보통주 지분율은 1.99%가 됐다. 특수관계인 포함 삼성물산 보통주 지분율은 38.07%이며, 2026년 4월 약 12조 원의 상속세를 완납했다. 삼성그룹에는 순환출자 고리가 없다.","en":"On 2 January 2026 Lee received 1,808,577 Samsung C&amp;T shares from Hong Ra-hee (19.93%→21.00%); a share cancellation on 13 March took it to 22.01%. On 12 October he bought 7,667,100 Samsung Electronics shares off-market and on 12 November received 11,158,000 more, bringing ordinary shares to 1.99%. With related parties the Samsung C&amp;T stake is 38.07%; about KRW 12tn of inheritance tax was paid in full in April 2026. Samsung Group has no circular shareholdings."},"timeline":[{"d":"1991","t":{"ko":"삼성전자 입사","en":"Joins Samsung Electronics"}},{"d":"2012.12","t":{"ko":"삼성전자 부회장","en":"Vice chairman, Samsung Electronics"}},{"d":"2017.02","t":{"ko":"국정농단 사건으로 구속","en":"Arrested over the state-affairs influence-peddling case"}},{"d":"2018.02","t":{"ko":"항소심 집행유예로 석방","en":"Released on a suspended sentence at appeal"}},{"d":"2021.01.18","t":{"ko":"파기환송심 징역 2년 6개월 실형 확정, 법정구속","en":"Remanded appeal: 2 years 6 months, taken into custody"}},{"d":"2021.08.13","t":{"ko":"가석방으로 출소(207일)","en":"Released on parole after 207 days"}},{"d":"2022.08.12","t":{"ko":"특별복권 · 10월 27일 삼성전자 회장 취임(취임식 없음)","en":"Special reinstatement; chairman of Samsung Electronics on 27 October (no ceremony)"}},{"d":"2024.02.05","t":{"ko":"부당합병·회계부정 1심 무죄","en":"Acquitted at first instance on the merger and accounting charges"}},{"d":"2025.02.03","t":{"ko":"2심 무죄","en":"Acquitted on appeal"}},{"d":"2025.07.17","t":{"ko":"대법원 무죄 확정(2025도2805)","en":"Supreme Court acquittal final (2025Do2805)"}},{"d":"2026.10.29","t":{"ko":"2015년 합병 손해배상 청구 기각","en":"Shareholder damages claim over the 2015 merger dismissed"}}],"facts":[{"ko":"삼성전자 보통주 1.99% — DART 공시(2026-11-13)","en":"Samsung Electronics ordinary shares 1.99% — DART filing (13 Nov 2026)"},{"ko":"삼성물산 보통주 22.01% (최대주주) · 특수관계인 포함 38.07%","en":"Samsung C&amp;T ordinary shares 22.01% (largest holder) · 38.07% with related parties"},{"ko":"2026년 4월 상속세 약 12조 원 완납 · 삼성그룹 순환출자 없음","en":"About KRW 12tn inheritance tax paid in full in April 2026 · no circular shareholdings in Samsung Group"},{"ko":"삼성전자 등기이사 아님 — 2016년 9월 선임, 2019년 10월 임기 만료 후 미복귀","en":"Not a registered director of Samsung Electronics — appointed Sep 2016; term ended Oct 2019, not reappointed"}]},"h":{"name":{"ko":"최태원 — SK그룹 회장 (1998.9.1 취임) · SK하이닉스 회장 (2012.2.14)","en":"Chey Tae-won — Chairman, SK Group (1 Sep 1998) · SK hynix (14 Feb 2012)"},"sub":{"ko":"1960년생 · 1991년 SK상사 입사 · 1998년 SK㈜ 회장 · 2012년 SK하이닉스 회장 · 2021년 대한상공회의소 회장 · 2026년 12월 이혼 소송 종결","en":"Born 1960 · joined SK Corporation in 1991 · SK Inc chairman 1998 · SK hynix chairman 2012 · KCCI chairman 2021 · divorce case closed December 2026"},"chain":[{"ko":"최태원 — SK㈜ 15.49% (최대주주, 2026년 11월 매각 후) · 특수관계인 포함 22.93%","en":"Chey Tae-won — SK Inc 15.49% (largest holder, after the November 2026 sale) · 22.93% with related parties"},{"ko":"SK㈜ — SK스퀘어 32.22% (최대주주) · SK이노베이션 52.09% · SK텔레콤 30.57%","en":"SK Inc — SK Square 32.22% (largest holder) · SK Innovation 52.09% · SK Telecom 30.57%"},{"ko":"SK스퀘어 — SK하이닉스 20.00% (최대주주) — SK하이닉스는 손자회사","en":"SK Square — SK hynix 20.00% (largest holder) — SK hynix is a great-grandchild company"}],"chainNote":{"ko":"재산분할금 9,440억 원을 마련하기 위해 2026년 11월 2일 SK㈜ 보통주 165만 3,924주를 처분해 지분율이 17.76%에서 15.49%로 낮아졌다. 최대주주 지위는 유지되며 특수관계인 포함 22.93%다. SK㈜는 2027년 3월 31일자로 자기주식 약 1,542만 주를 소각할 예정이며, 소각 후 최 회장의 지분율은 약 19.6%로 높아질 전망이다. SK㈜→SK스퀘어 32.22%→SK하이닉스 20.00%의 지배 사슬은 변동이 없다.","en":"To fund the KRW 944bn property division, Chey sold 1,653,924 SK Inc shares on 2 November 2026, cutting his stake from 17.76% to 15.49%. He remains the largest shareholder; with related parties 22.93%. SK Inc plans to cancel about 15.42 million treasury shares on 31 March 2027, after which his stake is expected to rise to about 19.6%. The chain SK Inc → SK Square 32.22% → SK hynix 20.00% is unchanged."},"timeline":[{"d":"1991","t":{"ko":"SK상사 경영기획실 부장으로 입사","en":"Joins SK Corporation as head of a planning team"}},{"d":"1998.09.01","t":{"ko":"최종현 선대회장 별세(8.26) → SK㈜ 회장 취임 — 서른여덟 살","en":"Chey Jong-hyun dies (26 Aug); at 38 he becomes SK Corporation chairman (1 Sep)"}},{"d":"2012.02.14","t":{"ko":"SK텔레콤, 하이닉스 지분 21.05% 인수 완료(3조 3,747억 원) → 하이닉스 대표이사 회장 선임","en":"SK Telecom completes the 21.05% Hynix purchase (KRW 3,374.7bn); Chey elected chairman of Hynix"}},{"d":"2013.01.31","t":{"ko":"횡령 혐의 1심 징역 4년 선고·법정구속","en":"Sentenced at first instance to four years for embezzlement, taken into custody"}},{"d":"2014.02.27","t":{"ko":"대법원 징역 4년 확정","en":"Supreme Court confirms the four-year sentence"}},{"d":"2015.08.14","t":{"ko":"광복 70주년 특별사면·복권","en":"Special pardon and reinstatement on the 70th Liberation Day"}},{"d":"2017.07","t":{"ko":"이혼 조정 신청","en":"Files for divorce mediation"}},{"d":"2021.03","t":{"ko":"대한상공회의소 회장 취임","en":"Becomes chairman of the Korea Chamber of Commerce and Industry"}},{"d":"2022.12.01","t":{"ko":"이혼 소송 1심 — 재산분할 665억 원","en":"First instance: property division of KRW 66.5bn"}},{"d":"2024.05.30","t":{"ko":"항소심 — 재산분할 1조 3,808억 원","en":"Appeal court: KRW 1,380.8bn"}},{"d":"2025.10.16","t":{"ko":"대법원 파기환송 — 이혼 확정, 위자료 20억 원 확정","en":"Supreme Court remands the division; divorce final, consolation money KRW 2bn final"}},{"d":"2026.07.24","t":{"ko":"서울고법 파기환송심 — 재산분할 9,440억 원","en":"Seoul High Court on remand: KRW 944bn"}},{"d":"2026.11.02","t":{"ko":"SK㈜ 165만 3,924주 매각 — 지분율 15.49%","en":"Sells 1,653,924 SK Inc shares — stake 15.49%"}},{"d":"2026.12.24","t":{"ko":"대법원 재상고 기각 — 9,440억 원 확정(2026므10577)","en":"Supreme Court dismisses the further appeal — KRW 944bn final (2026Meu10577)"}}],"facts":[{"ko":"SK㈜ 15.49% (최대주주) · 특수관계인 포함 22.93% — 2026년 11월 매각 후","en":"SK Inc 15.49% (largest holder) · 22.93% with related parties — after the November 2026 sale"},{"ko":"SK스퀘어 → SK하이닉스 20.00% — SK하이닉스는 손자회사","en":"SK Square → SK hynix 20.00% — SK hynix is a great-grandchild company"},{"ko":"2026년 7월 24일 재산분할 9,440억 원 → 12월 24일 대법원 확정","en":"Property division of KRW 944bn on 24 July 2026 → Supreme Court final on 24 December"},{"ko":"2021년 3월~ 대한상공회의소 회장 · 2022년 2월~ SK텔레콤 회장 · 2016년 3월~ SK㈜ 대표이사 회장","en":"KCCI chairman since March 2021 · SK Telecom chairman since February 2022 · SK Inc CEO since March 2016"}]}},"srcCats":{"ko":{"all":"전체","실적·공시":"실적·공시","IR·자료":"IR·자료","지배구조":"지배구조","법원·기록":"법원·기록","동맹·협력":"동맹·협력","시장·통계":"시장·통계","역사":"역사","인물·약력":"인물·약력","언론 보도":"언론 보도"},"en":{"all":"All","실적·공시":"Filings & results","IR·자료":"IR & presentations","지배구조":"Governance","법원·기록":"Courts & record","동맹·협력":"Alliance","시장·통계":"Markets & data","역사":"History","인물·약력":"Profiles","언론 보도":"Press"}},"dossier":{"s":{"no":"C02-A","key":"s","name":{"ko":"이재용","en":"Lee Jae-yong"},"hanja":"李在鎔","role":{"ko":"삼성전자 회장 · 삼성그룹 제3대 총수","en":"Chairman, Samsung Electronics · third head of Samsung Group"},"issued":{"ko":"CBC INTELLIGENCE · 최초 발행 2026-12-26 · 개정 0","en":"CBC INTELLIGENCE · first issued 26 Dec 2026 · rev. 0"},"img":"assets/dossier_c02a.jpg","imgCap":{"ko":"2026년 2월 세계 최초 양산 출하된 HBM4 메모리 모듈 — \u003cb>CBC INTELLIGENCE 자체 제작 일러스트레이션\u003c/b>","en":"An HBM4 memory module from the world&rsquo;s first mass shipment in February 2026 — an original CBC INTELLIGENCE illustration"},"basic":[{"k":{"ko":"출생","en":"Born"},"v":{"ko":"1968년 6월 23일","en":"23 June 1968"}},{"k":{"ko":"학력","en":"Education"},"v":{"ko":"경복고(1987) → 서울대 동양사학 학사(1992) → 게이오대 경영학 석사(1995) → 하버드 경영대학원 박사과정 수료(2000)","en":"Gyeongbok High (1987) → BA in Asian history, Seoul National University (1992) → MA in business, Keio University (1995) → doctoral coursework, Harvard Business School (2000)"}},{"k":{"ko":"입사","en":"Joined"},"v":{"ko":"1991년 삼성전자","en":"Samsung Electronics, 1991"}},{"k":{"ko":"주요 보직","en":"Posts"},"v":{"ko":"경영기획팀 상무보(2001) → 상무(2003) → 전무·CCO(2007) → 부사장(2009) → 사장·COO(2010.10) → 부회장(2012.12)","en":"Deputy managing director, planning (2001) → managing director (2003) → executive director, CCO (2007) → EVP (2009) → president and COO (Oct 2010) → vice chairman (Dec 2012)"}},{"k":{"ko":"취임","en":"Inauguration"},"v":{"ko":"2022년 10월 27일 삼성전자 회장 (이사회 의결 · 취임식 없음)","en":"27 October 2022, chairman of Samsung Electronics (board resolution, no ceremony)"}},{"k":{"ko":"총수","en":"Group head"},"v":{"ko":"삼성그룹 제3대 총수(2018년 ~ ) · 삼성전자 등기이사 아님","en":"Third head of Samsung Group (since 2018) · not a registered director of Samsung Electronics"}}],"chainTitle":{"ko":"지분 구조 · 지배 사슬 (2026년 11월 공시)","en":"Shareholding · control chain (November 2026 filings)"},"chain":[{"ko":"이재용 → 삼성물산 22.01% (최대주주)","en":"Lee Jae-yong → Samsung C&amp;T 22.01% (largest holder)"},{"ko":"이재용 → 삼성전자 보통주 1.99%","en":"Lee Jae-yong → Samsung Electronics ordinary 1.99%"},{"ko":"삼성물산 → 삼성생명 19.34% · 삼성전자 5.11%","en":"Samsung C&amp;T → Samsung Life 19.34% · Samsung Electronics 5.11%"},{"ko":"삼성생명 → 삼성전자 8.51% (최대주주)","en":"Samsung Life → Samsung Electronics 8.51% (largest holder)"}],"chainNote":{"ko":"순환출자 고리 없음. 2026년 1월 2일 삼성물산 180만 8,577주 증여(19.93%→21.00%), 3월 13일 자사주 소각(→22.01%), 10월 12일 삼성전자 766만 7,100주 장외 취득, 11월 12일 1,115만 8,000주 증여(→1.99%). 2026년 4월 약 12조 원 상속세 완납. 특수관계인 포함 삼성물산 38.07%.","en":"No circular shareholdings. 2 Jan 2026: 1,808,577 Samsung C&amp;T shares gifted (19.93%→21.00%); 13 Mar: cancellation (→22.01%); 12 Oct: 7,667,100 Samsung Electronics shares bought off-market; 12 Nov: 11,158,000 gifted (→1.99%). About KRW 12tn inheritance tax paid in April 2026. With related parties Samsung C&amp;T 38.07%."},"chron":[{"d":"1968","t":{"ko":"6월 23일 출생","en":"Born 23 June"}},{"d":"1987","t":{"ko":"경복고 졸업","en":"Graduates from Gyeongbok High"}},{"d":"1991","t":{"ko":"삼성전자 입사","en":"Joins Samsung Electronics"}},{"d":"2001","t":{"ko":"삼성전자 경영기획팀 상무보","en":"Deputy managing director, planning"}},{"d":"2007","t":{"ko":"전무 · 최고고객책임자(CCO)","en":"Executive director and chief customer officer"}},{"d":"2010.10","t":{"ko":"사장 · 최고운영책임자(COO)","en":"President and COO"}},{"d":"2012.12","t":{"ko":"삼성전자 부회장","en":"Vice chairman, Samsung Electronics"}},{"d":"2016.09","t":{"ko":"삼성전자 등기이사 선임(2019년 10월 임기 만료 후 미복귀)","en":"Registered director (term ended Oct 2019, not reappointed)"}},{"d":"2017.02","t":{"ko":"국정농단 사건으로 구속","en":"Arrested over the state-affairs case"}},{"d":"2021.01.18","t":{"ko":"파기환송심 징역 2년 6개월 실형 확정 · 법정구속","en":"Remand court: 2 years 6 months final, taken into custody"}},{"d":"2021.08.13","t":{"ko":"가석방으로 출소(207일)","en":"Released on parole after 207 days"}},{"d":"2022.08.12","t":{"ko":"특별사면·복권","en":"Special pardon and reinstatement"}},{"d":"2022.10.27","t":{"ko":"삼성전자 회장 취임(이사회 의결, 취임식 없음)","en":"Chairman of Samsung Electronics (board resolution, no ceremony)"}},{"d":"2026.02.12","t":{"ko":"삼성전자, 세계 최초 HBM4 양산 출하","en":"Samsung begins the world&rsquo;s first HBM4 mass shipment"}},{"d":"2026.11.12","t":{"ko":"삼성전자 보통주 지분율 1.99% 확정","en":"Samsung Electronics ordinary stake fixed at 1.99%"}}],"legalTitle":{"ko":"확정 판결 · 법적 기록 (형사 · 민사)","en":"Final rulings · legal record (criminal and civil)"},"legal":[{"d":"2017.02.17","t":{"ko":"국정농단 사건으로 구속","en":"Arrested over the state-affairs case"}},{"d":"2017.08.25","t":{"ko":"1심 — 징역 5년","en":"First instance: five years"}},{"d":"2018.02.05","t":{"ko":"항소심 — 징역 2년 6개월 · 집행유예 4년, 석방","en":"Appeal: 2 years 6 months, suspended for 4 years; released"}},{"d":"2019.08.29","t":{"ko":"대법원 파기환송","en":"Supreme Court quashes and remands"}},{"d":"2021.01.18","t":{"ko":"서울고법 파기환송심 — 뇌물공여 등 징역 2년 6개월 실형, 법정구속","en":"Seoul High Court on remand: 2 years 6 months for bribery, taken into custody"}},{"d":"2021.08.13","t":{"ko":"가석방 출소(207일)","en":"Released on parole after 207 days"}},{"d":"2022.08.12","t":{"ko":"특별사면·복권","en":"Special pardon and reinstatement"}},{"d":"2024.02.05","t":{"ko":"부당합병·회계부정 1심 무죄","en":"Acquitted at first instance on merger and accounting charges"}},{"d":"2025.02.03","t":{"ko":"2심 무죄","en":"Acquitted on appeal"}},{"d":"2025.07.17","t":{"ko":"대법원 무죄 확정(2025도2805) — 2020년 9월 기소 이후 4년 10개월","en":"Supreme Court acquittal final (2025Do2805) — 4 years 10 months after indictment in September 2020"}},{"d":"2026.10.29","t":{"ko":"2015년 합병 손해배상 청구 기각 — 서울중앙지법","en":"Damages claim over the 2015 merger dismissed — Seoul Central District Court"}}],"tasksTitle":{"ko":"주요 경영 과제 (2026년 12월)","en":"Key management tasks (December 2026)"},"tasks":[{"ko":"메모리 초격차 — 2026년 3분기 DS 매출 147.1조·영업이익 106.5조, HBM4 판매 확대","en":"Memory lead — Q3 2026 DS revenue KRW 147.1tn and operating profit KRW 106.5tn, HBM4 ramp"},{"ko":"파운드리 — 브로드컴 5년 2,000억 달러 MOU, 2나노 이하·첨단 패키징","en":"Foundry — USD 200bn five-year Broadcom MOU, sub-2nm and advanced packaging"},{"ko":"AI 동맹 — 엔비디아·AMD·테슬라·퀄컴·IBM·오픈AI, 7월 오픈AI HBM4·HBM5 협력 논의","en":"AI alliances — NVIDIA, AMD, Tesla, Qualcomm, IBM and OpenAI; HBM4 and HBM5 talks at OpenAI in July"},{"ko":"지배구조 — 상속세 약 12조 원 완납, 삼성물산 22.01%, 순환출자 없음, 등기이사 아님","en":"Governance — about KRW 12tn inheritance tax paid, Samsung C&amp;T 22.01%, no circular holdings, not a registered director"},{"ko":"사법 리스크 정리 — 부당합병·회계부정 2025년 7월 17일 무죄 확정, 합병 손해배상 청구 2026년 10월 기각","en":"Legal record closed — merger case acquitted 17 July 2025; merger damages claim dismissed October 2026"}]},"h":{"no":"C02-B","key":"h","name":{"ko":"최태원","en":"Chey Tae-won"},"hanja":"崔泰源","role":{"ko":"SK그룹 회장 · SK하이닉스 대표이사 회장 · 대한상공회의소 회장","en":"Chairman, SK Group · Chairman, SK hynix · Chairman, Korea Chamber of Commerce and Industry"},"issued":{"ko":"CBC INTELLIGENCE · 최초 발행 2026-12-26 · 개정 0","en":"CBC INTELLIGENCE · first issued 26 Dec 2026 · rev. 0"},"img":"assets/dossier_c02b.jpg","imgCap":{"ko":"2012년 SK하이닉스 인수 무렵의 이천 메모리 팹 클린룸 — \u003cb>CBC INTELLIGENCE 자체 제작 일러스트레이션\u003c/b>","en":"An Icheon memory fab cleanroom around the 2012 SK hynix acquisition — an original CBC INTELLIGENCE illustration"},"basic":[{"k":{"ko":"출생","en":"Born"},"v":{"ko":"1960년 12월 3일 (경기 수원)","en":"3 December 1960, Suwon"}},{"k":{"ko":"학력","en":"Education"},"v":{"ko":"신일고(1979) → 고려대 물리학 학사(1983) → 시카고대 대학원 경제학 석·박사 통합과정 수료(1989)","en":"Shinil High (1979) → BS in physics, Korea University (1983) → graduate economics, University of Chicago (master&rsquo;s and doctoral coursework, 1989)"}},{"k":{"ko":"입사","en":"Joined"},"v":{"ko":"1991년 SK상사 경영기획실 부장 (선경아메리카 이사대우 · 유공 상무이사 역임)","en":"SK Corporation, 1991 (earlier Sunkyung America and Yukong)"}},{"k":{"ko":"주요 보직","en":"Posts"},"v":{"ko":"SK㈜ 대표이사(1997.12) → SK㈜ 회장(1998.9.1) → SK하이닉스 대표이사 회장(2012.2.14~) → SK이노베이션 회장(2007.7~) → SK㈜ 대표이사 회장(2016.3~) → SK텔레콤 회장(2022.2~)","en":"CEO, SK Corporation (Dec 1997) → chairman (1 Sep 1998) → chairman, SK hynix (14 Feb 2012–) → SK Innovation (Jul 2007–) → CEO, SK Inc (Mar 2016–) → SK Telecom (Feb 2022–)"}},{"k":{"ko":"취임","en":"Inauguration"},"v":{"ko":"1998년 9월 1일 SK㈜ 회장(서른여덟 살) · 2012년 2월 14일 SK하이닉스 대표이사 회장","en":"1 September 1998, chairman of SK Corporation at 38 · 14 February 2012, chairman of SK hynix"}},{"k":{"ko":"사회","en":"Other"},"v":{"ko":"대한상공회의소 회장(2021.3~) · 대한민국 제13대 대통령 노태우의 사위였다(이혼 2025.10.16 확정)","en":"Chairman, Korea Chamber of Commerce and Industry (Mar 2021–) · former son-in-law of President Roh Tae-woo (divorce final 16 Oct 2025)"}}],"chainTitle":{"ko":"지분 구조 · 지배 사슬 (2026년 11월 공시)","en":"Shareholding · control chain (November 2026 filings)"},"chain":[{"ko":"최태원 → SK㈜ 15.49% (최대주주, 2026년 11월 매각 후) · 특수관계인 포함 22.93%","en":"Chey Tae-won → SK Inc 15.49% (largest holder, after the November 2026 sale) · 22.93% with related parties"},{"ko":"SK㈜ → SK스퀘어 32.22% (최대주주) · SK이노베이션 52.09% · SK텔레콤 30.57%","en":"SK Inc → SK Square 32.22% (largest holder) · SK Innovation 52.09% · SK Telecom 30.57%"},{"ko":"SK스퀘어 → SK하이닉스 20.00% (최대주주)","en":"SK Square → SK hynix 20.00% (largest holder)"},{"ko":"SK㈜ → 2027년 3월 31일 자기주식 약 1,542만 주 소각 예정 — 소각 후 최태원 지분 약 19.6% 전망","en":"SK Inc → about 15.42 million treasury shares to be cancelled on 31 March 2027 — stake expected to rise to about 19.6%"}],"chainNote":{"ko":"2026년 11월 2일 재산분할금 납부를 위해 SK㈜ 보통주 165만 3,924주를 처분해 지분율이 17.76%에서 15.49%로 낮아졌다. 최대주주 지위는 유지된다. SK㈜→SK스퀘어 32.22%→SK하이닉스 20.00%로 이어지는 3단 사슬은 변동이 없다. SK그룹은 SK㈜ 아래 SK스퀘어·SK이노베이션·SK텔레콤을 둔 지주회사 체제다.","en":"On 2 November 2026 Chey sold 1,653,924 SK Inc shares to fund the property division, cutting his stake from 17.76% to 15.49%; he remains the largest holder. The three-step chain SK Inc → SK Square 32.22% → SK hynix 20.00% is unchanged. SK Group is a holding company (SK Inc) over SK Square, SK Innovation and SK Telecom."},"chron":[{"d":"1960","t":{"ko":"12월 3일 경기 수원에서 출생","en":"Born 3 December in Suwon"}},{"d":"1979","t":{"ko":"신일고 졸업","en":"Graduates from Shinil High"}},{"d":"1983","t":{"ko":"고려대 물리학 학사","en":"BS in physics, Korea University"}},{"d":"1989","t":{"ko":"시카고대 경제학 석·박사 통합과정 수료","en":"Graduate economics, University of Chicago"}},{"d":"1991","t":{"ko":"SK상사 경영기획실 부장으로 입사","en":"Joins SK Corporation"}},{"d":"1997.12","t":{"ko":"SK㈜ 대표이사","en":"CEO, SK Corporation"}},{"d":"1998.09.01","t":{"ko":"SK㈜ 회장 취임 — 서른여덟 살, 9월 선경그룹 → SK그룹","en":"Chairman of SK Corporation at 38; Sunkyung renamed SK Group in September"}},{"d":"2011.11","t":{"ko":"SK텔레콤, 하이닉스 지분 21.05% 인수 계약","en":"SK Telecom signs for 21.05% of Hynix"}},{"d":"2012.02.14","t":{"ko":"하이닉스 인수 완료(3조 3,747억 원) · 대표이사 회장 선임 · 3월 SK하이닉스 출범","en":"Hynix acquisition completed (KRW 3,374.7bn); elected chairman; renamed SK hynix in March"}},{"d":"2013.01.31","t":{"ko":"횡령 혐의 1심 징역 4년 · 법정구속","en":"Four years at first instance for embezzlement; taken into custody"}},{"d":"2014.02.27","t":{"ko":"대법원 징역 4년 확정","en":"Supreme Court confirms four years"}},{"d":"2015.08.14","t":{"ko":"광복 70주년 특별사면·복권","en":"Special pardon and reinstatement"}},{"d":"2017.07","t":{"ko":"이혼 조정 신청","en":"Files for divorce mediation"}},{"d":"2021.03","t":{"ko":"대한상공회의소 회장 취임","en":"Chairman, Korea Chamber of Commerce and Industry"}},{"d":"2026.07.24","t":{"ko":"서울고법 파기환송심 — 재산분할 9,440억 원","en":"Seoul High Court on remand: KRW 944bn"}},{"d":"2026.11.02","t":{"ko":"SK㈜ 165만 3,924주 매각 — 지분율 15.49%","en":"Sells 1,653,924 SK Inc shares — stake 15.49%"}},{"d":"2026.12.24","t":{"ko":"대법원 재상고 기각 — 재산분할 9,440억 원 확정(2026므10577)","en":"Supreme Court dismisses the further appeal — KRW 944bn final (2026Meu10577)"}}],"legalTitle":{"ko":"확정 판결 · 법적 기록 (형사 · 가사)","en":"Final rulings · legal record (criminal and family)"},"legal":[{"d":"2013.01.31","t":{"ko":"서울고법 1심 — 횡령 혐의 징역 4년, 법정구속","en":"Seoul High Court at first instance: four years for embezzlement, taken into custody"}},{"d":"2014.02.27","t":{"ko":"대법원 — 징역 4년 확정","en":"Supreme Court confirms four years"}},{"d":"2015.08.14","t":{"ko":"광복 70주년 특별사면·복권","en":"Special pardon and reinstatement on the 70th Liberation Day"}},{"d":"2017.07","t":{"ko":"이혼 조정 신청","en":"Files for divorce mediation"}},{"d":"2022.12.01","t":{"ko":"이혼 소송 1심 — 재산분할 665억 원","en":"First instance: property division of KRW 66.5bn"}},{"d":"2024.05.30","t":{"ko":"항소심 — 재산분할 1조 3,808억 원","en":"Appeal court: KRW 1,380.8bn"}},{"d":"2025.10.16","t":{"ko":"대법원 파기환송 — 이혼 확정, 위자료 20억 원 확정","en":"Supreme Court remands the division; divorce final, consolation money KRW 2bn final"}},{"d":"2026.07.24","t":{"ko":"서울고법 파기환송심 — 재산분할 9,440억 원","en":"Seoul High Court on remand: KRW 944bn"}},{"d":"2026.12.24","t":{"ko":"대법원 재상고 기각 — 9,440억 원 확정(2026므10577)","en":"Supreme Court dismisses the further appeal — KRW 944bn final (2026Meu10577)"}}],"tasksTitle":{"ko":"주요 경영 과제 (2026년 12월)","en":"Key management tasks (December 2026)"},"tasks":[{"ko":"HBM 리더십 — 2026년 3분기 HBM 매출 점유율 44% vs 삼성 35%, 영업이익 83.3조·영업이익률 79.7%","en":"HBM leadership — Q3 2026 HBM revenue share 44% against Samsung&rsquo;s 35%, operating profit KRW 83.3tn, margin 79.7%"},{"ko":"AI 인프라 — 전국 15GW AI 데이터센터, SK텔레콤 2GW AI 팩토리(2027~), 용인 클러스터 2033년 완공","en":"AI infrastructure — 15GW of national AI data centres, SK Telecom&rsquo;s 2GW AI factory (2027–), Yongin cluster by 2033"},{"ko":"AI 동맹 — 엔비디아 5,000억 달러 LOI, 마이크로소프트·앤트로픽·AWS 2,500억 달러, K-AI 서밋","en":"AI alliances — NVIDIA USD 500bn LOI, Microsoft, Anthropic and AWS USD 250bn; K-AI Summit"},{"ko":"지배구조 — SK㈜ 15.49%, 2027년 3월 자사주 소각 후 약 19.6% 전망, SK스퀘어→SK하이닉스 20.00%","en":"Governance — SK Inc 15.49%, about 19.6% expected after the March 2027 cancellation; SK Square → SK hynix 20.00%"},{"ko":"재산분할 — 9,440억 원 2026년 12월 24일 대법원 확정, 11월 SK㈜ 주식 매각으로 재원 마련","en":"Property division — KRW 944bn final at the Supreme Court on 24 December 2026, funded by the November share sale"}]}},"score":{"s":{"who":{"ko":"이재용 · 삼성전자","en":"Lee Jae-yong · Samsung Electronics"},"inaug":"2022-10-27","base":{"ko":"기준 = 취임일이 속한 회계연도 FY2022 연간 실적 · 2022년 말 시가총액 = 100","en":"Base = FY2022 annual results (the fiscal year of the inauguration) · end-2022 market value = 100"},"rev":[{"k":"FY2022","v":302.23,"i":100.0},{"k":"FY2023","v":258.94,"i":85.7},{"k":"FY2024","v":300.87,"i":99.6},{"k":"FY2025","v":333.61,"i":110.4},{"k":"26 9M","v":500.63,"i":165.6,"partial":true}],"op":[{"k":"FY2022","v":43.38,"i":100.0},{"k":"FY2023","v":6.57,"i":15.1},{"k":"FY2024","v":32.73,"i":75.4},{"k":"FY2025","v":43.6,"i":100.5},{"k":"26 9M","v":254.17,"i":585.9,"partial":true}],"mcap":[{"k":"22말","v":330.13,"i":100.0},{"k":"23말","v":468.63,"i":142.0},{"k":"24말","v":317.59,"i":96.2},{"k":"25말","v":709.8,"i":215.0},{"k":"26.12.24","v":1074.0,"i":325.3}],"rnd":[{"k":"FY2022","v":24.92,"i":100.0},{"k":"FY2023","v":28.34,"i":113.7},{"k":"FY2024","v":35.02,"i":140.5},{"k":"FY2025","v":37.75,"i":151.5},{"k":"26 9M","v":52.65,"i":211.3,"partial":true}]},"h":{"who":{"ko":"최태원 · SK하이닉스","en":"Chey Tae-won · SK hynix"},"inaug":"2012-02-14","base":{"ko":"기준 = SK하이닉스 회장 취임 이듬해 회계연도 FY2013 연간 실적 · 2013년 말 시가총액 = 100 (취임 회계연도 FY2012 영업손익 -0.23조 적자)","en":"Base = FY2013 annual results, the year after the SK hynix chairmanship (14 Feb 2012) · end-2013 market value = 100 (FY2012 operating result: a KRW 0.23tn loss)"},"rev":[{"k":"FY2013","v":14.17,"i":100.0},{"k":"FY2014","v":17.13,"i":120.9},{"k":"FY2015","v":18.8,"i":132.7},{"k":"FY2016","v":17.2,"i":121.4},{"k":"FY2017","v":30.11,"i":212.5},{"k":"FY2018","v":40.45,"i":285.5},{"k":"FY2019","v":26.99,"i":190.5},{"k":"FY2020","v":31.9,"i":225.1},{"k":"FY2021","v":43.0,"i":303.5},{"k":"FY2022","v":44.62,"i":314.9},{"k":"FY2023","v":32.77,"i":231.3},{"k":"FY2024","v":66.19,"i":467.1},{"k":"FY2025","v":97.15,"i":685.6},{"k":"26 9M","v":236.51,"i":1669.1,"partial":true}],"op":[{"k":"FY2013","v":3.38,"i":100.0},{"k":"FY2014","v":5.11,"i":151.2},{"k":"FY2015","v":5.34,"i":158.0},{"k":"FY2016","v":3.28,"i":97.0},{"k":"FY2017","v":13.72,"i":405.9},{"k":"FY2018","v":20.84,"i":616.6},{"k":"FY2019","v":2.72,"i":80.5},{"k":"FY2020","v":5.01,"i":148.2},{"k":"FY2021","v":12.41,"i":367.2},{"k":"FY2022","v":6.81,"i":201.5},{"k":"FY2023","v":-7.73,"i":-228.7},{"k":"FY2024","v":23.47,"i":694.4},{"k":"FY2025","v":47.21,"i":1396.7},{"k":"26 9M","v":181.49,"i":5369.5,"partial":true}],"mcap":[{"k":"2013말","v":26.14,"i":100.0},{"k":"2014말","v":34.76,"i":133.0},{"k":"2015말","v":22.39,"i":85.7},{"k":"2016말","v":32.54,"i":124.5},{"k":"2017말","v":54.0,"i":206.6},{"k":"2018말","v":41.4,"i":158.4},{"k":"2019말","v":64.3,"i":246.0},{"k":"2020말","v":81.1,"i":310.3},{"k":"2021말","v":89.9,"i":343.9},{"k":"2022말","v":51.6,"i":197.4},{"k":"2023말","v":103.1,"i":394.4},{"k":"2024말","v":126.6,"i":484.3},{"k":"2025말","v":473.9,"i":1812.9},{"k":"26.12.24","v":832.6,"i":3185.2}],"rnd":[{"k":"FY2013","v":null,"i":null},{"k":"FY2014","v":null,"i":null},{"k":"FY2015","v":null,"i":null},{"k":"FY2016","v":null,"i":null},{"k":"FY2017","v":null,"i":null},{"k":"FY2018","v":null,"i":null},{"k":"FY2019","v":null,"i":null},{"k":"FY2020","v":null,"i":null},{"k":"FY2021","v":4.04,"i":100.0},{"k":"FY2022","v":4.91,"i":121.5},{"k":"FY2023","v":4.19,"i":103.7},{"k":"FY2024","v":4.95,"i":122.5},{"k":"FY2025","v":6.73,"i":166.6},{"k":"26 9M","v":10.09,"i":249.8,"partial":true}]},"note":{"ko":"이재용 지수는 FY2022 = 100, 최태원 지수는 SK하이닉스 회장 취임(2012-02-14) 이듬해인 FY2013 = 100이다(취임 회계연도 FY2012의 영업손익은 -0.23조로 적자). 2026년 값은 1~3분기 누계(점선)로 연간 실적과 같은 잣대가 아니다. 연구개발비는 삼성전자 FY2022 = 100, SK하이닉스는 공시가 확인되는 첫 해 FY2021 = 100이다. 시가총액은 코스피 보통주 연말 종가(2026년은 12-24) 기준이다.","en":"The Lee index uses FY2022 = 100; the Chey index uses FY2013 = 100, the year after he became SK hynix chairman on 14 February 2012 (FY2012 operating result: a KRW 0.23tn loss). 2026 points are nine-month totals (dashed), not comparable with full years. R&amp;D: Samsung FY2022 = 100; SK hynix FY2021 = 100, the first year disclosed here. Market value: KOSPI ordinary shares at year-end closes (24 December for 2026)."}},"alliance":[{"id":"nvda","n":{"ko":"엔비디아 · HBM4","en":"NVIDIA · HBM4"},"from":{"ko":"삼성전자 DS · SK하이닉스","en":"Samsung Electronics DS · SK hynix"},"flow":{"ko":"HBM → HBM2 → HBM4 → HBM4E → 커스텀 HBM","en":"HBM → HBM2 → HBM4 → HBM4E → custom HBM"},"to":{"ko":"엔비디아 — 베라 루빈 · 루빈 울트라","en":"NVIDIA — Vera Rubin · Rubin Ultra"},"facts":[{"d":"2013.12","t":{"ko":"SK하이닉스, TSV 기반 HBM 세계 최초 개발","en":"SK hynix develops the world&rsquo;s first TSV-based HBM"}},{"d":"2016.01","t":{"ko":"SK하이닉스, HBM2 세계 최초 양산","en":"SK hynix mass-produces HBM2 first in the world"}},{"d":"2026.02.12","t":{"ko":"삼성전자, 1c D램·4나노 베이스 다이 HBM4 세계 최초 양산 출하","en":"Samsung ships the world&rsquo;s first mass-produced HBM4 (1c DRAM, 4nm base die)"}},{"d":"2026.06","t":{"ko":"엔비디아 &lsquo;베라 루빈&rsquo;에 양사 HBM4 탑재 — 2026년 물량 SK 55% 이상·삼성 20%대 중후반(보도)","en":"Both firms&rsquo; HBM4 in NVIDIA&rsquo;s Vera Rubin — 2026 volume reportedly over 55% to SK and mid-to-high 20s to Samsung"}},{"d":"2026.10.29","t":{"ko":"3분기 — 삼성 DS 영업이익 106.5조·SK하이닉스 영업이익 83.3조","en":"Q3 — Samsung DS operating profit KRW 106.5tn; SK hynix KRW 83.3tn"}}],"status":{"ko":"2026년 HBM4 공급은 양사 공통 파트너 — 물량 배분은 보도 기준이며 회사가 공시한 수치는 아니다","en":"Both supply HBM4 in 2026; the volume split is reported, not a company-disclosed figure"}},{"id":"broadcom","n":{"ko":"브로드컴 · 5년 2,000억 달러","en":"Broadcom · USD 200bn over five years"},"from":{"ko":"삼성전자 — HBM · 2나노 이하 파운드리 · 2.3D/2.5D 패키징","en":"Samsung Electronics — HBM, sub-2nm foundry, 2.3D/2.5D packaging"},"flow":{"ko":"차세대 AI 가속기용 HBM → 커스텀 ASIC 파운드리","en":"HBM for next-generation AI accelerators → custom ASIC foundry"},"to":{"ko":"브로드컴","en":"Broadcom"},"facts":[{"d":"2026.07.25","t":{"ko":"삼성전자–브로드컴, 5년 2,000억 달러 규모 MOU 체결","en":"Samsung and Broadcom sign a five-year USD 200bn MOU"}},{"d":"2026.07.25","t":{"ko":"이재용, 오픈AI 본사에서 샘 올트먼과 HBM4·HBM5·파운드리 협력 논의","en":"Lee meets Sam Altman at OpenAI on HBM4, HBM5 and foundry"}},{"d":"2026.10.29","t":{"ko":"삼성전자 3분기 DS 매출 147.1조·영업이익 106.5조 — HBM4 판매 확대","en":"Samsung Q3 DS revenue KRW 147.1tn and operating profit KRW 106.5tn on HBM4 sales"}}],"status":{"ko":"공개 금액 기준 삼성전자 최대 단일 AI 파트너십 — 5년 · 2,000억 달러 MOU","en":"Samsung&rsquo;s largest single disclosed AI partnership — a five-year USD 200bn MOU"}},{"id":"csp","n":{"ko":"하이퍼스케일러 · 오픈AI","en":"Hyperscalers · OpenAI"},"from":{"ko":"SK(엔비디아 LOI·MS·앤트로픽·AWS) · 삼성전자(오픈AI)","en":"SK (NVIDIA LOI, Microsoft, Anthropic, AWS) · Samsung (OpenAI)"},"flow":{"ko":"AI 데이터센터 → AI 팩토리 → 메모리 장기 공급","en":"AI data centres → AI factories → long-term memory supply"},"to":{"ko":"마이크로소프트 · 앤트로픽 · AWS · 오픈AI","en":"Microsoft · Anthropic · AWS · OpenAI"},"facts":[{"d":"2025.10.01","t":{"ko":"오픈AI &lsquo;스타게이트&rsquo; — 삼성전자 D램 웨이퍼 기준 월 90만 장 공급 합의","en":"OpenAI&rsquo;s Stargate — Samsung to supply 900,000 DRAM wafers a month"}},{"d":"2026.06","t":{"ko":"SK, 전국 15GW AI 데이터센터·반도체 벨트 발표","en":"SK announces 15GW of national AI data centres and a chip belt"}},{"d":"2026.07.24","t":{"ko":"SK–엔비디아 5,000억 달러 이상 LOI · MS·앤트로픽·AWS 2,500억 달러","en":"SK–NVIDIA more than USD 500bn LOI; Microsoft, Anthropic, AWS USD 250bn"}},{"d":"2026.07.24","t":{"ko":"SK텔레콤, 2027년부터 최대 2GW AI 팩토리 구축","en":"SK Telecom to build up to 2GW of AI factory from 2027"}},{"d":"2026.07.25","t":{"ko":"이재용, 오픈AI 본사 방문 — HBM4·HBM5·파운드리 협력 논의","en":"Lee visits OpenAI to discuss HBM4, HBM5 and foundry"}}],"status":{"ko":"SK 합계 7,500억 달러(엔비디아 5,000억+ · MS·앤트로픽·AWS 2,500억) — 5년 공개 금액 기준","en":"SK total USD 750bn (NVIDIA USD 500bn+ and Microsoft, Anthropic, AWS USD 250bn) on five-year disclosed figures"}},{"id":"asic","n":{"ko":"커스텀 ASIC · 파운드리","en":"Custom ASIC · foundry"},"from":{"ko":"삼성전자 파운드리 · HBM","en":"Samsung Foundry · HBM"},"flow":{"ko":"AI6 → MI455X → 그록3 LPU → 퀄컴·IBM·애플","en":"AI6 → MI455X → Groq3 LPU → Qualcomm, IBM, Apple"},"to":{"ko":"테슬라 · AMD · 퀄컴 · IBM · 그록","en":"Tesla · AMD · Qualcomm · IBM · Groq"},"facts":[{"d":"2025.07.28","t":{"ko":"테슬라, 삼성 파운드리와 165억 달러 AI6 계약","en":"Tesla signs a USD 16.5bn AI6 foundry deal with Samsung"}},{"d":"2026.03","t":{"ko":"AMD MI455X에 삼성전자 HBM4 우선 공급","en":"Samsung HBM4 chosen first for AMD&rsquo;s MI455X"}},{"d":"2026.02 – 05","t":{"ko":"HBM4 고객사 — 엔비디아·AMD·IBM·퀄컴, HBM4E 샘플 업계 첫 공개","en":"HBM4 customers — NVIDIA, AMD, IBM, Qualcomm; industry&rsquo;s first HBM4E samples"}},{"d":"2026.07.25","t":{"ko":"삼성전자–브로드컴 MOU에 2나노 이하 파운드리·첨단 패키징 포함","en":"Samsung–Broadcom MOU includes sub-2nm foundry and advanced packaging"}}],"status":{"ko":"삼성 파운드리가 테슬라·AMD·브로드컴 커스텀 칩의 생산처 — 금액은 공개분만","en":"Samsung Foundry as the maker for Tesla, AMD and Broadcom custom chips — disclosed amounts only"}}],"sources":[{"cat":"실적·공시","t":"Samsung Newsroom — 삼성전자, 2026년 3분기 실적 발표","o":"삼성전자","d":"2026-10-29","u":"https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2026%eb%85%84-3%eb%b6%84%ea%b8%b0-%ec%8b%a4%ec%a0%81-%eb%b0%9c%ed%91%9c"},{"cat":"IR·자료","t":"Samsung Electronics — 3Q 2026 conference call (KR)","o":"삼성전자","d":"2026-10-29","u":"https://images.samsung.com/kdp/ir/events/2026/2026_3Q_conference_kor.pdf"},{"cat":"실적·공시","t":"Samsung Electronics — 2026 Interim Business Report (Q3)","o":"삼성전자","d":"2026-10-29","u":"https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf"},{"cat":"실적·공시","t":"Samsung Global Newsroom — Samsung Electronics Announces Third Quarter 2026 Results","o":"삼성전자","d":"2026-10-29","u":"https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results"},{"cat":"언론 보도","t":"연합뉴스 — 삼성전자 3분기 영업익 107.4조…반도체 영업익만 106조","o":"연합뉴스","d":"2026-10-29","u":"https://www.yna.co.kr/view/AKR20261029064852527"},{"cat":"언론 보도","t":"파이낸셜뉴스 — 삼성전자 3분기 영업이익 107조4405억원…역대 분기 최대","o":"파이낸셜뉴스","d":"2026-10-29","u":"https://www.fnnews.com/news/202610290924564974"},{"cat":"언론 보도","t":"아주경제 — [이재용 취임 4년] AI 슈퍼사이클 전화위복으로","o":"아주경제","d":"2026-10-26","u":"https://www.ajunews.com/view/20261026152650410"},{"cat":"언론 보도","t":"월간중앙 — 오직 삼성만 가능한 속도와 생산력…HBM4로 점유율 1위 노려","o":"월간중앙","d":"2026-10-20","u":"https://www.m-joongang.com/news/articleView.html?idxno=403168"},{"cat":"언론 보도","t":"서울경제 — 삼성 HBM4 엔비디아 출하…IBM·바이두·퀄컴 등 고객사 확보","o":"서울경제","d":"2026-02-22","u":"https://www.sedaily.com/article/20011207"},{"cat":"언론 보도","t":"연합뉴스 — 엔비디아 HBM4 공급, 삼성·하이닉스·마이크론 3파전","o":"연합뉴스","d":"2026-02-14","u":"https://www.yna.co.kr/view/AKR20260214005400091"},{"cat":"언론 보도","t":"한국경제 — 하이닉스 HBM4, 엔비디아 공급 임박","o":"한국경제","d":"2026-02-18","u":"https://www.hankyung.com/article/2026021897241"},{"cat":"시장·통계","t":"TrendForce — Samsung, SK hynix Reportedly Tapped as NVIDIA Rubin HBM4 Suppliers","o":"TrendForce","d":"2026-03-09","u":"https://www.trendforce.com/news/2026/03/09/news-samsung-sk%E2%80%AFhynix-reportedly-tapped-as-nvidia-rubin-hbm4-suppliers-shipments-could-start-in-march/"},{"cat":"시장·통계","t":"뉴데일리 — 엔비디아 공급망이 HBM 승부 갈랐다 (2025년 점유율)","o":"뉴데일리","d":"2026-03-30","u":"https://biz.newdaily.co.kr/site/data/html/2026/03/30/2026033000155.html"},{"cat":"언론 보도","t":"글로벌이코노믹 — HBM4 석 달, 삼성은 '최초'·SK하이닉스는 '수율 안정'","o":"글로벌이코노믹","d":"2026-04-24","u":"https://www.g-enews.com/article/Global-Biz/2026/04/202604241932284200fbbec65dfb_1"},{"cat":"동맹·협력","t":"SK hynix Newsroom — SK, 미국 실리콘밸리서 글로벌 빅테크와 AI 인프라 협력 확대","o":"SK하이닉스","d":"2026-07-25","u":"https://news.skhynix.co.kr/k-ai-summit-2026/"},{"cat":"동맹·협력","t":"SK텔레콤 뉴스룸 — SK, 미국 실리콘밸리서 글로벌 빅테크와 AI 인프라 협력 확대","o":"SK텔레콤","d":"2026-07-25","u":"https://news.sktelecom.com/228330"},{"cat":"동맹·협력","t":"연합뉴스 — SK, 엔비디아 등 글로벌 빅테크와 7천500억달러 AI 인프라 협력","o":"연합뉴스","d":"2026-07-25","u":"https://www.yna.co.kr/view/AKR20260725039700003"},{"cat":"동맹·협력","t":"디일렉 — SK, 글로벌 빅테크들과 AI 인프라 협력 확대","o":"디일렉","d":"2026-07-26","u":"https://www.thelec.kr/news/articleView.html?idxno=60040"},{"cat":"언론 보도","t":"전자신문 — [샌프란 AI선언] 이재용·최태원·정의선, 미국 반도체·피지컬 AI 연쇄 회동","o":"전자신문","d":"2026-07-26","u":"https://www.etnews.com/20260726000112"},{"cat":"언론 보도","t":"연합뉴스 — 이재용·최태원·정의선·이해진, 미국서 빅테크와 회동","o":"연합뉴스","d":"2026-07-22","u":"https://www.yna.co.kr/view/AKR20260721100951003"},{"cat":"언론 보도","t":"CNBIZ — 최태원 SK 회장의 'AI 풀스택' 승부수","o":"CNBIZ","d":"2026-08-21","u":"https://www.cnbizm.com/news/articleView.html?idxno=312309"},{"cat":"법원·기록","t":"시사저널 — 9440억원 내주고 경영권 지킨 최태원…SK의 다음 승부수","o":"시사저널","d":"2026-12-24","u":"https://www.sisajournal.com/news/articleView.html?idxno=398735"},{"cat":"법원·기록","t":"비즈니스포스트 — 최태원 이혼 분쟁 9년 만에 털어냈다, 9440억 재산분할","o":"비즈니스포스트","d":"2026-12-24","u":"https://www.businesspost.co.kr/BP?command=article_view&num=455297"},{"cat":"지배구조","t":"더투데이 — 최태원, 9440억 마련에 SK 지분 축소…지배구조는 유지","o":"더투데이","d":"2026-10-03","u":"https://www.the-today.com/news/articleView.html?idxno=91148"},{"cat":"지배구조","t":"센트럴경제 — 최태원 지분 15%대로…SK 지배구조에 문제없나","o":"센트럴경제","d":"2026-10-02","u":"http://www.newskr.kr/news/articleView.html?idxno=106891"},{"cat":"지배구조","t":"밸류스케치 — SK 그룹 ① 지배구조, SK㈜에서 SK하이닉스까지","o":"밸류스케치","d":"2026-10-03","u":"https://blog.valuesketch.co.kr/entry/SK-%EA%B7%B8%EB%A3%B9-%E2%91%A0-%EC%A7%80%EB%B0%B0%EA%B5%AC%EC%A1%B0-SK%E3%88%9C%EC%97%90%EC%84%9C-SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4%EA%B9%8C%EC%A7%80-%EA%B3%84%EC%97%B4%EC%82%AC-%EC%A7%80%EB%8F%84"},{"cat":"지배구조","t":"DART — SK하이닉스 정기공시 주주에 관한 사항 (2026-09-30)","o":"SK하이닉스","d":"2026-09-30","u":"https://dart.fss.or.kr/navi/searchNavi.do?naviCode=C001&naviCrpCik=00164779"},{"cat":"법원·기록","t":"연합뉴스 — 최태원-노소영, 대법원 파기환송…위자료 20억 확정","o":"연합뉴스","d":"2025-10-16","u":"https://www.yna.co.kr/view/AKR20251016062751004"},{"cat":"법원·기록","t":"법률신문 — 최태원-노소영 이혼 상고심, 노태우 비자금 불인정·회사주식 분할 인정","o":"법률신문","d":"2025-10-16","u":"https://www.lawtimes.co.kr/news/articleView.html?idxno=212292"},{"cat":"법원·기록","t":"연합뉴스 — 법원, 최태원 노소영에 재산분할금 9천440억원 지급","o":"연합뉴스","d":"2026-07-24","u":"https://www.yna.co.kr/view/AKR20260724106752004"},{"cat":"법원·기록","t":"법조신문 — 법원 \"최태원, 노소영에 재산분할금 9440억 원 현금 지급해야\"","o":"법조신문","d":"2026-07-24","u":"https://news.koreanbar.or.kr/news/articleView.html?idxno=35929"},{"cat":"법원·기록","t":"법률신문 — 노소영 기여도 3분의 1…2024년 4월 16일 종가 기준 9,440억 원","o":"법률신문","d":"2026-07-24","u":"https://www.lawtimes.co.kr/news/articleView.html?idxno=223968"},{"cat":"법원·기록","t":"동아일보 — 최태원-노소영, 8년 만에 이혼 확정","o":"동아일보","d":"2025-10-17","u":"https://www.donga.com/news/Economy/article/all/20251017/132583284/1"},{"cat":"법원·기록","t":"연합뉴스 — '삼성물산-제일모직 합병' 주주들 손배소 패소…법원 \"위법 없어\"","o":"연합뉴스","d":"2026-10-29","u":"https://www.yna.co.kr/view/AKR20261029081651004"},{"cat":"법원·기록","t":"법률신문 — \"삼성물산·제일모직 합병 과정 위법 없었다\"","o":"법률신문","d":"2026-10-29","u":"https://www.lawtimes.co.kr/news/articleView.html?idxno=228510"},{"cat":"법원·기록","t":"한국경제 — 삼성물산 합병 손배소, 소액주주 패소","o":"한국경제","d":"2026-10-29","u":"https://www.hankyung.com/article/202610293041i"},{"cat":"법원·기록","t":"연합뉴스 — 이재용 '부당합병·회계부정' 무죄 확정","o":"연합뉴스","d":"2025-07-17","u":"https://www.yna.co.kr/view/AKR20250717089752004"},{"cat":"법원·기록","t":"대법원 — 이재용 '부당합병·회계부정' 무죄 확정 (2025도2805)","o":"대법원","d":"2025-07-17","u":"https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=2&searchOption=&searchWord=&seqnum=5807"},{"cat":"언론 보도","t":"연합뉴스 — 이재용, 10년 만에 삼성전자 회장 됐다","o":"연합뉴스","d":"2022-10-27","u":"https://www.yna.co.kr/view/AKR20221027050753003"},{"cat":"인물·약력","t":"연합뉴스 — 삼성전자 입사에서 회장 취임까지…이재용 주요일지","o":"연합뉴스","d":"2022-10-27","u":"https://www.yna.co.kr/view/AKR20221027067600003"},{"cat":"인물·약력","t":"삼성전자 뉴스룸 — 이재용 삼성전자 회장 취임","o":"삼성전자","d":"2022-10-27","u":"https://news.samsung.com/kr/%ec%9d%b4%ec%9e%ac%ec%9a%a9-%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-%ed%9a%8c%ec%9e%a5-%ec%b7%a8%ec%9e%84"},{"cat":"인물·약력","t":"뉴데일리 — [프로필] 이재용 삼성전자 회장","o":"뉴데일리","d":"2022-10-27","u":"https://biz.newdaily.co.kr/site/data/html/2022/10/27/2022102700081.html"},{"cat":"역사","t":"삼성전자 뉴스룸 — 이건희 회장, 삼성전자 경영복귀 발표","o":"삼성전자","d":"2010-03-24","u":"https://news.samsung.com/kr/%ec%9d%b4%ea%b1%b4%ed%9d%ac-%ed%9a%8c%ec%9e%a5-%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-%ea%b2%bd%ec%98%81%eb%b3%b5%ea%b7%80-%eb%b0%9c%ed%91%9c"},{"cat":"역사","t":"연합뉴스 — [이건희 별세] 이건희 삼성그룹 회장 연보","o":"연합뉴스","d":"2020-10-25","u":"https://www.yna.co.kr/view/AKR20201025021300003"},{"cat":"인물·약력","t":"위키백과 — 최태원 (1960년)","o":"위키백과","d":"2026-09-25","u":"https://ko.wikipedia.org/wiki/%EC%B5%9C%ED%83%9C%EC%9B%90_(1960%EB%85%84)"},{"cat":"인물·약력","t":"비즈니스포스트 — [Who Is ?] 최태원 SK그룹 회장","o":"비즈니스포스트","d":"2014-02-26","u":"https://www.businesspost.co.kr/BP?command=article_view&num=557"},{"cat":"법원·기록","t":"연합뉴스 — 최태원 회장 사면…SK \"경영 정상화·투자 확대\"","o":"연합뉴스","d":"2015-08-13","u":"https://www.yna.co.kr/view/AKR20150813119000003"},{"cat":"역사","t":"중앙일보 — 최태원 10년 전 '하이닉스 승부수'…시총 100조 만들었다","o":"중앙일보","d":"2022-02-13","u":"https://www.joongang.co.kr/article/25047910"},{"cat":"역사","t":"전자신문 — 하이닉스 몸값, 최종 타결…3조3747억원 확정","o":"전자신문","d":"2012-02-01","u":"https://www.etnews.com/201202010357"},{"cat":"역사","t":"한국경제 — 모두가 말릴 때 하이닉스 인수…회사 아닌 미래를 샀다","o":"한국경제","d":"2026-12-15","u":"https://www.hankyung.com/article/2026121519411"},{"cat":"지배구조","t":"삼성물산 2026년 반기보고서 (제63기) — 최대주주 및 특수관계인 현황","o":"삼성물산","d":"2026-08-14","u":"https://samara.kr/disclosure/20260814002969"},{"cat":"지배구조","t":"BuyWhat — 삼성물산(028260) 주주 구성","o":"BuyWhat","d":"2026-06-30","u":"https://buywhat.ai/stocks/028260"},{"cat":"지배구조","t":"데이터투자 — 삼성물산 최대주주등 소유주식 변동","o":"데이터투자","d":"2026-06-29","u":"https://www.datatooza.com/article/2026062917241920152ef341c17_80"},{"cat":"지배구조","t":"쉬운공시 — 삼성물산 지분·최대주주","o":"쉬운공시","d":"2026-12-04","u":"https://www.easygongsi.com/companies/028260?tab=ownership"},{"cat":"IR·자료","t":"SK하이닉스 IR — 주주환원 (최근 5사업년도 배당현황)","o":"SK하이닉스","d":"2026-12","u":"https://www.skhynix.com/ir/UI-FR-IR05/"},{"cat":"언론 보도","t":"한국일보 — SK하이닉스 추가배당 결정 이튿날 삼성전자, 5년 만에 특별배당","o":"한국일보","d":"2026-01-29","u":"https://www.hankookilbo.com/news/article/A2026012910200000786"},{"cat":"시장·통계","t":"공시팩트 — 삼성전자 2025년 연간 배당금·배당수익률","o":"공시팩트","d":"2026-03-10","u":"https://www.gongsifacts.com/r/005930/2025FY/dividend"},{"cat":"시장·통계","t":"CURRENT Q — 삼성전자 배당금·연도별 배당 이력","o":"CURRENT Q","d":"2026-12","u":"https://www.currentq.kr/dividends/005930"},{"cat":"언론 보도","t":"주주경제신문 — K반도체의 통큰 배당?…주주들은 아직 목마르다","o":"주주경제신문","d":"2026-01-30","u":"https://www.s-econ.kr/news/articleView.html?idxno=4001579"},{"cat":"역사","t":"연합뉴스 — \u003c삼성전자 매출·영업익 20년간 28배 성장> (1993~2013 연도별 실적)","o":"연합뉴스","d":"2014-01-08","u":"https://www.yna.co.kr/view/AKR20140107183600003"},{"cat":"역사","t":"한국민족문화대백과 — SK하이닉스 (1995~2009 경영지표)","o":"한국민족문화대백과","d":"2026-07-14","u":"https://encykorea.aks.ac.kr/Article/E0068558"},{"cat":"시장·통계","t":"positen — SK하이닉스 실적 추이 (2005~2025)","o":"positen","d":"2026-05-25","u":"https://positen.jp/417"},{"cat":"시장·통계","t":"키움 초이스스탁 — SK하이닉스(SKHY) 재무제표 (2016~2026.09)","o":"키움 초이스스탁","d":"2026-12","u":"https://kiwoom.choicestock.co.kr/search/financials/SKHY/MRY"},{"cat":"시장·통계","t":"네이버 블로그 — 29년치 SK하이닉스 매출액·영업이익","o":"네이버 블로그","d":"2025-04-13","u":"https://m.blog.naver.com/gyujin0917/223740159641"},{"cat":"시장·통계","t":"네이버 블로그 — 삼성전자 25년치 매출액·영업이익","o":"네이버 블로그","d":"2025-01-25","u":"https://m.blog.naver.com/gyujin0917/223738072463"},{"cat":"역사","t":"SK기념관 — 최종현 선대회장 일대기","o":"SK기념관","d":"2026-12","u":"http://www.skheritagemuseum.com/gallery/chairman?lang=ko"},{"cat":"역사","t":"한국경제인협회 디지털 기업인 박물관 — 최종현","o":"한국경제인협회","d":"2026-12","u":"https://fki-emuseum.or.kr/main/businessman/CheyJongHyun.do"},{"cat":"실적·공시","t":"SK하이닉스 뉴스룸 — SK하이닉스, 2020년 경영실적 발표 (2019~2020 실적)","o":"SK하이닉스","d":"2021-01-28","u":"https://news.skhynix.co.kr/2020-business-performance/"},{"cat":"역사","t":"위키백과 — SK그룹","o":"위키백과","d":"2026-12-12","u":"https://ko.wikipedia.org/wiki/SK%EA%B7%B8%EB%A3%B9"},{"cat":"역사","t":"위키백과 — 최종현","o":"위키백과","d":"2026-09-02","u":"https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%A2%85%ED%98%84"},{"cat":"인물·약력","t":"위키백과 — 이재용","o":"위키백과","d":"2026-12-05","u":"https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EC%9A%A9"},{"cat":"지배구조","t":"데일리안 — [격변 2026] 이재용·정기선에 모인 지분","o":"데일리안","d":"2026-12-21","u":"https://www.dailian.co.kr/news/view/1729956/"},{"cat":"지배구조","t":"머니스톰 — 이재용, 모친 삼성전자 지분 인수·증여","o":"머니스톰","d":"2026-10-13","u":"https://www.moneystorm.kr/news/articleView.html?idxno=7238"},{"cat":"지배구조","t":"크라이미트폴 — 삼성전자 지분 1.58%의 이재용 회장","o":"크라이미트폴","d":"2026-11-05","u":"https://www.climatepol.com/news/articleView.html?idxno=34770"},{"cat":"지배구조","t":"하이뉴스 — 삼성전자 주식을 산다는 것…지분 구조","o":"하이뉴스","d":"2026-11-22","u":"https://www.hinews.co.kr/view.php?ud=202611221400162548cd8b879b3c_48"},{"cat":"지배구조","t":"스톡티브이 — 삼성전자 26년 3분기 실적·지분분포","o":"스톡티브이","d":"2026-11-16","u":"https://www.stocktv.co.kr/news/articleView.html?idxno=9497"},{"cat":"언론 보도","t":"포브스코리아 — 2026 대한민국 50대 부자","o":"포브스코리아","d":"2026-04-28","u":"https://www.forbeskorea.co.kr/news/articleView.html?idxno=401816"},{"cat":"시장·통계","t":"MarketSignal — 삼성전자 005930 (2026-12-24 종가)","o":"MarketSignal","d":"2026-12-24","u":"https://stock.marketsignal.kr/005930"},{"cat":"실적·공시","t":"Samsung Newsroom — Samsung Electronics Announces Fourth Quarter and FY 2025 Results","o":"삼성전자","d":"2026-01-29","u":"https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results"},{"cat":"실적·공시","t":"Samsung Electronics — 2026 Q3 interim consolidated statement of profit or loss (EN PDF)","o":"삼성전자","d":"2026-10-29","u":"https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_con_quarter03_soi.pdf"},{"cat":"IR·자료","t":"Samsung Electronics — 4Q & FY2025 conference call (KR PDF)","o":"삼성전자","d":"2026-01-29","u":"https://images.samsung.com/kdp/ir/events/2025/2025_4Q_conference_kor.pdf"},{"cat":"실적·공시","t":"Samsung Electronics — 2025 Business Report (Interim Report)","o":"삼성전자","d":"2026-03","u":"https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_4Q_Interim_Report.pdf"},{"cat":"지배구조","t":"DART — 삼성전자 주주에 관한 사항(2026-09-30 기준)","o":"삼성전자","d":"2026-09-30","u":"https://dart.fss.or.kr/navi/searchNavi.do?naviCode=C001&naviCrpCik=00126380&naviCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90"},{"cat":"지배구조","t":"스톡티브이 — 삼성전자 26년 3분기 실적·지분분포","o":"스톡티브이","d":"2026-11-16","u":"http://www.stocktv.co.kr/news/articleView.html?idxno=9497"},{"cat":"시장·통계","t":"maedong — 시가총액 상위 종목 2026-12-24","o":"maedong","d":"2026-12-24","u":"https://maedong.kr/screen/market-cap"},{"cat":"시장·통계","t":"market-cap-board — 2025년 한국 시가총액 순위 (2025-12-30 종가)","o":"market-cap-board","d":"2025-12-30","u":"https://market-cap-board.netlify.app/rank/2025"},{"cat":"언론 보도","t":"연합뉴스 — [특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감","o":"연합뉴스","d":"2026-12-24","u":"https://www.yna.co.kr/view/AKR20261224035951008"},{"cat":"실적·공시","t":"Samsung Electronics — 2026년 3분기 분기연결손익계산서 (KR PDF)","o":"삼성전자","d":"2026-10-29","u":"https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_soi.pdf"},{"cat":"실적·공시","t":"Samsung Newsroom — Samsung Electronics Announces Fourth Quarter and FY 2022 Results","o":"삼성전자","d":"2023-01-31","u":"https://news.samsung.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2022-results"},{"cat":"실적·공시","t":"Samsung Electronics — 2022 연결재무제표 감사보고서 (PDF)","o":"삼성전자","d":"2023-02-15","u":"https://images.samsung.com/kdp/ir/financial-info/2022/2022_con_quarter04_all.pdf"},{"cat":"실적·공시","t":"Samsung Newsroom — 삼성전자, 2023년 4분기 실적 발표","o":"삼성전자","d":"2024-01-31","u":"https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2023%eb%85%84-4%eb%b6%84%ea%b8%b0-%ec%8b%a4%ec%a0%81-%eb%b0%9c%ed%91%9c"},{"cat":"IR·자료","t":"Samsung Electronics — 2023년 4분기 경영설명회 자료 (KR PDF)","o":"삼성전자","d":"2024-01-31","u":"https://files-scs.pstatic.net/2024/01/31/CEDtQOIlZG/2023_4Q_conference_kor_01_%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90.pdf"},{"cat":"실적·공시","t":"Samsung Newsroom — 삼성전자, 2024년 4분기 실적 발표","o":"삼성전자","d":"2025-01-31","u":"https://news.samsung.com/kr/%ec%82%bc%ec%84%b1%ec%a0%84%ec%9e%90-2024%eb%85%84-4%eb%b6%84%ea%b8%b0-%ec%8b%a4%ec%a0%81-%eb%b0%9c%ed%91%9c"},{"cat":"실적·공시","t":"Samsung Electronics — 2024 연결재무제표 (EN PDF)","o":"삼성전자","d":"2025-02-18","u":"https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2024_con_quarter04_all.pdf"},{"cat":"언론 보도","t":"ZDNet korea — 삼성전자, 작년 매출 333조·영업익 43.6조 '사상 최대치'","o":"ZDNet korea","d":"2026-01-29","u":"https://zdnet.co.kr/view/?no=20260129090854"},{"cat":"언론 보도","t":"중앙일보 — HBM 타고 '사상 최대 실적'…삼성, 작년 매출 333조·영업익 43.6조","o":"중앙일보","d":"2026-01-29","u":"https://www.joongang.co.kr/article/25401133"},{"cat":"언론 보도","t":"연합뉴스 — 메모리 양극화 심화에…삼성전자 4분기 반도체 영업익 2.9조","o":"연합뉴스","d":"2025-01-31","u":"https://www.yna.co.kr/view/AKR20250131029152003"},{"cat":"인물·약력","t":"ZDNet korea — [프로필] 이재용 삼성전자 회장","o":"ZDNet korea","d":"2022-10-27","u":"https://zdnet.co.kr/view/?no=20221027103548"},{"cat":"시장·통계","t":"이데일리 — 올 한해 맥 못춘 국내 증시…시총 순위도 요동","o":"이데일리","d":"2024-12-30","u":"https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02824086639123768"},{"cat":"시장·통계","t":"경향신문 — 코스피 시가총액 지각 변동…포스코홀딩스 6위로","o":"경향신문","d":"2023-12-31","u":"https://www.khan.co.kr/article/202312312109035"},{"cat":"시장·통계","t":"파이낸셜뉴스 — 시총 톱10 지각변동…셀트리온·KB금융 '부활'","o":"파이낸셜뉴스","d":"2024-12-31","u":"https://www.fnnews.com/news/202412311702176127"},{"cat":"시장·통계","t":"파이낸셜뉴스 — 저PBR 광풍에 시가총액 지각변동","o":"파이낸셜뉴스","d":"2024-02-13","u":"https://www.fnnews.com/news/202402131546583999"},{"cat":"시장·통계","t":"stockanalysis — Samsung Electronics income statement (R&D)","o":"stockanalysis","d":"2026-11-16","u":"https://stockanalysis.com/quote/krx/005930/financials/income-statement/"},{"cat":"언론 보도","t":"딜사이트 — [2025 사업보고서] 삼성전자 R&D 35조원…시설투자는 '숨고르기'","o":"딜사이트","d":"2025-03-31","u":"https://dealsite.co.kr/articles/139070"},{"cat":"언론 보도","t":"연합뉴스 — 삼성전자, 작년 역대급 실적 부진에도 R&D 투자 사상 최대","o":"연합뉴스","d":"2024-03-12","u":"https://www.yna.co.kr/view/AKR20240312148400003"},{"cat":"시장·통계","t":"stockanalysis — Samsung Electronics market cap history","o":"stockanalysis","d":"2026-12-24","u":"https://stockanalysis.com/quote/krx/005930/market-cap/"},{"cat":"시장·통계","t":"market-cap-board — 2023년 한국 시가총액 순위 (2023-12-28 종가)","o":"market-cap-board","d":"2023-12-28","u":"https://market-cap-board.netlify.app/rank/2023"},{"cat":"법원·기록","t":"연합뉴스 — 이재용, 국정농단 파기환송심서 징역 2년6개월·법정구속","o":"연합뉴스","d":"2021-01-18","u":"https://www.yna.co.kr/view/AKR20210118112355004"},{"cat":"법원·기록","t":"중앙일보 — 이재용, 207일 만에 가석방 출소","o":"중앙일보","d":"2021-08-13","u":"https://www.joongang.co.kr/article/24127264"},{"cat":"법원·기록","t":"대한민국 정책브리핑 — 815 특별사면 발표 (2022-08-12)","o":"법무부","d":"2022-08-12","u":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156520857"},{"cat":"언론 보도","t":"BBC 코리아 — 이재용: 광복절 특사로 삼성 복귀","o":"BBC 코리아","d":"2022-08-12","u":"https://www.bbc.com/korean/features-62515649"},{"cat":"법원·기록","t":"연합뉴스 — 이재용 '경영권 불법 승계' 1심서 전부 무죄","o":"연합뉴스","d":"2024-02-05","u":"https://www.yna.co.kr/view/AKR20240205105053004"},{"cat":"법원·기록","t":"연합뉴스 — 이재용 2심도 무죄…검찰증거 인정 안 해","o":"연합뉴스","d":"2025-02-03","u":"https://www.yna.co.kr/view/AKR20250203106652004"},{"cat":"실적·공시","t":"SK하이닉스 사업보고서 (2025.12, 제78기) — 사말아","o":"SK하이닉스","d":"2026-03-17","u":"https://samara.kr/disclosure/20260317000635"},{"cat":"실적·공시","t":"SK하이닉스 2026년 3분기 분기보고서 (제79기) — KIND","o":"SK하이닉스","d":"2026-11-16","u":"https://kind.krx.co.kr/external/2026/11/16/001998/20261116004745/11013.htm"},{"cat":"실적·공시","t":"SK하이닉스 2026년 3분기 분기보고서 — 사말아","o":"SK하이닉스","d":"2026-11-16","u":"https://samara.kr/disclosure/20261116001715"},{"cat":"실적·공시","t":"SK hynix Inc. — 2025 4Q Consolidated Financial Statements (EN PDF)","o":"SK하이닉스","d":"2026-03","u":"https://mis-prod-koce-homepage-cdn-01-blob-ep.azureedge.net/web/attach/121822586381465204.pdf"},{"cat":"IR·자료","t":"기업모니터 — SK하이닉스 연구개발비·인원 현황","o":"기업모니터","d":"2026-12","u":"https://comp.wisereport.co.kr/ibk/company/c1020001.aspx?cmp_cd=000660&cn="},{"cat":"언론 보도","t":"머니투데이 — SK하이닉스, 작년 '평균연봉 1.9억'…엔비디아 매출만 23조","o":"머니투데이","d":"2026-03-17","u":"https://www.mt.co.kr/industry/2026/03/17/2026031716550863517"},{"cat":"언론 보도","t":"이투데이 — SK하이닉스, 3분기 누적 매출 236조…설비투자 31조·R&D 10조","o":"이투데이","d":"2026-11-16","u":"https://www.etoday.co.kr/news/view/2648882"},{"cat":"언론 보도","t":"뉴시스 — SK하이닉스, 3Q 누적 설비투자 31.2조 '역대 최대'","o":"뉴시스","d":"2026-11-16","u":"https://www.newsis.com/view/NISX20261116_0003870349"},{"cat":"시장·통계","t":"한국경제 — 코스피, 약보합으로 올해 거래 마감…삼전·SK하닉 최고가","o":"한국경제","d":"2025-12-30","u":"https://www.hankyung.com/article/2025123029316"},{"cat":"시장·통계","t":"한국경제 — 2025년 증시 마감…삼성전자·SK하이닉스 동반 최고가","o":"한국경제","d":"2025-12-30","u":"https://www.hankyung.com/article/202512302872i"},{"cat":"시장·통계","t":"뉴시스 — '12만전자' 눈앞, '65만닉스' 안착","o":"뉴시스","d":"2025-12-30","u":"https://www.newsis.com/view/NISX20251230_0003460017"},{"cat":"시장·통계","t":"무색계 — 2025년 12월 30일 코스피 시가총액 순위 종목정보","o":"무색계","d":"2025-12-30","u":"https://msg.soledot.com/blog/fo/25882/blogview.sd"},{"cat":"시장·통계","t":"헤럴드경제 — '위기 딛고 일어선 5년의 역사' 시총순위로 본 SK하이닉스","o":"헤럴드경제","d":"2017-01-11","u":"https://biz.heraldcorp.com/article/1206164"},{"cat":"시장·통계","t":"코스펄스 — SK하이닉스 시가총액 추이 (1996~2026)","o":"코스펄스","d":"2026-11-08","u":"https://kospulse.com/%EC%A2%85%EB%AA%A9/SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4/%EC%8B%9C%EA%B0%80%EC%B4%9D%EC%95%A1-%EC%B6%94%EC%9D%B4/"},{"cat":"시장·통계","t":"tradersunion — SK하이닉스 시가총액 이력","o":"tradersunion","d":"2026-12","u":"https://tradersunion.com/ko/currencies/price-history/000660-krw/"},{"cat":"인물·약력","t":"비즈니스포스트 — [Who Is ?] 최태원 SK그룹 회장 겸 대한상의 회장","o":"비즈니스포스트","d":"2026-07-02","u":"https://www.businesspost.co.kr/BP?command=article_view&num=440576"},{"cat":"지배구조","t":"사말아 — SK하이닉스(000660) 공시·기업 정보 (직원 현황)","o":"사말아","d":"2026-12","u":"https://samara.kr/company/00164779"},{"cat":"시장·통계","t":" AnalystHero — SK hynix (000660) market cap history","o":"AnalystHero","d":"2026-12","u":"https://analysthero.com/sk-hynix/market-cap"}],"edition":{"ja":{"kicker":"会長対会長 · 第2号","title":"イ・ジェヨン vs チェ・テウォン — サムスン・SK、AI半導体同盟とオーナー経営の30年 | CBC INTELLIGENCE","desc":"CBC INTELLIGENCE 会長対会長 第2号。1998年チェ・テウォンのSK会長就任、2012年SKハイニックス買収、2026年HBM4と2,000億 vs 7,500億ドルのAI同盟まで。一次開示と判決文で追う。","h1a":"イ・ジェヨン vs チェ・テウォン","h1b":"サムスン・SK — AI半導体同盟とオーナー経営の30年","lead":"1998年9月、チェ・テウォンが38歳でSK会長に就任したとき、イ・ジェヨンはサムスン電子入社7年目だった。2012年SKがハイニックスを買い、2026年両社は HBM4 で世界一を争う。三歩の記録を一次資料で追う。","l1":"2026年第3四半期 営業利益（連結）","l2":"2025年度 営業利益（連結）","l3":"時価総額（2026-12-24）","l4":"主要持株会社の持分率（2026-11）","l1n":"サムスン電子 107.4兆ウォン · SKハイニックス 83.3兆ウォン","l2n":"サムスン電子 43.60兆 · SKハイニックス 47.21兆","l3n":"KOSPI 普通株 · サムスン電子 1,074.0兆 · SKハイニックス 832.6兆","l4n":"イ・ジェヨン サムスン物産 22.01% · チェ・テウォン SK 15.49%","disc":"本リポートは開示・公式発表などの一次資料に基づく参考情報であり、投資の提案・勧誘ではありません。すべての投資判断と責任は読者ご自身にあります。","notice":"全文は韓国語・英語でお読みいただけます。"},"zh-CN":{"kicker":"会长对会长 · 第2号","title":"李在镕 vs 崔泰源 — 三星·SK，AI半导体同盟与掌门人经营的30年 | CBC INTELLIGENCE","desc":"CBC INTELLIGENCE 会长对会长第2号。从1998年崔泰源就任SK会长、2012年收购SK海力士，到2026年HBM4与2000亿 vs 7500亿美元的AI同盟。以一手披露与判决书追踪。","h1a":"李在镕 vs 崔泰源","h1b":"三星·SK — AI半导体同盟与掌门人经营的30年","lead":"1998年9月崔泰源38岁出任SK会长时，李在镕刚进入三星电子第七年。2012年SK收购海力士，2026年两公司在HBM4上争夺世界第一。以一手资料追踪30年。","l1":"2026年第三季度营业利润（合并）","l2":"2025财年营业利润（合并）","l3":"市值（2026-12-24）","l4":"主要控股公司持股比例（2026-11）","l1n":"三星电子 107.4万亿韩元 · SK海力士 83.3万亿韩元","l2n":"三星电子 43.60万亿 · SK海力士 47.21万亿","l3n":"KOSPI 普通股 · 三星电子 1,074.0万亿 · SK海力士 832.6万亿","l4n":"李在镕 三星物产 22.01% · 崔泰源 SK 15.49%","disc":"本报告基于披露与官方发布等一手资料，仅供参考，不构成投资建议或要约。所有投资判断与责任由读者自行承担。","notice":"全文可用韩语和英语阅读。"},"zh-TW":{"kicker":"會長對會長 · 第2號","title":"李在鎔 vs 崔泰源 — 三星·SK，AI半導體同盟與掌門人經營的30年 | CBC INTELLIGENCE","desc":"CBC INTELLIGENCE 會長對會長第2號。從1998年崔泰源就任SK會長、2012年收購SK海力士，到2026年HBM4與2000億 vs 7500億美元的AI同盟。以一手披露與判決書追蹤。","h1a":"李在鎔 vs 崔泰源","h1b":"三星·SK — AI半導體同盟與掌門人經營的30年","lead":"1998年9月崔泰源38歲出任SK會長時，李在鎔剛進入三星電子第七年。2012年SK收購海力士，2026年兩公司在HBM4上爭奪世界第一。以一手資料追蹤30年。","l1":"2026年第三季營業利益（合併）","l2":"2025財年營業利益（合併）","l3":"市值（2026-12-24）","l4":"主要控股公司持股比例（2026-11）","l1n":"三星電子 107.4兆韓元 · SK海力士 83.3兆韓元","l2n":"三星電子 43.60兆 · SK海力士 47.21兆","l3n":"KOSPI 普通股 · 三星電子 1,074.0兆 · SK海力士 832.6兆","l4n":"李在鎔 三星物產 22.01% · 崔泰源 SK 15.49%","disc":"本報告基於披露與官方發布等一手資料，僅供參考，不構成投資建議或要約。所有投資判斷與責任由讀者自行承擔。","notice":"全文可用韓語和英語閱讀。"},"th":{"kicker":"ประธานพบประธาน · ฉบับที่ 2","title":"อี แจยง vs ชเว แทวอน — ซัมซุง·SK พันธมิตรหน่วยความจำ AI และการบริหารแบบเจ้าของ 30 ปี | CBC INTELLIGENCE","desc":"CBC INTELLIGENCE ประธานพบประธาน ฉบับที่ 2 ตั้งแต่ชเว แทวอนขึ้นเป็นประธาน SK ปี 1998 การซื้อ SK hynix ปี 2012 ถึง HBM4 และพันธมิตร AI 2 แสนล้าน ดอลลาร์สหรัฐ กับ 7.5 แสนล้านดอลลาร์สหรัฐ ปี 2026","h1a":"อี แจยง vs ชเว แทวอน","h1b":"ซัมซุง·SK — พันธมิตรหน่วยความจำ AI และการบริหารแบบเจ้าของ 30 ปี","lead":"กันยายน 1998 ชเว แทวอนขึ้นเป็นประธาน SK ขณะอายุ 38 ปี อี แจยงทำงานปีที่ 7 ที่ซัมซุงอิเล็กทรอนิกส์ ปี 2012 SK ซื้อ hynix ปี 2026 ทั้งสองชิงที่หนึ่ง HBM4","l1":"กำไรดำเนินงานไตรมาส 3 ปี 2026 (รวม)","l2":"กำไรดำเนินงานปี 2025 (รวม)","l3":"มูลค่าตลาด (24 ธ.ค. 2026)","l4":"สัดส่วนถือหุ้นบริษัทโฮลดิ้ง (พ.ย. 2026)","l1n":"ซัมซุงอิเล็กทรอนิกส์ 107.4 ล้านล้านวอน · SK hynix 83.3 ล้านล้านวอน","l2n":"ซัมซุงอิเล็กทรอนิกส์ 43.60 ล้านล้าน · SK hynix 47.21 ล้านล้าน","l3n":"KOSPI หุ้นสามัญ · ซัมซุง 1,074.0 ล้านล้าน · SK hynix 832.6 ล้านล้าน","l4n":"อี แจยง ซัมซุง C&T 22.01% · ชเว แทวอน SK 15.49%","disc":"รายงานนี้จัดทำเพื่อเป็นข้อมูลอ้างอิงจากเอกสารปฐมภูมิ ไม่ใช่คำแนะนำการลงทุน การตัดสินใจลงทุนเป็นความรับผิดชอบของผู้อ่าน","notice":"อ่านฉบับเต็มได้ภาษาเกาหลีและอังกฤษ"},"id":{"kicker":"Ketua vs Ketua · No. 2","title":"Lee Jae-yong vs Chey Tae-won — Samsung·SK, aliansi semikonduktor AI dan 30 tahun kepemilikan | CBC INTELLIGENCE","desc":"CBC INTELLIGENCE Ketua vs Ketua No. 2. Dari Chey Tae-won menjadi ketua SK pada 1998, akuisisi SK hynix 2012, hingga HBM4 dan aliansi AI USD 200 miliar vs USD 750 miliar pada 2026.","h1a":"Lee Jae-yong vs Chey Tae-won","h1b":"Samsung·SK — aliansi semikonduktor AI dan 30 tahun kepemilikan","lead":"September 1998, Chey Tae-won menjadi ketua SK pada usia 38 tahun; Lee Jae-yong berada di tahun ketujuh di Samsung Electronics. Pada 2012 SK membeli hynix; pada 2026 keduanya berebut posisi pertama dalam HBM4.","l1":"Laba operasi Q3 2026 (konsolidasi)","l2":"Laba operasi FY2025 (konsolidasi)","l3":"Kapitalisasi pasar (24 Des 2026)","l4":"Kepemilikan perusahaan induk (Nov 2026)","l1n":"Samsung Electronics KRW 107.4 tn · SK hynix KRW 83.3 tn","l2n":"Samsung Electronics KRW 43.60 tn · SK hynix KRW 47.21 tn","l3n":"Saham biasa KOSPI · Samsung KRW 1,074.0 tn · SK hynix KRW 832.6 tn","l4n":"Lee Jae-yong Samsung C&T 22.01% · Chey Tae-won SK 15.49%","disc":"Laporan ini disusun sebagai informasi referensi berdasarkan dokumen primer dan bukan merupakan saran atau ajakan investasi. Semua keputusan investasi adalah tanggung jawab pembaca.","notice":"Teks lengkap tersedia dalam bahasa Korea dan Inggris."},"es":{"kicker":"Presidente vs Presidente · N.º 2","title":"Lee Jae-yong vs Chey Tae-won — Samsung y SK, la alianza de semiconductores de IA y 30 años de propiedad | CBC INTELLIGENCE","desc":"CBC INTELLIGENCE Presidente vs Presidente N.º 2. De la presidencia de Chey Tae-won en SK en 1998 y la compra de SK hynix en 2012 al HBM4 y la alianza de IA de 200.000 vs 750.000 millones de dólares en 2026.","h1a":"Lee Jae-yong vs Chey Tae-won","h1b":"Samsung y SK — la alianza de semiconductores de IA y 30 años de propiedad","lead":"En septiembre de 1998 Chey Tae-won llegó a la presidencia de SK con 38 años; Lee Jae-yong cumplía su séptimo año en Samsung Electronics. En 2012 SK compró hynix; en 2026 ambos compiten por el liderazgo en HBM4.","l1":"Beneficio operativo T3 2026 (consolidado)","l2":"Beneficio operativo FY2025 (consolidado)","l3":"Capitalización bursátil (24 dic 2026)","l4":"Participación en la sociedad matriz (nov 2026)","l1n":"Samsung Electronics KRW 107,4 bn · SK hynix KRW 83,3 bn","l2n":"Samsung Electronics KRW 43,60 bn · SK hynix KRW 47,21 bn","l3n":"Acciones ordinarias KOSPI · Samsung KRW 1.074,0 bn · SK hynix KRW 832,6 bn","l4n":"Lee Jae-yong Samsung C&T 22,01% · Chey Tae-won SK 15,49%","disc":"Este informe es información de referencia basada en fuentes primarias y no constituye asesoramiento ni oferta de inversión. Toda decisión de inversión es responsabilidad del lector.","notice":"El texto completo está disponible en coreano e inglés."}},"worldD":""};</script>
 <script>
-/* CBC INTELLIGENCE · 회장 대 회장 02 · 이재용 vs 최태원 — Snow Fall+ app */
+ 
 (function () {
   'use strict';
   var D = window.__CI__;
@@ -3264,7 +3169,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   };
   function T() { return UI[isEn() ? 'en' : 'ko']; }
 
-  /* ============ language ============ */
+   
   var TITLES = {
     ko: '이재용 vs 최태원 — 삼성·SK, 글로벌 AI 반도체 동맹과 오너 리더십의 30년 · 1938–2026 | CBC INTELLIGENCE',
     en: 'Lee Jae-yong vs Chey Tae-won — Samsung and SK, the global AI memory alliance and thirty years of owner leadership, 1938–2026 | CBC INTELLIGENCE'
@@ -3289,7 +3194,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     try { localStorage.setItem('ci_ch02_lang', l); } catch (e) {}
   }
 
-  /* ============ rail + reveal + parallax ============ */
+   
   var RAILMAP = {
     cover: '#cover', prologue: '#prologue', roots: '#roots', interlude1: '#roots', turning: '#turning', interlude2: '#turning',
     numbers: '#numbers', interlude3: '#numbers', dossier: '#dossier', interlude4: '#dossier', owners: '#owners',
@@ -3332,7 +3237,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     } else { $$('.reveal').forEach(function (el) { el.classList.add('is-in'); }); }
   }
 
-  /* ============ 01 timelapse board 1995–2026 ============ */
+   
   var boardYear = 2026, boardTimer = null;
   var REVMAX = 0, OPMAX = 0;
   function calcBoardMax() {
@@ -3418,7 +3323,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     }, 620);
   }
 
-  /* ============ 02 generation stack ============ */
+   
   var stackIdx = 0;
   function renderStack() {
     var s = D.stack[stackIdx], T0 = T();
@@ -3435,7 +3340,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $('#stackStage').innerHTML = h;
   }
 
-  /* ============ 03 era stepper ============ */
+   
   var eraIdx = 0;
   function renderEra() {
     var e = D.eras[eraIdx];
@@ -3449,7 +3354,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $('#eraH').textContent = P(e.h);
   }
 
-  /* ============ 04 financial chart (7 tabs) ============ */
+   
   var finMetric = 'op';
   var FIN = {
     op: { label: { ko: '분기 영업이익', en: 'Quarterly operating profit' }, unit: 'T', src: 'q', idx: 1 },
@@ -3536,7 +3441,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     }
   }
 
-  /* ============ 05 matrix ============ */
+   
   var mxFilter = 'all';
   function renderMatrix() {
     var tb = $('#mxBody'), html = '';
@@ -3551,7 +3456,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $$('#matrixViz .fbtn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-f') === mxFilter); });
   }
 
-  /* ============ 06 market cap race ============ */
+   
   var mcT = 1;
   function renderMcap() {
     var a = D.mcap[0], b = D.mcap[1];
@@ -3567,7 +3472,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $('#mcRange').value = Math.round(mcT * 100);
   }
 
-  /* ============ 07 [인물 호적초본] DOSSIER ============ */
+   
   var dsOpenKey = null;
   var EMBLEM = '<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><polygon points="32,3 58,17 58,47 32,61 6,47 6,17" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="32,14 48,23 48,41 32,50 16,41 16,23" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".7"/><circle cx="32" cy="32" r="5.5" fill="currentColor"/></svg>';
   function renderDossier() {
@@ -3594,23 +3499,23 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       '</div>';
     h += '<div class="ds-body">';
     h += '<figure class="ds-fig"><img src="' + esc(d.img) + '" alt="' + esc(P(d.imgCap).replace(/<[^>]+>/g, '')) + '" loading="lazy" width="1344" height="756"><figcaption>' + P(d.imgCap) + '</figcaption></figure>';
-    // basic
+    
     h += '<div class="ds-sec"><h4 class="ds-h">' + esc(T0.dsBasic) + '</h4><dl class="ds-dl">';
     d.basic.forEach(function (r) { h += '<div><dt>' + esc(P(r.k)) + '</dt><dd>' + esc(P(r.v)) + '</dd></div>'; });
     h += '</dl></div>';
-    // chain
+    
     h += '<div class="ds-sec"><h4 class="ds-h">' + esc(P(d.chainTitle)) + '</h4><ul class="ds-chain">';
     d.chain.forEach(function (c, i) { h += '<li><b>' + (i + 1) + '</b>' + esc(P(c)) + '</li>'; });
     h += '</ul><p class="ds-note">' + P(d.chainNote) + '</p></div>';
-    // chronology
+    
     h += '<div class="ds-sec"><h4 class="ds-h">' + esc(T0.dsChron) + '</h4><ol class="ds-tl">';
     d.chron.forEach(function (c) { h += '<li><span class="d">' + esc(c.d) + '</span><span>' + esc(P(c.t)) + '</span></li>'; });
     h += '</ol></div>';
-    // legal
+    
     h += '<div class="ds-sec"><h4 class="ds-h">' + esc(P(d.legalTitle)) + '</h4><ol class="ds-tl legal">';
     d.legal.forEach(function (c) { h += '<li><span class="d">' + esc(c.d) + '</span><span>' + esc(P(c.t)) + '</span></li>'; });
     h += '</ol></div>';
-    // tasks
+    
     h += '<div class="ds-sec"><h4 class="ds-h">' + esc(P(d.tasksTitle)) + '</h4><ul class="ds-tasks">';
     d.tasks.forEach(function (t) { h += '<li>' + esc(P(t)) + '</li>'; });
     h += '</ul></div>';
@@ -3639,7 +3544,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     }
   }
 
-  /* ============ 08 inauguration = 100 scorecard ============ */
+   
   var scoreMetric = 'mcap', scoreFocus = null, scoreWin = null;
   var SCORE_LABEL = {
     rev: { ko: '매출', en: 'Revenue' }, op: { ko: '영업이익', en: 'Operating profit' },
@@ -3706,7 +3611,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     line(serS, '#5CC6E8', 's');
     line(serH, '#E6C775', 'h');
     svg.innerHTML = s;
-    // out cards
+    
     var out = $('#scoreOut');
     if (out) {
       var ls = serS.length ? serS[serS.length - 1] : null, lh = serH.length ? serH[serH.length - 1] : null;
@@ -3743,7 +3648,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     });
   }
 
-  /* ============ 09 owner compare ============ */
+   
   var owTab = 'both';
   function renderOwner() {
     var T0 = T(), grid = $('#owGrid'), h = '';
@@ -3763,7 +3668,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $$('#ownerViz .ow-tabs .fbtn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-ow') === owTab); });
   }
 
-  /* ============ 10 alliance map ============ */
+   
   var alIdx = 'chip';
   function renderAlliance() {
     var T0 = T(), stage = $('#alStage');
@@ -3787,7 +3692,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $$('#alTabs .fbtn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-al') === alIdx); });
   }
 
-  /* ============ 11 simulator ============ */
+   
   var SIM = { mem: 100, div: 0, fx: 100, inv: 100, gov: 100 };
   var SB = D.sim;
   function simCalc(mem, div, fx, inv, gov) {
@@ -3850,7 +3755,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   }
   function simReset() { SIM = { mem: 100, div: 0, fx: 100, inv: 100, gov: 100 }; renderSim(); }
 
-  /* ============ 12 milestone tracker ============ */
+   
   var msFilter = 'all';
   function renderMs() {
     var T0 = T(), list = $('#msList'), h = '';
@@ -3867,7 +3772,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $$('#msViz .ms-filter .fbtn').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-mw') === msFilter); });
   }
 
-  /* ============ 13 checklist ============ */
+   
   var ckState = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   try { var sv = JSON.parse(localStorage.getItem('ci_ch02_check') || 'null'); if (sv && sv.length === 10) ckState = sv; } catch (e) {}
   function renderCk() {
@@ -3895,7 +3800,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   }
   function ckReset() { ckState = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; try { localStorage.removeItem('ci_ch02_check'); } catch (e) {} renderCk(); }
 
-  /* ============ sources filter ============ */
+   
   function renderSrcFilter() {
     var cats = D.srcCats[isEn() ? 'en' : 'ko'];
     var box = $('.src-filter'); if (!box) return;
@@ -3916,7 +3821,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     var cov = $('#coverSrcN'); if (cov) cov.textContent = D.sources.length;
   }
 
-  /* ============ edition other ============ */
+   
   function renderEdition(code) {
     var e = D.edition[code], wrap = $('#edWrap'); if (!wrap) return;
     wrap.innerHTML = '<div class="ed-kicker">CBC INTELLIGENCE · ' + esc(e.kicker || '') + '</div>' +
@@ -3934,7 +3839,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     $$('#edWrap [data-edlang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-edlang')); window.scrollTo(0, 0); }); });
   }
 
-  /* ============ LIVING SNOW FALL badge ============ */
+   
   function initLive() {
     var btn = $('#liveBtn'), pop = $('#livePop'), wrap = $('#liveWrap');
     if (!btn || !pop || !wrap) return;
@@ -3977,7 +3882,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     }
   }
 
-  /* ============ mobile language dropdown + open-menu guard ============ */
+   
   function initLangm() {
     var wrap = document.getElementById('ciLangm');
     var btn = document.getElementById('ciLangmBtn');
@@ -4013,13 +3918,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     setTimeout(sync, 0); setTimeout(sync, 500);
   }
 
-  /* ============ render all ============ */
+   
   function renderAll() {
     renderBoard(); renderStack(); renderEra(); renderFin(); renderMatrix(); renderMcap();
     renderDossier(); renderScore(); renderOwner(); renderAlliance(); renderSim(); renderMs(); renderCk(); renderSrcFilter();
   }
 
-  /* ============ events ============ */
+   
   function bind() {
     $('#bdRange').addEventListener('input', function () { boardYear = +this.value; renderBoard(); });
     $('#bdPlay').addEventListener('click', boardPlay);
@@ -4055,7 +3960,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   }
 
   function init() {
-    // era buttons
+    
     var eb = $('#eraBtns');
     if (eb) {
       eb.innerHTML = D.eras.map(function (e, i) {
@@ -4237,13 +4142,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 ]
 </script>
 <script>
-/* ============================================================================
-   CBC INTELLIGENCE · chairmen/02 표준 금형 (2026-12-27 KST) — 이재용 vs 최태원
-   ③ ▶ Aha 시그니처 극장(기어 0.15/0.25/0.5/1 · 기본 0.25x)
-   ④ Aha 용어 주석(골드 점선 밑줄 → 다크 골드 팝오버 / 모바일 하단 슬림 시트)
-   ⑥ [ Easy | ▶ aha ] 경계 캡슐 7개 + AHA INDEX 총정리 모아보기 14개
-   외부 요청 0 · 의존성 0
-   ============================================================================ */
+
+
+
+
+
+
+
 (function () {
   'use strict';
   var D = document, W = window;
@@ -4252,20 +4157,20 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
   function parse(txt) { try { return JSON.parse(txt); } catch (e) { return null; } }
 
-  /* ---------- ③ ▶ Aha 극장 v0.5(B+) — 브러시드 티타늄 & 샴페인 골드 3D + 유튜브식 광점 스크럽 헤드 (2026-12-27 이식) ---------- */
+   
   var TH = (function () {
     var el = null, r = {}, st = { items: [], i: 0, speed: 0.25, sp: 1, dur: 2500, playing: false, frac: 0, last: 0, raf: 0, open: false, finished: false, opener: null, loopOn: false, holdUntil: 0, tkIdx: 0, tkTimer: 0, tkSwap: 0 };
-    /* 기어: 오름차순 [0.15, 0.25, 0.5, 1] · 기본 시작 = 0.25x
-       버튼을 누를 때마다 0.25x → 0.5x → 1x → 0.15x → 0.25x 순환 (1.5x 없음) */
+    
+
     var SPEEDS = [0.15, 0.25, 0.5, 1];
-    /* v0.5 — 속도별 기본 체류(45자 기준 ms) · 글자 수에 비례(0.7~1.8배) */
+     
     var BASE = { 0.15: 5500, 0.25: 3500, 0.5: 2000, 1: 1200 };
     var DEF_SP = 1;
-    /* v0.6 — Studio 0 풀옵션: 🔁 무한 반복(마지막 컷 100% → 450ms 머문 뒤 1번부터 자동 재생) */
+     
     var LOOP_HOLD_MS = 450;
     var TICKER_MS = 3500;
     var HOME_URL = 'https://cbcintelligence.com/';
-    /* v0.6 — 상단 골드 페이드 티커: CBC INTELLIGENCE 창간 정예 10편 직통 링크 (3.5s 전환) */
+     
     var TICKER = [
       { href: 'https://cbcintelligence.com/rivals/01/', label: '삼성 vs SK · HBM 전쟁' },
       { href: 'https://cbcintelligence.com/rivals/02/', label: '현대차 vs 테슬라' },
@@ -4278,9 +4183,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       { href: 'https://cbcintelligence.com/war/01/', label: '세계 4대 화약고' },
       { href: 'https://cbcintelligence.com/bio/01/', label: '정복된 질병 vs 못 정복한 질병' }
     ];
-    /* 선택: JSON 스크립트 id="ciTickerData" ([{href,label}]) 로 티커 목록을 덮어쓸 수 있다 */
+     
     (function () { var td = D.getElementById('ciTickerData'); if (!td) return; try { var arr = parse(td.textContent); if (arr && arr.length && arr[0] && arr[0].href && arr[0].label) TICKER = arr; } catch (e) {} })();
-    /* v0.6 — SNS 공유 바 아이콘 (Studio 0 ehs 5버튼 · 인라인 SVG · 외부 요청 0) */
+     
     var SH_ICO = {
       x: '<svg class="ehs-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
       fb: '<svg class="ehs-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-2.9h-2.9V8.75c0-.84.23-1.41 1.44-1.41h1.54V4.74c-.27-.04-1.18-.11-2.24-.11-2.22 0-3.74 1.35-3.74 3.84v2.13H8v2.9h2.5V21h3z"/></svg>',
@@ -4288,7 +4193,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       copy: '<svg class="ehs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
       share: '<svg class="ehs-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
     };
-    /* 2026-12-27 ❤️BOSS 확정: 하단 ✕(골드 링 다크) + 뒤로 가기(popstate) 인터셉트 · 직접 닫기 시 쌓인 히스토리 정리 */
+     
     var histPushed = false, swallowPop = false;
     function speedLabel(v) { return v + 'x'; }
     function speedAria(v) { return '재생 속도 ' + v + '배 · 누르면 ' + SPEEDS[(SPEEDS.indexOf(v) + 1) % SPEEDS.length] + '배'; }
@@ -4388,19 +4293,19 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
         r.speed.setAttribute('data-speed', String(st.speed));
         r.speed.setAttribute('aria-label', speedAria(st.speed));
       });
-      /* v0.6 — 🔁 무한 반복 토글 (Studio 0 is-loop) */
+       
       on(r.loop, 'click', function () {
         st.loopOn = !st.loopOn;
         r.loop.setAttribute('aria-pressed', st.loopOn ? 'true' : 'false');
         r.loop.setAttribute('aria-label', st.loopOn ? '무한 반복 켜짐' : '무한 반복 꺼짐');
         r.loop.setAttribute('title', st.loopOn ? '무한 반복 켜짐 — 누르면 끕니다' : '무한 반복 — 마지막 컷 뒤 1번부터 다시 재생');
       });
-      /* v0.6 — 카드 하단 '본문에서 이 대목 보기 →': 극장을 닫고 본문 앵커로 착지 */
+       
       on(r.srcLink, 'click', function (e) {
         var h = r.srcLink.getAttribute('href') || '';
         if (h.charAt(0) === '#') { e.preventDefault(); jump(h); }
       });
-      /* v0.6 — SNS 공유 바 (Studio 0 ehs): X · Facebook · Threads · 링크 복사 · 공유 시트 */
+       
       on(r.share, 'click', function (e) {
         var b = e.target && e.target.closest ? e.target.closest('.ehs-b') : null; if (!b) return;
         var kind = b.getAttribute('data-sh');
@@ -4421,7 +4326,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
         if (e.shiftKey && D.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && D.activeElement === last) { e.preventDefault(); first.focus(); }
       });
-      /* v0.5 — 진행 바(챕터 틱)를 눌러 그 지점의 카드로 바로 이동 */
+       
       on(r.prog, 'click', function (e) {
         var n = st.items.length; if (!n || !r.track) return;
         var rc = r.track.getBoundingClientRect(); if (!rc.width) return;
@@ -4432,7 +4337,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
         if (st.playing) { W.cancelAnimationFrame(st.raf); st.raf = W.requestAnimationFrame(loop); }
         else setToggle(false);
       });
-      /* v0.5 — 좌우 스와이프로 이전/다음 컷 */
+       
       (function () {
         var sx = 0, sy = 0, stt = 0, tr = false;
         on(r.stage, 'touchstart', function (e) {
@@ -4448,7 +4353,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       })();
     }
 
-    /* v0.5 진행 바 — 광점 스크럽 헤드(10px) · 100% 도달 시 종단 캡(data-full) */
+     
     function paintProg(v) {
       if (!r.bar) return;
       v = clampN(v, 0, 1);
@@ -4509,7 +4414,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       if (!st.playing) return;
       if (!st.last) st.last = ts;
       var dt = ts - st.last; st.last = ts;
-      /* v0.6 🔁 ON: 마지막 컷 100% 에서 LOOP_HOLD_MS 머문 뒤 1번부터 자동 재생 */
+       
       if (st.holdUntil) {
         if (ts < st.holdUntil) { st.raf = W.requestAnimationFrame(loop); return; }
         st.holdUntil = 0;
@@ -4544,7 +4449,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       if (st.playing) st.last = 0; else setToggle(false);
     }
 
-    /* v0.6 — 공유 URL: 현재 페이지 주소(동적) · http(s) 가 아니면 rivals/01 기본 주소 */
+     
     function currentShareUrl() {
       try {
         var l = W.location;
@@ -4583,7 +4488,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       r.toast.textContent = m; r.toast.classList.add('is-on');
       W.clearTimeout(toastTimer); toastTimer = W.setTimeout(function () { r.toast.classList.remove('is-on'); }, 2600);
     }
-    /* v0.6 — 상단 골드 페이드 티커: 3.5s 마다 세로 미세 슬라이드 페이드 + 대작 직통 링크 교체 */
+     
     function setTicker(i) {
       var it = TICKER[i % TICKER.length]; if (!it || !r.tk) return;
       r.tk.setAttribute('href', it.href);
@@ -4611,7 +4516,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       if (st.tkTimer) { W.clearInterval(st.tkTimer); st.tkTimer = 0; }
       if (st.tkSwap) { W.clearTimeout(st.tkSwap); st.tkSwap = 0; }
     }
-    /* v0.6 — 카드 하단 '본문에서 이 대목 보기 →': 극장을 닫고 본문 앵커로 착지 */
+     
     function jump(href) {
       var id = String(href || '').replace(/^#/, ''); if (!id) return;
       var t = null; try { t = D.getElementById(id); } catch (e) {}
@@ -4638,7 +4543,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       el.setAttribute('aria-label', (opts.kind || '▶ Aha') + ' · 핵심 요약 재생기');
       r.num.classList.toggle('is-term', !!opts.term);
       r.speed.textContent = speedLabel(st.speed); r.speed.setAttribute('data-speed', String(st.speed)); r.speed.setAttribute('aria-label', speedAria(st.speed));
-      /* v0.5 챕터 틱 — 컷 경계마다 헤어라인 1개 */
+       
       if (r.ticks) {
         var th = '';
         for (var k = 1; k < items.length; k++) th += '<b class="lg-th-tick" style="left:' + (Math.round(k / items.length * 100000) / 1000) + '%"></b>';
@@ -4667,7 +4572,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       de.style.scrollBehavior = prevSB;
     }
 
-    /* fromPop === true: 뒤로 가기(popstate)가 이미 히스토리를 되돌렸으므로 history.back()을 다시 부르지 않는다 */
+     
     function close(fromPop) {
       if (!st.open) return;
       st.open = false; st.playing = false; st.holdUntil = 0; W.cancelAnimationFrame(st.raf);
@@ -4681,7 +4586,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       if (st.opener && st.opener.focus) { try { st.opener.focus({ preventScroll: true }); } catch (e) { st.opener.focus(); } }
     }
 
-    /* 휴대폰 뒤로 가기/스와이프: 사이트 밖으로 튕기지 않고 Aha 극장만 닫고 읽던 본문 자리로 복귀 */
+     
     W.addEventListener('popstate', function () {
       if (swallowPop) { swallowPop = false; if (st.open) { try { W.history.pushState({ ahaOpen: true }, ''); histPushed = true; } catch (e) {} } return; }
       if (st.open) close(true);
@@ -4698,7 +4603,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
     return { open: open, close: close, key: key, isOpen: function () { return st.open; }, speed: function () { return st.speed; }, dur: function () { return dwellFor(st.items[st.i] || {}); }, isLoop: function () { return st.loopOn; }, tickerIndex: function () { return st.tkIdx; }, tickerLen: function () { return TICKER.length; } };
   })();
 
-  /* v0.6 — 표지 recap 카드 하단 링크: AHA INDEX(전 장 핵심 용어) 로 착지 */
+   
   function recapAnchor() {
     var el = D.getElementById('ahaIndex');
     if (!el) el = D.querySelector('section.ch');
@@ -4725,7 +4630,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   });
   D.addEventListener('keydown', function (e) { TH.key(e); });
 
-  /* ---------- ④ Aha 용어 주석 ---------- */
+   
   (function () {
     var dataEl = D.getElementById('ciAhaData');
     var DATA = dataEl ? parse(dataEl.textContent) : null;
@@ -4837,9 +4742,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       for (var i = 0; i < scope.length; i++) { if (wrapFirst(scope[i], t)) break; }
     });
 
-    /* ---------- [ Easy | ▶ aha ] 경계 캡슐 — 각 장(챕터) 경계 정중앙 1개씩 (모바일·PC 100% 동일) ----------
-       2026-12-26 23:44 ❤️BOSS 최종 종결: 세로 책갈피·PC 우측 레일 완전 제거. 경계마다 ──── [ Easy | ▶ aha ] ──── 1개.
-       누르면 '그 장의 Aha' 카드 묶음이 촥촥 넘어가는 움직이는 Aha 극장(TH)이 바로 열린다. */
+    
+
+
     var groups = [];
     terms.forEach(function (t) {
       var tb = D.getElementById('aha-t-' + t.k); if (!tb || !tb.closest) return;
@@ -4856,13 +4761,13 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       g.items.forEach(function (it) { keyGroup[it.key] = g; });
     });
 
-    /* 이 장의 '쉬운 한 줄' — 본문 끝 AHA 한눈에 모아 보기(.aha-card) 카드의 짧은 설명을 그대로 쓴다 */
+     
     var shortMap = {};
     $$('#ahaCards .aha-card').forEach(function (c) {
       var d = c.querySelector('.aha-card-d.l-ko');
       if (d) shortMap[c.getAttribute('data-aha')] = d.textContent.replace(/\s+/g, ' ').trim();
     });
-    /* chairmen/02 어댑터: #ahaCards 그리드가 없는 금형 — AHA INDEX 목차의 '쉬운 한 줄'(.aha-idx-d)을 그대로 쓴다 */
+     
     if (!Object.keys(shortMap).length) {
       $$('#ahaIdxList .aha-idx-it').forEach(function (c) {
         var d = c.querySelector('.aha-idx-d');
@@ -4870,7 +4775,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       });
     }
 
-    /* 장 메타: 킥커 · 대표 그림(그림 없는 인터루드는 앞 장 그림을 이어받는다) */
+     
     var lastImg = { src: '', alt: '' };
     function shortKick(k) { var p = k.split('·'); return (p.length > 1 ? p[p.length - 1] : k).trim(); }
     $$('section.ch').forEach(function (sec) {
@@ -4907,7 +4812,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       TH.open(items, { dur: 3000, start: start || 0, term: true });
     }
 
-    /* [ Easy | ▶ aha ] 3D 화이트 슬림 캡슐 버튼 1개 — 모바일·PC 100% 동일 1종 */
+     
     function makeEasy(g) {
       var b = D.createElement('button');
       b.type = 'button'; b.className = 'aha-easy';
@@ -4920,7 +4825,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       return b;
     }
 
-    /* 각 장(챕터) 경계 정중앙 — 양쪽 얇은 수평 구분선과 함께 ──── [ Easy | ▶ aha ] ──── 1개씩 (모바일·PC 동일) */
+     
     groups.forEach(function (g) {
       var bd = D.createElement('div');
       bd.className = 'aha-bd'; bd.setAttribute('data-ch', g.sec.id || '');
@@ -4930,9 +4835,9 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       if (g.sec.parentNode) g.sec.parentNode.insertBefore(bd, g.sec.nextSibling);
     });
 
-    /* ---------- ⑥ [ Easy | ▶ aha ] 총정리 모아보기 (AHA INDEX) — 2026-12-27 ❤️BOSS 최종 봉인 ----------
-       상단 ──── [ Easy | ▶ aha ] ──── 1개 + 번호 목차 01~14 + ▶ 1번부터 14번까지 연속 보기.
-       번호 카드를 누르면 그 용어 카드가 즉시 열리고, 연속 보기는 1번부터 14개를 극장으로 차례로 넘긴다. */
+    
+
+
     var idxList = D.getElementById('ahaIdxList');
     if (idxList) {
       var idxBtns = $$('.aha-idx-it', idxList).filter(function (b) { return !!map[b.getAttribute('data-aha-idx')]; });
@@ -4967,7 +4872,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
       on(D.getElementById('ahaIdxTop'), 'click', function () { openIndex(0); });
     }
 
-    /* 한국어 본문이 보일 때만 책갈피 노출(EN·다국어 에디션에서는 숨김) */
+     
     function syncKo() {
       var n = D.querySelector('.narr.l-ko');
       var vis = !!(n && n.getClientRects().length);
@@ -4982,7 +4887,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
 
 </script>
 <script id="ci-pro-js">
-/* 35mm 시네마 루프 3곳(서막·중간·막판) — prefers-reduced-motion:reduce 이면 자동 재생 대신 poster 정지 */
+ 
 (function () {
   try {
     var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -4997,5 +4902,7 @@ html:not([lang="ko"]) .aha-idx{display:none !important}
   } catch (e) {}
 })();
 </script>
+
+<script src="../../ci-blackpen-ending.js" defer></script>
 </body>
 </html>
