@@ -1,0 +1,105 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   CBC INTELLIGENCE · 엔딩 카드 — 「이 리포트는 계속 자랍니다」
+   ● BLACK pen 독자 참여 엔딩 (v1.0.0 · 2027-01-01)
+   오닉스 × 샴페인 골드 · 순수 CSS/JS · 외부 요청 0 · AI 호출 0
+   모든 선택자 .bp-end-* 로 격리 (기사 CSS와 충돌 0)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+.bp-end-sec{position:relative}
+.bp-end-sec .bp-end-h{font-family:'Noto Serif KR',var(--serif,Georgia,'Times New Roman',serif);font-weight:700;
+  font-size:clamp(24px,3.2vw,40px);line-height:1.22;letter-spacing:-.02em;color:#F5F1E6;margin:0 0 4px}
+html[data-v3-theme="light"] .bp-end-sec .bp-end-h{color:#14171E}
+.bp-end-sec .bp-end-k{font-size:11px;font-weight:700;letter-spacing:.24em;color:#C9A24B;margin:0 0 10px;text-transform:uppercase}
+html[data-v3-theme="light"] .bp-end-sec .bp-end-k{color:#8A6520}
+
+/* ── 카드 ─────────────────────────────────────────────────────────────── */
+.bp-end{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(14px,2vw,22px);
+  border-radius:18px;border:1px solid rgba(201,162,75,.34);
+  background:linear-gradient(158deg,#101827 0%,#0B0D12 72%);
+  box-shadow:0 26px 64px rgba(0,0,0,.34),inset 0 1px 0 rgba(244,230,187,.08);
+  padding:clamp(22px,3.4vw,40px) clamp(18px,3.2vw,40px) clamp(16px,2.2vw,24px);
+  color:#EDE8DC}
+.bp-end::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 95% at 10% 0%,rgba(201,162,75,.18),rgba(201,162,75,0) 56%)}
+.bp-end::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(201,162,75,0),rgba(230,199,117,.55) 30%,rgba(230,199,117,.55) 70%,rgba(201,162,75,0))}
+
+.bp-end-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2vw,22px)}
+
+.bp-end-line{position:relative;margin:0;font-family:'Noto Serif KR',var(--serif,Georgia,'Times New Roman',serif);
+  font-weight:600;font-size:clamp(19px,2.4vw,30px);line-height:1.5;letter-spacing:-.01em;color:#F7F2E4;
+  min-height:1.5em;word-break:keep-all;overflow-wrap:anywhere}
+.bp-end-typed{white-space:pre-wrap}
+.bp-end-caret{display:inline-block;width:2px;height:1.02em;margin-left:3px;vertical-align:-.12em;border-radius:1px;
+  background:linear-gradient(180deg,#F4E6BB,#C9A24B);animation:bpEndCaret 1s steps(1,end) infinite}
+.bp-end.is-done .bp-end-caret{animation:none;opacity:0;transition:opacity .5s ease}
+@keyframes bpEndCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+.bp-end-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* ── ● BLACK pen 들기 버튼 ────────────────────────────────────────────── */
+.bp-end-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;
+  border:1.5px solid #C9A24B;background:rgba(201,162,75,.07);color:#F4E6BB;
+  font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.05em;line-height:1;cursor:pointer;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .7s ease,transform .7s ease,background .25s ease,color .25s ease,box-shadow .25s ease}
+.bp-end-btn[hidden]{display:none}
+.bp-end-btn.is-on{opacity:1;transform:none}
+.bp-end-btn:hover,.bp-end-btn:focus-visible{background:linear-gradient(180deg,#E6C775,#C9A24B);color:#0B0D12;
+  box-shadow:0 12px 32px rgba(201,162,75,.34)}
+.bp-end-btn:focus-visible{outline:2px solid #F4E6BB;outline-offset:3px}
+.bp-end-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 auto;
+  background:#E6C775;box-shadow:0 0 10px rgba(230,199,117,.85)}
+.bp-end-btn:hover .bp-end-dot,.bp-end-btn:focus-visible .bp-end-dot{background:#0B0D12;box-shadow:none}
+.bp-end-btn i{font-style:italic;font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:.02em;margin-left:-3px}
+
+/* ── 다음 갱신 한 줄 ──────────────────────────────────────────────────── */
+.bp-end-next{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;
+  margin:clamp(20px,2.5vw,28px) 0 0;padding-top:14px;border-top:1px solid rgba(244,230,187,.12)}
+.bp-end-next-k{flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:.14em;color:#C9A24B}
+.bp-end-next-v{font-size:13px;line-height:1.65;color:#B9C2D0;word-break:keep-all;overflow-wrap:anywhere}
+
+/* ── 모듈 없는 기사용 컴팩트 모달 ─────────────────────────────────────── */
+.bp-end-scrim{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(4,6,10,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .22s ease}
+.bp-end-scrim.is-on{opacity:1}
+.bp-end-modal{width:min(440px,100%);max-height:calc(100vh - 36px);overflow:auto;border-radius:18px;
+  border:1px solid rgba(201,162,75,.42);background:linear-gradient(158deg,#101827 0%,#0B0D12 78%);
+  box-shadow:0 30px 80px rgba(0,0,0,.62);padding:24px 22px 20px;color:#EDE8DC;
+  font-family:'Pretendard','Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+  transform:translateY(10px);transition:transform .22s ease}
+.bp-end-scrim.is-on .bp-end-modal{transform:none}
+.bp-end-mk{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12px;font-weight:700;
+  letter-spacing:.18em;color:#E6C775;text-transform:uppercase}
+.bp-end-mh{margin:0 0 8px;font-family:'Noto Serif KR',Georgia,serif;font-size:20px;font-weight:700;line-height:1.4;color:#F7F2E4}
+.bp-end-mp{margin:0 0 14px;font-size:13px;line-height:1.7;color:#B9C2D0;word-break:keep-all}
+.bp-end-ta{display:block;width:100%;min-height:96px;resize:vertical;border-radius:12px;border:1px solid rgba(244,230,187,.22);
+  background:rgba(255,255,255,.04);color:#F7F2E4;font-family:inherit;font-size:14px;line-height:1.65;padding:12px 14px;
+  box-sizing:border-box;outline:none}
+.bp-end-ta::placeholder{color:#7F8A9B}
+.bp-end-ta:focus{border-color:rgba(230,199,117,.7);box-shadow:0 0 0 3px rgba(201,162,75,.18)}
+.bp-end-mrow{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:14px}
+.bp-end-mbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(244,230,187,.24);
+  background:transparent;color:#D9DEE8;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.bp-end-mbtn:hover,.bp-end-mbtn:focus-visible{border-color:rgba(244,230,187,.5);color:#F7F2E4;outline:none}
+.bp-end-mbtn.is-primary{border:1.5px solid #C9A24B;background:rgba(201,162,75,.1);color:#F4E6BB}
+.bp-end-mbtn.is-primary:hover,.bp-end-mbtn.is-primary:focus-visible{background:linear-gradient(180deg,#E6C775,#C9A24B);color:#0B0D12}
+.bp-end-mnote{margin:10px 0 0;font-size:12px;line-height:1.6;color:#8FA0B5;word-break:break-all}
+.bp-end-mx{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,230,187,.2);
+  background:transparent;color:#E6C775;font-size:18px;line-height:1;cursor:pointer}
+.bp-end-mx:hover,.bp-end-mx:focus-visible{border-color:#C9A24B;outline:none}
+.bp-end-modal{position:relative}
+html.bp-end-lock{overflow:hidden}
+
+@media (max-width:560px){
+  .bp-end{border-radius:16px}
+  .bp-end-btn{min-height:50px;padding:0 22px;font-size:14px}
+  .bp-end-next{gap:2px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bp-end-caret{animation:none;opacity:0}
+  .bp-end-btn{transition:none;transform:none}
+  .bp-end-scrim,.bp-end-modal{transition:none;transform:none}
+}
