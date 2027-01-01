@@ -3318,5 +3318,54 @@ html[lang="en"] .aha-idx,body.lang-other .aha-idx{display:none !important}
   } catch (e) {}
 })();
 </script>
+<script id="ci-vid-autopause">
+/* CBC INTELLIGENCE — 화면 안 영상만 재생 · 화면 밖 영상은 자동 일시정지 (IntersectionObserver) */
+(function(){
+  'use strict';
+  var D=document, W=window;
+  if(W.__ciVidAutopause) return;
+  W.__ciVidAutopause=true;
+  var vids=Array.prototype.slice.call(D.querySelectorAll('video'));
+  if(!vids.length) return;
+  var mq=W.matchMedia?W.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  function reduced(){ return !!(mq&&mq.matches); }
+  var inView=[];
+  function play(v){ if(!v||v.error||reduced()||D.hidden) return; if(v.paused){ var p=v.play(); if(p&&p.then) p.catch(function(){}); } }
+  function pause(v){ if(!v) return; try{ if(!v.paused) v.pause(); }catch(e){} }
+  /* preload="auto" 인 화면 밖 영상(첫 화면 hero 제외)만 metadata 로 경량화 — 이미 metadata/none 이면 유지 */
+  for(var i=1;i<vids.length;i++){ if((vids[i].getAttribute('preload')||'')==='auto'){ try{ vids[i].setAttribute('preload','metadata'); }catch(e){} } }
+  function sync(){ for(var k=0;k<vids.length;k++){ if(reduced()) pause(vids[k]); else if(inView[k]) play(vids[k]); else pause(vids[k]); } }
+  if('IntersectionObserver' in W){
+    var io=new IntersectionObserver(function(ents){
+      for(var n=0;n<ents.length;n++){
+        var en=ents[n], k=vids.indexOf(en.target);
+        if(k<0) continue;
+        inView[k]=en.isIntersecting;
+        if(en.isIntersecting) play(en.target); else pause(en.target);
+      }
+    },{root:null,rootMargin:'120px 0px',threshold:0.12});
+    for(var j=0;j<vids.length;j++) io.observe(vids[j]);
+  } else {
+    var raf=0;
+    var check=function(){
+      raf=0; var h=W.innerHeight||D.documentElement.clientHeight||0, band=120;
+      for(var k=0;k<vids.length;k++){
+        var r=vids[k].getBoundingClientRect();
+        var seen=Math.min(r.bottom,h+band)-Math.max(r.top,-band);
+        var ratio=seen>0?seen/Math.max(1,Math.min(r.height,h+2*band)):0;
+        inView[k]=ratio>=0.12;
+        if(inView[k]) play(vids[k]); else pause(vids[k]);
+      }
+    };
+    var onScroll=function(){ if(!raf) raf=W.requestAnimationFrame?W.requestAnimationFrame(check):setTimeout(check,60); };
+    W.addEventListener('scroll',onScroll,{passive:true});
+    W.addEventListener('resize',onScroll,{passive:true});
+    check();
+  }
+  D.addEventListener('visibilitychange',function(){ if(D.hidden){ for(var k=0;k<vids.length;k++) pause(vids[k]); } else sync(); });
+  if(mq){ var onMq=function(){ sync(); }; if(mq.addEventListener) mq.addEventListener('change',onMq); else if(mq.addListener) mq.addListener(onMq); }
+  W.addEventListener('pageshow',function(){ sync(); });
+})();
+</script>
 </body>
 </html>
