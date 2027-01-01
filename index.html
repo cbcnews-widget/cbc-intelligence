@@ -1486,5 +1486,66 @@ body.section-mode{background:var(--sec-bg,#16324F)}
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(function(){});});}
 </script>
+<!-- ═══ 🔗 2027-01-01 LAUNCH ROOM ↔ 첫 화면 01~04 직결 — Firestore `hq_ci_layout/main` 을 페이지 열 때 읽어 히어로(01)+미니 3장(02~04)을 그린다 · 실패·문서 없음이면 위 정적 화면 그대로(안전 폴백) ═══ -->
+<script>
+(function(){
+  'use strict';
+  var FS='https://firestore.googleapis.com/v1/projects/cbc-ci-factcheck/databases/(default)/documents/hq_ci_layout/main?key=AIzaSyAiWxo6xr6klx00nzwc3Gux6F47IVkSLQA';
+  function dec(v){
+    if(!v) return null;
+    if('stringValue' in v) return v.stringValue;
+    if('booleanValue' in v) return v.booleanValue;
+    if('integerValue' in v) return Number(v.integerValue);
+    if('doubleValue' in v) return v.doubleValue;
+    if('timestampValue' in v) return v.timestampValue;
+    if('nullValue' in v) return null;
+    if('mapValue' in v){ var o={}; var f=v.mapValue.fields||{}; for(var k in f) o[k]=dec(f[k]); return o; }
+    if('arrayValue' in v){ return (v.arrayValue.values||[]).map(dec); }
+    return null;
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var TRI='<span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>';
+  var WM='<span class="wm" aria-hidden="true">CBC INTELLIGENCE</span>';
+  function heroHtml(cards){
+    var lead=cards[0];
+    var h='<div class="wrap">'+
+      '<div class="hero-badge-row"><span class="live-badge"><span class="live-dot"></span>LIVE</span><span class="hero-kicker">'+esc(lead.kicker||'')+'</span></div>'+
+      '<a class="hero-link" href="'+esc(lead.url||'#')+'" target="_blank" rel="noopener">'+
+        '<h1>'+esc(lead.title||'')+'</h1>'+
+        '<p class="hero-sub">'+esc(lead.summary||'')+'</p>'+
+        '<figure class="hero-fig"><span class="ph hero-ph"><img class="hero-img" src="'+esc(lead.img||'')+'" alt="'+esc(lead.title||'')+'" width="1280" height="720" fetchpriority="high">'+WM+TRI+'</span></figure>'+
+      '</a>';
+    var rest=cards.slice(1,4);
+    if(rest.length){
+      h+='<div class="mini-strip">';
+      for(var i=0;i<rest.length;i++){
+        var c=rest[i];
+        h+='<a class="mini-card" href="'+esc(c.url||'#')+'" target="_blank" rel="noopener">'+
+          '<span class="ph mini-ph"><img src="'+esc(c.img||'')+'" alt="'+esc(c.title||'')+'" width="1280" height="720" loading="lazy" decoding="async">'+WM+TRI+'<span class="mini-num" aria-hidden="true">'+('0'+(i+1)).slice(-2)+'</span></span>'+
+          '<div><span class="mini-meta"><span class="mini-cat" style="color:'+esc(c.accent||'#16324F')+'">● '+esc(c.field||'')+'</span><span class="mini-sep" aria-hidden="true">·</span><span class="mini-up">업데이트 '+esc(c.date||'')+'</span></span><h3>'+esc(c.title||'')+'</h3></div>'+
+          '</a>';
+      }
+      h+='</div>';
+    }
+    h+='</div>';
+    return h;
+  }
+  function apply(j){
+    var f=j&&j.fields; if(!f) return false;
+    var cards=(dec(f.cards)||[]).filter(function(c){ return c && c.slug && (c.status==='approved'||!c.status); });
+    if(!cards.length) return false;
+    cards=cards.slice(0,4);
+    var el=document.getElementById('top'); if(!el) return false;
+    el.innerHTML=heroHtml(cards);
+    el.setAttribute('data-ci-layout','firestore');
+    try{ window.__CBCI_LAYOUT__={source:'firestore', items:cards.map(function(c){return c.slug;}), savedAt:dec(f.savedAt)||'', cards:cards.map(function(c){return {slug:c.slug,title:c.title,status:c.status};})}; }catch(e){}
+    return true;
+  }
+  window.__CBCI_LAYOUT__={source:'static', items:null};
+  try{
+    fetch(FS,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j) apply(j); }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
