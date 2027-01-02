@@ -9,7 +9,11 @@
      같은 출처(cbc-ci-factcheck.web.app)의 HQ 로그인(editor·super)이 실제로 확인될 때만
      `● BLACK pen 수정 모드` 툴바가 나타난다. 비로그인·viewer·guest는 흔적 0.
    · 화면에 보이는 모든 글자(제목·부제·본문·목록·인용·숫자 카드·표·버튼·네비·푸터)를
-     클릭해 수정 → [저장 → 즉시 반영] → 공개 문서 + 감사 이력 문서(hq_ci_edit_history) 동시 기록.
+     클릭해 수정 → [적용 → 즉시 반영] 한 번으로 공개 문서 + 감사 이력 문서(hq_ci_edit_history) 동시 기록.
+   · 🧹 2027-01-02 ❤️BOSS: 하단 막대의 `변경 N건 · [저장 → 즉시 반영]` 은 없앴다 — [적용 → 즉시 반영] 한 번이면
+     끝이고, 저장 실패 등으로 대기 변경이 남았을 때만 예외적으로 나타난다. 막대는 절반 폭 미니멀.
+   · 📝 2027-01-02 ❤️BOSS: 출처 번호([09])처럼 나뉜 <p> 문단도 클릭하면 문단 전체 문장이 수정 창에 오른다.
+     문단 패치(scope:'block' · blockKey) 하나로 저장하고, 예전 글자 조각 패치(pathKey)는 그대로 호환된다.
    · [되돌리기] 1클릭 복원 · [수정 이력] 모달(누가·언제·전/후 + 되돌리기).
    · 수정자 신원·이력은 공개 문서에 넣지 않는다(공개 문서는 글자만 · 규칙으로 필드 화이트리스트).
    · 2단계 이미지 교체 자리: 공개 문서 `mediaPatches[]` · patches[].kind = 'text' (지금은 텍스트만).
@@ -188,7 +192,8 @@
     } catch (e) { return ''; }
   }
 
-  var EXCLUDE_SEL = 'script,style,noscript,svg,canvas,video,audio,iframe,object,embed,textarea,input,select,option,template,[data-bp-edit-ui],.rbp-panel,.rbp-credit,.rbp-pen,#rbpNib,.rbp-toast,.bp-end-scrim,[data-bp-open]';
+  /* .ci-cite = 출처 번호 뱃지([09] 등) — 문장이 아니므로 수정 대상에서 뺀다(2027-01-02 ❤️BOSS) */
+  var EXCLUDE_SEL = 'script,style,noscript,svg,canvas,video,audio,iframe,object,embed,textarea,input,select,option,template,[data-bp-edit-ui],.rbp-panel,.rbp-credit,.rbp-pen,#rbpNib,.rbp-toast,.bp-end-scrim,[data-bp-open],.ci-cite';
   function isExcludedTextNode(tn) {
     if (!tn || tn.nodeType !== 3) return true;
     var el = tn.parentElement; if (!el) return true;
@@ -296,7 +301,7 @@
     } catch (e) { }
   }
   function bpBlockOf(tn) {
-    var el = tn && tn.parentElement; if (!el) return null;
+    var el = tn && (tn.nodeType === 1 ? tn : tn.parentElement); if (!el) return null;
     var guard = 0;
     while (el && el !== D.body && el !== D.documentElement && guard++ < 14) {
       var tag = (el.tagName || '').toLowerCase(), disp = '';
@@ -307,6 +312,106 @@
     }
     if (!el || el === D.body || el === D.documentElement) return null;
     return el;
+  }
+
+  /* ── 문단 전체 수정 (2027-01-02 ❤️BOSS) ──────────────────────────────────
+     기사 문단(<p>)은 출처 번호 뱃지(a.ci-cite · [09] …)가 문장 사이에 끼어 있어서
+     글자 노드(텍스트 노드)가 여러 조각으로 나뉜다. 예전에는 누른 조각만 수정 창에 떠서
+     “앞 77자만 잡히는” 일이 생겼다. 이제 <p> 문단은 조각을 모두 이어 붙여 문단 전체를 보여 주고,
+     저장할 때는 문단 하나짜리 패치(scope:'block' · blockKey)로 기록한다.
+     · 예전 조각 패치(pathKey 하나)는 그대로 읽히고 적용된다(호환 100%).
+     · 같은 문단에 예전 조각 패치가 남아 있으면 문단 패치 하나로 흡수한다. */
+  function proseTextNodes(block) {
+    var out = [];
+    if (!block || block.nodeType !== 1) return out;
+    var w = D.createTreeWalker(block, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) { if (!isExcludedTextNode(n)) out.push(n); }
+    return out;
+  }
+  function isPenNode(tn) {
+    var el = tn && tn.parentElement;
+    return !!(el && el.closest && el.closest('.ci-pen'));
+  }
+  function blockClass(el) {
+    var cl = String((el && el.className) || '').split(/\s+/).filter(function (c) { return c && c !== 'rbp-haspen'; });
+    return cl[0] || '';
+  }
+  function nodesText(nodes) {
+    var s = '';
+    for (var i = 0; i < nodes.length; i++) s += (nodes[i] && nodes[i].nodeValue) || '';
+    return s;
+  }
+  function pickHostNode(nodes) {
+    /* 문단 글자 전체를 받을 대표 노드 — 밑줄 장식(.ci-pen) 안의 글자보다 본문 노드를 먼저 고른다 */
+    var h = 0, hl = -1;
+    for (var i = 0; i < nodes.length; i++) {
+      var L = normText(nodes[i].nodeValue).length - (isPenNode(nodes[i]) ? 1000000 : 0);
+      if (L > hl) { hl = L; h = i; }
+    }
+    return nodes[h];
+  }
+  function planBlockWrite(nodes, newText) {
+    /* 문단 전체 글자 → 조각별로 나눠 담기. 첫 조각이 밑줄 장식(.ci-pen)이면 첫 문장을 그곳에 남긴다. */
+    var out = [], i, txt = String(newText == null ? '' : newText);
+    for (i = 0; i < nodes.length; i++) out.push('');
+    if (!nodes.length) return out;
+    if (nodes.length === 1) { out[0] = txt; return out; }
+    if (isPenNode(nodes[0]) && !isPenNode(nodes[1])) {
+      var m = txt.match(/^([\s\S]*?[.!?。？！…](?:["'”’»)\]]*))(\s+)([\s\S]+)$/);
+      /* 첫 문장은 밑줄 장식 안에 두고, 사이의 빈칸을 그대로 살려 다음 노드에 나머지를 넣는다 */
+      if (m) { out[0] = m[1]; out[1] = m[2] + m[3]; return out; }
+      out[1] = txt; return out;
+    }
+    var host = pickHostNode(nodes);
+    for (i = 0; i < nodes.length; i++) if (nodes[i] === host) { out[i] = txt; break; }
+    return out;
+  }
+  function blockSourceText(nodes) {
+    /* 패치가 하나도 없을 때의 원문 = 조각별 원래 글자(패치 전)를 이어 붙인 것 */
+    var s = '';
+    for (var i = 0; i < nodes.length; i++) {
+      var a = appliedForNode(nodes[i]);
+      s += a ? a.origRaw : nodes[i].nodeValue;
+    }
+    return normText(s);
+  }
+  /* 글자 노드 → 문단 전체 수정 대상 (여러 조각으로 나뉜 <p> 문단일 때만) */
+  function blockTargetForNode(tn) {
+    if (!tn || tn.nodeType !== 3) return null;
+    var block = bpBlockOf(tn);
+    if (!block || (block.tagName || '').toLowerCase() !== 'p') return null;
+    if (block.closest && block.closest('[data-bp-edit-ui]')) return null;
+    var nodes = proseTextNodes(block);
+    if (nodes.length < 2) return null;
+    var host = pickHostNode(nodes);
+    return { block: block, blockKey: tagIndexPath(block), nodes: nodes, host: host, pathKey: pathKeyOf(host) };
+  }
+  function describePlace(host, block) {
+    /* 수정 창 머리말에 보여 줄 쉬운 말 — 개발자 태그(<p.rbp-haspen>) 대신 (2027-01-02 ❤️BOSS) */
+    var el = block || bpBlockOf(host) || (host && host.parentElement);
+    if (!el) return '글자';
+    var tag = (el.tagName || '').toLowerCase();
+    var cls = ' ' + String(el.className || '') + ' ';
+    if (tag === 'h1') return '큰 제목';
+    if (tag === 'h2') return '장 제목';
+    if (tag === 'h3' || tag === 'h4' || tag === 'h5' || tag === 'h6') return '소제목';
+    if (tag === 'figcaption' || (el.closest && el.closest('figcaption,.plate-cap'))) return '사진 설명';
+    if (tag === 'blockquote') return '인용 문장';
+    if (tag === 'li') return '목록 항목';
+    if (tag === 'td' || tag === 'th') return '표 칸';
+    if (tag === 'p') {
+      if (el.closest && el.closest('.narr')) return '본문 문단';
+      if (/ cover-lead /.test(cls)) return '도입 문단';
+      if (/ cover-sub /.test(cls)) return '표제';
+      if (el.closest && el.closest('.ch-head')) return '부제';
+      if (/ (ch-dek|dek) /.test(cls)) return '부제';
+      return '문단';
+    }
+    if (tag === 'a' || tag === 'button') return '단추 글자';
+    if (el.closest && el.closest('.ch-head')) return '부제';
+    if (/ (ch-dek|dek) /.test(cls)) return '부제';
+    if (el.closest && el.closest('h1,.cover')) return '표제';
+    return '글자';
   }
   function bpSyncEmpty(tn) {
     try {
@@ -336,6 +441,7 @@
       var p = patches[i];
       if (!p || (p.kind && p.kind !== 'text')) continue;
       if (typeof p.newText !== 'string' || typeof p.origText !== 'string') continue;
+      if (p.scope === 'block' && p.blockKey) { if (applyBlockPatch(p, used)) { n++; continue; } }
       var tn = null, pk = String(p.pathKey || '');
       if (pk) { tn = nodeFromPathKey(pk); if (tn && (used.indexOf(tn) >= 0 || !patchTextEquals(tn, p))) tn = null; }
       if (!tn) tn = fallbackFind(p, used);
@@ -353,6 +459,34 @@
     }
     return n;
   }
+  /* 문단 패치(scope:'block') — 문단 안의 조각 글자 노드를 통째로 다시 쓴다 */
+  function resolvePatchBlock(p) {
+    var block = p.blockKey ? resolvePath(p.blockKey) : null;
+    if (block && block.nodeType !== 1) block = null;
+    if (!block && p.pathKey) { var hn = nodeFromPathKey(p.pathKey); if (hn) block = bpBlockOf(hn); }
+    if (!block) return null;
+    var nodes = proseTextNodes(block);
+    if (!nodes.length) return null;
+    var cur = normText(nodesText(nodes));
+    if (cur === normText(p.origText) || cur === normText(p.newText)) return block;
+    return null;
+  }
+  function applyBlockPatch(p, used) {
+    var block = resolvePatchBlock(p); if (!block) return false;
+    var nodes = proseTextNodes(block);
+    if (!nodes.length) return false;
+    for (var u = 0; u < nodes.length; u++) if (used.indexOf(nodes[u]) >= 0) return false;
+    var plan = planBlockWrite(nodes, String(p.newText));
+    var host = pickHostNode(nodes), hostPk = String(p.pathKey || '');
+    for (var i = 0; i < nodes.length; i++) {
+      var tn = nodes[i], raw = tn.nodeValue, next = (plan[i] == null ? '' : plan[i]);
+      if (raw !== next) tn.nodeValue = next;
+      used.push(tn);
+      S.applied.push({ node: tn, origRaw: raw, appliedRaw: tn.nodeValue, patchId: p.id || '', pathKey: (tn === host && hostPk) ? hostPk : pathKeyOf(tn), blockKey: p.blockKey || '' });
+      bpSyncEmpty(tn);
+    }
+    return true;
+  }
   function appliedForNode(node) {
     for (var i = 0; i < S.applied.length; i++) if (S.applied[i].node === node) return S.applied[i];
     return null;
@@ -363,6 +497,7 @@
     return fetchPublic(S.slug).then(function (doc) {
       S.server = doc || null;
       if (doc && Array.isArray(doc.patches)) applyPatchSet(doc.patches);
+      paintBar(); emit();   /* 관리자 모드면 막대의 `라이브 적용 N건`을 바로 맞춘다 */
       return doc;
     });
   }
@@ -428,7 +563,7 @@
   /* ══════════════════════════════════════════════════════════════════════
      관리자 UI — 여기부터는 인증(editor·super)이 확인된 뒤에만 만들어진다
      ══════════════════════════════════════════════════════════════════════ */
-  var UI = { root: null, bar: null, state: null, save: null, undo: null, hint: null, ed: null, ta: null, edTag: null, edMeta: null, modal: null, toastEl: null, hl: null };
+  var UI = { root: null, bar: null, state: null, save: null, pending: null, undo: null, hint: null, ed: null, ta: null, edK: null, edWhere: null, edMeta: null, modal: null, toastEl: null, hl: null };
   var toastTimer = null;
 
   function el(tag, cls, txt) {
@@ -442,18 +577,25 @@
     var root = el('div', 'cibp-root'); root.id = 'ciBpEdRoot'; root.setAttribute('data-bp-edit-ui', '1');
     root.innerHTML =
       '<div class="cibp-hl" aria-hidden="true"></div>' +
+      /* 🧹 2027-01-02 ❤️BOSS — 하단 막대는 절반 폭 미니멀: `● BLACK pen 수정 모드 | 라이브 적용 N건 | ↩ 되돌리기 | 수정 이력 | 닫기`
+         `변경 N건` · `저장 → 즉시 반영` 은 저장 실패 등으로 대기 변경이 남았을 때만 예외로 나타난다(hidden 기본). */
       '<div class="cibp-bar" role="region" aria-label="● BLACK pen 수정 모드">' +
         '<span class="cibp-brand"><i class="cibp-dot" aria-hidden="true"></i>● BLACK pen <b>수정 모드</b></span>' +
-        '<span class="cibp-state" data-cibp="state">변경 0건</span>' +
-        '<button type="button" class="cibp-btn primary" data-cibp="save" disabled>저장 → 즉시 반영</button>' +
+        '<span class="cibp-sep" aria-hidden="true">|</span>' +
+        '<span class="cibp-state" data-cibp="state">라이브 적용 0건</span>' +
+        '<span class="cibp-sep" aria-hidden="true">|</span>' +
         '<button type="button" class="cibp-btn" data-cibp="undo" disabled>↩ 되돌리기</button>' +
+        '<span class="cibp-sep" aria-hidden="true">|</span>' +
         '<button type="button" class="cibp-btn" data-cibp="history">수정 이력</button>' +
+        '<span class="cibp-sep" aria-hidden="true">|</span>' +
         '<button type="button" class="cibp-btn ghost" data-cibp="exit">닫기</button>' +
+        '<span class="cibp-state is-dirty" data-cibp="pending" hidden>변경 0건</span>' +
+        '<button type="button" class="cibp-btn primary" data-cibp="save" hidden disabled>저장 → 즉시 반영</button>' +
       '</div>' +
       '<div class="cibp-hintbar" data-cibp="hint">화면의 글자를 눌러 고치세요 · 링크·버튼도 이 모드에서는 이동하지 않고 글자만 바뀝니다</div>' +
       '<div class="cibp-scrim" data-cibp="ed-cancel" hidden></div>' +
       '<div class="cibp-ed" role="dialog" aria-modal="true" aria-label="글자 수정" hidden>' +
-        '<div class="cibp-ed-h"><span class="cibp-ed-k">글자 수정</span><span class="cibp-ed-where" data-cibp="ed-where"></span></div>' +
+        '<div class="cibp-ed-h"><span class="cibp-ed-k" data-cibp="ed-k">글자 수정</span><span class="cibp-ed-where" data-cibp="ed-where"></span></div>' +
         '<textarea class="cibp-ed-ta" data-cibp="ed-ta" rows="3" spellcheck="false" aria-label="고칠 글자"></textarea>' +
         '<div class="cibp-ed-f"><span class="cibp-ed-meta" data-cibp="ed-meta"></span>' +
           '<button type="button" class="cibp-btn" data-cibp="ed-cancel">취소</button>' +
@@ -473,10 +615,12 @@
     UI.bar = root.querySelector('.cibp-bar');
     UI.state = root.querySelector('[data-cibp="state"]');
     UI.save = root.querySelector('[data-cibp="save"]');
+    UI.pending = root.querySelector('[data-cibp="pending"]');
     UI.undo = root.querySelector('[data-cibp="undo"]');
     UI.hint = root.querySelector('[data-cibp="hint"]');
     UI.ed = root.querySelector('.cibp-ed');
     UI.ta = root.querySelector('[data-cibp="ed-ta"]');
+    UI.edK = root.querySelector('[data-cibp="ed-k"]');
     UI.edWhere = root.querySelector('[data-cibp="ed-where"]');
     UI.edMeta = root.querySelector('[data-cibp="ed-meta"]');
     UI.scrim = root.querySelector('.cibp-scrim');
@@ -528,10 +672,17 @@
   function paintBar() {
     if (!UI.state) return;
     var pc = pendingCount(), sc = serverPatches().length;
-    UI.state.textContent = pc ? ('변경 ' + pc + '건 (저장 대기) · 라이브 적용 ' + sc + '건') : ('변경 0건 · 라이브 적용 ' + sc + '건');
-    UI.state.classList.toggle('is-dirty', pc > 0);
-    UI.save.disabled = !pc || S.busy;
-    UI.save.textContent = S.busy ? '저장 중…' : (pc ? ('저장 → 즉시 반영 (' + pc + ')') : '저장 → 즉시 반영');
+    /* 🧹 2027-01-02 ❤️BOSS: 평소 막대에는 `라이브 적용 N건`만.
+       `변경 N건 · 저장 → 즉시 반영`은 저장 실패 등으로 대기 변경이 남았을 때만 예외로 드러난다. */
+    UI.state.textContent = S.busy ? '반영 중…' : ('라이브 적용 ' + sc + '건');
+    var leftover = pc > 0 && !S.busy;
+    UI.state.classList.toggle('is-dirty', leftover);
+    if (UI.pending) { UI.pending.hidden = !leftover; UI.pending.textContent = '변경 ' + pc + '건'; }
+    if (UI.save) {
+      UI.save.hidden = !leftover;
+      UI.save.disabled = !leftover;
+      UI.save.textContent = '저장 → 즉시 반영' + (leftover ? (' (' + pc + ')') : '');
+    }
     UI.undo.disabled = S.busy || !sc;
   }
 
@@ -561,6 +712,13 @@
     if (!tn) return null;
     if (tn.nodeType !== 3) return null;
     if (isExcludedTextNode(tn)) {
+      /* 출처 번호 뱃지(a.ci-cite)를 눌렀을 때 → 그 문단 전체 수정으로 연결 (2027-01-02 ❤️BOSS) */
+      var citeA = tn.parentElement && tn.parentElement.closest ? tn.parentElement.closest('.ci-cite') : null;
+      if (citeA) {
+        var cb = bpBlockOf(citeA);
+        var cn = cb ? proseTextNodes(cb) : [];
+        if (cn.length) return cn[0];
+      }
       /* 링크 안 아이콘처럼 텍스트가 아닌 것을 눌렀을 때: 가장 가까운 부모에서 글자 찾기 */
       var el = tn.parentElement;
       if (el && !(el.closest && el.closest(EXCLUDE_SEL))) {
@@ -587,40 +745,61 @@
     return null;
   }
 
+  function findPatchForTarget(sp, pk, blockKey, patchId) {
+    var i;
+    if (blockKey) for (i = 0; i < sp.length; i++) if (sp[i] && sp[i].scope === 'block' && sp[i].blockKey === blockKey) return sp[i];
+    for (i = 0; i < sp.length; i++) if (sp[i] && sp[i].pathKey === pk) return sp[i];
+    if (patchId) for (i = 0; i < sp.length; i++) if (sp[i] && sp[i].id === patchId) return sp[i];
+    return null;
+  }
+
   function openEditor(tn) {
-    var pk = pathKeyOf(tn);
+    var target = blockTargetForNode(tn);
+    var nodes = target ? target.nodes : [tn];
+    var host = target ? target.host : tn;
+    var pk = target ? target.pathKey : pathKeyOf(tn);
     if (!pk) { toast('이 글자는 수정 위치를 잡을 수 없습니다'); return; }
-    var nodeMeta = appliedForNode(tn);
-    var existing = null, sp = serverPatches();
-    for (var i = 0; i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
-    if (!existing && nodeMeta && nodeMeta.patchId) {
-      for (var j = 0; j < sp.length; j++) { if (sp[j] && sp[j].id === nodeMeta.patchId) { existing = sp[j]; break; } }
+    var nodeMeta = appliedForNode(host);
+    var sp = serverPatches();
+    var block = target ? target.block : null;
+    var blockKey = target ? target.blockKey : '';
+    var existing = findPatchForTarget(sp, pk, blockKey, nodeMeta ? nodeMeta.patchId : '');
+    var scope = target ? 'block' : 'node';
+    /* 이미 문단 패치로 저장된 문단 → 다시 누르면 같은 문단 패치를 이어서 고친다 */
+    if (!target && existing && existing.scope === 'block') {
+      block = existing.blockKey ? resolvePath(existing.blockKey) : bpBlockOf(tn);
+      blockKey = existing.blockKey || (block ? tagIndexPath(block) : '');
+      if (block) scope = 'block';
     }
-    var origText = existing ? normText(existing.origText) : (nodeMeta ? normText(nodeMeta.origRaw) : normText(tn.nodeValue));
+    var origText;
+    if (existing) origText = normText(existing.origText);
+    else if (scope === 'block') origText = blockSourceText(nodes);
+    else origText = nodeMeta ? normText(nodeMeta.origRaw) : normText(tn.nodeValue);
     var patchId = existing ? (existing.id || '') : (nodeMeta ? (nodeMeta.patchId || '') : '');
-    S.editing = { node: tn, pathKey: pk, origText: origText, patchId: patchId };
-    var cur = trimText(tn.nodeValue);
+    var cur = trimText(nodesText(nodes));
+    S.editing = { scope: scope, block: block, blockKey: blockKey, nodes: nodes, host: host, node: host, pathKey: pk, origText: origText, patchId: patchId, curText: cur };
     UI.ta.value = cur;
-    UI.edWhere.textContent = describeNode(tn);
+    if (UI.edK) UI.edK.textContent = (scope === 'block' ? '문단 수정' : '글자 수정');
+    UI.edWhere.textContent = describePlace(host, block);
     UI.edMeta.textContent = '원래 ' + origText.length + '자 → 새 글자 ' + cur.length + '자';
     UI.ed.hidden = false; UI.scrim.hidden = false;
     D.documentElement.classList.add('cibp-editing');
-    highlightNode(tn);
+    highlightNodes(nodes);
     try { UI.ta.focus(); UI.ta.setSelectionRange(cur.length, cur.length); } catch (e) { }
     autoGrowTa();
     UI.ta.oninput = function () { UI.edMeta.textContent = '원래 ' + origText.length + '자 → 새 글자 ' + trimText(UI.ta.value).length + '자'; autoGrowTa(); };
   }
   function autoGrowTa() { try { UI.ta.style.height = 'auto'; UI.ta.style.height = Math.min(220, Math.max(64, UI.ta.scrollHeight)) + 'px'; } catch (e) { } }
-  function describeNode(tn) {
-    var el = tn.parentElement; if (!el) return '';
-    var tag = el.tagName.toLowerCase();
-    var cl = String(el.className || '').trim().split(/\s+/).filter(Boolean)[0];
-    return '<' + tag + (cl ? '.' + cl : '') + '>';
-  }
-  function highlightNode(tn) {
+  function highlightNodes(nodes) {
     try {
-      var r = D.createRange(); r.selectNodeContents(tn);
+      var list = Array.isArray(nodes) ? nodes.filter(Boolean) : [nodes];
+      if (!list.length) return;
+      var r = D.createRange();
+      r.setStart(list[0], 0);
+      var last = list[list.length - 1];
+      r.setEnd(last, (last.nodeValue || '').length);
       var rect = r.getBoundingClientRect();
+      if (!rect || (!rect.width && !rect.height)) { r.selectNodeContents(list[0]); rect = r.getBoundingClientRect(); }
       UI.hl.style.display = 'block';
       UI.hl.style.left = (rect.left + W.scrollX - 3) + 'px';
       UI.hl.style.top = (rect.top + W.scrollY - 3) + 'px';
@@ -639,21 +818,42 @@
   function applyEditor() {
     var ed = S.editing; if (!ed) return;
     var val = trimText(UI.ta.value);
-    var node = ed.node;
-    var meta = appliedForNode(node);
-    var origRaw = meta ? meta.origRaw : node.nodeValue;
-    var lead = leadingWs(origRaw), trail = trailingWs(origRaw);
-    node.nodeValue = lead + val + trail;
-    if (val === ed.origText && !ed.patchId) delete S.pending[ed.pathKey];
-    else {
+    if (ed.scope === 'block' && ed.nodes && ed.nodes.length) {
+      /* 문단 전체 수정 — 조각 글자 노드에 나눠 담고, 문단 패치 하나(scope:'block')로 저장한다 */
+      if (val === ed.curText && !ed.patchId) {
+        closeEditor(); paintBar(); toast('바뀐 글자가 없습니다'); return;
+      }
+      var nodes = ed.nodes;
+      var plan = planBlockWrite(nodes, val);
+      for (var i = 0; i < nodes.length; i++) {
+        var nd = nodes[i], m = appliedForNode(nd), oraw = m ? m.origRaw : nd.nodeValue;
+        var nv = plan[i] == null ? '' : plan[i];
+        nd.nodeValue = nv;
+        if (m) { m.appliedRaw = nv; m.pathKey = m.pathKey || pathKeyOf(nd); m.blockKey = ed.blockKey || m.blockKey || ''; }
+        else S.applied.push({ node: nd, origRaw: oraw, appliedRaw: nv, patchId: ed.patchId || '', pathKey: pathKeyOf(nd), blockKey: ed.blockKey || '' });
+      }
       S.pending[ed.pathKey] = {
-        node: node, origText: ed.origText, newText: val, patchId: ed.patchId,
-        selector: selectorOf(node.parentElement)
+        node: ed.host, origText: ed.origText, newText: val, patchId: ed.patchId,
+        selector: selectorOf(ed.block), scope: 'block', blockKey: ed.blockKey
       };
+      bpSyncEmpty(ed.host);
+    } else {
+      var node = ed.node;
+      var meta = appliedForNode(node);
+      var origRaw = meta ? meta.origRaw : node.nodeValue;
+      var lead = leadingWs(origRaw), trail = trailingWs(origRaw);
+      node.nodeValue = lead + val + trail;
+      if (val === ed.origText && !ed.patchId) delete S.pending[ed.pathKey];
+      else {
+        S.pending[ed.pathKey] = {
+          node: node, origText: ed.origText, newText: val, patchId: ed.patchId,
+          selector: selectorOf(node.parentElement)
+        };
+      }
+      if (meta) { meta.appliedRaw = node.nodeValue; meta.pathKey = ed.pathKey; }
+      else if (S.pending[ed.pathKey]) S.applied.push({ node: node, origRaw: origRaw, appliedRaw: node.nodeValue, patchId: ed.patchId || '', pathKey: ed.pathKey });
+      bpSyncEmpty(node);
     }
-    if (meta) { meta.appliedRaw = node.nodeValue; meta.pathKey = ed.pathKey; }
-    else if (S.pending[ed.pathKey]) S.applied.push({ node: node, origRaw: origRaw, appliedRaw: node.nodeValue, patchId: ed.patchId || '', pathKey: ed.pathKey });
-    bpSyncEmpty(node);
     closeEditor();
     paintBar();
     emit();
@@ -664,16 +864,28 @@
   }
 
   /* ── 저장 → 즉시 반영 ─────────────────────────────────────────────────── */
+  function patchInsideBlock(x, block) {
+    if (!x || !x.pathKey || !block) return false;
+    var n = null; try { n = nodeFromPathKey(x.pathKey); } catch (e) { }
+    return !!(n && block.contains(n));
+  }
   function mergePatches(curPatches, pending, rev, role) {
     var out = (Array.isArray(curPatches) ? curPatches : []).map(function (x) { return Object.assign({}, x); });
     var keys = Object.keys(pending);
     for (var i = 0; i < keys.length; i++) {
       var pk = keys[i], pd = pending[pk];
       var val = trimText(pd.newText);
+      var isBlk = pd.scope === 'block' && !!pd.blockKey;
+      var block = isBlk ? resolvePath(pd.blockKey) : null;
+      if (isBlk) {
+        /* 같은 문단 안의 다른 조각 패치(예전 방식)는 이 문단 패치 하나로 흡수한다 */
+        out = out.filter(function (x) { return !(x && x.pathKey !== pk && patchInsideBlock(x, block)); });
+      }
       var idx = -1;
       for (var j = 0; j < out.length; j++) { if (out[j] && out[j].pathKey === pk) { idx = j; break; } }
       if (idx < 0 && pd.patchId) { for (var k = 0; k < out.length; k++) { if (out[k] && out[k].id === pd.patchId) { idx = k; break; } } }
       if (val === pd.origText) { if (idx >= 0) out.splice(idx, 1); continue; }   /* 원문과 같아지면 패치 제거 */
+      var keepBlk = isBlk || (idx >= 0 && out[idx].scope === 'block' && out[idx].blockKey);
       var item = {
         id: idx >= 0 && out[idx].id ? out[idx].id : newId(),
         kind: 'text',
@@ -684,6 +896,7 @@
         updatedAt: new Date(),
         rev: rev
       };
+      if (keepBlk) { item.scope = 'block'; item.blockKey = isBlk ? pd.blockKey : out[idx].blockKey; }
       if (idx >= 0) out[idx] = item; else out.push(item);
     }
     return out;
@@ -840,7 +1053,7 @@
       var entries = (hist && Array.isArray(hist.entries)) ? hist.entries : [];
       UI.mdSub.textContent = S.slug + ' · ' + entries.length + '건 (최근 ' + HISTORY_MAX + '건 보관)';
       UI.mdBody.textContent = '';
-      if (!entries.length) { UI.mdBody.appendChild(el('div', 'cibp-md-empty', '아직 수정 이력이 없습니다. 글자를 고쳐 [저장 → 즉시 반영]을 누르면 이곳에 누가·언제·전/후가 쌓입니다.')); return; }
+      if (!entries.length) { UI.mdBody.appendChild(el('div', 'cibp-md-empty', '아직 수정 이력이 없습니다. 글자를 고쳐 [적용 → 즉시 반영]을 누르면 이곳에 누가·언제·전/후가 쌓입니다.')); return; }
       entries.forEach(function (e, i) {
         var card = el('div', 'cibp-md-item');
         var head = el('div', 'cibp-md-row');
@@ -991,51 +1204,112 @@
   }
 
   /* ── 통합 관리자 데스크(ci-desk.html) 가 iframe 너머로 부르는 API ─────── */
+  /* pk 가 가리키는 글자를 「문단 전체 수정 대상」으로 (여러 조각으로 나뉜 <p> 문단이거나 이미 문단 패치가 있을 때) */
+  function editTargetForPk(pk) {
+    var tn = nodeFromPathKey(pk); if (!tn) return null;
+    var t = blockTargetForNode(tn);
+    if (t && t.pathKey === pk) return t;
+    var sp = serverPatches(), ex = null, i;
+    for (i = 0; i < sp.length; i++) if (sp[i] && sp[i].pathKey === pk) { ex = sp[i]; break; }
+    if (ex && ex.scope === 'block' && ex.blockKey) {
+      var b = resolvePath(ex.blockKey);
+      if (b) {
+        var nodes = proseTextNodes(b);
+        if (nodes.length) return { block: b, blockKey: ex.blockKey, nodes: nodes, host: (t && t.host) || tn, pathKey: pk };
+      }
+    }
+    return null;
+  }
   function listBlocks(q, limit) {
     var out = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
-    var needle = normText(q || '').toLowerCase(), lmt = limit || 80;
+    var needle = normText(q || '').toLowerCase(), lmt = limit || 80, doneBlocks = [];
     while ((n = w.nextNode())) {
       if (isExcludedTextNode(n)) continue;
+      var bt = blockTargetForNode(n);
+      if (bt) {
+        /* 조각으로 나뉜 <p> 문단은 문단 한 줄로만 보여 준다 */
+        if (doneBlocks.indexOf(bt.blockKey) >= 0) continue;
+        doneBlocks.push(bt.blockKey);
+        var full = normText(nodesText(bt.nodes)); if (full.length < 2) continue;
+        if (needle && full.toLowerCase().indexOf(needle) < 0) continue;
+        out.push({ pathKey: bt.pathKey, tag: 'p', cls: blockClass(bt.block), label: describePlace(bt.host, bt.block), text: full.length > 140 ? (full.slice(0, 140) + '…') : full, len: full.length, whole: true });
+        if (out.length >= lmt) break;
+        continue;
+      }
       var t = normText(n.nodeValue); if (t.length < 2) continue;
       if (needle && t.toLowerCase().indexOf(needle) < 0) continue;
       var el = n.parentElement;
       var pk = pathKeyOf(n); if (!pk) continue;
-      out.push({ pathKey: pk, tag: el.tagName.toLowerCase(), cls: String(el.className || '').split(/\s+/)[0] || '', text: t.length > 140 ? (t.slice(0, 140) + '…') : t, len: t.length });
+      out.push({ pathKey: pk, tag: el.tagName.toLowerCase(), cls: blockClass(el), label: describePlace(n, null), text: t.length > 140 ? (t.slice(0, 140) + '…') : t, len: t.length });
       if (out.length >= lmt) break;
     }
     return out;
   }
   function setPendingText(pk, text) {
     var tn = nodeFromPathKey(pk); if (!tn) return { ok: false, msg: '글자를 찾을 수 없습니다' };
-    var existing = null, sp = serverPatches(), i;
-    for (i = 0; i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
+    var sp = serverPatches(), existing = null, i;
+    var target = editTargetForPk(pk);
     var meta = appliedForNode(tn);
+    if (target) for (i = 0; i < sp.length; i++) { if (sp[i] && sp[i].scope === 'block' && sp[i].blockKey === target.blockKey) { existing = sp[i]; break; } }
+    for (i = 0; !existing && i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
     if (!existing && meta && meta.patchId) { for (i = 0; i < sp.length; i++) { if (sp[i] && sp[i].id === meta.patchId) { existing = sp[i]; break; } } }
-    var origRaw = meta ? meta.origRaw : tn.nodeValue;
-    var origText = existing ? normText(existing.origText) : normText(origRaw);
-    var patchId = existing ? (existing.id || '') : (meta ? (meta.patchId || '') : '');
     var val = trimText(text);
+    if (target) {
+      var nodes = target.nodes;
+      var origText = existing ? normText(existing.origText) : blockSourceText(nodes);
+      var curText = trimText(nodesText(nodes));
+      var patchId = existing ? (existing.id || '') : '';
+      if (val === curText && !patchId) return { ok: true, origText: origText, pending: pendingCount(), dirty: false, unchanged: true, whole: true };
+      var plan = planBlockWrite(nodes, val);
+      for (var j = 0; j < nodes.length; j++) {
+        var nd = nodes[j], m = appliedForNode(nd), oraw = m ? m.origRaw : nd.nodeValue;
+        var nv = plan[j] == null ? '' : plan[j];
+        nd.nodeValue = nv;
+        if (m) { m.appliedRaw = nv; m.pathKey = m.pathKey || pathKeyOf(nd); m.blockKey = target.blockKey; }
+        else S.applied.push({ node: nd, origRaw: oraw, appliedRaw: nv, patchId: patchId, pathKey: pathKeyOf(nd), blockKey: target.blockKey });
+      }
+      if (val === origText && !patchId) delete S.pending[pk];
+      else S.pending[pk] = { node: target.host, origText: origText, newText: val, patchId: patchId, selector: selectorOf(target.block), scope: 'block', blockKey: target.blockKey };
+      bpSyncEmpty(target.host);
+      paintBar(); emit();
+      return { ok: true, origText: origText, pending: pendingCount(), dirty: !!S.pending[pk], whole: true };
+    }
+    var origRaw = meta ? meta.origRaw : tn.nodeValue;
+    var origTextS = existing ? normText(existing.origText) : normText(origRaw);
+    var patchIdS = existing ? (existing.id || '') : (meta ? (meta.patchId || '') : '');
     var lead = leadingWs(origRaw), trail = trailingWs(origRaw);
     tn.nodeValue = lead + val + trail;
-    if (val === origText && !patchId) delete S.pending[pk];
-    else S.pending[pk] = { node: tn, origText: origText, newText: val, patchId: patchId, selector: selectorOf(tn.parentElement) };
-    if (!meta) S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: tn.nodeValue, patchId: patchId, pathKey: pk });
+    if (val === origTextS && !patchIdS) delete S.pending[pk];
+    else S.pending[pk] = { node: tn, origText: origTextS, newText: val, patchId: patchIdS, selector: selectorOf(tn.parentElement) };
+    if (!meta) S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: tn.nodeValue, patchId: patchIdS, pathKey: pk });
     else { meta.appliedRaw = tn.nodeValue; meta.pathKey = pk; }
     bpSyncEmpty(tn);
     paintBar(); emit();
-    return { ok: true, origText: origText, pending: pendingCount(), dirty: !!S.pending[pk] };
+    return { ok: true, origText: origTextS, pending: pendingCount(), dirty: !!S.pending[pk] };
   }
   function clearPending(pk) { if (S.pending[pk]) { delete S.pending[pk]; paintBar(); emit(); } return pendingCount(); }
   function discardPending() { S.pending = {}; applyPatchSet(serverPatches()); paintBar(); emit(); return pendingCount(); }
-  function getBlockText(pk) { var tn = nodeFromPathKey(pk); return tn ? trimText(tn.nodeValue) : ''; }
+  function getBlockText(pk) {
+    var t = editTargetForPk(pk);
+    if (t) return trimText(nodesText(t.nodes));
+    var tn = nodeFromPathKey(pk); return tn ? trimText(tn.nodeValue) : '';
+  }
   function getBlockInfo(pk) {
     var tn = nodeFromPathKey(pk); if (!tn) return null;
-    var existing = null, sp = serverPatches();
-    for (var i = 0; i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
+    var sp = serverPatches(), existing = null, i;
+    var target = editTargetForPk(pk);
     var meta = appliedForNode(tn);
+    if (target) for (i = 0; i < sp.length; i++) { if (sp[i] && sp[i].scope === 'block' && sp[i].blockKey === target.blockKey) { existing = sp[i]; break; } }
+    for (i = 0; !existing && i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
     if (!existing && meta && meta.patchId) { for (var j = 0; j < sp.length; j++) { if (sp[j] && sp[j].id === meta.patchId) { existing = sp[j]; break; } } }
+    if (target) {
+      var origT = existing ? normText(existing.origText) : blockSourceText(target.nodes);
+      var patched = !!existing;
+      if (!patched) { for (i = 0; i < sp.length; i++) { if (sp[i] && patchInsideBlock(sp[i], target.block)) { patched = true; break; } } }
+      return { pathKey: pk, text: trimText(nodesText(target.nodes)), origText: origT, patched: patched, whole: true, label: describePlace(target.host, target.block) };
+    }
     var orig = existing ? normText(existing.origText) : (meta ? normText(meta.origRaw) : normText(tn.nodeValue));
-    return { pathKey: pk, text: trimText(tn.nodeValue), origText: orig, patched: !!existing };
+    return { pathKey: pk, text: trimText(tn.nodeValue), origText: orig, patched: !!existing, label: describePlace(tn, null) };
   }
 
   /* ══════════════════════════════════════════════════════════════════════════
