@@ -1,0 +1,1041 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   CBC INTELLIGENCE · 관리자 전용 ● BLACK pen — 라이브 기사 0.1초 즉시 수정
+   ci-live-edit.js  ·  2027-01-02  ·  단일 공용 파일 (KO 21편 + EN 3편)
+
+   · 정적 재배포 0 — 교정 문장은 Firestore `hq_ci_text_patches/{slug}` (공개 읽기)에서
+     페이지를 열 때 바로 받아 텍스트 노드만 안전 교체(textContent/nodeValue만 사용 · innerHTML 0).
+   · 독자 모드(기본): 패치가 있으면 그 문장만 바꾸고, 없거나 실패하면 아무 일도 하지 않음.
+   · 관리자 모드: CBC HQ `CI 제작 1국·2국`의 [● BLACK pen 수정] → `?bp_edit=1`로 열고,
+     같은 출처(cbc-ci-factcheck.web.app)의 HQ 로그인(editor·super)이 실제로 확인될 때만
+     `● BLACK pen 수정 모드` 툴바가 나타난다. 비로그인·viewer·guest는 흔적 0.
+   · 화면에 보이는 모든 글자(제목·부제·본문·목록·인용·숫자 카드·표·버튼·네비·푸터)를
+     클릭해 수정 → [저장 → 즉시 반영] → 공개 문서 + 감사 이력 문서(hq_ci_edit_history) 동시 기록.
+   · [되돌리기] 1클릭 복원 · [수정 이력] 모달(누가·언제·전/후 + 되돌리기).
+   · 수정자 신원·이력은 공개 문서에 넣지 않는다(공개 문서는 글자만 · 규칙으로 필드 화이트리스트).
+   · 2단계 이미지 교체 자리: 공개 문서 `mediaPatches[]` · patches[].kind = 'text' (지금은 텍스트만).
+   ══════════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var D = document, W = window;
+  var VERSION = '1.0.0';
+  var API_KEY = 'AIzaSyAiWxo6xr6klx00nzwc3Gux6F47IVkSLQA';
+  var PROJ = 'cbc-ci-factcheck';
+  var FS = 'https://firestore.googleapis.com/v1/projects/' + PROJ + '/databases/(default)/documents';
+  var TOKEN_URL = 'https://securetoken.googleapis.com/v1/token?key=' + API_KEY;
+  var COL_PUB = 'hq_ci_text_patches';
+  var COL_HIS = 'hq_ci_edit_history';
+  var HISTORY_MAX = 20;
+  var IDLE_MS = 30 * 60 * 1000;
+  var EDIT_QUERY = 'bp_edit';
+  var SLUG_RE = /^[a-z0-9-]{1,60}$/;
+  var HQ_ORIGIN = 'https://cbc-ci-factcheck.web.app';
+  var DESK_PATH = '/hq/ci-desk.html';
+
+  var S = {
+    slug: '',
+    isHome: false,
+    ready: false,
+    admin: null,          /* { idToken, uid, role, refreshToken } — 인증 확인 뒤에만 */
+    server: null,         /* { patches:[], mediaPatches:[], rev } */
+    applied: [],          /* [{ node, origRaw, appliedRaw, patchId, pathKey }] */
+    pending: {},          /* pathKey → { node, origText, newText, patchId, selector } */
+    editing: null,        /* { node, pathKey, origText, patchId } */
+    busy: false,
+    historyOpen: false,
+    listeners: [],
+    launcher: null,
+    refreshTimer: null
+  };
+
+  /* ── 작은 도구 ─────────────────────────────────────────────────────────── */
+  function normText(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function trimText(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+  function leadingWs(s) { var m = String(s == null ? '' : s).match(/^\s*/); return m ? m[0] : ''; }
+  function trailingWs(s) { var m = String(s == null ? '' : s).match(/\s*$/); return m ? m[0] : ''; }
+  function newId() { return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
+  function kst(iso) {
+    try {
+      var d = (iso instanceof Date) ? iso : new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || '');
+      return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+    } catch (e) { return String(iso || ''); }
+  }
+  function roleLabel(r) { return r === 'super' ? '❤️BOSS · 대표' : (r === 'editor' ? '편집국장' : '관리자'); }
+
+  /* ── Firestore REST 값 인코딩/디코딩 (hq-core 와 같은 규칙) ─────────────── */
+  function decVal(v) {
+    if (!v) return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if ('integerValue' in v) return Number(v.integerValue);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('timestampValue' in v) return v.timestampValue;
+    if ('nullValue' in v) return null;
+    if ('mapValue' in v) return decFields(v.mapValue.fields || {});
+    if ('arrayValue' in v) return (v.arrayValue.values || []).map(decVal);
+    return null;
+  }
+  function decFields(f) { var o = {}; for (var k in (f || {})) o[k] = decVal(f[k]); return o; }
+  function enc(v) {
+    if (v === null || v === undefined) return { nullValue: null };
+    if (v instanceof Date) return { timestampValue: v.toISOString() };
+    if (typeof v === 'boolean') return { booleanValue: v };
+    if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    if (typeof v === 'string') return { stringValue: v };
+    if (Array.isArray(v)) return v.length ? { arrayValue: { values: v.map(enc) } } : { arrayValue: {} };
+    if (typeof v === 'object') { var f = {}; for (var k in v) if (Object.prototype.hasOwnProperty.call(v, k)) f[k] = enc(v[k]); return { mapValue: { fields: f } }; }
+    return { stringValue: String(v) };
+  }
+  function encFields(o) { var f = {}; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) f[k] = enc(o[k]); return f; }
+
+  /* ── 주소 → 문서 이름(slug) ─────────────────────────────────────────────── */
+  function slugOfPath(pathname) {
+    var p = String(pathname || '');
+    var m = p.match(/^\/v3-vault-[a-z0-9]+\/(.+)$/);
+    if (m) p = '/' + m[1];
+    if (/^\/en(\/|$)/.test(p)) {
+      var es = p.split('/')[2] || '';
+      return es ? ('en-' + es) : '';
+    }
+    return p.split('/')[1] || '';
+  }
+  function slugFromUrl(u) {
+    var s = String(u || '');
+    var m = s.match(/\/en\/([a-z0-9-]{1,60})(?:\/|$|\?|#)/);
+    if (m) return 'en-' + m[1];
+    m = s.match(/\/(?:v3-vault-[a-z0-9]+|)([a-z0-9-]{1,60})\/?(?:\?|#|$)/);
+    if (m && m[1] && !/^v3-vault/.test(m[1]) && m[1] !== 'en') return m[1];
+    return '';
+  }
+  function isEditRequested() {
+    try { return new RegExp('[?&]' + EDIT_QUERY + '=1(?:&|$)').test(W.location.search || ''); } catch (e) { return false; }
+  }
+  function isHomePath() {
+    var p = String(W.location.pathname || '/');
+    return p === '/' || p === '/index.html' || p === '/en/' || p === '/en/index.html';
+  }
+  function isHqOrigin() { var h = String(W.location.hostname || ''); return String(W.location.origin || '') === HQ_ORIGIN || h === '127.0.0.1' || h === 'localhost'; }
+  function emit() { for (var i = 0; i < S.listeners.length; i++) { try { S.listeners[i](); } catch (e) { } } }
+
+  /* ── DOM 경로 키: body[1]>main[1]>section[3]>...#tn0 ────────────────────── */
+  function tagIndexPath(el) {
+    var parts = [], n = el, guard = 0;
+    while (n && n.nodeType === 1 && n !== D.documentElement && guard++ < 60) {
+      var tag = n.tagName.toLowerCase();
+      var i = 1, s = n;
+      while ((s = s.previousElementSibling)) { if (s.tagName === n.tagName) i++; }
+      parts.unshift(tag + '[' + i + ']');
+      n = n.parentElement;
+    }
+    return parts.join('>');
+  }
+  function resolvePath(path) {
+    var parts = String(path || '').split('>');
+    if (!parts.length || !parts[0]) return null;
+    var cur = D.documentElement;
+    for (var i = 0; i < parts.length; i++) {
+      var m = /^([a-z0-9]+)\[(\d+)\]$/.exec(parts[i]);
+      if (!m) return null;
+      var tag = m[1].toUpperCase(), idx = parseInt(m[2], 10);
+      var count = 0, found = null, ch = cur.firstElementChild;
+      while (ch) { if (ch.tagName === tag) { count++; if (count === idx) { found = ch; break; } } ch = ch.nextElementSibling; }
+      if (!found) return null;
+      cur = found;
+    }
+    return cur;
+  }
+  function tnIndexIn(el, tn) {
+    var k = 0, c = el.firstChild;
+    while (c) { if (c.nodeType === 3) { if (c === tn) return k; k++; } c = c.nextSibling; }
+    return -1;
+  }
+  function pathKeyOf(tn) {
+    var el = tn && tn.parentElement; if (!el) return '';
+    var k = tnIndexIn(el, tn); if (k < 0) return '';
+    return tagIndexPath(el) + '#tn' + k;
+  }
+  function nodeFromPathKey(pk) {
+    var s = String(pk || ''), i = s.lastIndexOf('#tn');
+    if (i < 0) return null;
+    var el = resolvePath(s.slice(0, i)); if (!el) return null;
+    var k = parseInt(s.slice(i + 3), 10); if (!(k >= 0)) return null;
+    var c = 0, ch = el.firstChild;
+    while (ch) { if (ch.nodeType === 3) { if (c === k) return ch; c++; } ch = ch.nextSibling; }
+    return null;
+  }
+  function selectorOf(el) {
+    try {
+      var parts = [], n = el, guard = 0;
+      while (n && n.nodeType === 1 && n !== D.body && guard++ < 5) {
+        var s = n.tagName.toLowerCase();
+        if (n.id) { s += '#' + n.id; parts.unshift(s); break; }
+        var cl = String(n.className || '').trim().split(/\s+/).filter(Boolean).slice(0, 2);
+        if (cl.length) s += '.' + cl.join('.');
+        var i = 1, p = n;
+        while ((p = p.previousElementSibling)) { if (p.tagName === n.tagName) i++; }
+        if (i > 1) s += ':nth-of-type(' + i + ')';
+        parts.unshift(s);
+        n = n.parentElement;
+      }
+      return parts.join(' > ');
+    } catch (e) { return ''; }
+  }
+
+  var EXCLUDE_SEL = 'script,style,noscript,svg,canvas,video,audio,iframe,object,embed,textarea,input,select,option,template,[data-bp-edit-ui],.rbp-panel,.rbp-credit,.rbp-pen,#rbpNib,.rbp-toast,.bp-end-scrim,[data-bp-open]';
+  function isExcludedTextNode(tn) {
+    if (!tn || tn.nodeType !== 3) return true;
+    var el = tn.parentElement; if (!el) return true;
+    if (el.closest && el.closest(EXCLUDE_SEL)) return true;
+    if (el.closest && el.closest('[data-bp-typed]')) return true;
+    if (!normText(tn.nodeValue)) return true;
+    return false;
+  }
+
+  /* ── Firestore 읽기(공개) · 쓰기(인증) ─────────────────────────────────── */
+  function decodePatchDoc(j) { return j ? decFields(j.fields || {}) : null; }
+
+  function fetchPublic(slug) {
+    return fetch(FS + '/' + COL_PUB + '/' + encodeURIComponent(slug) + '?key=' + API_KEY, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) return null; return r.json(); })
+      .then(function (j) { return decodePatchDoc(j); })
+      .catch(function () { return null; });
+  }
+
+  function refreshToken() {
+    if (!S.admin || !S.admin.refreshToken) return Promise.resolve(false);
+    return fetch(TOKEN_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ grant_type: 'refresh_token', refresh_token: S.admin.refreshToken })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.id_token) return false;
+      S.admin.idToken = j.id_token;
+      if (j.refresh_token) S.admin.refreshToken = j.refresh_token;
+      return true;
+    }).catch(function () { return false; });
+  }
+
+  function authedFetch(url, opt, retry) {
+    opt = opt || {};
+    opt.headers = Object.assign({ 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.admin.idToken }, opt.headers || {});
+    return fetch(url, opt).then(function (r) {
+      if (r.status === 401 && !retry) {
+        return refreshToken().then(function (ok) { if (!ok) throw new Error('세션 갱신 실패'); return authedFetch(url, opt, true); });
+      }
+      return r;
+    });
+  }
+
+  function fsGetAuth(col, id) {
+    return authedFetch(FS + '/' + col + '/' + encodeURIComponent(id) + '?key=' + API_KEY, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) return null; return r.json(); })
+      .then(function (j) { return decodePatchDoc(j); });
+  }
+  function fsWriteAuth(col, id, fields) {
+    var keys = Object.keys(fields);
+    var q = '?key=' + API_KEY + '&' + keys.map(function (k) { return 'updateMask.fieldPaths=' + encodeURIComponent(k); }).join('&');
+    return authedFetch(FS + '/' + col + '/' + encodeURIComponent(id) + q, { method: 'PATCH', body: JSON.stringify({ fields: encFields(fields) }) })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        if (r.status === 404) {
+          return authedFetch(FS + '/' + col + '?documentId=' + encodeURIComponent(id) + '&key=' + API_KEY, { method: 'POST', body: JSON.stringify({ fields: encFields(fields) }) })
+            .then(function (r2) { if (!r2.ok) return r2.text().then(function (t) { throw httpErr(r2.status, t); }); return r2.json(); });
+        }
+        return r.text().then(function (t) { throw httpErr(r.status, t); });
+      });
+  }
+  function httpErr(status, txt) { var e = new Error('HTTP ' + status); e.status = status; e.body = String(txt || '').slice(0, 300); return e; }
+
+  /* ── 패치 적용 (독자 모드 · 관리자 모드 공용) ──────────────────────────── */
+  function patchTextEquals(tn, p) {
+    var t = normText(tn.nodeValue);
+    return t === normText(p.origText) || t === normText(p.newText);
+  }
+  function collectTextNodes() {
+    var out = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null);
+    var n; while ((n = w.nextNode())) { if (!isExcludedTextNode(n)) out.push(n); }
+    return out;
+  }
+  function fallbackFind(p, used) {
+    var want = normText(p.origText); if (want.length < 2) return null;
+    var nodes = collectTextNodes(), hits = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (used.indexOf(nodes[i]) >= 0) continue;
+      if (normText(nodes[i].nodeValue) === want) hits.push(nodes[i]);
+      if (hits.length > 1) return null;   /* 같은 문장이 여러 곳 → 잘못 바꾸지 않는다 */
+    }
+    return hits.length === 1 ? hits[0] : null;
+  }
+  function resetApplied() {
+    for (var i = 0; i < S.applied.length; i++) {
+      var a = S.applied[i];
+      try { if (a.node && a.node.nodeValue === a.appliedRaw) a.node.nodeValue = a.origRaw; } catch (e) { }
+    }
+    S.applied = [];
+  }
+  function applyPatchSet(patches) {
+    resetApplied();
+    if (!Array.isArray(patches) || !patches.length) return 0;
+    var used = [], n = 0;
+    for (var i = 0; i < patches.length; i++) {
+      var p = patches[i];
+      if (!p || (p.kind && p.kind !== 'text')) continue;
+      if (typeof p.newText !== 'string' || typeof p.origText !== 'string') continue;
+      var tn = null, pk = String(p.pathKey || '');
+      if (pk) { tn = nodeFromPathKey(pk); if (tn && (used.indexOf(tn) >= 0 || !patchTextEquals(tn, p))) tn = null; }
+      if (!tn) tn = fallbackFind(p, used);
+      if (!tn) continue;
+      var raw = tn.nodeValue;
+      var lead = leadingWs(raw), trail = trailingWs(raw);
+      var next = lead + p.newText + trail;
+      var origRaw = raw;
+      var appliedRaw = next;
+      if (raw !== next) tn.nodeValue = next;
+      used.push(tn);
+      S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: appliedRaw, patchId: p.id || '', pathKey: pk || pathKeyOf(tn) });
+      n++;
+    }
+    return n;
+  }
+  function appliedForNode(node) {
+    for (var i = 0; i < S.applied.length; i++) if (S.applied[i].node === node) return S.applied[i];
+    return null;
+  }
+
+  /* ── 독자 모드 ─────────────────────────────────────────────────────────── */
+  function loadAndApply() {
+    return fetchPublic(S.slug).then(function (doc) {
+      S.server = doc || null;
+      if (doc && Array.isArray(doc.patches)) applyPatchSet(doc.patches);
+      return doc;
+    });
+  }
+  function armReaderRefresh() {
+    var hiddenAt = 0;
+    D.addEventListener('visibilitychange', function () {
+      if (D.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+      if (!hiddenAt) return;
+      var away = Date.now() - hiddenAt; hiddenAt = 0;
+      if (away < 20000) return;
+      if (S.admin) return;   /* 관리자 편집 중에는 자동 새로고침 안 함 */
+      if (S.pending && Object.keys(S.pending).length) return;
+      var oldRev = S.server ? S.server.rev : 0;
+      fetchPublic(S.slug).then(function (doc) {
+        var nr = doc ? doc.rev : 0;
+        if (nr === oldRev) return;
+        S.server = doc || null;
+        if (doc && Array.isArray(doc.patches)) applyPatchSet(doc.patches); else resetApplied();
+      });
+    });
+    W.addEventListener('pageshow', function (ev) { if (ev.persisted && !S.admin) loadAndApply(); });
+  }
+
+  /* ── 관리자 인증 (CBC HQ 로그인 세션 확인) ─────────────────────────────── */
+  function readSession() {
+    try {
+      var g = JSON.parse(W.sessionStorage.getItem('cbchq_guest_session_v1') || 'null');
+      if (g && g.role === 'guest') return null;   /* guest 는 언제나 0 */
+    } catch (e) { }
+    try {
+      var su = JSON.parse(W.localStorage.getItem('cbchq_super_session_v1') || 'null');
+      if (su && su.refreshToken && su.role === 'super') {
+        var t = Number(su.lastActiveAt || su.at || 0);
+        if (!t || (Date.now() - t) >= IDLE_MS) return null;   /* HQ 와 같은 30분 유휴 잠금 */
+        return su;
+      }
+    } catch (e) { }
+    try {
+      var s = JSON.parse(W.localStorage.getItem('cbchq_session_v1') || 'null');
+      if (s && s.refreshToken && (s.role === 'editor' || s.role === 'super')) return s;
+    } catch (e) { }
+    return null;
+  }
+  function adminAuth() {
+    var sess = readSession();
+    if (!sess || !sess.refreshToken) return Promise.resolve(null);
+    return fetch(TOKEN_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ grant_type: 'refresh_token', refresh_token: sess.refreshToken })
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.id_token) return null;
+      var uid = j.user_id || sess.uid || '';
+      if (!uid) return null;
+      return fetch(FS + '/hq_roles/' + encodeURIComponent(uid) + '?key=' + API_KEY, { headers: { Authorization: 'Bearer ' + j.id_token }, cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+          var d = doc ? decFields(doc.fields || {}) : null;
+          if (!d || (d.role !== 'editor' && d.role !== 'super')) return null;
+          return { idToken: j.id_token, uid: uid, role: d.role, refreshToken: j.refresh_token || sess.refreshToken };
+        });
+    }).catch(function () { return null; });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     관리자 UI — 여기부터는 인증(editor·super)이 확인된 뒤에만 만들어진다
+     ══════════════════════════════════════════════════════════════════════ */
+  var UI = { root: null, bar: null, state: null, save: null, undo: null, hint: null, ed: null, ta: null, edTag: null, edMeta: null, modal: null, toastEl: null, hl: null };
+  var toastTimer = null;
+
+  function el(tag, cls, txt) {
+    var n = D.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  }
+  function buildUI() {
+    if (UI.root) return;
+    var root = el('div', 'cibp-root'); root.id = 'ciBpEdRoot'; root.setAttribute('data-bp-edit-ui', '1');
+    root.innerHTML =
+      '<div class="cibp-hl" aria-hidden="true"></div>' +
+      '<div class="cibp-bar" role="region" aria-label="● BLACK pen 수정 모드">' +
+        '<span class="cibp-brand"><i class="cibp-dot" aria-hidden="true"></i>● BLACK pen <b>수정 모드</b></span>' +
+        '<span class="cibp-state" data-cibp="state">변경 0건</span>' +
+        '<button type="button" class="cibp-btn primary" data-cibp="save" disabled>저장 → 즉시 반영</button>' +
+        '<button type="button" class="cibp-btn" data-cibp="undo" disabled>↩ 되돌리기</button>' +
+        '<button type="button" class="cibp-btn" data-cibp="history">수정 이력</button>' +
+        '<button type="button" class="cibp-btn ghost" data-cibp="exit">닫기</button>' +
+      '</div>' +
+      '<div class="cibp-hintbar" data-cibp="hint">화면의 글자를 눌러 고치세요 · 링크·버튼도 이 모드에서는 이동하지 않고 글자만 바뀝니다</div>' +
+      '<div class="cibp-scrim" data-cibp="ed-cancel" hidden></div>' +
+      '<div class="cibp-ed" role="dialog" aria-modal="true" aria-label="글자 수정" hidden>' +
+        '<div class="cibp-ed-h"><span class="cibp-ed-k">글자 수정</span><span class="cibp-ed-where" data-cibp="ed-where"></span></div>' +
+        '<textarea class="cibp-ed-ta" data-cibp="ed-ta" rows="3" spellcheck="false" aria-label="고칠 글자"></textarea>' +
+        '<div class="cibp-ed-f"><span class="cibp-ed-meta" data-cibp="ed-meta"></span>' +
+          '<button type="button" class="cibp-btn" data-cibp="ed-cancel">취소</button>' +
+          '<button type="button" class="cibp-btn primary" data-cibp="ed-apply">적용 (저장 전)</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cibp-modal" role="dialog" aria-modal="true" aria-label="수정 이력" hidden>' +
+        '<div class="cibp-md-card">' +
+          '<div class="cibp-md-h"><span class="cibp-md-t">● BLACK pen 수정 이력</span><span class="cibp-md-sub" data-cibp="md-sub"></span>' +
+            '<button type="button" class="cibp-btn ghost" data-cibp="md-close">닫기 ✕</button></div>' +
+          '<div class="cibp-md-body" data-cibp="md-body"></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="cibp-toast" role="status" aria-live="polite" hidden></div>';
+    D.body.appendChild(root);
+    UI.root = root;
+    UI.bar = root.querySelector('.cibp-bar');
+    UI.state = root.querySelector('[data-cibp="state"]');
+    UI.save = root.querySelector('[data-cibp="save"]');
+    UI.undo = root.querySelector('[data-cibp="undo"]');
+    UI.hint = root.querySelector('[data-cibp="hint"]');
+    UI.ed = root.querySelector('.cibp-ed');
+    UI.ta = root.querySelector('[data-cibp="ed-ta"]');
+    UI.edWhere = root.querySelector('[data-cibp="ed-where"]');
+    UI.edMeta = root.querySelector('[data-cibp="ed-meta"]');
+    UI.scrim = root.querySelector('.cibp-scrim');
+    UI.modal = root.querySelector('.cibp-modal');
+    UI.mdBody = root.querySelector('[data-cibp="md-body"]');
+    UI.mdSub = root.querySelector('[data-cibp="md-sub"]');
+    UI.toastEl = root.querySelector('.cibp-toast');
+    UI.hl = root.querySelector('.cibp-hl');
+
+    root.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target.closest('[data-cibp]') : null;
+      if (!t) return;
+      var act = t.getAttribute('data-cibp');
+      if (act === 'save') { ev.preventDefault(); saveAll(); return; }
+      if (act === 'undo') { ev.preventDefault(); revertLatest(); return; }
+      if (act === 'history') { ev.preventDefault(); openHistory(); return; }
+      if (act === 'exit') { ev.preventDefault(); exitAdmin(); return; }
+      if (act === 'ed-cancel') { ev.preventDefault(); closeEditor(); return; }
+      if (act === 'ed-apply') { ev.preventDefault(); applyEditor(); return; }
+      if (act === 'md-close') { ev.preventDefault(); closeHistory(); return; }
+      if (act === 'md-revert') { ev.preventDefault(); revertEntry(t.getAttribute('data-rev')); return; }
+    });
+    D.documentElement.classList.add('cibp-admin');
+    paintBar();
+  }
+
+  function toast(msg, ms) {
+    if (!UI.toastEl) return;
+    UI.toastEl.textContent = msg;
+    UI.toastEl.hidden = false;
+    UI.toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { UI.toastEl.classList.remove('is-on'); setTimeout(function () { UI.toastEl.hidden = true; }, 240); }, ms || 2600);
+  }
+
+  function pendingKeys() { return Object.keys(S.pending); }
+  function pendingCount() {
+    var k = pendingKeys(), n = 0;
+    for (var i = 0; i < k.length; i++) if (isPendingDirty(S.pending[k[i]])) n++;
+    return n;
+  }
+  function isPendingDirty(p) {
+    if (!p) return false;
+    /* 서버에 이미 교정이 있는 글자를 원문으로 되돌리는 것도 저장할 변경이다(제거) */
+    return true;
+  }
+  function serverPatches() { return (S.server && Array.isArray(S.server.patches)) ? S.server.patches : []; }
+
+  function paintBar() {
+    if (!UI.state) return;
+    var pc = pendingCount(), sc = serverPatches().length;
+    UI.state.textContent = pc ? ('변경 ' + pc + '건 (저장 대기) · 라이브 적용 ' + sc + '건') : ('변경 0건 · 라이브 적용 ' + sc + '건');
+    UI.state.classList.toggle('is-dirty', pc > 0);
+    UI.save.disabled = !pc || S.busy;
+    UI.save.textContent = S.busy ? '저장 중…' : (pc ? ('저장 → 즉시 반영 (' + pc + ')') : '저장 → 즉시 반영');
+    UI.undo.disabled = S.busy || !sc;
+  }
+
+  /* ── 글자 클릭 → 편집 창 ─────────────────────────────────────────────── */
+  function onDocClick(ev) {
+    if (!S.admin) return;
+    var tg = ev.target;
+    if (tg && tg.closest && tg.closest('[data-bp-edit-ui],.rbp-pen,.rbp-panel,.rbp-credit,#rbpNib,.rbp-toast,.bp-end-scrim,[data-bp-open]')) return;
+    /* 편집 모드에서는 링크·버튼·탭 어디를 눌러도 이동·실행 대신 글자 수정 */
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    if (S.editing) return;
+    var x = ev.clientX, y = ev.clientY;
+    if (!x && !y && tg && tg.getBoundingClientRect) { var r = tg.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    var tn = textNodeAt(x, y, tg);
+    if (!tn) { toast('이 부분은 수정할 수 있는 글자가 없습니다'); return; }
+    openEditor(tn);
+  }
+  function textNodeAt(x, y, targetEl) {
+    var tn = null;
+    try {
+      if (D.caretRangeFromPoint) { var r = D.caretRangeFromPoint(x, y); if (r && r.startContainer && r.startContainer.nodeType === 3) tn = r.startContainer; }
+      else if (D.caretPositionFromPoint) { var p = D.caretPositionFromPoint(x, y); if (p && p.offsetNode && p.offsetNode.nodeType === 3) tn = p.offsetNode; }
+    } catch (e) { }
+    if (!tn && targetEl) tn = longestTextNode(targetEl);
+    if (!tn) return null;
+    if (tn.nodeType !== 3) return null;
+    if (isExcludedTextNode(tn)) {
+      /* 링크 안 아이콘처럼 텍스트가 아닌 것을 눌렀을 때: 가장 가까운 부모에서 글자 찾기 */
+      var el = tn.parentElement;
+      if (el && !(el.closest && el.closest(EXCLUDE_SEL))) {
+        var up = el.parentElement;
+        while (up && up !== D.body) {
+          var cand = longestTextNode(up);
+          if (cand && !isExcludedTextNode(cand)) return cand;
+          up = up.parentElement;
+        }
+      }
+      return null;
+    }
+    return tn;
+  }
+  function longestTextNode(el) {
+    if (!el || el.nodeType !== 1) return null;
+    var best = null, bl = 0;
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { var L = normText(c.nodeValue).length; if (L > bl) { bl = L; best = c; } }
+    }
+    if (best) return best;
+    /* 자식 요소가 여럿이면 첫 번째 텍스트 있는 자식으로 */
+    var q = el.querySelector ? el.querySelector('span,b,em,strong,small,i,img') : null;
+    return null;
+  }
+
+  function openEditor(tn) {
+    var pk = pathKeyOf(tn);
+    if (!pk) { toast('이 글자는 수정 위치를 잡을 수 없습니다'); return; }
+    var nodeMeta = appliedForNode(tn);
+    var existing = null, sp = serverPatches();
+    for (var i = 0; i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
+    if (!existing && nodeMeta && nodeMeta.patchId) {
+      for (var j = 0; j < sp.length; j++) { if (sp[j] && sp[j].id === nodeMeta.patchId) { existing = sp[j]; break; } }
+    }
+    var origText = existing ? normText(existing.origText) : (nodeMeta ? normText(nodeMeta.origRaw) : normText(tn.nodeValue));
+    var patchId = existing ? (existing.id || '') : (nodeMeta ? (nodeMeta.patchId || '') : '');
+    S.editing = { node: tn, pathKey: pk, origText: origText, patchId: patchId };
+    var cur = trimText(tn.nodeValue);
+    UI.ta.value = cur;
+    UI.edWhere.textContent = describeNode(tn);
+    UI.edMeta.textContent = '원래 ' + origText.length + '자 → 새 글자 ' + cur.length + '자';
+    UI.ed.hidden = false; UI.scrim.hidden = false;
+    D.documentElement.classList.add('cibp-editing');
+    highlightNode(tn);
+    try { UI.ta.focus(); UI.ta.setSelectionRange(cur.length, cur.length); } catch (e) { }
+    autoGrowTa();
+    UI.ta.oninput = function () { UI.edMeta.textContent = '원래 ' + origText.length + '자 → 새 글자 ' + trimText(UI.ta.value).length + '자'; autoGrowTa(); };
+  }
+  function autoGrowTa() { try { UI.ta.style.height = 'auto'; UI.ta.style.height = Math.min(220, Math.max(64, UI.ta.scrollHeight)) + 'px'; } catch (e) { } }
+  function describeNode(tn) {
+    var el = tn.parentElement; if (!el) return '';
+    var tag = el.tagName.toLowerCase();
+    var cl = String(el.className || '').trim().split(/\s+/).filter(Boolean)[0];
+    return '<' + tag + (cl ? '.' + cl : '') + '>';
+  }
+  function highlightNode(tn) {
+    try {
+      var r = D.createRange(); r.selectNodeContents(tn);
+      var rect = r.getBoundingClientRect();
+      UI.hl.style.display = 'block';
+      UI.hl.style.left = (rect.left + W.scrollX - 3) + 'px';
+      UI.hl.style.top = (rect.top + W.scrollY - 3) + 'px';
+      UI.hl.style.width = (rect.width + 6) + 'px';
+      UI.hl.style.height = (rect.height + 6) + 'px';
+    } catch (e) { }
+  }
+  function clearHighlight() { if (UI.hl) UI.hl.style.display = 'none'; }
+
+  function closeEditor() {
+    S.editing = null;
+    UI.ed.hidden = true; UI.scrim.hidden = true;
+    D.documentElement.classList.remove('cibp-editing');
+    clearHighlight();
+  }
+  function applyEditor() {
+    var ed = S.editing; if (!ed) return;
+    var val = trimText(UI.ta.value);
+    var node = ed.node;
+    var meta = appliedForNode(node);
+    var origRaw = meta ? meta.origRaw : node.nodeValue;
+    var lead = leadingWs(origRaw), trail = trailingWs(origRaw);
+    node.nodeValue = lead + val + trail;
+    if (val === ed.origText && !ed.patchId) delete S.pending[ed.pathKey];
+    else {
+      S.pending[ed.pathKey] = {
+        node: node, origText: ed.origText, newText: val, patchId: ed.patchId,
+        selector: selectorOf(node.parentElement)
+      };
+    }
+    if (meta) { meta.appliedRaw = node.nodeValue; meta.pathKey = ed.pathKey; }
+    else if (S.pending[ed.pathKey]) S.applied.push({ node: node, origRaw: origRaw, appliedRaw: node.nodeValue, patchId: ed.patchId || '', pathKey: ed.pathKey });
+    closeEditor();
+    paintBar();
+    emit();
+    toast(val === ed.origText ? '원래 글자로 되돌렸습니다 (저장 대기)' : '적용했습니다 — [저장 → 즉시 반영]을 누르면 라이브에 올라갑니다');
+  }
+
+  /* ── 저장 → 즉시 반영 ─────────────────────────────────────────────────── */
+  function mergePatches(curPatches, pending, rev, role) {
+    var out = (Array.isArray(curPatches) ? curPatches : []).map(function (x) { return Object.assign({}, x); });
+    var keys = Object.keys(pending);
+    for (var i = 0; i < keys.length; i++) {
+      var pk = keys[i], pd = pending[pk];
+      var val = trimText(pd.newText);
+      var idx = -1;
+      for (var j = 0; j < out.length; j++) { if (out[j] && out[j].pathKey === pk) { idx = j; break; } }
+      if (idx < 0 && pd.patchId) { for (var k = 0; k < out.length; k++) { if (out[k] && out[k].id === pd.patchId) { idx = k; break; } } }
+      if (val === pd.origText) { if (idx >= 0) out.splice(idx, 1); continue; }   /* 원문과 같아지면 패치 제거 */
+      var item = {
+        id: idx >= 0 && out[idx].id ? out[idx].id : newId(),
+        kind: 'text',
+        pathKey: pk,
+        selector: pd.selector || '',
+        origText: pd.origText,
+        newText: val,
+        updatedAt: new Date(),
+        rev: rev
+      };
+      if (idx >= 0) out[idx] = item; else out.push(item);
+    }
+    return out;
+  }
+
+  function pushHistoryEntry(hist, entry) {
+    var entries = (hist && Array.isArray(hist.entries)) ? hist.entries.slice() : [];
+    entries.unshift(entry);
+    return entries.slice(0, HISTORY_MAX);
+  }
+
+  function saveAll() {
+    if (!S.admin || S.busy) return Promise.resolve(false);
+    if (!pendingCount()) { toast('저장할 변경이 없습니다'); return Promise.resolve(false); }
+    S.busy = true; paintBar();
+    var beforePatches = serverPatches().map(function (x) { return Object.assign({}, x); });
+    var beforeMedia = (S.server && Array.isArray(S.server.mediaPatches)) ? S.server.mediaPatches : [];
+    var oldRev = (S.server && S.server.rev) ? S.server.rev : 0;
+    var newRev = oldRev + 1;
+    return fetchPublic(S.slug).then(function (fresh) {
+      /* 다른 창이 먼저 저장했으면 최신본 위에 합친다 */
+      var basePatches = (fresh && Array.isArray(fresh.patches)) ? fresh.patches : beforePatches;
+      var baseRev = (fresh && fresh.rev) ? fresh.rev : oldRev;
+      if (baseRev > oldRev) { newRev = baseRev + 1; beforePatches = basePatches.map(function (x) { return Object.assign({}, x); }); }
+      var merged = mergePatches(basePatches, S.pending, newRev, S.admin.role);
+      var now = new Date();
+      var pub = {
+        schemaVersion: 1, slug: S.slug, patches: merged, mediaPatches: beforeMedia,
+        rev: newRev, count: merged.length, updatedAt: now
+      };
+      return fsWriteAuth(COL_PUB, S.slug, pub).then(function () {
+        /* 감사 이력 — 누가·언제·전/후 (isHqEditor 전용 문서) */
+        return fsGetAuth(COL_HIS, S.slug).catch(function () { return null; }).then(function (hist) {
+          var entry = {
+            rev: newRev, at: now, byRole: S.admin.role, byUid: S.admin.uid, action: 'save', note: '',
+            before: beforePatches, after: merged, beforeMedia: beforeMedia, afterMedia: beforeMedia,
+            beforeCount: beforePatches.length, afterCount: merged.length
+          };
+          var entries = pushHistoryEntry(hist, entry);
+          return fsWriteAuth(COL_HIS, S.slug, { schemaVersion: 1, slug: S.slug, entries: entries, updatedAt: now, updatedBy: S.admin.role })
+            .then(function () { return { merged: merged, rev: newRev, now: now, beforePatches: beforePatches, beforeMedia: beforeMedia }; })
+            .catch(function (e) { return { merged: merged, rev: newRev, now: now, beforePatches: beforePatches, beforeMedia: beforeMedia, histErr: true }; });
+        });
+      });
+    }).then(function (res) {
+      S.server = { schemaVersion: 1, slug: S.slug, patches: res.merged, mediaPatches: res.beforeMedia, rev: res.rev };
+      /* 방금 적용한 글자가 서버 상태와 같아지도록 applied 기록 동기화 */
+      syncAppliedWithServer();
+      S.pending = {};
+      S.busy = false;
+      paintBar();
+      touchSuperSession();
+      if (res.histErr) toast('라이브에는 반영됐지만 이력 기록에 실패했습니다 — 다시 저장해 주세요', 3600);
+      else toast('저장 완료 — 지금 전 세계 라이브에 즉시 반영됐습니다', 3200);
+      emit();
+      return true;
+    }).catch(function (e) {
+      S.busy = false; paintBar();
+      if (e && (e.status === 403)) toast('권한이 없습니다 (편집국장 이상만 저장할 수 있습니다)', 3600);
+      else toast('저장하지 못했습니다 — 연결을 확인하고 다시 시도해 주세요', 3600);
+      emit();
+      return false;
+    });
+  }
+
+  /* 저장 직후: 화면에 적용된 노드 기록을 서버 패치 목록과 맞춘다(되돌리기 때 원문 복원이 정확하도록) */
+  function syncAppliedWithServer() {
+    var patches = serverPatches();
+    for (var i = 0; i < S.applied.length; i++) {
+      var a = S.applied[i];
+      var match = null, pk = pathKeyOf(a.node);
+      for (var j = 0; j < patches.length; j++) { if (patches[j] && patches[j].pathKey === pk) { match = patches[j]; break; } }
+      if (match) { a.appliedRaw = a.node.nodeValue; a.patchId = match.id || a.patchId; a.pathKey = pk; }
+    }
+  }
+
+  /* ── 되돌리기 (1클릭) ─────────────────────────────────────────────────── */
+  function revertLatest() {
+    if (!S.admin || S.busy) return Promise.resolve(false);
+    S.busy = true; paintBar();
+    return fsGetAuth(COL_HIS, S.slug).then(function (hist) {
+      var entries = (hist && Array.isArray(hist.entries)) ? hist.entries : [];
+      if (!entries.length) { S.busy = false; paintBar(); toast('되돌릴 이력이 없습니다'); return false; }
+      var e = entries[0];
+      return doRevert(e.before || [], e.beforeMedia || [], 'latest');
+    }).catch(function () { S.busy = false; paintBar(); toast('이력을 불러오지 못했습니다', 3000); return false; });
+  }
+  function revertEntry(rev) {
+    if (!S.admin || S.busy) return Promise.resolve(false);
+    S.busy = true; paintBar();
+    return fsGetAuth(COL_HIS, S.slug).then(function (hist) {
+      var entries = (hist && Array.isArray(hist.entries)) ? hist.entries : [];
+      var e = null;
+      for (var i = 0; i < entries.length; i++) { if (String(entries[i].rev) === String(rev)) { e = entries[i]; break; } }
+      if (!e) { S.busy = false; paintBar(); toast('그 이력을 찾을 수 없습니다'); return false; }
+      return doRevert(e.before || [], e.beforeMedia || [], 'rev-' + rev);
+    }).catch(function () { S.busy = false; paintBar(); toast('이력을 불러오지 못했습니다', 3000); return false; });
+  }
+  function doRevert(targetPatches, targetMedia, tag) {
+    return fetchPublic(S.slug).then(function (cur) {
+      cur = cur || { patches: [], mediaPatches: [], rev: 0 };
+      var curPatches = Array.isArray(cur.patches) ? cur.patches : [];
+      var curMedia = Array.isArray(cur.mediaPatches) ? cur.mediaPatches : [];
+      var newRev = (cur.rev || 0) + 1;
+      var now = new Date();
+      var pub = { schemaVersion: 1, slug: S.slug, patches: targetPatches, mediaPatches: targetMedia, rev: newRev, count: targetPatches.length, updatedAt: now };
+      return fsWriteAuth(COL_PUB, S.slug, pub).then(function () {
+        return fsGetAuth(COL_HIS, S.slug).catch(function () { return null; }).then(function (hist) {
+          var entry = {
+            rev: newRev, at: now, byRole: S.admin.role, byUid: S.admin.uid, action: 'revert', note: String(tag || ''),
+            before: curPatches, after: targetPatches, beforeMedia: curMedia, afterMedia: targetMedia,
+            beforeCount: curPatches.length, afterCount: targetPatches.length
+          };
+          var entries = pushHistoryEntry(hist, entry);
+          return fsWriteAuth(COL_HIS, S.slug, { schemaVersion: 1, slug: S.slug, entries: entries, updatedAt: now, updatedBy: S.admin.role });
+        });
+      }).then(function () {
+        S.server = { schemaVersion: 1, slug: S.slug, patches: targetPatches, mediaPatches: targetMedia, rev: newRev };
+        S.pending = {};
+        applyPatchSet(targetPatches);
+        S.busy = false;
+        paintBar();
+        touchSuperSession();
+        toast(targetPatches.length ? '되돌렸습니다 — 바로 앞 상태로 즉시 반영됐습니다' : '되돌렸습니다 — 원래 기사 글자로 완전히 복원됐습니다', 3200);
+        if (S.historyOpen) renderHistory();
+        emit();
+        return true;
+      });
+    }).catch(function (e) {
+      S.busy = false; paintBar();
+      if (e && e.status === 403) toast('권한이 없습니다 (편집국장 이상만 되돌릴 수 있습니다)', 3600);
+      else toast('되돌리지 못했습니다 — 잠시 후 다시 시도해 주세요', 3600);
+      emit();
+      return false;
+    });
+  }
+
+  /* ── 수정 이력 모달 ───────────────────────────────────────────────────── */
+  function openHistory() {
+    if (!S.admin) return;
+    S.historyOpen = true;
+    UI.modal.hidden = false;
+    D.documentElement.classList.add('cibp-editing');
+    UI.mdBody.textContent = '불러오는 중…';
+    renderHistory();
+  }
+  function closeHistory() {
+    S.historyOpen = false;
+    UI.modal.hidden = true;
+    if (!S.editing) D.documentElement.classList.remove('cibp-editing');
+  }
+  function renderHistory() {
+    fsGetAuth(COL_HIS, S.slug).then(function (hist) {
+      var entries = (hist && Array.isArray(hist.entries)) ? hist.entries : [];
+      UI.mdSub.textContent = S.slug + ' · ' + entries.length + '건 (최근 ' + HISTORY_MAX + '건 보관)';
+      UI.mdBody.textContent = '';
+      if (!entries.length) { UI.mdBody.appendChild(el('div', 'cibp-md-empty', '아직 수정 이력이 없습니다. 글자를 고쳐 [저장 → 즉시 반영]을 누르면 이곳에 누가·언제·전/후가 쌓입니다.')); return; }
+      entries.forEach(function (e, i) {
+        var card = el('div', 'cibp-md-item');
+        var head = el('div', 'cibp-md-row');
+        var actor = el('span', 'cibp-md-who', roleLabel(e.byRole));
+        var when = el('span', 'cibp-md-when', kst(e.at));
+        var act = el('span', 'cibp-md-act' + (e.action === 'revert' ? ' is-rev' : ''), e.action === 'revert' ? '되돌리기' : '수정 저장');
+        var rv = el('span', 'cibp-md-rev', 'rev ' + e.rev);
+        head.appendChild(actor); head.appendChild(when); head.appendChild(act); head.appendChild(rv);
+        if (i === 0) {
+          var rb = el('button', 'cibp-btn sm', '이 변경 직전으로 되돌리기');
+          rb.type = 'button';
+          rb.setAttribute('data-cibp', 'md-revert');
+          rb.setAttribute('data-rev', String(e.rev));
+          head.appendChild(rb);
+        } else {
+          var rb2 = el('button', 'cibp-btn sm ghost', '이 시점 직전으로');
+          rb2.type = 'button';
+          rb2.setAttribute('data-cibp', 'md-revert');
+          rb2.setAttribute('data-rev', String(e.rev));
+          head.appendChild(rb2);
+        }
+        card.appendChild(head);
+        var list = el('div', 'cibp-md-diff');
+        var changes = diffPatches(e.before || [], e.after || []);
+        if (!changes.length) list.appendChild(el('div', 'cibp-md-none', '글자 변화 없음'));
+        changes.forEach(function (c) {
+          var row = el('div', 'cibp-md-ch');
+          var k = el('div', 'cibp-md-k', c.key);
+          var b = el('div', 'cibp-md-b'); b.appendChild(el('span', 'cibp-tag', '전')); b.appendChild(D.createTextNode(' ' + (c.before == null ? '(없음)' : c.before)));
+          var a = el('div', 'cibp-md-a'); a.appendChild(el('span', 'cibp-tag', '후')); a.appendChild(D.createTextNode(' ' + (c.after == null ? '(원래 기사 글자)' : c.after)));
+          row.appendChild(k); row.appendChild(b); row.appendChild(a);
+          list.appendChild(row);
+        });
+        card.appendChild(list);
+        UI.mdBody.appendChild(card);
+      });
+    }).catch(function (e) {
+      UI.mdBody.textContent = '';
+      var msg = (e && e.status === 403) ? '이 이력은 편집국장 이상만 볼 수 있습니다.' : '이력을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+      UI.mdBody.appendChild(el('div', 'cibp-md-empty', msg));
+    });
+  }
+  function diffPatches(before, after) {
+    var bm = {}, am = {}, keys = [], out = [];
+    (before || []).forEach(function (p) { if (p && p.pathKey) { bm[p.pathKey] = p; if (keys.indexOf(p.pathKey) < 0) keys.push(p.pathKey); } });
+    (after || []).forEach(function (p) { if (p && p.pathKey) { am[p.pathKey] = p; if (keys.indexOf(p.pathKey) < 0) keys.push(p.pathKey); } });
+    keys.forEach(function (k) {
+      var b = bm[k], a = am[k];
+      var bt = b ? String(b.newText == null ? '' : b.newText) : null;
+      var at = a ? String(a.newText == null ? '' : a.newText) : null;
+      if (bt === at) return;
+      var orig = (a && a.origText) || (b && b.origText) || '';
+      out.push({ key: shortOrig(orig), before: bt, after: (at === null ? null : (at === orig ? null : at)) });
+    });
+    return out;
+  }
+  function shortOrig(s) { s = normText(s); return s.length > 44 ? (s.slice(0, 44) + '…') : s; }
+
+  /* ── super 유휴 시계 연장(HQ 와 공유) ─────────────────────────────────── */
+  function touchSuperSession() {
+    try {
+      if (!S.admin || S.admin.role !== 'super') return;
+      var cur = JSON.parse(W.localStorage.getItem('cbchq_super_session_v1') || 'null');
+      if (!cur || !cur.refreshToken) return;
+      cur.lastActiveAt = Date.now();
+      W.localStorage.setItem('cbchq_super_session_v1', JSON.stringify(cur));
+    } catch (e) { }
+  }
+
+  /* ── 관리자 모드 종료 ─────────────────────────────────────────────────── */
+  function exitAdmin() {
+    try { W.location.href = W.location.pathname; } catch (e) { W.location.reload(); }
+  }
+
+  function enterAdmin(auth) {
+    if (S.admin) return;
+    S.admin = auth;
+    hideLauncher();
+    buildUI();
+    W.addEventListener('click', onDocClick, true);
+    D.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        if (S.editing) { ev.preventDefault(); closeEditor(); }
+        else if (S.historyOpen) { ev.preventDefault(); closeHistory(); }
+      }
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter' && S.editing) { ev.preventDefault(); applyEditor(); }
+    }, true);
+    paintBar();
+    emit();
+  }
+
+  /* ── 다른 출처(cbcintelligence.com)에서 HQ 로그인 확인 — 작은 다리 iframe ──
+     · HQ(cbc-ci-factcheck.web.app)와 같은 출처면 localStorage 세션을 바로 읽고,
+       공식 도메인이면 같은 출처의 /hq/bridge.html 이 세션을 확인한 뒤에만 토큰을 넘겨준다.
+     · 로그인 안 됨·viewer·guest → ok:false 뿐 · 화면에 아무것도 만들지 않는다. */
+  function bridgeAdmin() {
+    return new Promise(function (resolve) {
+      var ifr = D.createElement('iframe');
+      ifr.setAttribute('aria-hidden', 'true'); ifr.tabIndex = -1; ifr.title = '';
+      ifr.style.cssText = 'position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;opacity:0;pointer-events:none;border:0';
+      ifr.src = HQ_ORIGIN + '/hq/bridge.html?to=' + encodeURIComponent(W.location.origin);
+      var done = false;
+      function cleanup() { try { if (ifr.parentNode) ifr.parentNode.removeChild(ifr); } catch (e) { } }
+      function onMsg(ev) {
+        if (done) return;
+        if (ev.origin !== HQ_ORIGIN) return;
+        if (ev.source !== ifr.contentWindow) return;
+        var d = ev.data || {};
+        if (d.type !== 'ci-bp-auth') return;
+        done = true; W.removeEventListener('message', onMsg);
+        setTimeout(cleanup, 400);
+        if (d.ok && (d.role === 'editor' || d.role === 'super') && d.idToken) {
+          resolve({ idToken: d.idToken, refreshToken: d.refreshToken || '', uid: d.uid || '', role: d.role, viaBridge: true });
+        } else resolve(null);
+      }
+      W.addEventListener('message', onMsg);
+      (D.body || D.documentElement).appendChild(ifr);
+      setTimeout(function () { if (!done) { done = true; W.removeEventListener('message', onMsg); cleanup(); resolve(null); } }, 8000);
+    });
+  }
+  function probeAdmin() {
+    return isHqOrigin() ? adminAuth() : bridgeAdmin();
+  }
+
+  /* ── 서비스 화면 직행 플로팅 단추 (로그인된 editor·super 에게만 · 그 외 0%) ── */
+  function hideLauncher() {
+    if (S.launcher && S.launcher.parentNode) S.launcher.parentNode.removeChild(S.launcher);
+    S.launcher = null;
+  }
+  function showLauncher(auth) {
+    if (S.launcher || S.admin) return;
+    var n;
+    if (!S.slug) {
+      /* 메인 화면 → 통합 관리자 데스크로 */
+      n = D.createElement('a');
+      n.href = HQ_ORIGIN + DESK_PATH;
+      n.target = '_blank'; n.rel = 'noopener';
+    } else {
+      n = D.createElement('button'); n.type = 'button';
+      n.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); enterAdmin(auth); });
+    }
+    n.className = 'cibp-launch';
+    n.setAttribute('data-bp-edit-ui', '1');
+    n.setAttribute('aria-label', '● BLACK pen 수정');
+    n.innerHTML = '<i class="cibp-dot" aria-hidden="true"></i>● BLACK pen 수정' + (S.slug ? '' : ' 데스크');
+    D.body.appendChild(n);
+    S.launcher = n;
+  }
+
+  /* ── 통합 관리자 데스크(ci-desk.html) 가 iframe 너머로 부르는 API ─────── */
+  function listBlocks(q, limit) {
+    var out = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
+    var needle = normText(q || '').toLowerCase(), lmt = limit || 80;
+    while ((n = w.nextNode())) {
+      if (isExcludedTextNode(n)) continue;
+      var t = normText(n.nodeValue); if (t.length < 2) continue;
+      if (needle && t.toLowerCase().indexOf(needle) < 0) continue;
+      var el = n.parentElement;
+      var pk = pathKeyOf(n); if (!pk) continue;
+      out.push({ pathKey: pk, tag: el.tagName.toLowerCase(), cls: String(el.className || '').split(/\s+/)[0] || '', text: t.length > 140 ? (t.slice(0, 140) + '…') : t, len: t.length });
+      if (out.length >= lmt) break;
+    }
+    return out;
+  }
+  function setPendingText(pk, text) {
+    var tn = nodeFromPathKey(pk); if (!tn) return { ok: false, msg: '글자를 찾을 수 없습니다' };
+    var existing = null, sp = serverPatches(), i;
+    for (i = 0; i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
+    var meta = appliedForNode(tn);
+    if (!existing && meta && meta.patchId) { for (i = 0; i < sp.length; i++) { if (sp[i] && sp[i].id === meta.patchId) { existing = sp[i]; break; } } }
+    var origRaw = meta ? meta.origRaw : tn.nodeValue;
+    var origText = existing ? normText(existing.origText) : normText(origRaw);
+    var patchId = existing ? (existing.id || '') : (meta ? (meta.patchId || '') : '');
+    var val = trimText(text);
+    var lead = leadingWs(origRaw), trail = trailingWs(origRaw);
+    tn.nodeValue = lead + val + trail;
+    if (val === origText && !patchId) delete S.pending[pk];
+    else S.pending[pk] = { node: tn, origText: origText, newText: val, patchId: patchId, selector: selectorOf(tn.parentElement) };
+    if (!meta) S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: tn.nodeValue, patchId: patchId, pathKey: pk });
+    else { meta.appliedRaw = tn.nodeValue; meta.pathKey = pk; }
+    paintBar(); emit();
+    return { ok: true, origText: origText, pending: pendingCount(), dirty: !!S.pending[pk] };
+  }
+  function clearPending(pk) { if (S.pending[pk]) { delete S.pending[pk]; paintBar(); emit(); } return pendingCount(); }
+  function discardPending() { S.pending = {}; applyPatchSet(serverPatches()); paintBar(); emit(); return pendingCount(); }
+  function getBlockText(pk) { var tn = nodeFromPathKey(pk); return tn ? trimText(tn.nodeValue) : ''; }
+  function getBlockInfo(pk) {
+    var tn = nodeFromPathKey(pk); if (!tn) return null;
+    var existing = null, sp = serverPatches();
+    for (var i = 0; i < sp.length; i++) { if (sp[i] && sp[i].pathKey === pk) { existing = sp[i]; break; } }
+    var meta = appliedForNode(tn);
+    if (!existing && meta && meta.patchId) { for (var j = 0; j < sp.length; j++) { if (sp[j] && sp[j].id === meta.patchId) { existing = sp[j]; break; } } }
+    var orig = existing ? normText(existing.origText) : (meta ? normText(meta.origRaw) : normText(tn.nodeValue));
+    return { pathKey: pk, text: trimText(tn.nodeValue), origText: orig, patched: !!existing };
+  }
+
+  /* ── 시작 ─────────────────────────────────────────────────────────────── */
+  function boot() {
+    if (S.ready) return;
+    var slug = slugOfPath(W.location.pathname);
+    if (!slug || !SLUG_RE.test(slug)) {
+      if (!isHomePath()) return;
+      S.isHome = true;
+      S.ready = true;
+      /* 메인 화면: 관리자(editor·super)가 로그인돼 있으면 작은 [● BLACK pen 수정 데스크] 단추만 */
+      setTimeout(function () { probeAdmin().then(function (auth) { if (auth) showLauncher(auth); }); }, 700);
+      return;
+    }
+    S.slug = slug;
+    S.ready = true;
+    var wantEdit = isEditRequested();
+    if (wantEdit) {
+      probeAdmin().then(function (auth) {
+        if (auth) enterAdmin(auth);
+        return loadAndApply();
+      });
+    } else {
+      loadAndApply();
+      setTimeout(function () { probeAdmin().then(function (auth) { if (auth) showLauncher(auth); }); }, 600);
+    }
+    armReaderRefresh();
+  }
+
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+
+  /* 공개 API(검증·디버그용 · 화면 노출 0) */
+  W.CiLiveEdit = {
+    version: VERSION,
+    slugOfPath: slugOfPath,
+    slugFromUrl: slugFromUrl,
+    pathKeyOf: pathKeyOf,
+    nodeFromPathKey: nodeFromPathKey,
+    get state() { return { slug: S.slug, admin: S.admin ? { role: S.admin.role } : null, server: S.server, pending: S.pending, applied: S.applied.length }; },
+    api: {
+      isAdmin: function () { return !!S.admin; },
+      getRole: function () { return S.admin ? S.admin.role : ''; },
+      getSlug: function () { return S.slug; },
+      getState: function () {
+        return { slug: S.slug, role: S.admin ? S.admin.role : '', rev: (S.server && S.server.rev) || 0, patches: serverPatches().slice(), pending: pendingCount(), dirty: pendingCount(), busy: S.busy };
+      },
+      listBlocks: listBlocks,
+      getBlockText: getBlockText,
+      getBlockInfo: getBlockInfo,
+      setPendingText: setPendingText,
+      clearPending: clearPending,
+      discardPending: discardPending,
+      save: function () { return saveAll(); },
+      revertLatest: function () { return revertLatest(); },
+      revertEntry: function (rev) { return revertEntry(rev); },
+      getHistory: function () { return fsGetAuth(COL_HIS, S.slug).catch(function () { return null; }); },
+      refresh: function () { return loadAndApply(); },
+      on: function (fn) { if (typeof fn === 'function') S.listeners.push(fn); },
+      off: function (fn) { var i = S.listeners.indexOf(fn); if (i >= 0) S.listeners.splice(i, 1); }
+    },
+    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, normText: normText }
+  };
+})();

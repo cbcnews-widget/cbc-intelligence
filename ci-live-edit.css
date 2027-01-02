@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   CBC INTELLIGENCE · 관리자 전용 ● BLACK pen — 라이브 즉시 수정 UI
+   ci-live-edit.css · 2027-01-02 · 독자 화면에는 아무 요소도 만들지 않는다(0% 노출)
+   ══════════════════════════════════════════════════════════════════════════════ */
+#ciBpEdRoot {
+  font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#ciBpEdRoot, #ciBpEdRoot * { box-sizing: border-box; }
+
+#ciBpEdRoot .cibp-hl {
+  position: absolute; display: none; pointer-events: none; z-index: 2147482990;
+  border: 2px dashed #E6C775; background: rgba(230, 199, 117, .16); border-radius: 6px;
+}
+
+#ciBpEdRoot .cibp-bar {
+  position: fixed; left: 16px; bottom: 16px; z-index: 2147483001;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  max-width: calc(100vw - 32px);
+  padding: 9px 12px; border-radius: 14px;
+  background: rgba(9, 12, 19, .96); color: #F7F3E9;
+  border: 1px solid #E6C775;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(230, 199, 117, .18) inset;
+  font-size: 13.5px; line-height: 1.25; letter-spacing: -.01em;
+}
+#ciBpEdRoot .cibp-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #E6C775; white-space: nowrap; }
+#ciBpEdRoot .cibp-brand b { color: #FFFFFF; font-weight: 900; }
+#ciBpEdRoot .cibp-dot { width: 9px; height: 9px; border-radius: 50%; background: #E6C775; box-shadow: 0 0 0 3px rgba(230, 199, 117, .22); }
+#ciBpEdRoot .cibp-state {
+  padding: 4px 9px; border-radius: 99px; background: rgba(255, 255, 255, .08);
+  color: #D9DEE8; font-weight: 700; font-size: 12.5px; white-space: nowrap;
+}
+#ciBpEdRoot .cibp-state.is-dirty { background: rgba(230, 199, 117, .2); color: #F4E6BB; }
+
+#ciBpEdRoot .cibp-btn {
+  appearance: none; -webkit-appearance: none; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 13px; border-radius: 10px;
+  border: 1px solid rgba(230, 199, 117, .55); background: rgba(230, 199, 117, .1);
+  color: #F4E6BB; font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -.01em;
+  white-space: nowrap; cursor: pointer; text-decoration: none; line-height: 1;
+  transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+}
+#ciBpEdRoot .cibp-btn:hover { background: rgba(230, 199, 117, .22); border-color: #E6C775; }
+#ciBpEdRoot .cibp-btn.primary { background: linear-gradient(180deg, #E9CE86 0%, #C9A24B 100%); color: #16120A; border-color: #E6C775; font-weight: 900; }
+#ciBpEdRoot .cibp-btn.primary:hover { filter: brightness(1.06); }
+#ciBpEdRoot .cibp-btn.ghost { background: transparent; border-color: rgba(255, 255, 255, .22); color: #C9D0DC; }
+#ciBpEdRoot .cibp-btn.sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; margin-left: auto; }
+#ciBpEdRoot .cibp-btn:disabled { opacity: .42; cursor: not-allowed; filter: none; }
+
+#ciBpEdRoot .cibp-hintbar {
+  position: fixed; right: 16px; bottom: 66px; z-index: 2147483000;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 6px 11px; border-radius: 10px;
+  background: rgba(9, 12, 19, .88); color: #C9D0DC; border: 1px solid rgba(255, 255, 255, .14);
+  font-size: 12px; font-weight: 600; line-height: 1.45; pointer-events: none;
+}
+
+#ciBpEdRoot .cibp-scrim { position: fixed; inset: 0; z-index: 2147483002; background: rgba(2, 4, 8, .45); }
+#ciBpEdRoot .cibp-ed {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  width: min(760px, calc(100vw - 20px)); z-index: 2147483003;
+  padding: 14px 14px 12px; border-radius: 16px;
+  background: #0B0D12; color: #F7F3E9; border: 1px solid #E6C775;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .65);
+}
+#ciBpEdRoot .cibp-ed-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#ciBpEdRoot .cibp-ed-k { font-size: 13px; font-weight: 900; color: #E6C775; letter-spacing: .01em; white-space: nowrap; }
+#ciBpEdRoot .cibp-ed-where { font-size: 12px; font-weight: 700; color: #93A0B4; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ciBpEdRoot .cibp-ed-ta {
+  display: block; width: 100%; min-height: 64px; max-height: 220px; resize: vertical;
+  padding: 10px 12px; border-radius: 10px;
+  background: #0F131B; color: #F7F3E9; border: 1px solid rgba(230, 199, 117, .45);
+  font: inherit; font-size: 16px; line-height: 1.55; letter-spacing: -.01em;
+  outline: none;
+}
+#ciBpEdRoot .cibp-ed-ta:focus { border-color: #E6C775; box-shadow: 0 0 0 2px rgba(230, 199, 117, .22); }
+#ciBpEdRoot .cibp-ed-f { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+#ciBpEdRoot .cibp-ed-meta { font-size: 12px; font-weight: 700; color: #A8B0BF; margin-right: auto; }
+
+#ciBpEdRoot .cibp-modal {
+  position: fixed; inset: 0; z-index: 2147483004;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(2, 4, 8, .74);
+}
+#ciBpEdRoot .cibp-md-card {
+  width: min(880px, 100%); max-height: 88vh; display: flex; flex-direction: column;
+  background: #0B0D12; color: #F7F3E9; border: 1px solid #E6C775; border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .7); overflow: hidden;
+}
+#ciBpEdRoot .cibp-md-h { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid rgba(230, 199, 117, .28); flex-wrap: wrap; }
+#ciBpEdRoot .cibp-md-t { font-size: 15px; font-weight: 900; color: #E6C775; white-space: nowrap; }
+#ciBpEdRoot .cibp-md-sub { font-size: 12px; font-weight: 700; color: #93A0B4; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+#ciBpEdRoot .cibp-md-body { padding: 12px 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+#ciBpEdRoot .cibp-md-empty { padding: 26px 10px; text-align: center; color: #A8B0BF; font-size: 13.5px; font-weight: 600; line-height: 1.6; }
+#ciBpEdRoot .cibp-md-item { border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 10px 12px; background: rgba(255, 255, 255, .035); }
+#ciBpEdRoot .cibp-md-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#ciBpEdRoot .cibp-md-who { font-size: 13px; font-weight: 900; color: #F4E6BB; }
+#ciBpEdRoot .cibp-md-when { font-size: 12px; font-weight: 700; color: #93A0B4; }
+#ciBpEdRoot .cibp-md-act { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(230, 199, 117, .18); color: #F4E6BB; }
+#ciBpEdRoot .cibp-md-act.is-rev { background: rgba(111, 208, 240, .16); color: #BDE8F7; }
+#ciBpEdRoot .cibp-md-rev { font-size: 11.5px; font-weight: 800; color: #7C8798; font-family: ui-monospace, Menlo, Consolas, monospace; }
+#ciBpEdRoot .cibp-md-diff { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+#ciBpEdRoot .cibp-md-none { font-size: 12px; color: #7C8798; }
+#ciBpEdRoot .cibp-md-ch { padding: 7px 9px; border-radius: 8px; background: rgba(0, 0, 0, .28); font-size: 12.5px; line-height: 1.5; }
+#ciBpEdRoot .cibp-md-k { color: #7C8798; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ciBpEdRoot .cibp-md-b, #ciBpEdRoot .cibp-md-a { word-break: break-word; color: #D9DEE8; font-weight: 600; }
+#ciBpEdRoot .cibp-md-a { color: #F4E6BB; font-weight: 700; }
+#ciBpEdRoot .cibp-tag { display: inline-block; font-size: 10.5px; font-weight: 900; padding: 1px 6px; border-radius: 5px; background: rgba(255, 255, 255, .12); color: #A8B0BF; vertical-align: 1px; }
+#ciBpEdRoot .cibp-md-a .cibp-tag { background: rgba(230, 199, 117, .25); color: #F4E6BB; }
+
+#ciBpEdRoot .cibp-toast {
+  position: fixed; top: 14px; left: 50%; transform: translate(-50%, -8px); z-index: 2147483005;
+  max-width: calc(100vw - 24px); padding: 10px 16px; border-radius: 12px;
+  background: rgba(9, 12, 19, .97); color: #F7F3E9; border: 1px solid #E6C775;
+  font-size: 13.5px; font-weight: 800; line-height: 1.4; box-shadow: 0 12px 34px rgba(0, 0, 0, .55);
+  opacity: 0; transition: opacity .2s ease, transform .2s ease; pointer-events: none; text-align: center;
+}
+#ciBpEdRoot .cibp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 서비스 화면 직행 플로팅 단추 — 로그인된 editor·super 에게만 보인다(그 외 DOM 0) */
+.cibp-launch {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2147482900;
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 40px; padding: 0 15px; border-radius: 99px;
+  border: 1px solid #E6C775; background: rgba(9, 12, 19, .94); color: #F4E6BB;
+  font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; line-height: 1; white-space: nowrap;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45), 0 0 0 1px rgba(230, 199, 117, .18) inset;
+}
+.cibp-launch:hover { background: #171c27; }
+.cibp-launch .cibp-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #E6C775; box-shadow: 0 0 0 3px rgba(230, 199, 117, .22); }
+@media (max-width: 640px) {
+  .cibp-launch { right: 10px; bottom: 10px; height: 38px; padding: 0 13px; font-size: 12.5px; }
+}
+
+/* 관리자 모드일 때만: 아래 고정 툴바가 본문을 가리지 않게 여유 + 편집 중 커서 표시 */
+html.cibp-admin body { padding-bottom: 96px !important; }
+html.cibp-admin.cibp-editing { overflow: hidden; }
+html.cibp-admin a, html.cibp-admin button { cursor: text; }
+html.cibp-admin #ciBpEdRoot .cibp-btn, html.cibp-admin #ciBpEdRoot .cibp-btn * { cursor: pointer !important; }
+
+@media (max-width: 640px) {
+  #ciBpEdRoot .cibp-bar { left: 8px; right: 8px; bottom: 8px; max-width: none; gap: 6px; padding: 8px 9px; border-radius: 12px; }
+  #ciBpEdRoot .cibp-brand { font-size: 12.5px; }
+  #ciBpEdRoot .cibp-state { font-size: 11.5px; padding: 3px 8px; }
+  #ciBpEdRoot .cibp-btn { height: 34px; padding: 0 10px; font-size: 12.5px; }
+  #ciBpEdRoot .cibp-hintbar { display: none; }
+  #ciBpEdRoot .cibp-md-sub { max-width: 100%; order: 5; flex-basis: 100%; }
+  html.cibp-admin body { padding-bottom: 132px !important; }
+}
