@@ -160,3 +160,33 @@ html.cibp-admin #ciBpEdRoot .cibp-btn, html.cibp-admin #ciBpEdRoot .cibp-btn * {
   #ciBpEdRoot .cibp-ed { bottom: 94px; }
   html.cibp-admin body { padding-bottom: 92px !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   💛 [[ 메모 ]] — 관리자 미리보기 전용 노란 형광펜 배지 (2027-01-02 ❤️BOSS)
+   · 독자 화면에는 이 요소가 아예 만들어지지 않는다(ci-live-edit.js 가 메모를 지운다).
+   · 진한 노랑 바탕 · 짙은 글씨 · 살짝 둥근 모서리 — 편집 메모를 눈에 확 띄게.
+   ══════════════════════════════════════════════════════════════════════════════ */
+x-cibp-memo { display: inline !important; }
+x-cibp-memo.cibp-memo-tail { display: inline !important; }
+x-cibp-memo.cibp-memo {
+  display: inline !important;
+  background: #FDE047 !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  padding: 1px 5px !important;
+  margin: 0 2px !important;
+  border-radius: 5px !important;
+  box-shadow: 0 0 0 1px rgba(202, 138, 4, .55) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  letter-spacing: inherit;
+}
+x-cibp-memo.cibp-memo.cibp-memo-flash { animation: cibpMemoFlash 2.4s ease-out 1; }
+@keyframes cibpMemoFlash {
+  0% { box-shadow: 0 0 0 4px rgba(250, 204, 21, .95), 0 0 0 9px rgba(250, 204, 21, .45); }
+  55% { box-shadow: 0 0 0 3px rgba(250, 204, 21, .55), 0 0 0 14px rgba(250, 204, 21, 0); }
+  100% { box-shadow: 0 0 0 1px rgba(202, 138, 4, .55); }
+}

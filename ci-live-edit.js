@@ -20,6 +20,8 @@
    · 📊 2027-01-02 추가: 자체 실시간 조회수 +1 (hq_ci_views/{slug} · 독자 화면 표시 0글자) + 공식 GA4 G-FX33XGLE8Q.
      미리보기 iframe(?bp_edit=1 · 데스크 틀) · HQ 미러 · 로그인된 editor·super · 자동화는 세지 않는다.
    · 🧹 2027-01-02 추가: 교정으로 글자가 통째로 빈 블록은 data-bp-empty="1" 로 숨김(되돌리면 즉시 복원).
+   · 💛 2027-01-02 ❤️BOSS: `[[ 메모 ]]` — 관리자 미리보기(?bp_edit=1)에서는 진한 노란 형광펜 배지(x-cibp-memo.cibp-memo),
+     독자 화면에서는 메모와 주변 중복 공백을 자동으로 완전히 지운다(0글자). 편집 창(textarea)에는 원본 `[[ ... ]]` 가 그대로 남는다.
    ══════════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -63,6 +65,170 @@
   function trimText(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
   function leadingWs(s) { var m = String(s == null ? '' : s).match(/^\s*/); return m ? m[0] : ''; }
   function trailingWs(s) { var m = String(s == null ? '' : s).match(/\s*$/); return m ? m[0] : ''; }
+
+  /* ── 💛 [[ 메모 ]] — 관리자 전용 노란 형광펜 · 독자 화면 0글자 숨김 (2027-01-02 ❤️BOSS) ────────────
+     · 교정 창에 `[[ ... ]]` 를 적어 저장하면 Firestore 패치 newText 에 그대로 남는다(원본 보존).
+     · 관리자 미리보기(?bp_edit=1 · S.admin)에서는 `[[ ... ]]` 를 <x-cibp-memo class="cibp-memo"> 노란 배지로 감싼다.
+       → 글자를 건드리지 않고 '보여 주기'만 하는 장식: 편집을 열 때 undoMemos() 로 원래 글자 노드 하나로 되돌리고,
+         편집 창에는 `[[ ... ]]` 가 그대로 들어간다. 저장·취소 뒤 다시 decorateMemos().
+       → 장식 조각은 원래 태그(mark·span)가 아닌 사용자 태그 x-cibp-memo 를 써서, 기존 글자의 경로 키
+         (tagIndexPath · text node 번호)를 한 칸도 밀지 않는다.
+     · 독자 화면(!S.admin)에서는 패치를 적용할 때 newText 를 stripMemos() 로 지워 `0글자` 만 남긴다.
+       원문 HTML 에 직접 들어간 `[[ ... ]]` 도 sweepReaderMemos() 로 한 번 더 쓸어 낸다(이중 방어). */
+  var MEMO_RE = /\[\[[\s\S]*?\]\]/g;
+  var MEMO_TAG = 'x-cibp-memo';
+  var MEMO_DECOS = [];   /* [{ node: 원래 글자 노드, segs: [장식 요소...] }] */
+  var MEMO_OWNED = [];   /* [{ node: 장식 안 글자 노드, owner: 원래 글자 노드 }] */
+  var SWEPT = [];        /* 독자 화면: 원문 HTML 의 메모를 쓸어 낸 기록 [{ node, origRaw, appliedRaw }] */
+
+  function memoCount(s) {
+    s = String(s == null ? '' : s);
+    if (s.indexOf('[[') < 0) return 0;
+    var m = s.match(MEMO_RE);
+    return m ? m.length : 0;
+  }
+  function stripMemos(s) {
+    /* `[[ ... ]]` 를 모두 지우고, 메모 자리에 남는 주변 중복 공백을 한 칸으로 정리한다. */
+    s = String(s == null ? '' : s);
+    if (s.indexOf('[[') < 0) return s;
+    var out = s.replace(MEMO_RE, '');
+    out = out.replace(/[ \t\u00a0]{2,}/g, ' ');       /* 메모 앞뒤 공백이 겹치면 한 칸만 */
+    out = out.replace(/ +([.,!?;:)\]])/g, '$1');      /* 메모를 빼다 생긴 ' .' 같은 틈 정리 */
+    out = out.replace(/([(\[]) +/g, '$1');
+    out = out.replace(/^[ \t\u00a0]+|[ \t\u00a0]+$/g, '');
+    return out;
+  }
+  function memoPieces(s) {
+    /* 글자 → [{text, memo}] 조각들 (원문 그대로 이어 붙이면 s 와 100% 같다) */
+    var out = [], last = 0, m, re = /\[\[[\s\S]*?\]\]/g;
+    while ((m = re.exec(s))) {
+      if (m.index > last) out.push({ text: s.slice(last, m.index), memo: false });
+      out.push({ text: m[0], memo: true });
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) out.push({ text: s.slice(last), memo: false });
+    return out;
+  }
+  function memoOwnerOf(node) {
+    for (var i = 0; i < MEMO_OWNED.length; i++) if (MEMO_OWNED[i].node === node) return MEMO_OWNED[i].owner;
+    return null;
+  }
+  function undoMemos() {
+    /* 장식(노란 배지·조각)을 걷어내고 원래 글자 노드 하나로 되돌린다(편집·저장 전 원상 복구). */
+    if (!MEMO_DECOS.length) return;
+    for (var i = MEMO_DECOS.length - 1; i >= 0; i--) {
+      var d = MEMO_DECOS[i], tn = d.node;
+      if (!tn || !tn.parentNode) continue;
+      var raw = tn.nodeValue || '';
+      for (var j = 0; j < d.segs.length; j++) {
+        var s = d.segs[j];
+        raw += (s.nodeType === 3) ? (s.nodeValue || '') : (s.textContent || '');
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      tn.nodeValue = raw;
+    }
+    MEMO_DECOS = []; MEMO_OWNED = [];
+  }
+  function decorateMemos() {
+    /* 관리자 미리보기 전용: `[[ ... ]]` 글자 노드를 노란 배지(x-cibp-memo.cibp-memo)로 감싼다. */
+    if (!S.admin) return 0;
+    undoMemos();
+    var total = 0, hits = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue || n.nodeValue.indexOf('[[') < 0) continue;
+      if (isExcludedTextNode(n)) continue;
+      hits.push(n);
+    }
+    for (var i = 0; i < hits.length; i++) {
+      var tn = hits[i], s = tn.nodeValue, pieces = memoPieces(s);
+      var hasMemo = false; for (var p = 0; p < pieces.length; p++) if (pieces[p].memo) { hasMemo = true; break; }
+      if (!hasMemo) continue;
+      var parent = tn.parentNode, ref = tn.nextSibling, segs = [];
+      if (pieces[0].memo) { tn.nodeValue = ''; } else { tn.nodeValue = pieces[0].text; }
+      for (var k = (pieces[0].memo ? 0 : 1); k < pieces.length; k++) {
+        var pc = pieces[k];
+        if (!pc.text) continue;
+        var wrap = D.createElement(MEMO_TAG);
+        wrap.setAttribute('data-bp-memo-ui', '1');
+        if (pc.memo) { wrap.className = 'cibp-memo'; wrap.setAttribute('title', '편집 메모 — 독자 화면에는 보이지 않습니다'); total++; }
+        else { wrap.className = 'cibp-memo-tail'; }
+        var t = D.createTextNode(pc.text);
+        wrap.appendChild(t);
+        parent.insertBefore(wrap, ref);
+        segs.push(wrap);
+        MEMO_OWNED.push({ node: t, owner: tn });
+      }
+      if (segs.length) MEMO_DECOS.push({ node: tn, segs: segs });
+    }
+    return total;
+  }
+  function restoreSwept() {
+    for (var i = 0; i < SWEPT.length; i++) {
+      var s = SWEPT[i];
+      try { if (s.node && s.node.nodeValue === s.appliedRaw) s.node.nodeValue = s.origRaw; } catch (e) { }
+    }
+    SWEPT = [];
+  }
+  function sweepReaderMemos() {
+    /* 독자 화면 이중 방어: 원문 HTML 에 직접 들어간 `[[ ... ]]` 까지 지운다(관리자 화면에서는 안 함). */
+    if (S.admin) return 0;
+    var n = 0;
+    try {
+      var list = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), t;
+      while ((t = w.nextNode())) {
+        if (!t.nodeValue || t.nodeValue.indexOf('[[') < 0) continue;
+        if (isExcludedTextNode(t)) continue;
+        list.push(t);
+      }
+      for (var i = 0; i < list.length; i++) {
+        var tn = list[i], raw = tn.nodeValue;
+        var lead = leadingWs(raw), trail = trailingWs(raw);
+        var core = raw.slice(lead.length, raw.length - trail.length);
+        var clean = stripMemos(core);
+        var next = lead + clean + trail;
+        if (next === raw) continue;
+        tn.nodeValue = next;
+        SWEPT.push({ node: tn, origRaw: raw, appliedRaw: next });
+        bpSyncEmpty(tn);
+        n++;
+      }
+    } catch (e) { }
+    return n;
+  }
+  function refreshMemoView() {
+    /* 관리자: 노란 배지 장식 다시 · 독자: 남은 메모 쓸기 */
+    if (S.admin) decorateMemos(); else sweepReaderMemos();
+  }
+  function getMemos() {
+    /* 지금 기사에 들어 있는 `[[ 메모 ]]` 목록(문서 순서) — 데스크 목록·팝업이 쓴다. */
+    undoMemos();
+    var out = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), tn;
+    while ((tn = w.nextNode())) {
+      if (!tn.nodeValue || tn.nodeValue.indexOf('[[') < 0) continue;
+      if (isExcludedTextNode(tn)) continue;
+      var s = tn.nodeValue, re = /\[\[[\s\S]*?\]\]/g, m;
+      while ((m = re.exec(s))) {
+        out.push({ index: out.length, text: m[0], inner: m[0].slice(2, m[0].length - 2).replace(/^\s+|\s+$/g, ''), pathKey: pathKeyOf(tn), label: describePlace(tn, null) });
+      }
+    }
+    refreshMemoView();
+    return out;
+  }
+  function scrollToMemo(idx) {
+    /* 데스크 `메모 N건` 배지 → 그 메모 배지 자리로 스크롤 + 반짝 강조 */
+    if (!S.admin) return false;
+    if (!MEMO_DECOS.length) decorateMemos();
+    var els = D.querySelectorAll(MEMO_TAG + '.cibp-memo');
+    if (!els.length) return false;
+    var i = Number(idx); if (!(i >= 0) || i >= els.length) i = 0;
+    var el = els[i];
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) { } }
+    try {
+      el.classList.remove('cibp-memo-flash'); void el.offsetWidth; el.classList.add('cibp-memo-flash');
+      setTimeout(function () { try { el.classList.remove('cibp-memo-flash'); } catch (e) { } }, 2600);
+    } catch (e) { }
+    return true;
+  }
   function newId() { return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
   function kst(iso) {
     try {
@@ -271,7 +437,9 @@
   /* ── 패치 적용 (독자 모드 · 관리자 모드 공용) ──────────────────────────── */
   function patchTextEquals(tn, p) {
     var t = normText(tn.nodeValue);
-    return t === normText(p.origText) || t === normText(p.newText);
+    if (t === normText(p.origText) || t === normText(p.newText)) return true;
+    /* 독자 화면에서는 `[[ 메모 ]]` 를 지운 글자가 보이므로 그 모양도 같은 글로 인정한다 */
+    return t === normText(stripMemos(p.newText)) || t === normText(stripMemos(p.origText));
   }
   function collectTextNodes() {
     var out = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null);
@@ -341,11 +509,15 @@
     for (var i = 0; i < nodes.length; i++) s += (nodes[i] && nodes[i].nodeValue) || '';
     return s;
   }
+  function isMemoNode(tn) {
+    var el = tn && tn.parentElement;
+    return !!(el && el.closest && el.closest('x-cibp-memo.cibp-memo'));
+  }
   function pickHostNode(nodes) {
-    /* 문단 글자 전체를 받을 대표 노드 — 밑줄 장식(.ci-pen) 안의 글자보다 본문 노드를 먼저 고른다 */
+    /* 문단 글자 전체를 받을 대표 노드 — 밑줄 장식(.ci-pen)·메모 배지 안의 글자보다 본문 노드를 먼저 고른다 */
     var h = 0, hl = -1;
     for (var i = 0; i < nodes.length; i++) {
-      var L = normText(nodes[i].nodeValue).length - (isPenNode(nodes[i]) ? 1000000 : 0);
+      var L = normText(nodes[i].nodeValue).length - (isPenNode(nodes[i]) ? 1000000 : 0) - (isMemoNode(nodes[i]) ? 100000 : 0);
       if (L > hl) { hl = L; h = i; }
     }
     return nodes[h];
@@ -426,6 +598,7 @@
   }
 
   function resetApplied() {
+    undoMemos();   /* 💛 메모 배지 장식을 걷어내고 원래 글자로 되돌린 뒤 복원 */
     for (var i = 0; i < S.applied.length; i++) {
       var a = S.applied[i];
       try { if (a.node && a.node.nodeValue === a.appliedRaw) a.node.nodeValue = a.origRaw; } catch (e) { }
@@ -435,7 +608,8 @@
   }
   function applyPatchSet(patches) {
     resetApplied();
-    if (!Array.isArray(patches) || !patches.length) return 0;
+    restoreSwept();   /* 독자 화면: 원문 메모 쓸기 기록도 원상 복구 */
+    if (!Array.isArray(patches) || !patches.length) { refreshMemoView(); return 0; }
     var used = [], n = 0;
     for (var i = 0; i < patches.length; i++) {
       var p = patches[i];
@@ -448,7 +622,8 @@
       if (!tn) continue;
       var raw = tn.nodeValue;
       var lead = leadingWs(raw), trail = trailingWs(raw);
-      var next = lead + p.newText + trail;
+      /* 💛 독자 화면(!S.admin)은 `[[ 메모 ]]` 와 주변 중복 공백을 완전히 지워 0글자만 보인다. 관리자 화면은 원본 그대로 + 노란 배지 */
+      var next = lead + (S.admin ? p.newText : stripMemos(p.newText)) + trail;
       var origRaw = raw;
       var appliedRaw = next;
       if (raw !== next) tn.nodeValue = next;
@@ -457,6 +632,7 @@
       bpSyncEmpty(tn);   /* 새 글자가 비면 그 블록을 숨긴다(빈 문단 여백 0) */
       n++;
     }
+    refreshMemoView();   /* 관리자 → 노란 배지 장식 · 독자 → 남은 메모 쓸기 */
     return n;
   }
   /* 문단 패치(scope:'block') — 문단 안의 조각 글자 노드를 통째로 다시 쓴다 */
@@ -468,7 +644,7 @@
     var nodes = proseTextNodes(block);
     if (!nodes.length) return null;
     var cur = normText(nodesText(nodes));
-    if (cur === normText(p.origText) || cur === normText(p.newText)) return block;
+    if (cur === normText(p.origText) || cur === normText(p.newText) || cur === normText(stripMemos(p.newText))) return block;
     return null;
   }
   function applyBlockPatch(p, used) {
@@ -711,6 +887,9 @@
     if (!tn && targetEl) tn = longestTextNode(targetEl);
     if (!tn) return null;
     if (tn.nodeType !== 3) return null;
+    /* 💛 노란 메모 배지 안 글자를 눌렀으면 → 그 배지의 원래 글자 노드로(되돌린 뒤 문단/글자 전체가 열린다) */
+    var memoOwn = memoOwnerOf(tn);
+    if (memoOwn) return memoOwn;
     if (isExcludedTextNode(tn)) {
       /* 출처 번호 뱃지(a.ci-cite)를 눌렀을 때 → 그 문단 전체 수정으로 연결 (2027-01-02 ❤️BOSS) */
       var citeA = tn.parentElement && tn.parentElement.closest ? tn.parentElement.closest('.ci-cite') : null;
@@ -754,6 +933,11 @@
   }
 
   function openEditor(tn) {
+    if (!tn) return;
+    /* 💛 메모 배지 장식이 켜져 있으면 먼저 원래 글자 노드 하나로 되돌린다 — 수정 창에는 `[[ ... ]]` 원본이 그대로 들어간다 */
+    var memoOwner = memoOwnerOf(tn);
+    if (MEMO_DECOS.length) undoMemos();
+    if (memoOwner) tn = memoOwner;
     var target = blockTargetForNode(tn);
     var nodes = target ? target.nodes : [tn];
     var host = target ? target.host : tn;
@@ -814,6 +998,7 @@
     UI.ed.hidden = true; UI.scrim.hidden = true;
     D.documentElement.classList.remove('cibp-editing');
     clearHighlight();
+    refreshMemoView();   /* 💛 편집을 닫으면 노란 메모 배지 장식을 다시 입힌다 */
   }
   function applyEditor() {
     var ed = S.editing; if (!ed) return;
@@ -964,6 +1149,7 @@
 
   /* 저장 직후: 화면에 적용된 노드 기록을 서버 패치 목록과 맞춘다(되돌리기 때 원문 복원이 정확하도록) */
   function syncAppliedWithServer() {
+    undoMemos();   /* 💛 장식 걷어낸 원래 글자 노드 기준으로 기록을 맞춘다(되돌리기 원문 복원 정확) */
     var patches = serverPatches();
     for (var i = 0; i < S.applied.length; i++) {
       var a = S.applied[i];
@@ -971,6 +1157,7 @@
       for (var j = 0; j < patches.length; j++) { if (patches[j] && patches[j].pathKey === pk) { match = patches[j]; break; } }
       if (match) { a.appliedRaw = a.node.nodeValue; a.patchId = match.id || a.patchId; a.pathKey = pk; }
     }
+    refreshMemoView();
   }
 
   /* ── 되돌리기 (1클릭) ─────────────────────────────────────────────────── */
@@ -1143,6 +1330,8 @@
     }, true);
     paintBar();
     emit();
+    /* 💛 독자 화면으로 먼저 열린 기사에서 [● BLACK pen 수정]을 누른 경우: 메모 원본+노란 배지로 다시 적용 */
+    if (S.slug && !isEditRequested()) { try { loadAndApply(); } catch (e) { } }
   }
 
   /* ── 다른 출처(cbcintelligence.com)에서 HQ 로그인 확인 — 작은 다리 iframe ──
@@ -1221,6 +1410,7 @@
     return null;
   }
   function listBlocks(q, limit) {
+    undoMemos();   /* 💛 메모 배지는 장식 — 원래 글자 기준으로 찾는다(문단 전체 글자에 `[[ ... ]]` 포함) */
     var out = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
     var needle = normText(q || '').toLowerCase(), lmt = limit || 80, doneBlocks = [];
     while ((n = w.nextNode())) {
@@ -1243,10 +1433,12 @@
       out.push({ pathKey: pk, tag: el.tagName.toLowerCase(), cls: blockClass(el), label: describePlace(n, null), text: t.length > 140 ? (t.slice(0, 140) + '…') : t, len: t.length });
       if (out.length >= lmt) break;
     }
+    refreshMemoView();
     return out;
   }
   function setPendingText(pk, text) {
-    var tn = nodeFromPathKey(pk); if (!tn) return { ok: false, msg: '글자를 찾을 수 없습니다' };
+    undoMemos();   /* 💛 장식 걷어낸 원래 글자 노드에 쓴다 */
+    var tn = nodeFromPathKey(pk); if (!tn) { refreshMemoView(); return { ok: false, msg: '글자를 찾을 수 없습니다' }; }
     var sp = serverPatches(), existing = null, i;
     var target = editTargetForPk(pk);
     var meta = appliedForNode(tn);
@@ -1259,7 +1451,7 @@
       var origText = existing ? normText(existing.origText) : blockSourceText(nodes);
       var curText = trimText(nodesText(nodes));
       var patchId = existing ? (existing.id || '') : '';
-      if (val === curText && !patchId) return { ok: true, origText: origText, pending: pendingCount(), dirty: false, unchanged: true, whole: true };
+      if (val === curText && !patchId) { refreshMemoView(); return { ok: true, origText: origText, pending: pendingCount(), dirty: false, unchanged: true, whole: true }; }
       var plan = planBlockWrite(nodes, val);
       for (var j = 0; j < nodes.length; j++) {
         var nd = nodes[j], m = appliedForNode(nd), oraw = m ? m.origRaw : nd.nodeValue;
@@ -1271,6 +1463,7 @@
       if (val === origText && !patchId) delete S.pending[pk];
       else S.pending[pk] = { node: target.host, origText: origText, newText: val, patchId: patchId, selector: selectorOf(target.block), scope: 'block', blockKey: target.blockKey };
       bpSyncEmpty(target.host);
+      refreshMemoView();
       paintBar(); emit();
       return { ok: true, origText: origText, pending: pendingCount(), dirty: !!S.pending[pk], whole: true };
     }
@@ -1284,18 +1477,24 @@
     if (!meta) S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: tn.nodeValue, patchId: patchIdS, pathKey: pk });
     else { meta.appliedRaw = tn.nodeValue; meta.pathKey = pk; }
     bpSyncEmpty(tn);
+    refreshMemoView();
     paintBar(); emit();
     return { ok: true, origText: origTextS, pending: pendingCount(), dirty: !!S.pending[pk] };
   }
   function clearPending(pk) { if (S.pending[pk]) { delete S.pending[pk]; paintBar(); emit(); } return pendingCount(); }
   function discardPending() { S.pending = {}; applyPatchSet(serverPatches()); paintBar(); emit(); return pendingCount(); }
   function getBlockText(pk) {
+    undoMemos();
+    var out;
     var t = editTargetForPk(pk);
-    if (t) return trimText(nodesText(t.nodes));
-    var tn = nodeFromPathKey(pk); return tn ? trimText(tn.nodeValue) : '';
+    if (t) out = trimText(nodesText(t.nodes));
+    else { var tn0 = nodeFromPathKey(pk); out = tn0 ? trimText(tn0.nodeValue) : ''; }
+    refreshMemoView();
+    return out;
   }
   function getBlockInfo(pk) {
-    var tn = nodeFromPathKey(pk); if (!tn) return null;
+    undoMemos();
+    var tn = nodeFromPathKey(pk); if (!tn) { refreshMemoView(); return null; }
     var sp = serverPatches(), existing = null, i;
     var target = editTargetForPk(pk);
     var meta = appliedForNode(tn);
@@ -1306,10 +1505,14 @@
       var origT = existing ? normText(existing.origText) : blockSourceText(target.nodes);
       var patched = !!existing;
       if (!patched) { for (i = 0; i < sp.length; i++) { if (sp[i] && patchInsideBlock(sp[i], target.block)) { patched = true; break; } } }
-      return { pathKey: pk, text: trimText(nodesText(target.nodes)), origText: origT, patched: patched, whole: true, label: describePlace(target.host, target.block) };
+      var resT = { pathKey: pk, text: trimText(nodesText(target.nodes)), origText: origT, patched: patched, whole: true, label: describePlace(target.host, target.block) };
+      refreshMemoView();
+      return resT;
     }
     var orig = existing ? normText(existing.origText) : (meta ? normText(meta.origRaw) : normText(tn.nodeValue));
-    return { pathKey: pk, text: trimText(tn.nodeValue), origText: orig, patched: !!existing, label: describePlace(tn, null) };
+    var resN = { pathKey: pk, text: trimText(tn.nodeValue), origText: orig, patched: !!existing, label: describePlace(tn, null) };
+    refreshMemoView();
+    return resN;
   }
 
   /* ══════════════════════════════════════════════════════════════════════════
@@ -1479,6 +1682,9 @@
       listBlocks: listBlocks,
       getBlockText: getBlockText,
       getBlockInfo: getBlockInfo,
+      getMemos: getMemos,
+      scrollToMemo: scrollToMemo,
+      countMemos: function () { var n = 0, ps = serverPatches(); for (var i = 0; i < ps.length; i++) if (ps[i] && typeof ps[i].newText === 'string') n += memoCount(ps[i].newText); return n; },
       setPendingText: setPendingText,
       clearPending: clearPending,
       discardPending: discardPending,
@@ -1490,6 +1696,10 @@
       on: function (fn) { if (typeof fn === 'function') S.listeners.push(fn); },
       off: function (fn) { var i = S.listeners.indexOf(fn); if (i >= 0) S.listeners.splice(i, 1); }
     },
-    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, normText: normText }
+    memoCount: memoCount,
+    stripMemos: stripMemos,
+    getMemos: getMemos,
+    scrollToMemo: scrollToMemo,
+    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, normText: normText, decorateMemos: decorateMemos, undoMemos: undoMemos }
   };
 })();
