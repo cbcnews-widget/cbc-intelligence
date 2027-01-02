@@ -312,7 +312,8 @@
     try {
       bpEnsureCss();
       var block = bpBlockOf(tn); if (!block) return;
-      var hasOther = !!block.querySelector('img,video,iframe,canvas,svg,audio,table,hr,input,textarea,button,select');
+      var hasOther = !!block.querySelector('img,video,iframe,canvas,audio,table,hr,input,textarea,select,picture,object,embed');
+      /* ⚠️ 문단 안에 자동으로 붙는 독자 UI(예: reader-blackpen 의 <button class="rbp-pen"> ● 펜 점)는 글자가 아니므로 빈 문단 판정에서 무시한다 */
       var blank = normText(block.textContent) === '' && !hasOther;
       if (blank) block.setAttribute('data-bp-empty', '1');
       else if (block.getAttribute('data-bp-empty') === '1') block.removeAttribute('data-bp-empty');
