@@ -13,6 +13,9 @@
    · [되돌리기] 1클릭 복원 · [수정 이력] 모달(누가·언제·전/후 + 되돌리기).
    · 수정자 신원·이력은 공개 문서에 넣지 않는다(공개 문서는 글자만 · 규칙으로 필드 화이트리스트).
    · 2단계 이미지 교체 자리: 공개 문서 `mediaPatches[]` · patches[].kind = 'text' (지금은 텍스트만).
+   · 📊 2027-01-02 추가: 자체 실시간 조회수 +1 (hq_ci_views/{slug} · 독자 화면 표시 0글자) + 공식 GA4 G-FX33XGLE8Q.
+     미리보기 iframe(?bp_edit=1 · 데스크 틀) · HQ 미러 · 로그인된 editor·super · 자동화는 세지 않는다.
+   · 🧹 2027-01-02 추가: 교정으로 글자가 통째로 빈 블록은 data-bp-empty="1" 로 숨김(되돌리면 즉시 복원).
    ══════════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -31,6 +34,9 @@
   var SLUG_RE = /^[a-z0-9-]{1,60}$/;
   var HQ_ORIGIN = 'https://cbc-ci-factcheck.web.app';
   var DESK_PATH = '/hq/ci-desk.html';
+  var COL_VIEWS = 'hq_ci_views';          /* 📊 자체 실시간 조회수 (2027-01-02 ❤️BOSS `큐.`) */
+  var GA4_ID = 'G-FX33XGLE8Q';            /* 공식 GA4 — CBC INTELLIGENCE (2027-01-02 발급) */
+  var OFFICIAL_HOST_RE = /^(www\.)?cbcintelligence\.com$/i;
 
   var S = {
     slug: '',
@@ -277,10 +283,47 @@
     }
     return hits.length === 1 ? hits[0] : null;
   }
+  /* ── 빈 문단 자동 숨김 (2027-01-02 ❤️BOSS) ─────────────────────────────
+     교정으로 한 블록의 글자가 통째로 비면("" 또는 공백만) 그 블록을 숨긴다(data-bp-empty="1" → display:none).
+     빈 <p>의 여백·유령 점이 독자 화면에 남지 않고 아래 문단이 매끈하게 붙는다.
+     되돌리기·다시 편집으로 글자가 생기면 즉시 해제 → 원래 문단이 그대로 돌아온다. */
+  var BP_EMPTY_CSS = '[data-bp-empty="1"]{display:none !important}';
+  function bpEnsureCss() {
+    try {
+      if (D.getElementById('cibp-empty-css')) return;
+      var st = D.createElement('style'); st.id = 'cibp-empty-css'; st.textContent = BP_EMPTY_CSS;
+      (D.head || D.documentElement).appendChild(st);
+    } catch (e) { }
+  }
+  function bpBlockOf(tn) {
+    var el = tn && tn.parentElement; if (!el) return null;
+    var guard = 0;
+    while (el && el !== D.body && el !== D.documentElement && guard++ < 14) {
+      var tag = (el.tagName || '').toLowerCase(), disp = '';
+      try { disp = W.getComputedStyle(el).display || ''; } catch (e) { }
+      var inline = disp === 'inline' || /^(span|em|strong|b|i|u|s|small|mark|sup|sub|a|abbr|code|label|time|bdi|wbr)$/.test(tag);
+      if (!inline) break;
+      el = el.parentElement;
+    }
+    if (!el || el === D.body || el === D.documentElement) return null;
+    return el;
+  }
+  function bpSyncEmpty(tn) {
+    try {
+      bpEnsureCss();
+      var block = bpBlockOf(tn); if (!block) return;
+      var hasOther = !!block.querySelector('img,video,iframe,canvas,svg,audio,table,hr,input,textarea,button,select');
+      var blank = normText(block.textContent) === '' && !hasOther;
+      if (blank) block.setAttribute('data-bp-empty', '1');
+      else if (block.getAttribute('data-bp-empty') === '1') block.removeAttribute('data-bp-empty');
+    } catch (e) { }
+  }
+
   function resetApplied() {
     for (var i = 0; i < S.applied.length; i++) {
       var a = S.applied[i];
       try { if (a.node && a.node.nodeValue === a.appliedRaw) a.node.nodeValue = a.origRaw; } catch (e) { }
+      try { bpSyncEmpty(a.node); } catch (e) { }
     }
     S.applied = [];
   }
@@ -304,6 +347,7 @@
       if (raw !== next) tn.nodeValue = next;
       used.push(tn);
       S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: appliedRaw, patchId: p.id || '', pathKey: pk || pathKeyOf(tn) });
+      bpSyncEmpty(tn);   /* 새 글자가 비면 그 블록을 숨긴다(빈 문단 여백 0) */
       n++;
     }
     return n;
@@ -412,7 +456,7 @@
         '<textarea class="cibp-ed-ta" data-cibp="ed-ta" rows="3" spellcheck="false" aria-label="고칠 글자"></textarea>' +
         '<div class="cibp-ed-f"><span class="cibp-ed-meta" data-cibp="ed-meta"></span>' +
           '<button type="button" class="cibp-btn" data-cibp="ed-cancel">취소</button>' +
-          '<button type="button" class="cibp-btn primary" data-cibp="ed-apply">적용 (저장 전)</button>' +
+          '<button type="button" class="cibp-btn primary" data-cibp="ed-apply">적용 → 즉시 반영</button>' +
         '</div>' +
       '</div>' +
       '<div class="cibp-modal" role="dialog" aria-modal="true" aria-label="수정 이력" hidden>' +
@@ -608,10 +652,14 @@
     }
     if (meta) { meta.appliedRaw = node.nodeValue; meta.pathKey = ed.pathKey; }
     else if (S.pending[ed.pathKey]) S.applied.push({ node: node, origRaw: origRaw, appliedRaw: node.nodeValue, patchId: ed.patchId || '', pathKey: ed.pathKey });
+    bpSyncEmpty(node);
     closeEditor();
     paintBar();
     emit();
-    toast(val === ed.origText ? '원래 글자로 되돌렸습니다 (저장 대기)' : '적용했습니다 — [저장 → 즉시 반영]을 누르면 라이브에 올라갑니다');
+    /* 2027-01-02 ❤️BOSS: [적용] 한 번이면 곧바로 저장 → 라이브 즉시 반영 (+ hq_ci_edit_history 기록).
+       대기 변경이 없으면(원래 글자로 돌린 경우) 저장하지 않고 안내만. 되돌리기·취소는 그대로. */
+    if (pendingCount()) { saveAll(); }
+    else toast(val === ed.origText ? '원래 글자로 되돌렸습니다 (저장 대기 없음)' : '적용했습니다');
   }
 
   /* ── 저장 → 즉시 반영 ─────────────────────────────────────────────────── */
@@ -972,6 +1020,7 @@
     else S.pending[pk] = { node: tn, origText: origText, newText: val, patchId: patchId, selector: selectorOf(tn.parentElement) };
     if (!meta) S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: tn.nodeValue, patchId: patchId, pathKey: pk });
     else { meta.appliedRaw = tn.nodeValue; meta.pathKey = pk; }
+    bpSyncEmpty(tn);
     paintBar(); emit();
     return { ok: true, origText: origText, pending: pendingCount(), dirty: !!S.pending[pk] };
   }
@@ -988,9 +1037,123 @@
     return { pathKey: pk, text: trimText(tn.nodeValue), origText: orig, patched: !!existing };
   }
 
+  /* ══════════════════════════════════════════════════════════════════════════
+     📊 자체 실시간 조회수 카운터 (2027-01-02 ❤️BOSS `큐.`) + 공식 GA4(G-FX33XGLE8Q)
+     · 독자 화면에는 아무 표시도 내지 않는다(0글자 · 새로 그리는 UI 0).
+     · 기사가 열리면 hq_ci_views/{slug} 에 total · today · days[오늘] 을 정확히 +1
+       (updatedAt = 서버 시각). 규칙은 '+1' 말고는 어떤 변경도 거부한다.
+     · 세는 곳: 공식 도메인(cbcintelligence.com)의 '맨 창'에서, 로그인 안 한 독자만.
+       - 관리자 데스크 미리보기(iframe) · ?bp_edit=1 · 파이어베이스 미러(HQ) → 0
+       - 로그인된 editor·super(검수) → 0 · 자동화(navigator.webdriver) → 0
+       - 같은 탭에서 이미 센 기사(sessionStorage) → 새로고침해도 0 (중복 카운트 방지)
+     · GA4: 같은 조건의 독자 화면에서만 gtag.js 를 불러 page_view 1회.
+       미리보기 iframe 안에서는 gtag 자체를 불러오지 않는다(요청 0 · page_view 0).
+     ══════════════════════════════════════════════════════════════════════════ */
+  function isOfficialSite() { try { return OFFICIAL_HOST_RE.test(String(W.location.hostname || '')); } catch (e) { return false; } }
+  function isTopWindow() { try { return W.top === W; } catch (e) { return false; } }
+  function hasQuery(flag) { try { return new RegExp('[?&]' + flag + '=1(?:&|$)').test(String(W.location.search || '')); } catch (e) { return false; } }
+  function isAutomation() { try { return !!(W.navigator && W.navigator.webdriver === true); } catch (e) { return false; } }
+  function isPrerender() { try { return D.prerendering === true || D.visibilityState === 'prerender'; } catch (e) { return false; } }
+
+  /* ── 공식 GA4 (G-FX33XGLE8Q) ── */
+  var GA4_ON = false;
+  function initGA4() {
+    if (GA4_ON) return;
+    if (!isOfficialSite() || !isTopWindow() || isEditRequested() || hasQuery('bp_desk') || isAutomation() || isPrerender()) return;
+    GA4_ON = true;
+    try {
+      W.dataLayer = W.dataLayer || [];
+      W.gtag = W.gtag || function () { W.dataLayer.push(arguments); };
+      W.gtag('js', new Date());
+      W.gtag('config', GA4_ID);
+      var s = D.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+      (D.head || D.documentElement).appendChild(s);
+    } catch (e) { }
+  }
+
+  /* ── 자체 조회수 +1 ── */
+  function kstDateKey() {
+    try {
+      var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(p)) return p;
+    } catch (e) { }
+    var t = new Date(Date.now() + 9 * 3600000);
+    return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+  }
+  function viewSeen(slug) { try { return W.sessionStorage.getItem('ci_viewed_v1:' + slug) === '1'; } catch (e) { return false; } }
+  function viewMark(slug) { try { W.sessionStorage.setItem('ci_viewed_v1:' + slug, '1'); } catch (e) { } }
+  function viewUnmark(slug) { try { W.sessionStorage.removeItem('ci_viewed_v1:' + slug); } catch (e) { } }
+
+  function viewCommit(write) {
+    return fetch(FS + ':commit?key=' + API_KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ writes: [write] })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var e = '';
+        try { e = (JSON.parse(t).error || {}).status || ''; } catch (x) { }
+        return { ok: !!r.ok, status: r.status, err: e };
+      });
+    }).catch(function () { return { ok: false, status: 0, err: 'NETWORK' }; });
+  }
+
+  function sendView(slug) {
+    var tk = kstDateKey();
+    var docName = 'projects/' + PROJ + '/databases/(default)/documents/' + COL_VIEWS + '/' + slug;
+    var tfTotal = { fieldPath: 'total', increment: { integerValue: '1' } };
+    var tfToday = { fieldPath: 'today', increment: { integerValue: '1' } };
+    var tfDay = { fieldPath: 'days.`' + tk + '`', increment: { integerValue: '1' } };
+    var tfTime = { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' };
+    function build(kind) {
+      if (kind === 'A') {   /* 같은 날: total+1 · today+1 · days[오늘]+1 */
+        return { update: { name: docName, fields: { todayKey: { stringValue: tk } } }, updateMask: { fieldPaths: ['todayKey'] },
+          updateTransforms: [tfTotal, tfToday, tfDay, tfTime], currentDocument: { exists: true } };
+      }
+      if (kind === 'B') {   /* 날이 바뀐 첫 방문: today=1 · todayKey=오늘 · 새 날 칸 1 */
+        return { update: { name: docName, fields: { todayKey: { stringValue: tk }, today: { integerValue: '1' } } },
+          updateMask: { fieldPaths: ['todayKey', 'today'] }, updateTransforms: [tfTotal, tfDay, tfTime], currentDocument: { exists: true } };
+      }
+      /* C: 첫 문서 — total 1 · today 1 · todayKey 오늘 · days{오늘:1} · title(≤200자) */
+      var f = { total: { integerValue: '1' }, today: { integerValue: '1' }, todayKey: { stringValue: tk } };
+      var d = {}; d[tk] = { integerValue: '1' }; f.days = { mapValue: { fields: d } };
+      var title = trimText(String(D.title || '')).slice(0, 200);
+      if (title) f.title = { stringValue: title };
+      return { update: { name: docName, fields: f }, updateTransforms: [tfTime], currentDocument: { exists: false } };
+    }
+    /* 순서: A(같은 날) → 거부되면 B(날 바뀜) → 그래도 안 되면 A 한 번 더.
+       문서가 없으면(FAILED_PRECONDITION) 다음 차례에 C(만들기)를 끼워 넣는다. */
+    var seq = ['A', 'B', 'A'], n = 0;
+    function next() {
+      if (n >= 5 || !seq.length) return Promise.resolve(false);
+      var kind = seq.shift(); n++;
+      return viewCommit(build(kind)).then(function (r) {
+        if (r.ok) return true;
+        if (r.err === 'FAILED_PRECONDITION' && kind !== 'C') seq.unshift('C');
+        return next();
+      });
+    }
+    return next();
+  }
+
+  /* 독자 1명 = 1회. 여기서는 '셀 수 있는 조건'인지만 확인하고 실제 전송은 sendView 가 한다. */
+  function maybeCountView() {
+    try {
+      if (!S.slug || S.admin) return;
+      if (!isOfficialSite() || !isTopWindow()) return;
+      if (isEditRequested() || hasQuery('bp_desk')) return;
+      if (isAutomation() || isPrerender()) return;
+      if (viewSeen(S.slug)) return;
+      viewMark(S.slug);
+      sendView(S.slug).then(function (ok) { if (!ok) viewUnmark(S.slug); });
+    } catch (e) { }
+  }
+
   /* ── 시작 ─────────────────────────────────────────────────────────────── */
   function boot() {
     if (S.ready) return;
+    initGA4();   /* 공식 GA4 — 독자 맨 창(공식 도메인)에서만 · 미리보기 iframe 0 */
     var slug = slugOfPath(W.location.pathname);
     if (!slug || !SLUG_RE.test(slug)) {
       if (!isHomePath()) return;
@@ -1010,7 +1173,12 @@
       });
     } else {
       loadAndApply();
-      setTimeout(function () { probeAdmin().then(function (auth) { if (auth) showLauncher(auth); }); }, 600);
+      setTimeout(function () {
+        probeAdmin().then(function (auth) {
+          if (auth) { showLauncher(auth); return; }   /* 로그인된 editor·super 검수 → 조회수 0 */
+          maybeCountView();                            /* 📊 비로그인 독자 1명 = +1 */
+        });
+      }, 600);
     }
     armReaderRefresh();
   }
