@@ -196,9 +196,20 @@
   function decodePatchDoc(j) { return j ? decFields(j.fields || {}) : null; }
 
   function fetchPublic(slug) {
-    return fetch(FS + '/' + COL_PUB + '/' + encodeURIComponent(slug) + '?key=' + API_KEY, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) return null; return r.json(); })
-      .then(function (j) { return decodePatchDoc(j); })
+    /* documents:batchGet — 문서가 아직 없어도 200(missing) 이라 독자 콘솔에 404 오류를 남기지 않는다 */
+    var name = 'projects/' + PROJ + '/databases/(default)/documents/' + COL_PUB + '/' + slug;
+    return fetch(FS + ':batchGet?key=' + API_KEY, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+      body: JSON.stringify({ documents: [name] })
+    }).then(function (r) { if (!r.ok) return null; return r.json(); })
+      .then(function (arr) {
+        if (!Array.isArray(arr) || !arr.length) return null;
+        for (var i = 0; i < arr.length; i++) {
+          var e = arr[i];
+          if (e && e.found && String(e.found.name || '').slice(-(COL_PUB.length + slug.length + 2)) === (COL_PUB + '/' + slug)) return decodePatchDoc(e.found);
+        }
+        return null;
+      })
       .catch(function () { return null; });
   }
 
