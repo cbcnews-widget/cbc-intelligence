@@ -206,7 +206,7 @@
         if (!Array.isArray(arr) || !arr.length) return null;
         for (var i = 0; i < arr.length; i++) {
           var e = arr[i];
-          if (e && e.found && String(e.found.name || '').slice(-(COL_PUB.length + slug.length + 2)) === (COL_PUB + '/' + slug)) return decodePatchDoc(e.found);
+          if (e && e.found && String(e.found.name || '').slice(-(COL_PUB.length + slug.length + 1)) === (COL_PUB + '/' + slug)) return decodePatchDoc(e.found);
         }
         return null;
       })
