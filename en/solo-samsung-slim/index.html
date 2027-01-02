@@ -253,7 +253,8 @@ html[data-v3-theme="light"] #v3ChProg{background:linear-gradient(90deg,rgba(138,
 .duel-val{display:flex;align-items:baseline;gap:8px;margin-top:7px;font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.1vw,30px);line-height:1.12;white-space:nowrap;color:var(--gold-txt)}
 .duel-note{margin-top:6px;font-size:11px;line-height:1.5;color:var(--dim)}
 @media (max-width:860px){
-  .duel{grid-template-columns:1fr 1fr}
+  .duel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duel-val{white-space:normal;flex-wrap:wrap}
   .v3-brief{padding-top:clamp(70px,10vh,100px)}
 }
 @media (max-width:480px){
@@ -261,6 +262,9 @@ html[data-v3-theme="light"] #v3ChProg{background:linear-gradient(90deg,rgba(138,
   .duel-card{padding:12px 12px 11px;border-radius:12px}
   .duel-val{font-size:20px;gap:5px}
   .cover-lead{line-height:1.8}
+}
+@media (max-width:380px){
+  .duel-val{font-size:18px}
 }
 
  
