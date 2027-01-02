@@ -22,6 +22,11 @@
    · 🧹 2027-01-02 추가: 교정으로 글자가 통째로 빈 블록은 data-bp-empty="1" 로 숨김(되돌리면 즉시 복원).
    · 💛 2027-01-02 ❤️BOSS: `[[ 메모 ]]` — 관리자 미리보기(?bp_edit=1)에서는 진한 노란 형광펜 배지(x-cibp-memo.cibp-memo),
      독자 화면에서는 메모와 주변 중복 공백을 자동으로 완전히 지운다(0글자). 편집 창(textarea)에는 원본 `[[ ... ]]` 가 그대로 남는다.
+   · 🛡️ 2027-01-02 ❤️BOSS: 검수 대기(draft) 잠금장치 — BOSS(super)가 저장하는 모든 교정은 status:'draft' 로 저장되어
+     독자 화면(!S.admin)에서는 무조건 건너뛴다(0글자). 최종 승인(status:'approved' · 기존 필드 없음)만 독자 화면에 적용된다.
+     관리자 미리보기(S.admin)에서는 draft 패치의 원문(origText)과 달라진 모든 어절을 어절 단위 diff 로 자동 계산해
+     x-cibp-diff.cibp-diff 진한 노란 형광펜(#FDE047 · #111827)으로 보여 준다 — 꺾쇠 메모 없이도 고친 부분이 바로 보인다.
+     `[[ ... ]]` 메모 배지·독자 0글자 제거는 안전망으로 그대로 남는다.
    ══════════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -81,6 +86,72 @@
   var MEMO_OWNED = [];   /* [{ node: 장식 안 글자 노드, owner: 원래 글자 노드 }] */
   var SWEPT = [];        /* 독자 화면: 원문 HTML 의 메모를 쓸어 낸 기록 [{ node, origRaw, appliedRaw }] */
 
+  /* ── 🛡️ 2027-01-02 ❤️BOSS — 검수 대기(draft) 잠금장치 + 어절 diff 노란 형광펜 ────────────────
+     · BOSS(super)가 저장하는 모든 교정은 status:'draft'(검수 대기) → 독자 화면(!S.admin)에서는 무조건 건너뛴다(0글자).
+     · 최종 승인(status:'approved' · 기존 status 필드 없음)만 독자 화면에 적용된다(기존 완공본 회귀 0).
+     · 관리자 미리보기(S.admin)에서는 draft 패치의 원문(origText)과 달라진 어절을 어절 단위 diff 로 자동 계산해
+       x-cibp-diff.cibp-diff 진한 노란 형광펜으로 보여 준다 — 꺾쇠 메모 없이도 고친 부분이 바로 보인다. */
+  var DRAFT_MARKS = [];  /* [{ node: 적용된 글자 노드, ranges: [{s,e}] }] — 관리자 미리보기 전용 형광펜 자리 */
+  var DIFF_TAG = 'x-cibp-diff';
+  function isDraftPatch(p) { return !!(p && p.status === 'draft'); }
+  function draftCountOf(patches) { var n = 0, a = patches || []; for (var i = 0; i < a.length; i++) if (isDraftPatch(a[i])) n++; return n; }
+  function diffWordSpans(s) { var out = [], re = /\S+/g, m; while ((m = re.exec(s))) out.push({ s: m.index, e: m.index + m[0].length, t: m[0] }); return out; }
+  function diffMarkRanges(origText, newText) {
+    /* 원문(origText) → 고친 글(newText) 어절 단위 LCS — newText 안에서 새로 생기거나 바뀐 어절의 자리 [{s,e}] */
+    newText = String(newText == null ? '' : newText);
+    var A = diffWordSpans(normText(origText)), B = diffWordSpans(newText);
+    var n = A.length, m = B.length, i, j;
+    if (!m) return [];
+    if (!n) return [{ s: 0, e: newText.length }];
+    if (n * m > 1000000) return [{ s: 0, e: newText.length }];   /* 아주 긴 글은 안전하게 전체 강조 */
+    var W = m + 1, dp = new Uint32Array((n + 1) * W);
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) dp[i * W + j] = (A[i].t === B[j].t) ? (dp[(i + 1) * W + (j + 1)] + 1) : Math.max(dp[(i + 1) * W + j], dp[i * W + (j + 1)]);
+    var out = [], x = 0, y = 0;
+    function mark(yy) {
+      var s0 = B[yy].s, e0 = B[yy].e, last = out[out.length - 1];
+      /* 사이에 빈칸만 있으면 하나로 이어 붙인다 (예: `기계의 원리를`) */
+      if (last && newText.slice(last.e, s0).replace(/\s+/g, '') === '') last.e = e0; else out.push({ s: s0, e: e0 });
+    }
+    while (x < n && y < m) {
+      if (A[x].t === B[y].t) { x++; y++; }
+      else if (dp[(x + 1) * W + y] >= dp[x * W + (y + 1)]) { x++; }
+      else { mark(y); y++; }
+    }
+    while (y < m) { mark(y); y++; }
+    return out;
+  }
+  function addDraftMark(node, ranges) {
+    if (!node || !ranges || !ranges.length) return;
+    for (var i = 0; i < DRAFT_MARKS.length; i++) if (DRAFT_MARKS[i].node === node) { DRAFT_MARKS[i].ranges = DRAFT_MARKS[i].ranges.concat(ranges); return; }
+    DRAFT_MARKS.push({ node: node, ranges: ranges.slice() });
+  }
+  function draftRangesOf(node) {
+    for (var i = 0; i < DRAFT_MARKS.length; i++) if (DRAFT_MARKS[i].node === node) return DRAFT_MARKS[i].ranges;
+    return null;
+  }
+  function clipDraftRanges(ranges, start, len) {
+    var out = [], end = start + len;
+    for (var i = 0; i < (ranges || []).length; i++) {
+      var a = Math.max(ranges[i].s, start), b = Math.min(ranges[i].e, end);
+      if (b > a) out.push({ s: a - start, e: b - start });
+    }
+    return out;
+  }
+  function memoAudit(patches) {
+    /* 검수 대기 패치 글자에서 `[[ ... ]]` 메모와 짝 없는 꺾쇠([[ · ]])를 찾는다 — 최종 승인 문지기 */
+    var memoN = 0, stray = [], list = [], i;
+    for (i = 0; i < (patches || []).length; i++) {
+      var p = patches[i]; if (!isDraftPatch(p)) continue;
+      var s = String(p.newText == null ? '' : p.newText);
+      var pairs = 0, rest = s.replace(MEMO_RE, function () { pairs++; return ''; });
+      var open = (rest.match(/\[\[/g) || []).length, close = (rest.match(/\]\]/g) || []).length;
+      memoN += pairs;
+      if (open || close) stray.push({ id: p.id || '', pathKey: p.pathKey || '', open: open, close: close, text: s.slice(0, 120) });
+      list.push({ id: p.id || '', pathKey: p.pathKey || '', memo: pairs, stray: (open + close) > 0 });
+    }
+    return { drafts: list.length, memo: memoN, stray: stray.length, items: list, strayItems: stray };
+  }
+
   function memoCount(s) {
     s = String(s == null ? '' : s);
     if (s.indexOf('[[') < 0) return 0;
@@ -129,30 +200,53 @@
     }
     MEMO_DECOS = []; MEMO_OWNED = [];
   }
+  function markKindsOf(tn) {
+    /* 글자마다 종류: 0 보통 · 1 검수 대기 형광펜(diff) · 2 `[[ 메모 ]]` 배지 */
+    var s = tn.nodeValue || '', n = s.length, kinds = new Uint8Array(n), i, k;
+    var rr = draftRangesOf(tn);
+    if (rr) { for (i = 0; i < rr.length; i++) { var a = Math.max(0, rr[i].s), b = Math.min(n, rr[i].e); for (k = a; k < b; k++) kinds[k] = 1; } }
+    if (s.indexOf('[[') >= 0) { var re = /\[\[[\s\S]*?\]\]/g, m; while ((m = re.exec(s))) { for (k = m.index; k < m.index + m[0].length; k++) kinds[k] = 2; } }
+    return kinds;
+  }
   function decorateMemos() {
-    /* 관리자 미리보기 전용: `[[ ... ]]` 글자 노드를 노란 배지(x-cibp-memo.cibp-memo)로 감싼다. */
+    /* 관리자 미리보기 전용 장식 — ① 검수 대기 패치의 바뀐 어절 → x-cibp-diff 노란 형광펜 · ② `[[ ... ]]` → x-cibp-memo 노란 배지
+       (꺾쇠 메모는 안전망 — 꺾쇠 없이 고쳐도 바뀐 부분이 그대로 형광펜으로 보인다) */
     if (!S.admin) return 0;
     undoMemos();
     var total = 0, hits = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) {
-      if (!n.nodeValue || n.nodeValue.indexOf('[[') < 0) continue;
+      if (!n.nodeValue) continue;
+      if (n.nodeValue.indexOf('[[') < 0 && !draftRangesOf(n)) continue;
       if (isExcludedTextNode(n)) continue;
       hits.push(n);
     }
     for (var i = 0; i < hits.length; i++) {
-      var tn = hits[i], s = tn.nodeValue, pieces = memoPieces(s);
-      var hasMemo = false; for (var p = 0; p < pieces.length; p++) if (pieces[p].memo) { hasMemo = true; break; }
-      if (!hasMemo) continue;
+      var tn = hits[i], s = tn.nodeValue, kinds = markKindsOf(tn);
+      var hasMark = false; for (var p = 0; p < kinds.length; p++) if (kinds[p]) { hasMark = true; break; }
+      if (!hasMark) continue;
+      /* 같은 종류가 이어지는 구간(묶음)으로 나눈다 */
+      var groups = [], cur = null;
+      for (var j = 0; j < s.length; j++) {
+        var kd = kinds[j];
+        if (!cur || cur.kind !== kd) { cur = { kind: kd, text: '' }; groups.push(cur); }
+        cur.text += s.charAt(j);
+      }
       var parent = tn.parentNode, ref = tn.nextSibling, segs = [];
-      if (pieces[0].memo) { tn.nodeValue = ''; } else { tn.nodeValue = pieces[0].text; }
-      for (var k = (pieces[0].memo ? 0 : 1); k < pieces.length; k++) {
-        var pc = pieces[k];
-        if (!pc.text) continue;
-        var wrap = D.createElement(MEMO_TAG);
-        wrap.setAttribute('data-bp-memo-ui', '1');
-        if (pc.memo) { wrap.className = 'cibp-memo'; wrap.setAttribute('title', '편집 메모 — 독자 화면에는 보이지 않습니다'); total++; }
-        else { wrap.className = 'cibp-memo-tail'; }
-        var t = D.createTextNode(pc.text);
+      tn.nodeValue = (groups[0].kind === 0) ? groups[0].text : '';
+      for (var g = (groups[0].kind === 0 ? 1 : 0); g < groups.length; g++) {
+        var gr = groups[g];
+        if (!gr.text) continue;
+        if (gr.kind === 0) {   /* 장식 뒤에 이어지는 보통 글자 — 그 자리 그대로 글자 노드 */
+          var pt = D.createTextNode(gr.text);
+          parent.insertBefore(pt, ref);
+          segs.push(pt);
+          continue;
+        }
+        var wrap = D.createElement(gr.kind === 2 ? MEMO_TAG : DIFF_TAG);
+        wrap.setAttribute(gr.kind === 2 ? 'data-bp-memo-ui' : 'data-bp-mark-ui', '1');
+        if (gr.kind === 2) { wrap.className = 'cibp-memo'; wrap.setAttribute('title', '편집 메모 — 독자 화면에는 보이지 않습니다'); total++; }
+        else { wrap.className = 'cibp-diff'; wrap.setAttribute('title', '검수 대기 — 아직 독자 화면에 나가지 않은 고친 글자'); }
+        var t = D.createTextNode(gr.text);
         wrap.appendChild(t);
         parent.insertBefore(wrap, ref);
         segs.push(wrap);
@@ -606,7 +700,8 @@
   }
 
   function resetApplied() {
-    undoMemos();   /* 💛 메모 배지 장식을 걷어내고 원래 글자로 되돌린 뒤 복원 */
+    undoMemos();   /* 💛 메모 배지·형광펜 장식을 걷어내고 원래 글자로 되돌린 뒤 복원 */
+    DRAFT_MARKS = [];   /* 🛡️ 검수 대기 형광펜 자리도 비운다 */
     for (var i = 0; i < S.applied.length; i++) {
       var a = S.applied[i];
       try { if (a.node && a.node.nodeValue === a.appliedRaw) a.node.nodeValue = a.origRaw; } catch (e) { }
@@ -623,7 +718,9 @@
       var p = patches[i];
       if (!p || (p.kind && p.kind !== 'text')) continue;
       if (typeof p.newText !== 'string' || typeof p.origText !== 'string') continue;
-      if (p.scope === 'block' && p.blockKey) { if (applyBlockPatch(p, used)) { n++; continue; } }
+      /* 🛡️ 2027-01-02 ❤️BOSS — 검수 대기(draft) 패치는 독자 화면(!S.admin)에서 무조건 건너뛴다(한 글자도 적용 0) */
+      if (!S.admin && isDraftPatch(p)) continue;
+      if (p.scope === 'block' && p.blockKey) { if (applyBlockPatch(p, used, S.admin && isDraftPatch(p))) { n++; continue; } }
       var tn = null, pk = String(p.pathKey || '');
       if (pk) { tn = nodeFromPathKey(pk); if (tn && (used.indexOf(tn) >= 0 || !patchTextEquals(tn, p))) tn = null; }
       if (!tn) tn = fallbackFind(p, used);
@@ -637,6 +734,8 @@
       if (raw !== next) tn.nodeValue = next;
       used.push(tn);
       S.applied.push({ node: tn, origRaw: origRaw, appliedRaw: appliedRaw, patchId: p.id || '', pathKey: pk || pathKeyOf(tn) });
+      /* 🛡️ 관리자 미리보기 + 검수 대기 패치 — 원문과 달라진 어절을 노란 형광펜 자리로 기록 */
+      if (S.admin && isDraftPatch(p)) addDraftMark(tn, clipDraftRanges(diffMarkRanges(p.origText, p.newText), lead.length, String(p.newText).length));
       bpSyncEmpty(tn);   /* 새 글자가 비면 그 블록을 숨긴다(빈 문단 여백 0) */
       n++;
     }
@@ -655,12 +754,13 @@
     if (cur === normText(p.origText) || cur === normText(p.newText) || cur === normText(stripMemos(p.newText))) return block;
     return null;
   }
-  function applyBlockPatch(p, used) {
+  function applyBlockPatch(p, used, markDraft) {
     var block = resolvePatchBlock(p); if (!block) return false;
     var nodes = proseTextNodes(block);
     if (!nodes.length) return false;
     for (var u = 0; u < nodes.length; u++) if (used.indexOf(nodes[u]) >= 0) return false;
-    var plan = planBlockWrite(nodes, String(p.newText));
+    var txt = String(p.newText);
+    var plan = planBlockWrite(nodes, txt);
     var host = pickHostNode(nodes), hostPk = String(p.pathKey || '');
     for (var i = 0; i < nodes.length; i++) {
       var tn = nodes[i], raw = tn.nodeValue, next = (plan[i] == null ? '' : plan[i]);
@@ -668,6 +768,19 @@
       used.push(tn);
       S.applied.push({ node: tn, origRaw: raw, appliedRaw: tn.nodeValue, patchId: p.id || '', pathKey: (tn === host && hostPk) ? hostPk : pathKeyOf(tn), blockKey: p.blockKey || '' });
       bpSyncEmpty(tn);
+    }
+    /* 🛡️ 관리자 미리보기 + 검수 대기 패치 — 문단 원문과 달라진 어절을 조각별 노란 형광펜 자리로 기록 */
+    if (markDraft) {
+      var rr = diffMarkRanges(p.origText, txt);
+      if (rr.length) {
+        var off = 0;
+        for (var q = 0; q < nodes.length; q++) {
+          var len = String(plan[q] == null ? '' : plan[q]).length;
+          var cr = clipDraftRanges(rr, off, len);
+          if (cr.length) addDraftMark(nodes[q], cr);
+          off += len;
+        }
+      }
     }
     return true;
   }
@@ -813,6 +926,11 @@
     UI.mdSub = root.querySelector('[data-cibp="md-sub"]');
     UI.toastEl = root.querySelector('.cibp-toast');
     UI.hl = root.querySelector('.cibp-hl');
+    /* 🛡️ 2027-01-02 ❤️BOSS — BOSS(super)가 저장하면 곧바로 라이브가 아니라 '검수 대기'로 간다: 단추·힌트 글자를 정직하게 */
+    if (S.admin && S.admin.role === 'super') {
+      var apBtn = root.querySelector('[data-cibp="ed-apply"]'); if (apBtn) apBtn.textContent = '적용 → 검수 대기';
+      if (UI.hint) UI.hint.textContent = '화면의 글자를 눌러 고치세요 · 고친 부분은 노란 형광펜으로 보이며 [최종 승인] 전에는 독자 화면에 나가지 않습니다';
+    }
 
     root.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target.closest('[data-cibp]') : null;
@@ -852,13 +970,15 @@
     return true;
   }
   function serverPatches() { return (S.server && Array.isArray(S.server.patches)) ? S.server.patches : []; }
+  function patchStats() { var a = serverPatches(), d = 0, i; for (i = 0; i < a.length; i++) if (isDraftPatch(a[i])) d++; return { all: a.length, draft: d, live: a.length - d }; }
 
   function paintBar() {
     if (!UI.state) return;
-    var pc = pendingCount(), sc = serverPatches().length;
-    /* 🧹 2027-01-02 ❤️BOSS: 평소 막대에는 `라이브 적용 N건`만.
+    var pc = pendingCount(), ps = patchStats(), sc = ps.all;
+    /* 🧹 2027-01-02 ❤️BOSS: 평소 막대에는 `라이브 적용 N건`(승인분)만 · 검수 대기(draft)가 있으면 ` · 검수 대기 N건`을 붙인다.
        `변경 N건 · 저장 → 즉시 반영`은 저장 실패 등으로 대기 변경이 남았을 때만 예외로 드러난다. */
-    UI.state.textContent = S.busy ? '반영 중…' : ('라이브 적용 ' + sc + '건');
+    UI.state.textContent = S.busy ? '반영 중…' : ('라이브 적용 ' + ps.live + '건' + (ps.draft ? (' · 검수 대기 ' + ps.draft + '건') : ''));
+    if (UI.state.classList) UI.state.classList.toggle('is-draft', ps.draft > 0);
     var leftover = pc > 0 && !S.busy;
     UI.state.classList.toggle('is-dirty', leftover);
     if (UI.pending) { UI.pending.hidden = !leftover; UI.pending.textContent = '변경 ' + pc + '건'; }
@@ -1078,6 +1198,8 @@
       for (var j = 0; j < out.length; j++) { if (out[j] && out[j].pathKey === pk) { idx = j; break; } }
       if (idx < 0 && pd.patchId) { for (var k = 0; k < out.length; k++) { if (out[k] && out[k].id === pd.patchId) { idx = k; break; } } }
       if (val === pd.origText) { if (idx >= 0) out.splice(idx, 1); continue; }   /* 원문과 같아지면 패치 제거 */
+      /* 🛡️ 글자 변화가 없으면 기존 패치의 상태(승인 포함)를 그대로 둔다 — 승인본이 실수로 검수 대기로 내려가지 않게 */
+      if (idx >= 0 && out[idx] && out[idx].newText === val) continue;
       var keepBlk = isBlk || (idx >= 0 && out[idx].scope === 'block' && out[idx].blockKey);
       var item = {
         id: idx >= 0 && out[idx].id ? out[idx].id : newId(),
@@ -1087,7 +1209,9 @@
         origText: pd.origText,
         newText: val,
         updatedAt: new Date(),
-        rev: rev
+        rev: rev,
+        /* 🛡️ 2027-01-02 ❤️BOSS — BOSS(super)가 저장한 교정은 검수 대기(draft) · 2차 사령관(editor)이 저장하면 곧바로 라이브(approved) */
+        status: (role === 'super') ? 'draft' : 'approved'
       };
       if (keepBlk) { item.scope = 'block'; item.blockKey = isBlk ? pd.blockKey : out[idx].blockKey; }
       if (idx >= 0) out[idx] = item; else out.push(item);
@@ -1125,6 +1249,7 @@
         return fsGetAuth(COL_HIS, S.slug).catch(function () { return null; }).then(function (hist) {
           var entry = {
             rev: newRev, at: now, byRole: S.admin.role, byUid: S.admin.uid, action: 'save', note: '',
+            draft: S.admin.role === 'super', draftCount: draftCountOf(merged),
             before: beforePatches, after: merged, beforeMedia: beforeMedia, afterMedia: beforeMedia,
             beforeCount: beforePatches.length, afterCount: merged.length
           };
@@ -1136,13 +1261,15 @@
       });
     }).then(function (res) {
       S.server = { schemaVersion: 1, slug: S.slug, patches: res.merged, mediaPatches: res.beforeMedia, rev: res.rev };
-      /* 방금 적용한 글자가 서버 상태와 같아지도록 applied 기록 동기화 */
+      /* 🛡️ 저장 직후: 패치를 화면에 다시 적용(검수 대기 형광펜 자리 재계산 · 메모 배지 재장식) + applied 기록 동기화 */
+      try { applyPatchSet(res.merged); } catch (e) { }
       syncAppliedWithServer();
       S.pending = {};
       S.busy = false;
       paintBar();
       touchSuperSession();
-      if (res.histErr) toast('라이브에는 반영됐지만 이력 기록에 실패했습니다 — 다시 저장해 주세요', 3600);
+      if (res.histErr) toast('저장은 됐지만 이력 기록에 실패했습니다 — 다시 저장해 주세요', 3600);
+      else if (S.admin.role === 'super') toast('검수 대기로 저장했습니다 — [최종 승인]을 눌러야 독자 화면에 보입니다', 3800);
       else toast('저장 완료 — 지금 전 세계 라이브에 즉시 반영됐습니다', 3200);
       emit();
       return true;
@@ -1229,6 +1356,61 @@
     });
   }
 
+  /* ── 🛡️ 최종 승인 — 검수 대기(draft) → 라이브(approved) (2027-01-02 ❤️BOSS) ─────────────
+     · [최종 승인 → 라이브 반영] 한 번으로 이 기사의 검수 대기 패치가 전부 approved 가 된다.
+     · 문지기: ① 짝 없는 `[[` 또는 `]]` 가 있으면 무조건 차단(독자 노출 사고 원천 봉쇄)
+                 ② `[[ ... ]]` 메모가 남아 있으면 allowMemos 확인을 받아야만 승인(경고 확인)
+     · 권한: super·editor(isHqEditor) — 실제 쓰기는 Firestore 규칙이 한 번 더 막는다. */
+  function approveDrafts(allowMemos) {
+    if (!S.admin || S.busy) return Promise.resolve({ ok: false, msg: '권한이 없습니다' });
+    if (S.admin.role !== 'super' && S.admin.role !== 'editor') return Promise.resolve({ ok: false, msg: '권한이 없습니다' });
+    S.busy = true; paintBar();
+    return fetchPublic(S.slug).then(function (fresh) {
+      var cur = (fresh && Array.isArray(fresh.patches)) ? fresh.patches : serverPatches();
+      var audit = memoAudit(cur);
+      if (!audit.drafts) { S.busy = false; paintBar(); return { ok: false, msg: '검수 대기 중인 교정이 없습니다' }; }
+      if (audit.stray) { S.busy = false; paintBar(); return { ok: false, blocked: 'stray', audit: audit, msg: '짝이 맞지 않는 [[ 또는 ]] 가 ' + audit.stray + '곳 있어 승인할 수 없습니다' }; }
+      if (audit.memo && !allowMemos) { S.busy = false; paintBar(); return { ok: false, blocked: 'memo', audit: audit, msg: '메모 [[ ... ]] 가 ' + audit.memo + '건 남아 있습니다' }; }
+      var before = cur.map(function (x) { return Object.assign({}, x); });
+      var rev0 = (fresh && fresh.rev) ? fresh.rev : ((S.server && S.server.rev) || 0);
+      var newRev = rev0 + 1, now = new Date();
+      var approved = cur.map(function (x) {
+        if (!isDraftPatch(x)) return x;
+        var y = Object.assign({}, x); y.status = 'approved'; y.approvedAt = now; return y;
+      });
+      var media = (fresh && Array.isArray(fresh.mediaPatches)) ? fresh.mediaPatches : ((S.server && S.server.mediaPatches) || []);
+      var pub = { schemaVersion: 1, slug: S.slug, patches: approved, mediaPatches: media, rev: newRev, count: approved.length, updatedAt: now };
+      return fsWriteAuth(COL_PUB, S.slug, pub).then(function () {
+        return fsGetAuth(COL_HIS, S.slug).catch(function () { return null; }).then(function (hist) {
+          var entry = {
+            rev: newRev, at: now, byRole: S.admin.role, byUid: S.admin.uid, action: 'approve',
+            note: (allowMemos && audit.memo) ? ('메모 ' + audit.memo + '건 포함 승인') : '', draftCount: 0,
+            before: before, after: approved, beforeMedia: media, afterMedia: media,
+            beforeCount: before.length, afterCount: approved.length
+          };
+          var entries = pushHistoryEntry(hist, entry);
+          return fsWriteAuth(COL_HIS, S.slug, { schemaVersion: 1, slug: S.slug, entries: entries, updatedAt: now, updatedBy: S.admin.role })
+            .then(function () { return { histErr: false }; })
+            .catch(function () { return { histErr: true }; });
+        });
+      }).then(function (hr) {
+        S.server = { schemaVersion: 1, slug: S.slug, patches: approved, mediaPatches: media, rev: newRev };
+        S.pending = {};
+        try { applyPatchSet(approved); } catch (e) { }
+        S.busy = false; paintBar(); touchSuperSession();
+        toast(hr.histErr ? '승인 — 라이브에 반영됐지만 이력 기록에 실패했습니다' : ('최종 승인 완료 — 검수 대기 ' + audit.drafts + '건이 지금 전 세계 라이브에 반영됐습니다'), 3600);
+        emit();
+        return { ok: true, count: audit.drafts, rev: newRev };
+      });
+    }).catch(function (e) {
+      S.busy = false; paintBar();
+      if (e && e.status === 403) toast('권한이 없습니다 (편집국장 이상만 승인할 수 있습니다)', 3600);
+      else toast('승인하지 못했습니다 — 연결을 확인하고 다시 시도해 주세요', 3600);
+      emit();
+      return { ok: false, msg: 'HTTP ' + (e && e.status) };
+    });
+  }
+
   /* ── 수정 이력 모달 ───────────────────────────────────────────────────── */
   function openHistory() {
     if (!S.admin) return;
@@ -1254,7 +1436,8 @@
         var head = el('div', 'cibp-md-row');
         var actor = el('span', 'cibp-md-who', roleLabel(e.byRole));
         var when = el('span', 'cibp-md-when', kst(e.at));
-        var act = el('span', 'cibp-md-act' + (e.action === 'revert' ? ' is-rev' : ''), e.action === 'revert' ? '되돌리기' : '수정 저장');
+        var actLabel = e.action === 'revert' ? '되돌리기' : (e.action === 'approve' ? '최종 승인' : (e.draft === true ? '수정 저장 · 검수 대기' : '수정 저장'));
+        var act = el('span', 'cibp-md-act' + (e.action === 'revert' ? ' is-rev' : ''), actLabel);
         var rv = el('span', 'cibp-md-rev', 'rev ' + e.rev);
         head.appendChild(actor); head.appendChild(when); head.appendChild(act); head.appendChild(rv);
         if (i === 0) {
@@ -1273,7 +1456,8 @@
         card.appendChild(head);
         var list = el('div', 'cibp-md-diff');
         var changes = diffPatches(e.before || [], e.after || []);
-        if (!changes.length) list.appendChild(el('div', 'cibp-md-none', '글자 변화 없음'));
+        if (e.action === 'approve') list.appendChild(el('div', 'cibp-md-none', '검수 대기 ' + draftCountOf(e.before || []) + '건 → 라이브 반영'));
+        if (!changes.length && e.action !== 'approve') list.appendChild(el('div', 'cibp-md-none', '글자 변화 없음'));
         changes.forEach(function (c) {
           var row = el('div', 'cibp-md-ch');
           var k = el('div', 'cibp-md-k', c.key);
@@ -1639,6 +1823,9 @@
   /* ── 시작 ─────────────────────────────────────────────────────────────── */
   function boot() {
     if (S.ready) return;
+    /* 🧹 2027-01-02 ❤️BOSS — 교정 책상(ci-desk) 미리보기 틀 안(`bp_desk=1`)에서는 떠다니는 하단 막대·힌트를 숨긴다(오른쪽 패널과 중복 · 기사 가림 0).
+       독자 공식 사이트에서 단독 편집 모드를 켠 경우(?bp_edit=1 · bp_desk 없음)에는 그대로 보인다. */
+    try { if (hasQuery('bp_desk')) D.documentElement.classList.add('cibp-in-desk'); } catch (e) { }
     initGA4();   /* 공식 GA4 — 독자 맨 창(공식 도메인)에서만 · 미리보기 iframe 0 */
     var slug = slugOfPath(W.location.pathname);
     if (!slug || !SLUG_RE.test(slug)) {
@@ -1685,8 +1872,21 @@
       getRole: function () { return S.admin ? S.admin.role : ''; },
       getSlug: function () { return S.slug; },
       getState: function () {
-        return { slug: S.slug, role: S.admin ? S.admin.role : '', rev: (S.server && S.server.rev) || 0, patches: serverPatches().slice(), pending: pendingCount(), dirty: pendingCount(), busy: S.busy };
+        var ps = serverPatches(), d = draftCountOf(ps);
+        return { slug: S.slug, role: S.admin ? S.admin.role : '', rev: (S.server && S.server.rev) || 0, patches: ps.slice(), pending: pendingCount(), dirty: pendingCount(), busy: S.busy, liveCount: ps.length - d, draftCount: d };
       },
+      drafts: function () {
+        var ps = serverPatches(), out = [], i;
+        for (i = 0; i < ps.length; i++) {
+          var p = ps[i]; if (!isDraftPatch(p)) continue;
+          var s = String(p.newText == null ? '' : p.newText);
+          var pairs = 0, rest = s.replace(MEMO_RE, function () { pairs++; return ''; });
+          out.push({ id: p.id || '', pathKey: p.pathKey || '', blockKey: p.blockKey || '', scope: p.scope || 'node', origText: p.origText || '', newText: s, memo: pairs, stray: (rest.indexOf('[[') >= 0 || rest.indexOf(']]') >= 0) });
+        }
+        return out;
+      },
+      memoAudit: function () { return memoAudit(serverPatches()); },
+      approveDrafts: function (allowMemos) { return approveDrafts(allowMemos); },
       listBlocks: listBlocks,
       getBlockText: getBlockText,
       getBlockInfo: getBlockInfo,
@@ -1706,8 +1906,11 @@
     },
     memoCount: memoCount,
     stripMemos: stripMemos,
+    isDraftPatch: isDraftPatch,
+    draftCountOf: draftCountOf,
+    diffMarkRanges: diffMarkRanges,
     getMemos: getMemos,
     scrollToMemo: scrollToMemo,
-    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, normText: normText, decorateMemos: decorateMemos, undoMemos: undoMemos }
+    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, memoAudit: memoAudit, approveDrafts: approveDrafts, normText: normText, decorateMemos: decorateMemos, undoMemos: undoMemos }
   };
 })();

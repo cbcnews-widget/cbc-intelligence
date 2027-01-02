@@ -34,6 +34,7 @@
   color: #E9DFBF; font-weight: 800; font-size: 12.5px; white-space: nowrap;
 }
 #ciBpEdRoot .cibp-state.is-dirty { padding: 3px 9px; background: rgba(230, 199, 117, .2); color: #F4E6BB; }
+#ciBpEdRoot .cibp-state.is-draft { padding: 2px 8px; background: rgba(253, 224, 71, .22); color: #FDE68A; box-shadow: inset 0 0 0 1px rgba(253, 224, 71, .45); }
 #ciBpEdRoot .cibp-bar .cibp-btn {
   height: 28px; padding: 0 9px; border-radius: 8px; font-size: 12.5px; font-weight: 800;
   border-color: rgba(230, 199, 117, .26); background: transparent; color: #EFE4C2;
@@ -161,6 +162,12 @@ html.cibp-admin #ciBpEdRoot .cibp-btn, html.cibp-admin #ciBpEdRoot .cibp-btn * {
   html.cibp-admin body { padding-bottom: 92px !important; }
 }
 
+/* 🧹 2027-01-02 ❤️BOSS — 교정 책상(ci-desk) 미리보기 틀 안(`bp_desk=1`)에서는 떠다니는 하단 막대·힌트를 완전히 숨긴다
+   (오른쪽 패널과 기능 중복 · 기사 하단 가림 0 · 점 2개 중복 0). 독자 사이트 단독 편집 모드(?bp_edit=1)에서는 그대로 보인다. */
+html.cibp-in-desk #ciBpEdRoot .cibp-bar,
+html.cibp-in-desk #ciBpEdRoot .cibp-hintbar { display: none !important; }
+html.cibp-in-desk.cibp-admin body { padding-bottom: 0 !important; }
+
 /* ══════════════════════════════════════════════════════════════════════════════
    💛 [[ 메모 ]] — 관리자 미리보기 전용 노란 형광펜 배지 (2027-01-02 ❤️BOSS)
    · 독자 화면에는 이 요소가 아예 만들어지지 않는다(ci-live-edit.js 가 메모를 지운다).
@@ -189,4 +196,29 @@ x-cibp-memo.cibp-memo.cibp-memo-flash { animation: cibpMemoFlash 2.4s ease-out 1
   0% { box-shadow: 0 0 0 4px rgba(250, 204, 21, .95), 0 0 0 9px rgba(250, 204, 21, .45); }
   55% { box-shadow: 0 0 0 3px rgba(250, 204, 21, .55), 0 0 0 14px rgba(250, 204, 21, 0); }
   100% { box-shadow: 0 0 0 1px rgba(202, 138, 4, .55); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   🛡️ 검수 대기(draft) 자동 노란 형광펜 — 어절 diff 강조 (2027-01-02 ❤️BOSS)
+   · 관리자 미리보기에서만 만들어지는 장식: BOSS 가 꺾쇠 없이 고치거나 새로 넣은 글자 중
+     원문(origText)과 달라진 어절을 어절 단위 diff 로 자동 계산해 진한 노란 형광펜으로 보여 준다.
+   · 독자 화면에는 이 요소가 아예 만들어지지 않는다(draft 패치 자체를 적용하지 않는다 · 0글자).
+   · 진한 노랑 바탕 · #111827 진한 글씨 — 어절마다 또렷하게.
+   ══════════════════════════════════════════════════════════════════════════════ */
+x-cibp-diff { display: inline !important; }
+x-cibp-diff.cibp-diff {
+  display: inline !important;
+  background: #FDE047 !important;
+  color: #111827 !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 0 1px rgba(202, 138, 4, .45) !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  letter-spacing: inherit;
 }
