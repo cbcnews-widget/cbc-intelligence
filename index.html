@@ -1851,7 +1851,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 
   function frontHtml(items){
     var hero=items[0], rest=items.slice(1);
-    var h='<div class="wrap"><div class="aw-head ap-head"><h2>ALL WORKS</h2></div>';
+    var h='<div class="wrap">';
     h+='<div class="hero-badge-row"><span class="live-badge"><span class="live-dot"></span>LIVE</span><span class="hero-kicker">'+esc(hero.kicker||'')+'</span></div>';
     h+='<a class="hero-link" href="'+esc(hero.url||'#')+'" target="_blank" rel="noopener">'
       +'<h1>'+esc(hero.title||'')+'</h1>'
