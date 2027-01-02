@@ -222,3 +222,16 @@ x-cibp-diff.cibp-diff {
   text-decoration: none !important;
   letter-spacing: inherit;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   🆕 편집 깔때기 2.0 — [다음 고친 곳 ▸] 반짝 강조 (2027-01-02 ❤️BOSS)
+   · 노란 형광펜·메모 배지·검수 대기 문단으로 차례로 이동할 때 그 자리를 2.4초 반짝인다.
+   · 관리자 미리보기에서만 쓰이며 독자 화면에는 아무 영향이 없다.
+   ══════════════════════════════════════════════════════════════════════════════ */
+.cibp-spot-flash { animation: cibpSpotFlash 2.4s ease-out 1 !important; border-radius: 5px; }
+@keyframes cibpSpotFlash {
+  0% { box-shadow: 0 0 0 4px rgba(245, 158, 11, .95), 0 0 0 10px rgba(245, 158, 11, .45); }
+  55% { box-shadow: 0 0 0 3px rgba(245, 158, 11, .55), 0 0 0 16px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 1px rgba(202, 138, 4, .45); }
+}
+html.cibp-view-orig #ciBpEdRoot .cibp-hl { display: none !important; }

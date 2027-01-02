@@ -93,6 +93,9 @@
        x-cibp-diff.cibp-diff 진한 노란 형광펜으로 보여 준다 — 꺾쇠 메모 없이도 고친 부분이 바로 보인다. */
   var DRAFT_MARKS = [];  /* [{ node: 적용된 글자 노드, ranges: [{s,e}] }] — 관리자 미리보기 전용 형광펜 자리 */
   var DIFF_TAG = 'x-cibp-diff';
+  /* ══ 편집 깔때기 2.0 (2027-01-02 ❤️BOSS) ══ */
+  var VIEW = 'new';      /* 'new' 수정본(기본 — 라이브 + 검수 대기 반영) · 'orig' 원문(패치 적용 전 처음 글) */
+  var CH_IDX = -1;       /* [다음 고친 곳 ▸] 커서 — changedSpots() 안의 현재 자리(0부터) */
   function isDraftPatch(p) { return !!(p && p.status === 'draft'); }
   function draftCountOf(patches) { var n = 0, a = patches || []; for (var i = 0; i < a.length; i++) if (isDraftPatch(a[i])) n++; return n; }
   function diffWordSpans(s) { var out = [], re = /\S+/g, m; while ((m = re.exec(s))) out.push({ s: m.index, e: m.index + m[0].length, t: m[0] }); return out; }
@@ -212,6 +215,7 @@
     /* 관리자 미리보기 전용 장식 — ① 검수 대기 패치의 바뀐 어절 → x-cibp-diff 노란 형광펜 · ② `[[ ... ]]` → x-cibp-memo 노란 배지
        (꺾쇠 메모는 안전망 — 꺾쇠 없이 고쳐도 바뀐 부분이 그대로 형광펜으로 보인다) */
     if (!S.admin) return 0;
+    if (VIEW === 'orig') return 0;   /* 🆕 원문 보기 중에는 형광펜·메모 배지 0 */
     undoMemos();
     var total = 0, hits = [], w = D.createTreeWalker(D.body, NodeFilter.SHOW_TEXT, null), n;
     while ((n = w.nextNode())) {
@@ -291,7 +295,8 @@
   }
   function refreshMemoView() {
     /* 관리자: 노란 배지 장식 다시 · 독자: 남은 메모 쓸기 */
-    if (S.admin) decorateMemos(); else sweepReaderMemos();
+    /* 🆕 편집 깔때기 2.0 — 원문 보기(VIEW='orig') 중에는 형광펜·메모 배지를 그리지 않는다 */
+    if (S.admin) { if (VIEW === 'new') decorateMemos(); } else sweepReaderMemos();
   }
   function getMemos() {
     /* 지금 기사에 들어 있는 `[[ 메모 ]]` 목록(문서 순서) — 데스크 목록·팝업이 쓴다. */
@@ -330,6 +335,88 @@
       }, 650);
     } catch (e) { }
     return true;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     🆕 편집 깔때기 2.0 (2027-01-02 ❤️BOSS) — 데스크가 iframe 너머로 부르는 두 가지
+      ① setView('new'|'orig')   [원문 ↔ 수정본] 바로 비교 스위치
+         · 수정본(new, 기본) = 라이브 승인분 + 검수 대기(draft) 반영 + 노란 형광펜·메모 배지
+         · 원문(orig)        = Firestore 패치를 하나도 얹지 않은 처음 글(패치 전 origRaw 로 되돌림) · 형광펜 0 · 편집 잠금
+      ② changedSpots() · jumpNextChanged(dir)   [다음 고친 곳 ▸] 점프
+         · 노란 형광펜(x-cibp-diff) · [[ 메모 ]] 배지(x-cibp-memo) · 형광펜이 없는 검수 대기 문단을
+           기사 위에서 아래 순서로 세어, 누를 때마다 다음 자리로 스크롤 + 반짝 강조.
+     ══════════════════════════════════════════════════════════════════════════ */
+  function setView(v) {
+    if (!S.admin) return VIEW;
+    v = (v === 'orig') ? 'orig' : 'new';
+    if (v === VIEW) return VIEW;
+    if (S.editing) closeEditor();
+    VIEW = v;
+    CH_IDX = -1;
+    if (v === 'orig') {
+      /* 원문: 얹었던 패치를 모두 걷어내고 처음 글(origRaw)로 되돌린다 — 형광펜·메모 배지도 0 */
+      resetApplied();
+      try { D.documentElement.classList.add('cibp-view-orig'); } catch (e) { }
+    } else {
+      try { D.documentElement.classList.remove('cibp-view-orig'); } catch (e) { }
+      /* 수정본: 서버 패치(라이브 + 검수 대기)를 다시 얹고, 아직 저장 안 된 대기 편집이 있으면 그대로 되살린다 */
+      applyPatchSet(serverPatches());
+      var pks = pendingKeys();
+      for (var i = 0; i < pks.length; i++) {
+        try { var pd0 = S.pending[pks[i]]; if (pd0) setPendingText(pks[i], pd0.newText); } catch (e) { }
+      }
+    }
+    paintBar(); emit();
+    toast(v === 'orig' ? '원문을 보고 있습니다 — 패치 전 처음 글' : '수정본을 보고 있습니다 — 고친 글이 그대로 보입니다', 2200);
+    return VIEW;
+  }
+  function changedSpots() {
+    /* 지금 화면에서 '고친 곳' 목록 — 문서 순서. 원문 보기 중이면 0 */
+    if (!S.admin || VIEW === 'orig') return [];
+    var out = [], i;
+    var els = D.querySelectorAll(DIFF_TAG + '.cibp-diff,' + MEMO_TAG + '.cibp-memo');
+    for (i = 0; i < els.length; i++) out.push(els[i]);
+    /* 형광펜·메모 배지가 하나도 없는 검수 대기 문단(예: 문단 전체가 새 글로 바뀐 경우)도 한 자리로 센다 */
+    var ps = serverPatches();
+    for (i = 0; i < ps.length; i++) {
+      var p = ps[i]; if (!isDraftPatch(p)) continue;
+      var el = null;
+      if (p.scope === 'block' && p.blockKey) { try { el = resolvePath(p.blockKey); } catch (e) { el = null; } }
+      if ((!el || el.nodeType !== 1) && p.pathKey) { try { var tn = nodeFromPathKey(p.pathKey); if (tn) el = bpBlockOf(tn) || tn.parentElement; } catch (e) { el = null; } }
+      if (!el || el.nodeType !== 1) continue;
+      if (el.querySelector && el.querySelector(DIFF_TAG + ',' + MEMO_TAG)) continue;
+      if (out.indexOf(el) < 0) out.push(el);
+    }
+    try {
+      out.sort(function (a, b) {
+        if (a === b) return 0;
+        var r = a.compareDocumentPosition(b);
+        if (r & 4) return -1;      /* b 가 a 뒤 → a 먼저 */
+        if (r & 2) return 1;
+        return 0;
+      });
+    } catch (e) { }
+    return out;
+  }
+  function changedCount() { return changedSpots().length; }
+  function jumpNextChanged(dir) {
+    if (!S.admin || VIEW === 'orig') return { index: 0, total: 0, kind: '', text: '' };
+    if (!MEMO_DECOS.length) { try { decorateMemos(); } catch (e) { } }
+    var list = changedSpots();
+    if (!list.length) { CH_IDX = -1; return { index: 0, total: 0, kind: '', text: '' }; }
+    dir = (dir < 0) ? -1 : 1;
+    if (CH_IDX < 0 || CH_IDX >= list.length) CH_IDX = (dir > 0) ? 0 : list.length - 1;
+    else CH_IDX = (CH_IDX + dir + list.length) % list.length;
+    var el = list[CH_IDX];
+    try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) { } }
+    try {
+      el.classList.remove('cibp-spot-flash'); void el.offsetWidth; el.classList.add('cibp-spot-flash');
+      setTimeout(function () { try { el.classList.remove('cibp-spot-flash'); } catch (e) { } }, 2400);
+    } catch (e) { }
+    var tag = String(el.tagName || '').toLowerCase();
+    var kind = (tag === DIFF_TAG) ? 'diff' : ((tag === MEMO_TAG) ? 'memo' : 'draft');
+    var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+    return { index: CH_IDX + 1, total: list.length, kind: kind, text: txt.slice(0, 60) };
   }
   function newId() { return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
   function kst(iso) {
@@ -712,6 +799,8 @@
   function applyPatchSet(patches) {
     resetApplied();
     restoreSwept();   /* 독자 화면: 원문 메모 쓸기 기록도 원상 복구 */
+    /* 🆕 편집 깔때기 2.0 — 원문 보기(VIEW='orig') 중에는 서버 패치를 다시 얹지 않는다(늦게 도착한 재적용에도 원문 유지) */
+    if (S.admin && VIEW === 'orig') { refreshMemoView(); return 0; }
     if (!Array.isArray(patches) || !patches.length) { refreshMemoView(); return 0; }
     var used = [], n = 0;
     for (var i = 0; i < patches.length; i++) {
@@ -995,6 +1084,8 @@
     if (!S.admin) return;
     var tg = ev.target;
     if (tg && tg.closest && tg.closest('[data-bp-edit-ui],.rbp-pen,.rbp-panel,.rbp-credit,#rbpNib,.rbp-toast,.bp-end-scrim,[data-bp-open]')) return;
+    /* 🆕 편집 깔때기 2.0 — 원문 보기 중에는 글자를 고칠 수 없다(수정본으로 돌아오면 그대로 편집) */
+    if (VIEW === 'orig') { ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); toast('원문을 보고 있습니다 — [수정본]을 누르면 고칠 수 있습니다'); return; }
     /* 편집 모드에서는 링크·버튼·탭 어디를 눌러도 이동·실행 대신 글자 수정 */
     ev.preventDefault();
     ev.stopPropagation();
@@ -1062,6 +1153,7 @@
 
   function openEditor(tn) {
     if (!tn) return;
+    if (VIEW === 'orig') { toast('원문을 보고 있습니다 — [수정본]을 누르면 고칠 수 있습니다'); return; }
     /* 💛 메모 배지 장식이 켜져 있으면 먼저 원래 글자 노드 하나로 되돌린다 — 수정 창에는 `[[ ... ]]` 원본이 그대로 들어간다 */
     var memoOwner = memoOwnerOf(tn);
     if (MEMO_DECOS.length) undoMemos();
@@ -1629,6 +1721,7 @@
     return out;
   }
   function setPendingText(pk, text) {
+    if (VIEW === 'orig') return { ok: false, msg: '원문을 보고 있습니다 — [수정본]으로 돌아가면 고칠 수 있습니다' };
     undoMemos();   /* 💛 장식 걷어낸 원래 글자 노드에 쓴다 */
     var tn = nodeFromPathKey(pk); if (!tn) { refreshMemoView(); return { ok: false, msg: '글자를 찾을 수 없습니다' }; }
     var sp = serverPatches(), existing = null, i;
@@ -1887,6 +1980,11 @@
       },
       memoAudit: function () { return memoAudit(serverPatches()); },
       approveDrafts: function (allowMemos) { return approveDrafts(allowMemos); },
+      setView: setView,
+      getView: function () { return VIEW; },
+      changedCount: changedCount,
+      jumpNextChanged: jumpNextChanged,
+      resetChanged: function () { CH_IDX = -1; return true; },
       listBlocks: listBlocks,
       getBlockText: getBlockText,
       getBlockInfo: getBlockInfo,
@@ -1911,6 +2009,8 @@
     diffMarkRanges: diffMarkRanges,
     getMemos: getMemos,
     scrollToMemo: scrollToMemo,
-    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, memoAudit: memoAudit, approveDrafts: approveDrafts, normText: normText, decorateMemos: decorateMemos, undoMemos: undoMemos }
+    setView: setView,
+    changedSpots: changedSpots,
+    _internals: { applyPatchSet: applyPatchSet, fetchPublic: fetchPublic, mergePatches: mergePatches, memoAudit: memoAudit, approveDrafts: approveDrafts, normText: normText, decorateMemos: decorateMemos, undoMemos: undoMemos, setView: setView, changedSpots: changedSpots, jumpNextChanged: jumpNextChanged }
   };
 })();
