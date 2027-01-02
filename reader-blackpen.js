@@ -277,16 +277,16 @@
 
   /* ── 명예의 전당 크레딧 ──────────────────────────────────────────────── */
   function creditSummary(list) {
-    if (!list || !list.length) return '이 리포트의 첫 번째 지적이 <b>명예의 전당</b>에 각인됩니다 — 채택되면 이 자리에 성함이 남습니다.';
+    if (!list || !list.length) return '이 리포트의 첫 번째 교정은 <b>명예의 전당</b>에 남습니다. 채택된 문장은 이곳에 성함과 함께 각인됩니다.';
     var names = list.map(function (c) { return c.nickname; }).filter(Boolean);
     var shown = names.slice(0, 2).map(function (n) { return '<b>' + esc(n) + '</b>님'; }).join(' · ');
     var rest = names.length > 2 ? ' 외 ' + (names.length - 2) + '명' : '';
     return '이 리포트는 ' + shown + rest + '의 지적으로 개선되어 완성되었습니다.';
   }
   function creditListHTML(list) {
-    var head = '<div class="rbp-cl-head"><i></i>명예의 전당<span>이 리포트를 함께 만든 지적</span></div>';
+    var head = '<div class="rbp-cl-head"><i></i>명예의 전당<span>이 리포트를 함께 만든 교정</span></div>';
     if (!list || !list.length) {
-      return head + '<p class="rbp-cl-empty">아직 채택된 지적이 없습니다. 문단 옆 ● 펜을 눌러 첫 번째 주인공이 되어 보세요.</p>';
+      return head + '<p class="rbp-cl-empty">아직 채택된 교정이 없습니다. 문단 옆 ● 펜을 눌러 첫 번째 주인공이 되어 보세요.</p>';
     }
     var items = list.map(function (c) {
       var tl = c.tab ? tabLabel(c.tab) : '';
@@ -352,7 +352,7 @@
           '<svg viewBox="0 0 40 48" aria-hidden="true"><use href="#rbpNib"/></svg>' +
           '<span>공동 완성</span><b>' + list.length + '명</b><i class="rbp-pill-ar" aria-hidden="true">▸</i>' +
         '</button>' +
-        '<button type="button" class="rbp-credit-more" data-rbp-credit-more aria-expanded="false" aria-controls="rbpCreditList">[기여 내역 <i aria-hidden="true">▸</i>]</button>' +
+        '<button type="button" class="rbp-credit-more" data-rbp-credit-more aria-expanded="false" aria-controls="rbpCreditList">[교정 내역 <i aria-hidden="true">▸</i>]</button>' +
       '</div>' +
       '<div class="rbp-credit-list" id="rbpCreditList" data-rbp-credit-list hidden>' + creditListHTML(list) + '</div>';
 
