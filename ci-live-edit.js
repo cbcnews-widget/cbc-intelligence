@@ -226,6 +226,14 @@
     try {
       el.classList.remove('cibp-memo-flash'); void el.offsetWidth; el.classList.add('cibp-memo-flash');
       setTimeout(function () { try { el.classList.remove('cibp-memo-flash'); } catch (e) { } }, 2600);
+      /* 이미지·글꼴이 늦게 자리 잡아 화면이 밀리면(아직 반짝 중일 때만) 한 번 더 가운데로 맞춘다 */
+      setTimeout(function () {
+        try {
+          if (!el.classList.contains('cibp-memo-flash')) return;
+          var b = el.getBoundingClientRect(), vh = W.innerHeight || 0;
+          if (b.top < 0 || b.bottom > vh) el.scrollIntoView({ block: 'center' });
+        } catch (e) { }
+      }, 650);
     } catch (e) { }
     return true;
   }
