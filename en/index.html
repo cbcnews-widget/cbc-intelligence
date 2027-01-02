@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CBC INTELLIGENCE — Global Flagship Editions</title>
-<meta name="description" content="Global Flagship Editions · Daily Update — the flagship reports of CBC INTELLIGENCE, rewritten in English. Samsung Electronics 1983, Ferrari 1923, the Orient Express 1883.">
-<meta name="theme-color" content="#16324F">
-<meta property="og:title" content="CBC INTELLIGENCE — Global Flagship Editions">
-<meta property="og:description" content="Global Flagship Editions · Daily Update — the flagship reports of CBC INTELLIGENCE, rewritten in English.">
+<title>CBC INTELLIGENCE — English Edition</title>
+<meta name="description" content="The flagship reports of CBC INTELLIGENCE, rewritten for English readers — Samsung Electronics 1983, Ferrari 1923, the Orient Express 1883.">
+<meta name="theme-color" content="#18181B">
+<meta property="og:title" content="CBC INTELLIGENCE — English Edition">
+<meta property="og:description" content="The flagship reports of CBC INTELLIGENCE, rewritten for English readers — the same figures, the same dates, the same primary sources.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="CBC INTELLIGENCE">
@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../ci-lang-switch.css" data-ci-lang-css>
 <style>
 :root{
   --ink:#303030; --ink2:#555C66; --meta:#767A82; --navy:#16324F; --gold:#B8954A;
@@ -29,48 +28,74 @@ html,body{margin:0;padding:0;background:#FFFFFF}
 body{color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;overflow-x:hidden;word-break:normal;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 ul{margin:0;padding:0;list-style:none}
 h1,h2,h3,h4,p{margin:0}
 .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 60px}
 
-/* ── head ── */
-.site-head{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid var(--line)}
-.top-row{height:80px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:28px}
-.wordmark{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:.055em;color:#18181B;text-decoration:none;white-space:nowrap;line-height:1}
+/* ── head (same skeleton as the Korean front page) ── */
+.site-head{position:sticky;top:0;z-index:200;background:#fff}
+.top-row{height:80px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px}
+.m-icon{display:none}
+.wordmark{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:.055em;color:#18181B;text-decoration:none;white-space:nowrap;line-height:1;transition:opacity .15s ease;cursor:pointer}
 .wordmark .ci-em{width:34px;height:34px;flex:0 0 auto;display:block}
+.wordmark:hover,.wordmark:focus-visible{opacity:.78}
+.wordmark:focus,.wordmark:focus-visible{outline:0}
+.wordmark .wm-txt{display:inline-block}
 .wordmark em{font-style:normal;font-weight:500}
-.head-mid{min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--navy);text-transform:uppercase;white-space:nowrap;overflow:hidden}
-.head-mid .sep{color:var(--gold);font-weight:700}
+.ticker{overflow:hidden;white-space:nowrap;min-width:0;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 14px;font-size:12px;color:var(--ink2);line-height:20px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+.ticker-track{display:inline-flex;align-items:center;animation:tick 46s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tk-sep{margin:0 10px;color:var(--gold)}
 .date-now{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
-.edition-bar{background:var(--char);color:#fff}
-.edition-bar .wrap{height:30px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
-.edition-bar .eb-left{color:#fff}
-.edition-bar .eb-right{color:#C9CDD6;font-weight:500}
-.edition-bar .eb-dot{color:#D9B96E;margin:0 6px}
+.navbar{background:var(--char);height:28px}
+.nav-inner{display:flex;align-items:stretch;height:28px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-inner a{display:block;font-size:14px;font-weight:700;line-height:28px;padding:0 10px;color:#fff;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.nav-inner a:hover{color:#D9B96E}
+.nav-inner a.is-active{color:#D9B96E}
 
-/* ── intro ── */
-.edition-intro{padding-top:34px;padding-bottom:6px}
-.edition-kicker{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy)}
-.edition-kicker .live{display:inline-flex;align-items:center;gap:5px;background:var(--live);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;padding:3px 8px;line-height:1.25}
-.edition-title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.12;letter-spacing:-.022em;margin:12px 0 0;color:#222}
-.edition-title .ed-dot{color:var(--gold);font-weight:500;padding:0 .12em}
-.edition-deck{font-size:clamp(16px,1.3vw,19px);font-weight:500;line-height:1.5;color:var(--ink);margin:10px 0 0;max-width:900px;text-wrap:balance}
+/* ── mobile menu panel ── */
+.m-menu-panel{position:fixed;inset:0;z-index:500;background:#fff;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.m-menu-panel.is-open{display:block}
+.pan-head{position:sticky;top:0;z-index:2;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#fff;border-bottom:2px solid var(--ink)}
+.pan-title{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.05em}
+.pan-close{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:20px;line-height:1;color:#18181B}
+.m-menu-list{display:block;padding:4px 0 40px}
+.m-mi{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;align-items:center;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line);border-left:4px solid var(--accent,#18181B);text-decoration:none}
+.m-mi-num{font-size:11px;font-weight:800;color:var(--accent,#18181B);letter-spacing:.06em}
+.m-mi-body{min-width:0}
+.m-mi-body strong{display:block;font-size:19px;font-weight:800;letter-spacing:.02em;line-height:1.15}
+.m-mi-body em{display:block;font-style:normal;font-size:11.5px;color:var(--ink2);margin-top:3px;line-height:1.35}
+.m-mi-arrow{font-size:15px;color:var(--accent,#18181B);text-align:right}
 
-/* ── lead ── */
-.hero{padding-top:26px}
-.hero-link{display:block;text-decoration:none;color:inherit}
-.hero-badge-row{display:flex;align-items:center;gap:10px}
+/* ── hero (same geometry as the Korean front page) ── */
+#top,#sec-COMPANIES{scroll-margin-top:108px}
+.hero{padding:30px 0 0}
+.aw-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.aw-head h2{font-size:24px;font-weight:500;letter-spacing:.05em;line-height:26px}
+.ap-head{margin:0}
+.hero-badge-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:18px}
+.live-badge{display:inline-flex;align-items:center;gap:5px;background:var(--live);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;padding:3px 8px;line-height:1.25}
+.live-dot{width:5px;height:5px;background:#fff;display:inline-block}
 .hero-kicker{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--navy)}
-.hero h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.4vw,56px);line-height:1.12;letter-spacing:-.022em;margin:14px 0 6px;color:#222}
-.hero-sub{font-size:clamp(17px,1.45vw,20px);font-weight:500;line-height:1.45;color:var(--ink);margin:0 0 18px;max-width:980px;text-wrap:balance}
-.hero-fig{position:relative;overflow:hidden;background:#0c0d10;line-height:0}
-.hero-fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.hero-fig .wm{position:absolute;right:2.4%;bottom:2.8%;font-family:var(--serif);font-weight:700;font-size:clamp(9px,1.05vw,15px);letter-spacing:.1em;color:rgba(255,255,255,.78);text-shadow:0 1px 2px rgba(0,0,0,.75);pointer-events:none;white-space:nowrap}
+.hero-link{display:block;text-decoration:none;color:inherit}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,calc(5.5vw - 8px),58px);line-height:1.2972;letter-spacing:-.03em;text-align:left;margin:14px 0 0;padding:10px 0 8px;color:#222}
+.hero-sub{font-size:clamp(17px,1.45vw,20px);font-weight:500;line-height:1.45;letter-spacing:-.01em;text-align:left;color:var(--ink);max-width:100%;margin:0 0 20px;padding:0;text-wrap:balance}
+.hero-fig{margin:0}
+.ph{position:relative;display:block;overflow:hidden;line-height:0;background:#0c0d10;container-type:inline-size}
+.ph>img{display:block;width:100%;height:auto}
+.ph>.wm{position:absolute;right:2.4%;bottom:2.8%;z-index:3;font-family:var(--serif);font-weight:700;font-size:clamp(5px,2.25cqw,15px);letter-spacing:.1em;line-height:1;color:rgba(255,255,255,.78);text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.4);pointer-events:none;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.ph>.wm::before{content:'';display:inline-block;width:1.3em;height:1.3em;margin-right:.36em;vertical-align:-.26em;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0OCA0OCc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPScjRjVERTlFJyBzdHJva2UtbGluZWNhcD0ncm91bmQnPjxwYXRoIGQ9J00zOS4yNSAzNy4yNUEyMC4yIDIwLjIgMCAxIDEgNDIuMzEgMTUuNDYnIHN0cm9rZS13aWR0aD0nMy40Jy8+PHBhdGggZD0nTTM2LjU3IDI2LjkwQTEyLjkgMTIuOSAwIDEgMSAyOC42MiAxMS45Nicgc3Ryb2tlLXdpZHRoPScyLjYnLz48cGF0aCBkPSdNMzAuNjkgMjEuOTVBNyA3IDAgMSAxIDIxLjQ5IDE3LjQ2JyBzdHJva2Utd2lkdGg9JzEuOScvPjwvZz48cGF0aCBkPSdNMjQgMTcuNiAzMC40IDI0IDI0IDMwLjQgMTcuNiAyNFonIGZpbGw9JyNGRkVGQjgnLz48cGF0aCBkPSdNMjQgMTcuNlYzMC40TTE3LjYgMjRIMzAuNCcgc3Ryb2tlPScjQzY5QTQ1JyBzdHJva2Utd2lkdGg9Jy45Jy8+PC9zdmc+") center/contain no-repeat;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.75))}
+.ph>.tri-badge{position:absolute;left:7px;bottom:7px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:rgba(14,15,18,.84);color:#fff;pointer-events:none}
+.ph>.tri-badge .tri{width:11px;height:11px;display:block;margin-left:2px}
+.hero-img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .hero-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 0;font-size:12.5px;color:var(--ink2)}
 .hero-cta{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);white-space:nowrap}
 
 /* ── edition list ── */
-.shelf{border-top:2px solid var(--char);margin-top:34px;padding-top:12px}
+.shelf{border-top:2px solid var(--char);margin-top:34px;padding-top:12px;scroll-margin-top:124px}
 .shelf-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .shelf-h h2{font-size:22px;font-weight:500;letter-spacing:.05em}
 .shelf-h span{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--gold)}
@@ -83,73 +108,85 @@ h1,h2,h3,h4,p{margin:0}
 .ed-copy p{font-size:15px;line-height:1.55;color:var(--ink2)}
 .ed-copy .go{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--navy)}
 
-/* ── notes ── */
-.ed-notes{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;line-height:1.65;color:var(--ink2)}
-.ed-notes b{color:var(--ink)}
-
 /* ── footer ── */
 .site-foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 48px;background:#fff}
 .foot-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink2)}
 .foot-links a{text-decoration:none}
-.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:var(--meta)}
+.foot-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.55;color:var(--meta)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--meta)}
 .foot-slogan{font-family:var(--serif);font-size:15px;letter-spacing:.02em;color:var(--ink)}
 
+@media (max-width:980px){
+  .wrap{padding:0 24px}
+}
 @media (max-width:768px){
   .wrap{padding:0 16px}
-  .site-head .top-row{height:56px;gap:0;grid-template-columns:minmax(0,1fr) auto}
-  .site-head .wordmark{grid-column:1;justify-self:start;font-size:14px;letter-spacing:.03em;gap:6px}
-  .site-head .wordmark .ci-em{width:22px;height:22px}
-  .site-head .ci-lang{grid-column:2;justify-self:end;margin-right:0}
-  .head-mid{display:none}
-  .date-now{display:none}
-  .edition-bar .wrap{font-size:10.5px;letter-spacing:.05em}
-  .edition-bar .eb-right{display:none}
-  .edition-intro{padding-top:22px;padding-bottom:2px}
-  .edition-title{font-size:clamp(24px,6.6vw,30px);line-height:1.16}
-  .edition-deck{font-size:15.5px}
-  .hero h2{font-size:clamp(24px,6.6vw,30px);line-height:1.16}
-  .hero-sub{font-size:15.5px}
+  .top-row{height:56px;gap:0;align-items:center}
+  .ticker,.date-now{display:none}
+  .m-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#18181B}
+  .m-icon svg{width:22px;height:22px;display:block}
+  .navbar{display:none}
+  .hero{padding:18px 0 0}
+  .hero-badge-row{margin-top:14px}
+  .aw-head{flex-direction:column;gap:4px;align-items:flex-start}
+  .aw-head h2{font-size:22px}
+  .hero h1{padding:6px 0 4px;line-height:1.14}
+  .hero-sub{margin-bottom:14px}
   .ed-card{grid-template-columns:1fr;gap:12px;padding:18px 0}
   .ed-copy h3{font-size:21px}
   .ed-copy p{font-size:13.5px}
   .shelf-h h2{font-size:18px}
+  .shelf{scroll-margin-top:70px}
+  #top,#sec-COMPANIES{scroll-margin-top:56px}
   .foot-row{flex-direction:column;gap:14px}
 }
+@media (max-width:380px){
+  .wordmark{font-size:15px;letter-spacing:.03em;gap:6px}
+  .wordmark .ci-em{width:22px;height:22px}
+}
+@media (min-width:769px){
+  .m-menu-panel{display:none!important}
+}
 </style>
+<link rel="stylesheet" href="../ci-lang-switch.css" data-ci-lang-css>
 </head>
 <body>
 <header class="site-head" id="siteHead">
   <div class="top-row wrap">
     <a class="wordmark" href="index.html" aria-label="CBC INTELLIGENCE — English edition"><svg class="ci-em" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="ciEmG" x1="5" y1="4" x2="43" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F9E8B4"/><stop offset=".5" stop-color="#D8B061"/><stop offset="1" stop-color="#9B7A39"/></linearGradient><radialGradient id="ciEmC" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4CC" stop-opacity=".95"/><stop offset=".45" stop-color="#F0CE7A" stop-opacity=".55"/><stop offset="1" stop-color="#E6C775" stop-opacity="0"/></radialGradient></defs><g fill="none" stroke="url(#ciEmG)" stroke-linecap="round" stroke-linejoin="round"><path d="M39.25 37.25A20.2 20.2 0 1 1 42.31 15.46" stroke-width="3" stroke-opacity="1"/><path d="M38.61 31.45A16.4 16.4 0 1 1 35.18 12.01" stroke-width="2.5" stroke-opacity="0.96"/><path d="M36.57 26.90A12.9 12.9 0 1 1 28.62 11.96" stroke-width="2" stroke-opacity="0.9"/><path d="M33.79 23.66A9.8 9.8 0 1 1 24.00 14.20" stroke-width="1.65" stroke-opacity="0.86"/><path d="M30.69 21.95A7 7 0 1 1 21.49 17.46" stroke-width="1.3" stroke-opacity="0.8"/><path d="M27.90 21.56A4.6 4.6 0 1 1 20.92 20.58" stroke-width="1.05" stroke-opacity="0.72"/></g><circle cx="24" cy="24" r="5.6" fill="url(#ciEmC)"/><path d="M24 20.1 27.4 24 24 27.9 20.6 24Z" fill="#FFEFB8"/><path d="M24 20.1V27.9M20.6 24H27.4" stroke="#C69A45" stroke-width=".55" fill="none"/></svg><span class="wm-txt">CBC <em>INTELLIGENCE</em></span></a>
-    <div class="head-mid">Global Flagship Editions <span class="sep">·</span> Daily Update</div>
+    <div class="ticker" aria-label="Latest English editions"><div class="ticker-track"><span class="ticker-seq"><span class="tk">● COMPANIES — Samsung Electronics · 1983, Tokyo</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">● LIFE — Ferrari · The Black Horse on the Fighter Plane</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">● LIFE — The Orient Express · Paris to Istanbul</span><span class="tk-sep" aria-hidden="true">·</span></span><span class="ticker-seq" aria-hidden="true"><span class="tk">● COMPANIES — Samsung Electronics · 1983, Tokyo</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">● LIFE — Ferrari · The Black Horse on the Fighter Plane</span><span class="tk-sep" aria-hidden="true">·</span><span class="tk">● LIFE — The Orient Express · Paris to Istanbul</span><span class="tk-sep" aria-hidden="true">·</span></span></div></div>
     <nav class="ci-lang" role="group" aria-label="Language: English (selected)"><a href="../index.html" lang="ko" hreflang="ko">KO</a><i aria-hidden="true"></i><a href="index.html" lang="en" aria-current="true">EN</a></nav>
     <span class="date-now">2027.01.02</span>
+    <button type="button" class="m-icon m-menu-btn" id="mMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
-  <div class="edition-bar" aria-hidden="true"><div class="wrap"><span class="eb-left">Global Flagship Editions<span class="eb-dot">·</span>Daily Update</span><span class="eb-right">CBC INTELLIGENCE · English Edition</span></div></div>
+  <nav class="navbar" aria-label="Sections"><div class="nav-inner wrap"><a href="#top" data-nav="ALL">ALL</a><a href="#sec-COMPANIES" data-nav="COMPANIES">COMPANIES</a><a href="#sec-LIFE" data-nav="LIFE">LIFE</a></div></nav>
 </header>
 
+<div class="m-menu-panel" id="mobileMenu" aria-hidden="true" role="dialog" aria-label="Menu">
+  <div class="pan-head"><span class="pan-title">Menu · ALL</span><button type="button" class="pan-close" id="mMenuClose" aria-label="Close menu">✕</button></div>
+  <nav class="m-menu-list" aria-label="Sections">
+    <a class="m-mi" href="#top" data-mnav="ALL" style="--accent:#18181B"><span class="m-mi-num">00</span><span class="m-mi-body"><strong>ALL</strong><em>Every English edition, newest first</em></span><span class="m-mi-arrow" aria-hidden="true">→</span></a>
+    <a class="m-mi" href="#sec-COMPANIES" data-mnav="COMPANIES" style="--accent:#16324F"><span class="m-mi-num">01</span><span class="m-mi-body"><strong>COMPANIES</strong><em>● ONE COMPANY · DEEP REPORT</em></span><span class="m-mi-arrow" aria-hidden="true">→</span></a>
+    <a class="m-mi" href="#sec-LIFE" data-mnav="LIFE" style="--accent:#265363"><span class="m-mi-num">07</span><span class="m-mi-body"><strong>LIFE</strong><em>● BRANDS · JOURNEYS · CULTURE</em></span><span class="m-mi-arrow" aria-hidden="true">→</span></a>
+  </nav>
+</div>
+
 <main id="top">
-  <section class="edition-intro wrap">
-    <div class="edition-kicker"><span class="live">ENGLISH EDITION</span><span>ONE COMPANY · LIFE · DEEP REPORT</span></div>
-    <h1 class="edition-title">Global Flagship Editions <span class="ed-dot">·</span> Daily Update</h1>
-    <p class="edition-deck">The flagship reports of CBC INTELLIGENCE, rewritten for English readers — the same figures, the same dates, the same primary sources. Three editions open the English shelf.</p>
+  <section class="hero ap-front" id="sec-COMPANIES">
+    <div class="wrap">
+      <div class="aw-head ap-head"><h2>ALL WORKS</h2></div>
+      <div class="hero-badge-row"><span class="live-badge"><span class="live-dot"></span>LIVE</span><span class="hero-kicker">ONE COMPANY · DEEP REPORT</span></div>
+      <a class="hero-link" href="solo-samsung-slim/index.html">
+        <h1>Samsung Electronics — 1983, Tokyo</h1>
+        <p class="hero-sub">From a dawn phone call in Tokyo, 1983, to twelve-layer HBM stacking 43 years later.</p>
+        <figure class="hero-fig"><span class="ph hero-ph"><img class="hero-img" src="../assets/solo-samsung-slim.webp" alt="A rotary telephone on a desk at the Hotel Okura, Tokyo, 1983" width="1600" height="900" fetchpriority="high"><span class="wm" aria-hidden="true">CBC INTELLIGENCE</span><span class="tri-badge" aria-hidden="true"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span></span></figure>
+        <div class="hero-meta"><span>By CBC INTELLIGENCE · Updated 2026.12.30</span><span class="hero-cta">Read the report →</span></div>
+      </a>
+    </div>
   </section>
 
-  <section class="hero wrap" aria-labelledby="leadH">
-    <a class="hero-link" href="solo-samsung-slim/index.html">
-      <div class="hero-badge-row"><span class="hero-kicker">ONE COMPANY · DEEP REPORT · COMPANIES</span></div>
-      <h2 id="leadH">Samsung Electronics — The Dawn Call from Tokyo, 1983</h2>
-      <p class="hero-sub">From a dawn phone call at Tokyo's Hotel Okura in 1983 to twelve-layer HBM stacking forty-three years later.</p>
-      <figure class="hero-fig">
-        <img src="../assets/solo-samsung-slim.webp" alt="A rotary telephone on a desk at the Hotel Okura, Tokyo, 1983" width="1600" height="900">
-        <span class="wm">CBC INTELLIGENCE</span>
-      </figure>
-      <div class="hero-meta"><span>By CBC INTELLIGENCE · Updated 2026.12.30</span><span class="hero-cta">Read the report →</span></div>
-    </a>
-  </section>
-
-  <section class="shelf wrap" aria-labelledby="shelfH">
+  <section class="shelf wrap" id="sec-LIFE" aria-labelledby="shelfH">
     <div class="shelf-h"><h2 id="shelfH">More flagship editions</h2><span>LIFE · DEEP REPORT</span></div>
     <a class="ed-card" href="life-01-ferrari-slim/index.html">
       <div class="ph"><span class="ed-no">01</span><img src="../assets/life-01-ferrari-slim.webp" alt="Ferrari — the black horse on the fighter plane, and a promise from 1923" width="800" height="450" loading="lazy"></div>
@@ -170,10 +207,6 @@ h1,h2,h3,h4,p{margin:0}
       </div>
     </a>
   </section>
-
-  <section class="ed-notes wrap">
-    <p><b>About the English edition.</b> Each English report is a transcreation of the Korean original, fact-checked against the same primary sources. Currency amounts are shown in US dollars with the Korean won in parentheses (₩1,325.9 = $1). Every report stays open and free to read.</p>
-  </section>
 </main>
 
 <footer class="site-foot">
@@ -182,8 +215,34 @@ h1,h2,h3,h4,p{margin:0}
       <div class="foot-slogan">The Pleasure of Reading.</div>
       <div class="foot-links"><a href="../index.html">Korean edition</a><a href="solo-samsung-slim/index.html">Samsung Electronics — 1983</a><a href="life-01-ferrari-slim/index.html">Ferrari</a><a href="life-09-orient-express-slim/index.html">The Orient Express</a></div>
     </div>
+    <p class="foot-note">About the English edition — each report is a transcreation of the Korean original, fact-checked against the same primary sources; US dollars with the Korean won in parentheses (₩1,325.9 = $1); every report stays open and free to read.</p>
     <div class="foot-bottom"><span>© 2027 CBC MEDIA · Independent journalism, no advertising</span><span>Seoul · Republic of Korea — CBC INTELLIGENCE</span></div>
   </div>
 </footer>
+<script>
+(function(){
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-inner a[data-nav]'));
+  function setActive(n){ navLinks.forEach(function(a){ a.classList.toggle('is-active', a.getAttribute('data-nav') === n); }); }
+  navLinks.forEach(function(a){ a.addEventListener('click', function(){ setActive(a.getAttribute('data-nav')); }); });
+
+  var panel = document.getElementById('mobileMenu');
+  var btn = document.getElementById('mMenuBtn');
+  var closeBtn = document.getElementById('mMenuClose');
+  function openMenu(){ if(!panel) return; panel.classList.add('is-open'); panel.setAttribute('aria-hidden','false'); if(btn) btn.setAttribute('aria-expanded','true'); document.body.style.overflow = 'hidden'; }
+  function closeMenu(){ if(!panel) return; panel.classList.remove('is-open'); panel.setAttribute('aria-hidden','true'); if(btn) btn.setAttribute('aria-expanded','false'); document.body.style.overflow = ''; }
+  if(btn) btn.addEventListener('click', openMenu);
+  if(closeBtn) closeBtn.addEventListener('click', closeMenu);
+  Array.prototype.forEach.call(document.querySelectorAll('#mobileMenu [data-mnav]'), function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      closeMenu();
+      setActive(a.getAttribute('data-mnav'));
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth', block:'start'}); }, 30);
+    });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+})();
+</script>
 </body>
 </html>
