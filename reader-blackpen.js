@@ -277,7 +277,7 @@
 
   /* ── 명예의 전당 크레딧 ──────────────────────────────────────────────── */
   function creditSummary(list) {
-    if (!list || !list.length) return '이 리포트의 첫 번째 교정은 <b>명예의 전당</b>에 남습니다. 채택된 문장은 이곳에 성함과 함께 각인됩니다.';
+    if (!list || !list.length) return '이 리포트의 첫 번째 교정으로 채택된 문장은 성함 또는 닉네임과 함께 <b>명예의 전당</b>에 기록됩니다.';
     var names = list.map(function (c) { return c.nickname; }).filter(Boolean);
     var shown = names.slice(0, 2).map(function (n) { return '<b>' + esc(n) + '</b>님'; }).join(' · ');
     var rest = names.length > 2 ? ' 외 ' + (names.length - 2) + '명' : '';
@@ -398,7 +398,7 @@
           '<blockquote class="rbp-quote" data-rbp-quote></blockquote>' +
           '<div class="rbp-tabs" role="tablist" aria-label="제안 종류">' + tabs + '</div>' +
 
-          '<label class="rbp-flabel" for="rbpNick"><span>독자 이름</span><span class="rbp-opt">명예의 전당에 각인</span></label>' +
+          '<label class="rbp-flabel" for="rbpNick"><span>성함 또는 닉네임</span><span class="rbp-opt">명예의 전당에 각인</span></label>' +
           '<input id="rbpNick" class="rbp-input" data-rbp-nick type="text" maxlength="12" autocomplete="nickname" placeholder="2~12자 닉네임">' +
 
           '<label class="rbp-flabel" for="rbpText"><span>수정 제안</span><span class="rbp-count"><b data-rbp-count>0</b> / 300자</span></label>' +
